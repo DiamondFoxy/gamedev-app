@@ -22,15 +22,18 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
       - uses: supabase/setup-cli@v1
+        if: vars.VERIFY_LEGACY_SUPABASE == 'true'
         with:
           version: latest
       - name: Start clean local Supabase
+        if: vars.VERIFY_LEGACY_SUPABASE == 'true'
         run: |
           supabase start
           supabase db reset
           supabase status -o env > "$RUNNER_TEMP/supabase.env"
           node scripts/ci-local-supabase.mjs "$RUNNER_TEMP/supabase.env"
       - name: Verify real authentication and admin CRUD
+        if: vars.VERIFY_LEGACY_SUPABASE == 'true'
         run: |
           pnpm build
           pnpm e2e e2e/account.spec.ts

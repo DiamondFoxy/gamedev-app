@@ -85,6 +85,9 @@ const loadCreate = () => import("./features/create/screen");
 const CreateScreen = lazy(() =>
   loadCreate().then(({ CreateScreen }) => ({ default: CreateScreen })),
 );
+const CommunityStore = lazy(() =>
+  loadCreate().then(({ CommunityStore }) => ({ default: CommunityStore })),
+);
 const loadAdmin = () => import("./features/admin/local-screen");
 const loadSettings = () => import("./features/settings/screen");
 const loadHelp = () => import("./features/help/screen");
@@ -680,6 +683,7 @@ function AppShell({
                   path="/create"
                   element={<CreateScreen paid={canRead(role, true)} />}
                 />
+                <Route path="/create/store" element={<CommunityStore />} />
                 <Route
                   path="/paths"
                   element={<Paths key={location.search} role={visualRole} />}

@@ -1,7 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
-  testIgnore: ["**/account.spec.ts", "**/seeded-roles.spec.ts"],
+  testIgnore: process.env.E2E_SUPABASE_URL
+    ? ["**/seeded-roles.spec.ts"]
+    : ["**/account.spec.ts", "**/seeded-roles.spec.ts"],
   use: { baseURL: "http://127.0.0.1:1420", trace: "retain-on-failure" },
   projects: [
     {

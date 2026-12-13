@@ -6,6 +6,8 @@ test("edit a template, undo, persist, and export a game", async ({ page }) => {
   await page.goto("/#/create");
   await page.getByRole("button", { name: "Platformer", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Platformer" })).toBeVisible();
+  await expect(page.locator(".studio-asset-list button")).toHaveCount(10);
+  await page.getByRole("button", { name: "Add coin", exact: true }).click();
   await page.getByRole("button", { name: "Play", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Stop", exact: true }),
@@ -44,4 +46,18 @@ test("edit a template, undo, persist, and export a game", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Top-down collector" }),
   ).toBeDisabled();
+});
+
+test("community store labels purchases as a demo", async ({ page }) => {
+  await page.goto("/#/create");
+  await page.getByRole("link", { name: "Community store" }).click();
+  await expect(
+    page.getByText("Creators earn 85%, platform fee 15%."),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Try demo purchase · 1.250 BHD" })
+    .click();
+  await expect(page.getByRole("status")).toHaveText(
+    "Demo purchase completed for Forest tiles.",
+  );
 });

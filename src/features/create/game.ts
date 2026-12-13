@@ -40,7 +40,12 @@ export type Game = {
   template: Template;
   nodes: GameNode[];
   wires: Wire[];
-  coins: { x: number; y: number }[];
+  coins: {
+    x: number;
+    y: number;
+    color?: string;
+    kind?: "Coin" | "Gem" | "Tile";
+  }[];
 };
 export const templates: Template[] = [
   "Platformer",
@@ -204,6 +209,7 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
     for (const coin of coins) {
       if (
         collider &&
+        coin.kind !== "Tile" &&
         !coin.collected &&
         Math.hypot(coin.x - x, coin.y - y) < 21
       ) {
@@ -216,8 +222,24 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
     context.fillStyle = "#33334A";
     context.fillRect(0, 198, 400, 22);
     context.fillStyle = "#FDCB6E";
-    for (const coin of coins)
-      if (!coin.collected) context.fillRect(coin.x - 6, coin.y - 6, 12, 12);
+    for (const coin of coins) {
+      if (coin.collected) continue;
+      context.fillStyle = coin.color || "#FDCB6E";
+      if (coin.kind === "Tile") {
+        context.fillRect(coin.x - 12, coin.y - 8, 24, 16);
+      } else if (coin.kind === "Gem") {
+        context.beginPath();
+        context.moveTo(coin.x, coin.y - 9);
+        context.lineTo(coin.x + 8, coin.y);
+        context.lineTo(coin.x, coin.y + 9);
+        context.lineTo(coin.x - 8, coin.y);
+        context.fill();
+      } else {
+        context.beginPath();
+        context.arc(coin.x, coin.y, 6, 0, 2 * Math.PI);
+        context.fill();
+      }
+    }
     context.fillStyle = "#00CEC9";
     if (game.template !== "Clicker") context.fillRect(x - 12, y - 12, 24, 24);
     context.font = "16px system-ui";

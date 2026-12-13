@@ -24,13 +24,15 @@ function render(settings) {
     16,
   );
   instance?.destroy(true);
+  const host = document.createElement("div");
+  document.getElementById("game").replaceChildren(host);
   let actor, keys, touchLeft, touchRight;
   // The external classic script loads Phaser before the runner.
   instance = new window.Phaser.Game({
     type: window.Phaser.CANVAS,
     width: 600,
     height: 280,
-    parent: "game",
+    parent: host,
     backgroundColor: color(w.background, defaults.world.background),
     physics: { default: "arcade", arcade: { gravity: { y: gravity } } },
     scene: {

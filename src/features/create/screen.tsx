@@ -13,6 +13,8 @@ import {
   validWire,
 } from "./game";
 import type { Block, Game } from "./game";
+import { studioAssets } from "./assets";
+import { formatPrice } from "../account/settings-data";
 import "./studio.css";
 
 function download(name: string, file: Blob) {
@@ -93,6 +95,56 @@ export function CreateScreen({ paid }: { paid: boolean }) {
   );
 }
 
+export function CommunityStore() {
+  const [message, setMessage] = useState("");
+  const listings = [
+    {
+      name: "Forest tiles",
+      price: 1.25,
+      description: "Ground colors for a woodland level.",
+    },
+    {
+      name: "Treasure icons",
+      price: 0.75,
+      description: "Coins and gems for pickups and rewards.",
+    },
+    {
+      name: "Arcade gems",
+      price: 1.5,
+      description: "Bright pickups for a score challenge.",
+    },
+  ];
+  return (
+    <div className="stack">
+      <header className="page-heading">
+        <div>
+          <h1>Community store</h1>
+          <p>Demo marketplace · purchases are simulated.</p>
+        </div>
+      </header>
+      <p>Creators earn 85%, platform fee 15%.</p>
+      <div className="studio-tools">
+        {listings.map((listing) => (
+          <article className="card stack" key={listing.name}>
+            <h2>{listing.name}</h2>
+            <p>{listing.description}</p>
+            <button
+              className="button"
+              onClick={() =>
+                setMessage("Demo purchase completed for " + listing.name + ".")
+              }
+            >
+              Try demo purchase · {formatPrice(listing.price, "BHD")}
+            </button>
+          </article>
+        ))}
+      </div>
+      <p role="status">{message}</p>
+      <Link to="/create">Back to Create</Link>
+    </div>
+  );
+}
+
 function ProjectStudio({
   storageKey,
   paid,
@@ -159,6 +211,7 @@ function ProjectStudio({
           </div>
         </header>
         <h2>New project</h2>
+        <Link to="/create/store">Community store</Link>
         <div className="studio-tools">
           {templates.map((template) => (
             <button
@@ -213,6 +266,16 @@ function ProjectStudio({
       </div>
     );
 
+  const library = paid ? studioAssets : studioAssets.slice(0, 10);
+  const placeAsset = (
+    asset: (typeof studioAssets)[number],
+    x: number,
+    y: number,
+  ) =>
+    edit({
+      ...game,
+      coins: [...game.coins, { x, y, color: asset.color, kind: asset.kind }],
+    });
   return (
     <div className="stack">
       <header className="page-heading">
@@ -300,23 +363,57 @@ function ProjectStudio({
       <div className="studio-workspace">
         <aside className="card stack">
           <h2>Assets</h2>
-          <button
-            className="button"
-            onClick={() =>
-              edit({
-                ...game,
-                coins: [
-                  ...game.coins,
-                  { x: 90 + ((game.coins.length * 32) % 290), y: 186 },
-                ],
-              })
-            }
-          >
-            Add coin
-          </button>
           <small>Royalty-free for your games</small>
+          <div className="studio-asset-list">
+            {library.map((asset) => (
+              <button
+                className="button"
+                key={asset.id}
+                draggable
+                onDragStart={(event) => {
+                  event.dataTransfer.effectAllowed = "copy";
+                  event.dataTransfer.setData(
+                    "application/x-gamedev-asset",
+                    asset.id,
+                  );
+                }}
+                onClick={() =>
+                  placeAsset(asset, 90 + ((game.coins.length * 32) % 290), 186)
+                }
+              >
+                <span aria-hidden="true" style={{ color: asset.color }}>
+                  ◆{" "}
+                </span>
+                Add {asset.name.toLowerCase()}
+              </button>
+            ))}
+          </div>
         </aside>
-        <section aria-label="Scene preview" className="studio-preview">
+        <section
+          aria-label="Scene preview"
+          className="studio-preview"
+          onDragOver={(event) => {
+            if (
+              event.dataTransfer.types.includes("application/x-gamedev-asset")
+            )
+              event.preventDefault();
+          }}
+          onDrop={(event) => {
+            const asset = library.find(
+              (entry) =>
+                entry.id ===
+                event.dataTransfer.getData("application/x-gamedev-asset"),
+            );
+            const canvas = event.currentTarget.querySelector("canvas");
+            if (!asset || !canvas) return;
+            event.preventDefault();
+            const area = canvas.getBoundingClientRect();
+            const x = ((event.clientX - area.left) / area.width) * 400;
+            const y = ((event.clientY - area.top) / area.height) * 220;
+            if (x >= 0 && x <= 400 && y >= 0 && y <= 220)
+              placeAsset(asset, x, y);
+          }}
+        >
           <GamePreview game={game} playing={playing} />
         </section>
         <aside className="card stack">
