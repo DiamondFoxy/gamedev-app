@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { checkSafeControls } from "./stage6-safe-controls.mjs";
 
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:1421/");
 if (base.hostname !== "127.0.0.1" && base.hostname !== "localhost")
@@ -101,12 +102,14 @@ try {
       const axe = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
         .analyze();
+      const safeControls = await checkSafeControls(page);
       results.push({
         role,
         theme,
         screen,
-        tested,
-        failures,
+        tested: [...new Set([...tested, ...safeControls.tested])],
+        failures: [...new Set([...failures, ...safeControls.failures])],
+        skipped: safeControls.skipped,
         console: warnings,
         accessibility: axe.violations
           .filter(

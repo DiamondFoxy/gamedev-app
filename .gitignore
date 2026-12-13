@@ -43,3 +43,5 @@ MVP_Submission_DRAFT.zip
 /[0-9][0-9][0-9]_*_[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].zip
 src-tauri/plugins/*/android/build/
 src-tauri/plugins/*/android/.tauri/
+
+/stage6.zip
