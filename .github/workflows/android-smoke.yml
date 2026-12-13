@@ -1,0 +1,44 @@
+name: Verify Android APK on API 34
+on:
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: false
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Workflow run containing the built Android APK artifact
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  android-smoke:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-dev-learning-android
+          path: android-bundles
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || github.run_id }}
+      - name: Enable KVM for emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch APK on Android API 34
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          script: bash scripts/android-smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: proof-android-api34
+          path: proof/
+          if-no-files-found: error
