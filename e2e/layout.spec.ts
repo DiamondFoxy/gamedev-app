@@ -47,9 +47,7 @@ test("guest daily check-in survives reload and prevents a duplicate claim", asyn
   await page.getByRole("button", { name: "Claim Daily Reward" }).click();
   await expect(page.getByText("Daily reward claimed.")).toBeVisible();
   await page.reload();
-  await expect(
-    page.getByRole("button", { name: "Claimed ✓" }),
-  ).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Claimed ✓" })).toBeDisabled();
   await expect(
     page.getByRole("main").getByText("25 Gems", { exact: true }),
   ).toBeVisible();

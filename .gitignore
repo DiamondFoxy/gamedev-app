@@ -31,3 +31,5 @@ github-content-export/
 
 relay/.local/
 .wrangler/
+src-tauri/plugins/*/android/build/
+src-tauri/plugins/*/android/.tauri/

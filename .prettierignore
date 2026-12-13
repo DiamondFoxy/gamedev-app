@@ -9,3 +9,7 @@ test-results
 src-tauri/icons
 src-tauri/plugins/*/.tauri
 
+src-tauri/plugins/*/android/build/
+src-tauri/plugins/*/android/.tauri
+testing
+github-content-export

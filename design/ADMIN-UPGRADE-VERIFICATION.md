@@ -16,4 +16,3 @@ The referenced `mvp/index.html` was unavailable in the workspace and earlier rel
 - The archive includes the Windows EXE installer, MSI, and standalone executable with SHA-256 checksums.
 - The Android ARM64 debug package passed SDK signature verification. It was not installed on a phone in this environment.
 - The Windows Docker Linux backend was unavailable. No Debian package or AppImage was produced here.
-

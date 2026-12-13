@@ -15,4 +15,3 @@ The app no longer collects or verifies a separate setup credential. On upgrade, 
 - The Windows EXE installer, MSI, and standalone executable are packaged with SHA-256 checksums.
 - The Android ARM64 debug APK passed signature verification. It was not launched on an Android device.
 - Debian and AppImage builds could not run because Docker's Linux engine was unavailable on this PC.
-

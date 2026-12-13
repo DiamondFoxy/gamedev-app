@@ -22,9 +22,7 @@
         "label": "Contains GetAxisRaw"
       }
     ],
-    "hints": [
-      "Preserve the existing Y velocity in the new Vector2."
-    ],
+    "hints": ["Preserve the existing Y velocity in the new Vector2."],
     "solution": "using UnityEngine;\npublic class Movement : MonoBehaviour {\n Rigidbody2D body;\n void Awake() { body = GetComponent<Rigidbody2D>(); }\n void FixedUpdate() { body.velocity = new Vector2(Input.GetAxisRaw(\"Horizontal\") * 4f, body.velocity.y); }\n}"
   },
   {
@@ -50,9 +48,7 @@
         "label": "Contains Destroy"
       }
     ],
-    "hints": [
-      "Put the trigger collider on the coin and match the Player tag."
-    ],
+    "hints": ["Put the trigger collider on the coin and match the Player tag."],
     "solution": "using UnityEngine;\npublic class Coin : MonoBehaviour {\n void OnTriggerEnter2D(Collider2D other) { if (other.CompareTag(\"Player\")) Destroy(gameObject); }\n}"
   },
   {
@@ -78,9 +74,7 @@
         "label": "Contains ForceMode2D.Impulse"
       }
     ],
-    "hints": [
-      "The button down event represents one press."
-    ],
+    "hints": ["The button down event represents one press."],
     "solution": "using UnityEngine;\npublic class Jump : MonoBehaviour {\n [SerializeField] Rigidbody2D body;\n [SerializeField] bool grounded;\n void Update() { if (grounded && Input.GetButtonDown(\"Jump\")) body.AddForce(Vector2.up * 6f, ForceMode2D.Impulse); }\n}"
   },
   {
@@ -106,9 +100,7 @@
         "label": "Contains Time.deltaTime"
       }
     ],
-    "hints": [
-      "Use a negative Z offset for a typical 2D camera."
-    ],
+    "hints": ["Use a negative Z offset for a typical 2D camera."],
     "solution": "using UnityEngine;\npublic class Follow : MonoBehaviour {\n [SerializeField] Transform target;\n void LateUpdate() { var offset = new Vector3(0,0,-10); transform.position = Vector3.Lerp(transform.position,target.position+offset,Time.deltaTime*8); }\n}"
   },
   {
@@ -134,9 +126,7 @@
         "label": "Contains Vector2.right"
       }
     ],
-    "hints": [
-      "Instantiate can return the same component type as its input."
-    ],
+    "hints": ["Instantiate can return the same component type as its input."],
     "solution": "using UnityEngine;\npublic class Shooter : MonoBehaviour {\n [SerializeField] Rigidbody2D prefab;\n public void Shoot() { var instance=Instantiate(prefab,transform.position,Quaternion.identity); instance.velocity=Vector2.right*8f; }\n}"
   },
   {
@@ -162,9 +152,7 @@
         "label": "Contains StartCoroutine"
       }
     ],
-    "hints": [
-      "A coroutine pauses at a yield statement."
-    ],
+    "hints": ["A coroutine pauses at a yield statement."],
     "solution": "using UnityEngine;\nusing System.Collections;\npublic class Spawner : MonoBehaviour {\n [SerializeField] GameObject prefab;\n void Start(){ StartCoroutine(Spawn()); }\n IEnumerator Spawn(){ yield return new WaitForSeconds(2); Instantiate(prefab,transform.position,Quaternion.identity); }\n}"
   },
   {
@@ -190,9 +178,7 @@
         "label": "Contains PlayOneShot"
       }
     ],
-    "hints": [
-      "PlayOneShot suits brief effects that may overlap."
-    ],
+    "hints": ["PlayOneShot suits brief effects that may overlap."],
     "solution": "using UnityEngine;\npublic class Impact : MonoBehaviour {\n [SerializeField] AudioSource audioSource;\n [SerializeField] AudioClip clip;\n void OnCollisionEnter2D(Collision2D collision){ audioSource.PlayOneShot(clip); }\n}"
   },
   {
@@ -218,9 +204,7 @@
         "label": "Contains public void"
       }
     ],
-    "hints": [
-      "Register the scene in build settings before testing."
-    ],
+    "hints": ["Register the scene in build settings before testing."],
     "solution": "using UnityEngine;\nusing UnityEngine.SceneManagement;\npublic class LevelMenu : MonoBehaviour {\n public void NextLevel(){ SceneManager.LoadScene(\"Level2\"); }\n}"
   },
   {
@@ -242,9 +226,7 @@
         "label": "Contains Print String"
       }
     ],
-    "hints": [
-      "Print String is useful while testing an event."
-    ],
+    "hints": ["Print String is useful while testing an event."],
     "solution": "BeginPlay -> Print String(\"Level ready\")"
   },
   {
@@ -270,9 +252,7 @@
         "label": "Contains Set Relative Rotation"
       }
     ],
-    "hints": [
-      "Connect the cast’s success output to the door movement."
-    ],
+    "hints": ["Connect the cast’s success output to the door movement."],
     "solution": "BeginOverlap -> Cast To PlayerCharacter -> Set Relative Rotation(0,90,0)"
   },
   {
@@ -298,9 +278,7 @@
         "label": "Contains Add Movement Input"
       }
     ],
-    "hints": [
-      "Forward direction and input magnitude are separate inputs."
-    ],
+    "hints": ["Forward direction and input magnitude are separate inputs."],
     "solution": "Enhanced Input Move -> Get Forward Vector -> Add Movement Input"
   },
   {
@@ -322,9 +300,7 @@
         "label": "Contains Set Material"
       }
     ],
-    "hints": [
-      "Name which mesh component receives the material."
-    ],
+    "hints": ["Name which mesh component receives the material."],
     "solution": "Event Hit -> Set Material(Element Index 0, ImpactMaterial)"
   },
   {
@@ -350,9 +326,7 @@
         "label": "Contains UE_LOG"
       }
     ],
-    "hints": [
-      "Call the base implementation before adding behavior."
-    ],
+    "hints": ["Call the base implementation before adding behavior."],
     "solution": "void ATrainingActor::BeginPlay() {\n Super::BeginPlay();\n UE_LOG(LogTemp, Display, TEXT(\"Actor ready\"));\n}"
   },
   {
@@ -378,9 +352,7 @@
         "label": "Contains 1.0f"
       }
     ],
-    "hints": [
-      "Use all float literals so the template types match."
-    ],
+    "hints": ["Use all float literals so the template types match."],
     "solution": "float ClampInput(float Axis) {\n return FMath::Clamp(Axis, -1.0f, 1.0f);\n}"
   },
   {
@@ -406,9 +378,7 @@
         "label": "Contains SetActorLocation"
       }
     ],
-    "hints": [
-      "Positions in Unreal are represented by FVector."
-    ],
+    "hints": ["Positions in Unreal are represented by FVector."],
     "solution": "void ATrainingActor::Nudge() {\n const FVector Target = GetActorLocation() + FVector(50,0,0);\n SetActorLocation(Target);\n}"
   },
   {
@@ -430,9 +400,7 @@
         "label": "Contains GetActorForwardVector"
       }
     ],
-    "hints": [
-      "Movement input uses a world-space direction."
-    ],
+    "hints": ["Movement input uses a world-space direction."],
     "solution": "void ATrainingCharacter::Move(float Axis) {\n AddMovementInput(GetActorForwardVector(), Axis);\n}"
   },
   {
@@ -458,9 +426,7 @@
         "label": "Contains move_and_slide"
       }
     ],
-    "hints": [
-      "The body already has a velocity property."
-    ],
+    "hints": ["The body already has a velocity property."],
     "solution": "extends CharacterBody2D\n\nfunc _physics_process(_delta):\n    velocity = Input.get_vector(\"left\", \"right\", \"up\", \"down\") * 160.0\n    move_and_slide()"
   },
   {
@@ -486,9 +452,7 @@
         "label": "Contains print"
       }
     ],
-    "hints": [
-      "Connect to the callback by name without parentheses."
-    ],
+    "hints": ["Connect to the callback by name without parentheses."],
     "solution": "extends Control\n\nfunc _ready():\n    $Button.pressed.connect(_on_pressed)\n\nfunc _on_pressed():\n    print(\"Pressed\")"
   },
   {
@@ -542,9 +506,7 @@
         "label": "Contains str"
       }
     ],
-    "hints": [
-      "Label.text uses a string."
-    ],
+    "hints": ["Label.text uses a string."],
     "solution": "extends Node\n\nvar score: int = 0\n\nfunc add_point():\n    score += 1\n    $Label.text = str(score)"
   },
   {
@@ -570,9 +532,7 @@
         "label": "Contains timeout"
       }
     ],
-    "hints": [
-      "A SceneTreeTimer can be created without adding a node."
-    ],
+    "hints": ["A SceneTreeTimer can be created without adding a node."],
     "solution": "extends Node\n\nfunc _ready():\n    await get_tree().create_timer(1.0).timeout\n    print(\"Time is up\")"
   },
   {
@@ -598,9 +558,7 @@
         "label": "Contains add_child"
       }
     ],
-    "hints": [
-      "Instantiate returns a node tree that still needs a parent."
-    ],
+    "hints": ["Instantiate returns a node tree that still needs a parent."],
     "solution": "extends Node2D\n\n@export var prefab: PackedScene\n\nfunc spawn():\n    var actor = prefab.instantiate()\n    add_child(actor)"
   },
   {
@@ -626,9 +584,7 @@
         "label": "Contains position.x"
       }
     ],
-    "hints": [
-      "Clamp the value before assigning it to position."
-    ],
+    "hints": ["Clamp the value before assigning it to position."],
     "solution": "extends Camera2D\n\nfunc follow_x(target_x: float):\n    position.x = clampf(target_x, 0.0, 800.0)"
   },
   {
@@ -654,9 +610,7 @@
         "label": "Contains play"
       }
     ],
-    "hints": [
-      "Use the Input Map action, not a specific physical key."
-    ],
+    "hints": ["Use the Input Map action, not a specific physical key."],
     "solution": "extends Node2D\n\nfunc _process(_delta):\n    var sprite: AnimatedSprite2D = $AnimatedSprite2D\n    if Input.is_action_pressed(\"right\"):\n        sprite.play(\"run\")\n    else:\n        sprite.play(\"idle\")"
   },
   {
@@ -678,9 +632,7 @@
         "label": "Contains 160"
       }
     ],
-    "hints": [
-      "The preview uses pixels per second for speed."
-    ],
+    "hints": ["The preview uses pixels per second for speed."],
     "solution": "game.player.speed = 160;"
   },
   {
@@ -702,9 +654,7 @@
         "label": "Contains #00cec9"
       }
     ],
-    "hints": [
-      "Quote the color, including its # prefix."
-    ],
+    "hints": ["Quote the color, including its # prefix."],
     "solution": "game.player.color = \"#00cec9\";"
   },
   {
@@ -726,9 +676,7 @@
         "label": "Contains 520"
       }
     ],
-    "hints": [
-      "The preview converts this positive value into upward velocity."
-    ],
+    "hints": ["The preview converts this positive value into upward velocity."],
     "solution": "game.player.jump = 520;"
   },
   {
@@ -750,9 +698,7 @@
         "label": "Contains 900"
       }
     ],
-    "hints": [
-      "Gravity pulls the player back down after jumping."
-    ],
+    "hints": ["Gravity pulls the player back down after jumping."],
     "solution": "game.world.gravity = 900;"
   },
   {
@@ -774,9 +720,7 @@
         "label": "Contains #203047"
       }
     ],
-    "hints": [
-      "Use enough contrast to keep the player easy to see."
-    ],
+    "hints": ["Use enough contrast to keep the player easy to see."],
     "solution": "game.world.background = \"#203047\";"
   },
   {
@@ -798,9 +742,7 @@
         "label": "Contains 40"
       }
     ],
-    "hints": [
-      "Choose an integer size in pixels."
-    ],
+    "hints": ["Choose an integer size in pixels."],
     "solution": "game.player.size = 40;"
   },
   {
@@ -822,9 +764,7 @@
         "label": "Contains game.player.jump"
       }
     ],
-    "hints": [
-      "Use separate assignments so you can change them independently."
-    ],
+    "hints": ["Use separate assignments so you can change them independently."],
     "solution": "game.player.speed = 230;\ngame.player.jump = 500;"
   },
   {
@@ -846,9 +786,7 @@
         "label": "Contains game.world.gravity"
       }
     ],
-    "hints": [
-      "Change only the ground property when comparing colors."
-    ],
+    "hints": ["Change only the ground property when comparing colors."],
     "solution": "game.world.ground = \"#936AE8\";\ngame.world.gravity = 450;"
   }
 ]

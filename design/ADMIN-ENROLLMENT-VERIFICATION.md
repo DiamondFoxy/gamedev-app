@@ -14,4 +14,3 @@ In **Admin → Users**, **Add user** accepts a name, email, password, and Free, 
 - Native Windows Playwright verified first-admin setup, setup-code configuration and rejection, Admin-tab registration, adding a user with a supplied password, role promotion, audit attribution, last-admin protection and self-deletion protection. The run resumed after correcting the test’s role-selector locator.
 - Windows EXE, MSI, standalone, and ARM64 debug APK builds are packaged together. APK metadata reports version 0.7.1 and the signature was verified with Android SDK tools. No Android device launch was tested.
 - The Docker Linux backend was unavailable. The Debian and AppImage build commands are included in the project README.
-

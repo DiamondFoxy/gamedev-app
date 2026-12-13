@@ -37,3 +37,11 @@ Do not deploy the mock as the production relay. The production implementation st
 Run `pnpm build:linux:auto` to try Docker in Linux-container mode, then Debian or Ubuntu under WSL on Windows. To choose the WSL path directly, install a Debian or Ubuntu distro and Node.js 24 inside it and run `pnpm build:deb:wsl`. The WSL script installs the apt build dependencies, installs Rust and pnpm when missing, and copies any successfully built packages to the Windows release folder.
 
 To use CI, push the project to your GitHub repository and push a tag matching the version in package.json. For Android signing, set the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD. For signed Windows and AppImage updater artifacts, set the repo variables TAURI_UPDATER_PUBLIC_KEY and TAURI_UPDATER_ENDPOINT and the repo secret TAURI_SIGNING_PRIVATE_KEY. Set TAURI_SIGNING_PRIVATE_KEY_PASSWORD if the signing key is password protected. The updater endpoint must be HTTPS. Signed artifacts are required for the release script to produce latest.json. Inspect the workflow run before distributing packages.
+
+## Register the relay GitHub App
+
+Run `node scripts/setup-github-app.mjs`, then open http://127.0.0.1:8799 and select **Create GitHub App**. Use the GitHub CLI account shown on the page. After GitHub returns to the local callback, open the installation link and select only **gamedev-data** and **gamedev-support**. GitHub App permissions apply to the installation. The relay still needs to use separate repository-scoped installation tokens for data and support.
+
+The callback creates the gitignored `.env.github-app` file with the app ID and the Base64-encoded private key. Treat the Base64 value as a private key. The mock relay does not read this file.
+
+For the separate admin device authorization app, open **Settings → Developer settings → OAuth Apps → New OAuth App**. Set the application name to **GameDev Admin**, homepage to `https://github.com/DiamondFoxy/gamedev-app`, callback to `http://127.0.0.1:8799/oauth`, and enable **Device Flow**. The app client for this flow is still pending.

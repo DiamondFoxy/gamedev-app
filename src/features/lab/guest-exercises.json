@@ -22,9 +22,7 @@
         "label": "Contains GetAxisRaw"
       }
     ],
-    "hints": [
-      "Preserve the existing Y velocity in the new Vector2."
-    ],
+    "hints": ["Preserve the existing Y velocity in the new Vector2."],
     "solution": "using UnityEngine;\npublic class Movement : MonoBehaviour {\n Rigidbody2D body;\n void Awake() { body = GetComponent<Rigidbody2D>(); }\n void FixedUpdate() { body.velocity = new Vector2(Input.GetAxisRaw(\"Horizontal\") * 4f, body.velocity.y); }\n}"
   },
   {
@@ -50,9 +48,7 @@
         "label": "Contains Destroy"
       }
     ],
-    "hints": [
-      "Put the trigger collider on the coin and match the Player tag."
-    ],
+    "hints": ["Put the trigger collider on the coin and match the Player tag."],
     "solution": "using UnityEngine;\npublic class Coin : MonoBehaviour {\n void OnTriggerEnter2D(Collider2D other) { if (other.CompareTag(\"Player\")) Destroy(gameObject); }\n}"
   },
   {
@@ -78,9 +74,7 @@
         "label": "Contains ForceMode2D.Impulse"
       }
     ],
-    "hints": [
-      "The button down event represents one press."
-    ],
+    "hints": ["The button down event represents one press."],
     "solution": "using UnityEngine;\npublic class Jump : MonoBehaviour {\n [SerializeField] Rigidbody2D body;\n [SerializeField] bool grounded;\n void Update() { if (grounded && Input.GetButtonDown(\"Jump\")) body.AddForce(Vector2.up * 6f, ForceMode2D.Impulse); }\n}"
   },
   {
@@ -147,9 +141,7 @@
         "label": "Contains Print String"
       }
     ],
-    "hints": [
-      "Print String is useful while testing an event."
-    ],
+    "hints": ["Print String is useful while testing an event."],
     "solution": "BeginPlay -> Print String(\"Level ready\")"
   },
   {
@@ -175,9 +167,7 @@
         "label": "Contains Set Relative Rotation"
       }
     ],
-    "hints": [
-      "Connect the cast’s success output to the door movement."
-    ],
+    "hints": ["Connect the cast’s success output to the door movement."],
     "solution": "BeginOverlap -> Cast To PlayerCharacter -> Set Relative Rotation(0,90,0)"
   },
   {
@@ -203,9 +193,7 @@
         "label": "Contains Add Movement Input"
       }
     ],
-    "hints": [
-      "Forward direction and input magnitude are separate inputs."
-    ],
+    "hints": ["Forward direction and input magnitude are separate inputs."],
     "solution": "Enhanced Input Move -> Get Forward Vector -> Add Movement Input"
   },
   {
@@ -276,9 +264,7 @@
         "label": "Contains move_and_slide"
       }
     ],
-    "hints": [
-      "The body already has a velocity property."
-    ],
+    "hints": ["The body already has a velocity property."],
     "solution": "extends CharacterBody2D\n\nfunc _physics_process(_delta):\n    velocity = Input.get_vector(\"left\", \"right\", \"up\", \"down\") * 160.0\n    move_and_slide()"
   },
   {
@@ -304,9 +290,7 @@
         "label": "Contains print"
       }
     ],
-    "hints": [
-      "Connect to the callback by name without parentheses."
-    ],
+    "hints": ["Connect to the callback by name without parentheses."],
     "solution": "extends Control\n\nfunc _ready():\n    $Button.pressed.connect(_on_pressed)\n\nfunc _on_pressed():\n    print(\"Pressed\")"
   },
   {
@@ -401,9 +385,7 @@
         "label": "Contains 160"
       }
     ],
-    "hints": [
-      "The preview uses pixels per second for speed."
-    ],
+    "hints": ["The preview uses pixels per second for speed."],
     "solution": "game.player.speed = 160;"
   },
   {
@@ -425,9 +407,7 @@
         "label": "Contains #00cec9"
       }
     ],
-    "hints": [
-      "Quote the color, including its # prefix."
-    ],
+    "hints": ["Quote the color, including its # prefix."],
     "solution": "game.player.color = \"#00cec9\";"
   },
   {
@@ -449,9 +429,7 @@
         "label": "Contains 520"
       }
     ],
-    "hints": [
-      "The preview converts this positive value into upward velocity."
-    ],
+    "hints": ["The preview converts this positive value into upward velocity."],
     "solution": "game.player.jump = 520;"
   },
   {
@@ -473,9 +451,7 @@
         "label": "Contains 900"
       }
     ],
-    "hints": [
-      "Gravity pulls the player back down after jumping."
-    ],
+    "hints": ["Gravity pulls the player back down after jumping."],
     "solution": "game.world.gravity = 900;"
   },
   {
@@ -497,9 +473,7 @@
         "label": "Contains #203047"
       }
     ],
-    "hints": [
-      "Use enough contrast to keep the player easy to see."
-    ],
+    "hints": ["Use enough contrast to keep the player easy to see."],
     "solution": "game.world.background = \"#203047\";"
   },
   {
@@ -521,9 +495,7 @@
         "label": "Contains 40"
       }
     ],
-    "hints": [
-      "Choose an integer size in pixels."
-    ],
+    "hints": ["Choose an integer size in pixels."],
     "solution": "game.player.size = 40;"
   },
   {
@@ -545,9 +517,7 @@
         "label": "Contains game.player.jump"
       }
     ],
-    "hints": [
-      "Use separate assignments so you can change them independently."
-    ],
+    "hints": ["Use separate assignments so you can change them independently."],
     "solution": "game.player.speed = 230;\ngame.player.jump = 500;"
   },
   {
@@ -569,9 +539,7 @@
         "label": "Contains game.world.gravity"
       }
     ],
-    "hints": [
-      "Change only the ground property when comparing colors."
-    ],
+    "hints": ["Change only the ground property when comparing colors."],
     "solution": "game.world.ground = \"#936AE8\";\ngame.world.gravity = 450;"
   }
 ]

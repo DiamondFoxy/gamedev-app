@@ -202,13 +202,13 @@ writeFileSync(
 
 writeFileSync(
   new URL("../src/features/learning/device-data.json", import.meta.url),
-  JSON.stringify({ paths: summaries, lessons, glossary }, null, 2) + "\n"
+  JSON.stringify({ paths: summaries, lessons, glossary }, null, 2) + "\n",
 );
 writeFileSync(
   new URL("../src/features/knowledge/device-questions.json", import.meta.url),
-  JSON.stringify(questions, null, 2) + "\n"
+  JSON.stringify(questions, null, 2) + "\n",
 );
 writeFileSync(
   new URL("../src/features/lab/device-exercises.json", import.meta.url),
-  JSON.stringify(exercises, null, 2) + "\n"
+  JSON.stringify(exercises, null, 2) + "\n",
 );

@@ -121,6 +121,7 @@ jobs:
       - run: pnpm tauri android init --skip-targets-install --ci
       - run: pnpm build:apk:debug
       - name: Sign Android release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           KEYSTORE_DATA: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

@@ -27,10 +27,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -84,10 +81,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -119,10 +113,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -176,10 +167,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -211,10 +199,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -268,10 +253,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -303,10 +285,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -360,10 +339,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -395,10 +371,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -452,10 +425,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -487,10 +457,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -544,10 +511,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -579,10 +543,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -636,10 +597,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -671,10 +629,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -728,10 +683,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -763,10 +715,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -820,10 +769,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -851,10 +797,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -944,10 +887,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1001,10 +941,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1036,10 +973,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1093,10 +1027,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1128,10 +1059,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1185,10 +1113,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1220,10 +1145,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1277,10 +1199,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1312,10 +1231,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1369,10 +1285,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1404,10 +1317,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1461,10 +1371,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1496,10 +1403,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1553,10 +1457,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1588,10 +1489,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1645,10 +1543,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1680,10 +1575,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1737,10 +1629,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1772,10 +1661,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1829,10 +1715,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1864,10 +1747,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -1921,10 +1801,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -1956,10 +1833,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -2013,10 +1887,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -2048,10 +1919,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -2105,10 +1973,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
@@ -2140,10 +2005,7 @@
     "position": 0,
     "question_type": "boolean",
     "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "One controlled change gives you a result you can compare with your earlier run."
   },
@@ -2197,10 +2059,7 @@
     "position": 2,
     "question_type": "boolean",
     "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
-    "options": [
-      "True",
-      "False"
-    ],
+    "options": ["True", "False"],
     "answer": "True",
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
