@@ -6,8 +6,8 @@ const learnerEmail = "learner@password-admin.test";
 const separateEmail = "separate@password-admin.test";
 const blockedEmail = "blocked@password-admin.test";
 const password = "fixture-password-073";
-const accessMessage = "Ask an existing admin to give you access";
-const switchLabel = "Allow anyone to create or upgrade to admin";
+const accessMessage = "Admin self-registration is disabled on this device.";
+const switchLabel = "Allow anyone to become admin";
 let browser;
 try {
   for (let attempt = 0; attempt < 45 && !browser; attempt++) {
@@ -166,7 +166,7 @@ try {
   await expect(field("New password")).toHaveCount(0);
   await assert.rejects(
     account("upgradeAdmin", { email: blockedEmail, password }),
-    /Ask an existing admin to give you access/,
+    /Admin self-registration is disabled on this device./,
   );
   await assert.rejects(
     account("registerAdmin", {
@@ -174,7 +174,7 @@ try {
       email: "no@password-admin.test",
       password,
     }),
-    /Ask an existing admin to give you access/,
+    /Admin self-registration is disabled on this device./,
   );
   await assert.rejects(
     account("adminSelfRegistration", { enabled: true }),
