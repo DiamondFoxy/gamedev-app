@@ -526,9 +526,9 @@ function DraftEditor({
                   onChange={(event) => onChange(event.target.checked)}
                 />{" "}
                 {key === "pro"
-                  ? "Pro only"
+                  ? "Creator Tier only"
                   : key === "unlockProForEveryone"
-                    ? "Unlock Pro for everyone (testing)"
+                    ? "Unlock Creator Tier for everyone (testing)"
                     : fieldName}
               </label>
             );
@@ -814,7 +814,7 @@ function Users() {
         >
           <option value="">All roles</option>
           <option value="free">Free</option>
-          <option value="pro">Pro</option>
+          <option value="pro">Creator Tier</option>
           <option value="admin">Admin</option>
         </select>
       </div>
@@ -867,7 +867,7 @@ function Users() {
               Role
               <select name="role">
                 <option value="free">Free</option>
-                <option value="pro">Pro</option>
+                <option value="pro">Creator Tier</option>
                 <option value="admin">Admin</option>
               </select>
             </label>
@@ -943,11 +943,11 @@ function Users() {
                     }
                   >
                     <option value="free">Free</option>
-                    <option value="pro">Pro</option>
+                    <option value="pro">Creator Tier</option>
                     <option value="admin">Admin</option>
                   </select>
                 </td>
-                <td>{user.role === "free" ? "Free" : "Pro"}</td>
+                <td>{user.role === "free" ? "Free" : "Creator Tier"}</td>
                 <td>
                   {user.last_login
                     ? new Date(user.last_login * 1000).toLocaleString()
@@ -1042,7 +1042,7 @@ function Dashboard() {
       <div className="admin-stats">
         {[
           ["Users", users],
-          ["Pro users", pro],
+          ["Creator Tier users", pro],
           ["Lessons completed today", today],
           ["Gems earned", gems],
         ].map(([label, value]) => (

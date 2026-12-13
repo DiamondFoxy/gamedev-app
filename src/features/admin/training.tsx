@@ -486,7 +486,7 @@ function LabEditor({
         </select>
       </label>
       <Toggle
-        label="Pro exercise"
+        label="Creator Tier exercise"
         value={row.pro}
         set={(pro) => patch({ pro })}
       />

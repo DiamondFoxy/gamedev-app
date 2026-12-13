@@ -524,6 +524,8 @@ export function runGame(
       } else context.fillRect(x - 12, y - 12, 24, 24);
     }
     context.font = "16px system-ui";
+    canvas.dataset.score = String(score);
+    canvas.dataset.playerY = y.toFixed(1);
     if (showScore) context.fillText("Score: " + score, 15, 25);
     if (health !== undefined) {
       context.fillStyle = "#883f55";

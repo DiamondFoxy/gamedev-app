@@ -24,7 +24,7 @@ const kinds = {
   frame: "Avatar Frame",
   lesson: "Bonus Lesson",
   freeze: "Streak Freeze",
-  trial: "Pro Trial",
+  trial: "Creator Tier Trial",
 };
 export function Rewards() {
   const { hash } = useLocation();

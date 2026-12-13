@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Card, Heading, Status } from "../../components/ui";
+import { InstructionLines } from "./instructions";
 import { useSession } from "../account/session";
 import { countTesters, reportDocx, reportLines } from "./study-report";
 import {
@@ -12,6 +13,7 @@ import {
   studyEvent,
   susItems,
   tasks,
+  taskDirections,
   validStudyRecord,
   type StudyRecord,
   type StudyTask,
@@ -35,6 +37,7 @@ export function StudyPanel() {
   const clock = useRef({ start: 0, clicks: 0, seconds: 0, finished: false });
   const observed = useRef(new Set<string>());
   const platformer = useRef<string>();
+  const usedShowMe = useRef(false);
   const step = measurements.length;
   useEffect(() => {
     if (!started || step >= tasks.length) return;
@@ -93,11 +96,13 @@ export function StudyPanel() {
         success,
         difficulty,
         comment,
+        ...(!demo ? { usedShowMe: usedShowMe.current } : {}),
       },
     ]);
     setComplete(false);
     setDifficulty(3);
     setComment("");
+    usedShowMe.current = false;
   };
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -208,7 +213,17 @@ export function StudyPanel() {
           <p>
             {demo && "Demo · "}Task {step + 1} of {tasks.length}
           </p>
-          <p>{tasks[step]}</p>
+          <InstructionLines
+            instruction={{
+              what: tasks[step],
+              where: taskDirections[step][0],
+              target: taskDirections[step][1],
+              route: step === 5 ? "/pro" : "/create",
+            }}
+            onHelp={() => {
+              if (!demo) usedShowMe.current = true;
+            }}
+          />
           {step === 0 && <Link to="/create">Open Create</Link>}
           {step === 5 && <Link to="/pro">Open plan comparison</Link>}
           {complete && <Status>Task detected.</Status>}

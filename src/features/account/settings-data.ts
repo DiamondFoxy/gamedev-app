@@ -24,7 +24,6 @@ export function formatPrice(value: number, currency: string) {
 export const localSettings = {
   branding: {
     ...appConfig,
-    hero: "",
     guideImage: "",
     guideEn: guideCopy.en,
     guideAr: guideCopy.ar,
@@ -53,7 +52,24 @@ export function useAppSettings() {
   return {
     ...data,
     data: {
-      branding: { ...localSettings.branding, ...content?.branding },
+      branding: {
+        ...localSettings.branding,
+        ...content?.branding,
+        name:
+          typeof content?.branding?.name === "string" &&
+          content.branding.name.trim() &&
+          content.branding.name !== "[App Name]"
+            ? content.branding.name
+            : appConfig.name,
+        logo:
+          typeof content?.branding?.logo === "string" && content.branding.logo
+            ? content.branding.logo
+            : appConfig.logo,
+        hero:
+          typeof content?.branding?.hero === "string" && content.branding.hero
+            ? content.branding.hero
+            : appConfig.hero,
+      },
       app: {
         ...app,
         navigation: Array.isArray(app.navigation)

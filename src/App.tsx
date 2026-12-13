@@ -1,3 +1,4 @@
+import { InstructionHighlight } from "./features/create/instructions";
 import { useEntitlementRole } from "./features/pro/entitlement";
 import { GlobalSearch } from "./features/global-search";
 import { LifeBuoy } from "lucide-react";
@@ -136,7 +137,7 @@ const links = [
   ["/glossary", "Glossary", BookOpen, "Look up game development terms"],
   ["/engine", "Engine Connect", Cpu, "Find your installed editors"],
   ["/rewards", "Rewards", Gift, "Claim rewards and spend gems"],
-  ["/pro", "Pro", Crown, "View plans and Pro features"],
+  ["/pro", "Creator Tier", Crown, "View plans and Creator Tier features"],
   ["/settings", "Settings", Settings, "Display, appearance, and account"],
   ["/code-lab", "Code Lab", Code, "Write and test game scripts"],
   ["/help", "Help & Support", LifeBuoy, "Find advice and report problems"],
@@ -394,6 +395,7 @@ function AppShell({
           {notice}
         </div>
       )}
+      <InstructionHighlight />
       <FirstGuide
         name={name}
         image={settings.branding.guideImage || settings.branding.hero}
@@ -423,7 +425,11 @@ function AppShell({
                 aria-pressed={visualRole === value}
                 onClick={() => setPreview(value)}
               >
-                {value === "pro" ? "Pro" : value === "free" ? "Free" : "Admin"}
+                {value === "pro"
+                  ? "Creator Tier"
+                  : value === "free"
+                    ? "Free"
+                    : "Admin"}
               </Button>
             ))}
           </div>
@@ -458,7 +464,11 @@ function AppShell({
                 }}
               >
                 <span className={role === "free" ? "badge free" : "badge pro"}>
-                  {role === "admin" ? "Admin" : role === "pro" ? "Pro" : "Free"}
+                  {role === "admin"
+                    ? "Admin"
+                    : role === "pro"
+                      ? "Creator Tier"
+                      : "Free"}
                 </span>
                 {preferences.badge && wallet.inventory.pixel > 0 && (
                   <span className="tag">{preferences.badge}</span>
@@ -618,7 +628,7 @@ function AppShell({
                   <h3>Unlock every learning path</h3>
                   <p>Advanced projects, videos, and certificates.</p>
                   <Link className="button primary" to="/pro">
-                    Explore Pro
+                    Explore Creator Tier
                   </Link>
                 </Card>
               )}

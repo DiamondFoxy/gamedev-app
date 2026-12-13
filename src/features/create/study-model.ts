@@ -7,6 +7,27 @@ export const tasks = [
   "Find the Creator Tier and its monthly price.",
 ] as const;
 
+export const taskDirections = [
+  ["Sidebar → Create → Platformer, then press Play.", "platformer"],
+  [
+    "Sidebar → Create → your Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+    "jump",
+  ],
+  [
+    "Sidebar → Create → your Platformer → Assets → Add coin. Use From node and To node, then press Connect nodes.",
+    "wire",
+  ],
+  [
+    "Sidebar → Create → your Platformer → Offline assistant → Why doesn't my game work?",
+    "diagnose",
+  ],
+  ["Sidebar → Create → your project → Export to Web.", "export"],
+  [
+    "Sidebar → Creator Tier → Monthly. Read the price on the Creator Tier card.",
+    "monthly",
+  ],
+] as const;
+
 export const susItems = [
   "I think that I would like to use this system frequently.",
   "I found the system unnecessarily complex.",
@@ -33,6 +54,7 @@ export type StudyTask = {
   success: boolean;
   difficulty: number;
   comment: string;
+  usedShowMe?: boolean;
 };
 export type StudyRecord = {
   id: string;
@@ -96,6 +118,8 @@ export function validStudyRecord(input: unknown): input is StudyRecord {
         within(task.clicks, 0, 100000) &&
         typeof task.success === "boolean" &&
         within(task.difficulty, 1, 5) &&
+        (task.usedShowMe === undefined ||
+          typeof task.usedShowMe === "boolean") &&
         typeof task.comment === "string" &&
         task.comment.length <= 2000,
     ) &&

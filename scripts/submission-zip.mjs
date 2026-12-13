@@ -4,6 +4,7 @@ import { unzipSync, zipSync } from "fflate";
 
 const args = process.argv.slice(2);
 const draft = args[0] === "--draft";
+const stage6 = args[0] === "--stage6";
 if (existsSync(".env")) process.loadEnvFile(".env");
 const ids =
   args.length >= 3 && !draft
@@ -11,6 +12,7 @@ const ids =
     : [process.env.SECTION, process.env.STREAM, process.env.LEADER_ID];
 if (
   !draft &&
+  !stage6 &&
   !ids.every((value, index) =>
     [/^\d{3}$/, /^\d+$/, /^\d{9}$/][index].test(value ?? ""),
   )
@@ -19,7 +21,7 @@ if (
     "Set SECTION (3 digits), STREAM (digits only) and LEADER_ID (9 digits) in .env.",
   );
 }
-const recordsPath = args[draft ? 1 : args.length >= 3 ? 3 : 0];
+const recordsPath = args[draft || stage6 ? 1 : args.length >= 3 ? 3 : 0];
 let testers = 0;
 if (recordsPath) {
   const records = JSON.parse(readFileSync(recordsPath, "utf8"));
@@ -41,6 +43,11 @@ if (testers < 5)
   console.warn(
     "Fewer than five real tester sessions were supplied. The research report is incomplete.",
   );
+if (stage6) {
+  const { packageStage6 } = await import("./stage6-package.mjs");
+  await packageStage6(testers);
+  process.exit(0);
+}
 const destination = resolve(
   draft ? "MVP_Submission_DRAFT.zip" : ids.join("_") + ".zip",
 );

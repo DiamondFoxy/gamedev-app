@@ -1,4 +1,4 @@
-# [App Name] · Offline edition
+# Game Dev Learning · Offline edition
 
 The installed app stores accounts, progress, preferences, Code Lab snippets, and published admin edits on the device. You can open it without a Supabase project or internet connection. The web build supports the guest learning experience using IndexedDB.
 
@@ -37,7 +37,7 @@ Open **Help & Support → FAQ** and choose **Installing on Debian/Android** for 
 
 1. Open the app, select **Sign in**, and choose **Create a local account**.
 2. Write down the recovery code when it appears. It is shown once. Using it resets the password and issues a replacement code.
-3. With test accounts disabled, the first account becomes the administrator. Later registrations are Free. An administrator can assign Pro or Admin to another user.
+3. With test accounts disabled, the first account becomes the administrator. Later registrations are Free. An administrator can assign Creator Tier or Admin to another user.
 4. From **Settings → Account**, use **Switch account** to sign out and choose another profile. Five failed password attempts lock that account for five minutes.
 
 Passwords use Argon2id with a unique salt. On Windows, Linux, and macOS, **Keep me signed in** uses the system credential store. On Android, it uses an Android Keystore key to encrypt the session token. On Linux, an unavailable Secret Service falls back to a device-encrypted session file using a private key with 0600 permissions. Saved sessions expire after 30 days. On Windows or Android the app reports an error if the secure store cannot save the session. The iOS build uses session-only sign-in.
@@ -46,11 +46,11 @@ Passwords use Argon2id with a unique salt. On Windows, Linux, and macOS, **Keep 
 
 Public builds default to **SEED_TEST_ACCOUNTS=false**. To seed accounts on a fresh install, copy `.env.example` to `.env`, set `SEED_TEST_ACCOUNTS=true`, and enter three different passwords of at least eight characters.
 
-| Account        | Device role | Password variable   |
-| -------------- | ----------- | ------------------- |
-| admin@test.app | Admin       | SEED_ADMIN_PASSWORD |
-| pro@test.app   | Pro         | SEED_PRO_PASSWORD   |
-| free@test.app  | Free        | SEED_FREE_PASSWORD  |
+| Account        | Device role  | Password variable   |
+| -------------- | ------------ | ------------------- |
+| admin@test.app | Admin        | SEED_ADMIN_PASSWORD |
+| pro@test.app   | Creator Tier | SEED_PRO_PASSWORD   |
+| free@test.app  | Free         | SEED_FREE_PASSWORD  |
 
 The build hashes these passwords before putting the test credentials into the binary. The app seeds an empty database once and requires a password change at first sign-in. Keep seeded builds private. If the admin forgets their password, use their recovery code or ask another administrator to issue a temporary password from **Admin → Local users**. Without either recovery method, restore a device backup with usable admin credentials or start over with a new database after backing up the old data.
 
@@ -68,12 +68,12 @@ Desktop and Android use `learning.sqlite3`. Guest progress transfers when you re
 - **Settings → Account → Back up my progress** exports an encrypted `.gdqbackup` file. Enter your current account password. For restore, sign into the destination account and enter the password that protected the backup. Restore replaces matching saved state in that destination account.
 - The app takes one SQLite snapshot per day while running and keeps the latest seven in `daily-backups/`. Full database snapshots include local password hashes and account records. Keep them in private storage. The encrypted progress export is intended for sharing between your own devices.
 - An administrator can import or export content packs from **Admin**. Import loads a draft. Review it in Preview and then Publish to apply it. Photos travel with the content pack.
-- Admin edits and decisions apply on the current device. A local administrator assigns Pro entitlement. The pricing screen still displays the configured prices. Online checkout and billing are disabled in this edition.
+- Admin edits and decisions apply on the current device. A local administrator assigns Creator Tier entitlement. The pricing screen still displays the configured prices. Online checkout and billing are disabled in this edition.
 - Windows, Android and Linux use direct Rust SQLite commands. Admin-only changes and account scoping are checked in Rust. The frontend receives no raw SQL interface.
 
 ## Themes and admin editing
 
-Settings → Appearance offers four Free presets, system color mode, and 90–130% text sizing. Gem shop rewards unlock matching presets. Pro adds the custom palette editor, local theme files, sidebar controls, backgrounds, fonts, editor themes, and accessibility settings. The custom palette editor warns when the text contrast falls below 4.5:1 on the main surfaces.
+Settings → Appearance offers four Free presets, system color mode, and 90–130% text sizing. Gem shop rewards unlock matching presets. Creator Tier adds the custom palette editor, local theme files, sidebar controls, backgrounds, fonts, editor themes, and accessibility settings. The custom palette editor warns when the text contrast falls below 4.5:1 on the main surfaces.
 
 Admins can edit inline fields, resize and replace supported photos, change navigation visibility and order, or edit a full content record in Admin. Use the Admin content sections to edit learning material, Code Lab, reward amounts, displayed prices, branding, app settings, and presets. Themes are stored under the `themes` section. Each preset uses an ID mapped to `{ "name": "...", "colors": { ... }, "free": false }` with the eleven colors from an exported theme. Set `defaultTheme` in the `app` section to the desired preset ID.
 
@@ -125,7 +125,7 @@ Push a version tag such as `v0.7.3` to run the Debian, AppImage, Windows and sig
 
 ## Admin sign-in and reference checks
 
-On a new device, use the first-admin setup. Existing admin accounts use the Admin tab to open the dashboard, or sign in on the User tab and enter Admin mode from the account menu. Admin mode requires the account password and expires after eight inactive hours. A signed-in admin can manage users, preview content drafts, and publish changes from Admin. The **Admin** tab lets a learner upgrade an existing account with its password or create a separate administrator account if self-registration is enabled. In **Admin → App Settings**, turn off **Allow anyone to become admin** to block both routes. Set `ADMIN_SELF_REGISTRATION=false` in `.env` before building a public release to default the switch to off. A setting already saved on the device takes precedence. First-admin setup is always available when the device has no admins. **Admin → Users → Add user** creates a Free, Pro, or Admin account with the password you supply. User sign-in and the complete local session use the same device storage.
+On a new device, use the first-admin setup. Existing admin accounts use the Admin tab to open the dashboard, or sign in on the User tab and enter Admin mode from the account menu. Admin mode requires the account password and expires after eight inactive hours. A signed-in admin can manage users, preview content drafts, and publish changes from Admin. The **Admin** tab lets a learner upgrade an existing account with its password or create a separate administrator account if self-registration is enabled. In **Admin → App Settings**, turn off **Allow anyone to become admin** to block both routes. Set `ADMIN_SELF_REGISTRATION=false` in `.env` before building a public release to default the switch to off. A setting already saved on the device takes precedence. First-admin setup is always available when the device has no admins. **Admin → Users → Add user** creates a Free, Creator Tier, or Admin account with the password you supply. User sign-in and the complete local session use the same device storage.
 
 Run the optional raw reference comparison with `pnpm exec playwright test --config playwright.reference.config.ts` after building the web application. See [reference and Admin verification](design/REFERENCE-ADMIN-VERIFICATION.md) for the comparison results and package limits.
 
@@ -139,6 +139,6 @@ Open Search with Ctrl+K or Cmd+K, or use the search control on mobile. Step resu
 
 ## Testing access
 
-New builds open Pro content for everyone by default, while keeping prices and badges visible. Admin → App Settings → **Unlock Pro for everyone (testing)** changes the local published app setting. Turn it off and publish the setting to restore the usual plan gates. Set `VITE_UNLOCK_PRO_TESTING=false` before building to make that the default for fresh installations. **Upgrade to Pro · Demo** only grants a local demo entitlement and charges nothing.
+New builds open Creator Tier content for everyone by default, while keeping prices and badges visible. Admin → App Settings → **Unlock Creator Tier for everyone (testing)** changes the local published app setting. Turn it off and publish the setting to restore the usual plan gates. Set `VITE_UNLOCK_PRO_TESTING=false` before building to make that the default for fresh installations. **Upgrade to Creator Tier · Demo** only grants a local demo entitlement and charges nothing.
 
 The local Admin self-registration switch remains under Admin → App Settings. Set `ADMIN_SELF_REGISTRATION=false` before building to disable self-registration on fresh installations after initial administrator setup.

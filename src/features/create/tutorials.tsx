@@ -1,6 +1,40 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Card, Heading, Status } from "../../components/ui";
+import { InstructionLines } from "./instructions";
+
+const directions = [
+  [
+    ["Sidebar → Create → Platformer.", "platformer"],
+    [
+      "Create → Platformer → Node graph → Jump. Increase Jump height in Inspector.",
+      "jump",
+    ],
+    [
+      "Create → Platformer → Play → Game scene. Press Space or use Jump.",
+      "play",
+    ],
+  ],
+  [
+    ["Sidebar → Create → Top-down collector.", "collector"],
+    ["Create → Top-down collector → Assets → Add coin.", "coin"],
+    [
+      "Create → Top-down collector → From node and To node → Connect nodes. Press Play and use the arrows.",
+      "wire",
+    ],
+  ],
+  [
+    ["Sidebar → Create → Clicker → Play.", "clicker"],
+    [
+      "Create → Clicker → Game scene. Select Add Score in the Node graph to adjust its value.",
+      "score",
+    ],
+    [
+      "Create → Clicker → Export to Web. Extract the ZIP and open index.html.",
+      "export",
+    ],
+  ],
+] as const;
 
 const tutorials = [
   {
@@ -51,15 +85,32 @@ export default function VisualTutorials() {
       <Link className="button primary" to="/create">
         Open Create
       </Link>
-      {tutorials.map((tutorial) => (
+      {tutorials.map((tutorial, tutorialIndex) => (
         <Card key={tutorial.title} className="stack">
           <h2>{tutorial.title}</h2>
           <ol>
-            {tutorial.steps.map((step) => (
-              <li key={step}>{step}</li>
+            {tutorial.steps.map((step, index) => (
+              <li key={step}>
+                <InstructionLines
+                  instruction={{
+                    what: step,
+                    where: directions[tutorialIndex][index][0],
+                    route: "/create",
+                    target: directions[tutorialIndex][index][1],
+                  }}
+                />
+              </li>
             ))}
           </ol>
-          <fieldset>
+          <InstructionLines
+            instruction={{
+              what: "Pick the answer that matches what you just tried.",
+              where:
+                "Create → Visual scripting tutorials → this tutorial. Pick an answer and press Check answer.",
+              target: "quiz-" + tutorialIndex,
+            }}
+          />
+          <fieldset tabIndex={-1} data-guide-target={"quiz-" + tutorialIndex}>
             <legend>{tutorial.question}</legend>
             {tutorial.choices.map((choice, index) => (
               <label key={choice} className="bar">

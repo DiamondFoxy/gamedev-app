@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "[App Name]",
+        "title": "Game Dev Learning",
         "width": 1280,
         "height": 850,
         "minWidth": 420,

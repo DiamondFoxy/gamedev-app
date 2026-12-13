@@ -1,5 +1,30 @@
 import { expect, test } from "@playwright/test";
 
+test("study directions highlight the Platformer without starting a project", async ({
+  page,
+}) => {
+  await page.goto("/?test=1#/");
+  const study = page.locator(".study-panel");
+  await study.getByLabel("I consent to take part.").check();
+  await study.getByLabel("Tester code").fill("DEMO");
+  await study.getByLabel("Demo mode (excluded from reports)").check();
+  await study.getByRole("button", { name: "Start testing" }).click();
+  await expect(study.getByText("What to do:", { exact: true })).toBeVisible();
+  await expect(study.getByText("Where to go:", { exact: true })).toBeVisible();
+  await study.getByRole("button", { name: "Show me" }).click();
+  const platformer = page.getByRole("button", {
+    name: "Platformer",
+    exact: true,
+  });
+  await expect(platformer).toHaveClass(/instruction-highlight/);
+  await expect(
+    page.getByRole("heading", { name: "New project" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Play", exact: true }),
+  ).toHaveCount(0);
+});
+
 test("detect all six testing tasks and exclude the demo from storage", async ({
   page,
 }) => {

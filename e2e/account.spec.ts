@@ -6,7 +6,7 @@ test.skip(
   !url || !secret,
   "Requires a local Supabase instance with the schema and seed applied.",
 );
-test("a free account signs in, syncs guest progress, and cannot access admin or a Pro lesson", async ({
+test("a free account signs in, syncs guest progress, and cannot access admin or a Creator Tier lesson", async ({
   page,
   browser,
 }) => {
@@ -72,7 +72,7 @@ test("a free account signs in, syncs guest progress, and cannot access admin or 
     await expect(page.getByText(email)).toBeVisible();
     await page.goto("/#/lesson/unreal-engine-5-blueprints-1");
     await expect(
-      page.getByRole("heading", { name: "Pro lesson" }),
+      page.getByRole("heading", { name: "Creator Tier lesson" }),
     ).toBeVisible();
     await page.goto("/#/admin");
     await expect(

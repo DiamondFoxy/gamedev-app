@@ -31,7 +31,7 @@ export function Card({
 export function Badge({ pro }: { pro: boolean }) {
   return (
     <span className={pro ? "badge pro" : "badge free"}>
-      {pro ? "PRO" : "FREE"}
+      {pro ? "Creator Tier" : "FREE"}
     </span>
   );
 }
@@ -52,7 +52,13 @@ export function Slot({
       }
       decoding="async"
       src={src}
-      alt={name.replaceAll("_", " ")}
+      alt={
+        {
+          logo: "Game Dev Learning logo",
+          hero_banner: "A teal game character on platforms with gold coins",
+          user_avatar: "Learner avatar",
+        }[name] ?? name.replaceAll("_", " ")
+      }
     />
   ) : (
     <div className="slot">
@@ -83,7 +89,7 @@ export function Heading({
   );
 }
 export function Locked({
-  children = "Unlock with Pro",
+  children = "Unlock with Creator Tier",
 }: {
   children?: ReactNode;
 }) {

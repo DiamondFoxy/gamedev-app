@@ -45,6 +45,9 @@ try {
     viewport: { width: 1440, height: 1000 },
   });
   const page = await context.newPage();
+  await page.addInitScript(() =>
+    localStorage.setItem("gamedev:first-guide:v1", "{}"),
+  );
   let warnings = [];
   page.on("pageerror", (error) => warnings.push(error.message));
   page.on("console", (msg) => {
@@ -84,14 +87,19 @@ try {
         if (await button.isVisible()) {
           try {
             await button.click({ timeout: 2000 });
-            tested.push(String(name));
+            tested.push(
+              (await button.textContent().catch(() => ""))?.trim() ||
+                (typeof name === "string"
+                  ? name
+                  : name.source.replaceAll("\\", "")),
+            );
           } catch {
             failures.push(String(name));
           }
         } else failures.push(String(name));
       }
       const axe = await new AxeBuilder({ page })
-        .withRules(["color-contrast"])
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
         .analyze();
       results.push({
         role,
@@ -100,9 +108,16 @@ try {
         tested,
         failures,
         console: warnings,
-        contrast: axe.violations.flatMap((item) =>
-          item.nodes.map((node) => node.target.join(" ")),
-        ),
+        accessibility: axe.violations
+          .filter(
+            (item) =>
+              item.id !== "color-contrast" &&
+              ["serious", "critical"].includes(item.impact),
+          )
+          .map(({ id }) => id),
+        contrast: axe.violations
+          .filter((item) => item.id === "color-contrast")
+          .flatMap((item) => item.nodes.map((node) => node.target.join(" "))),
       });
     }
   }

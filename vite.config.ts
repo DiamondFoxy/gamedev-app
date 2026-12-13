@@ -45,8 +45,8 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       injectRegister: null,
       manifest: {
-        name: "[App Name]",
-        short_name: "[App Name]",
+        name: "Game Dev Learning",
+        short_name: "Game Dev Learning",
         theme_color: "#181825",
         background_color: "#1e1e2e",
         display: "standalone",

@@ -102,7 +102,7 @@ export function CodeLab({ role }: { role: Role }) {
               {list.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.title}
-                  {item.pro ? " · Pro" : ""}
+                  {item.pro ? " · Creator Tier" : ""}
                 </option>
               ))}
             </select>

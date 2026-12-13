@@ -54,6 +54,7 @@ export function GamePreview({
         height={220}
         tabIndex={0}
         aria-label="Game scene"
+        data-guide-target="scene"
       />
       {playing && game.template !== "Clicker" && (
         <div className="studio-tools">
@@ -240,6 +241,13 @@ function ProjectStudio({
             <button
               className="button primary"
               key={template}
+              data-guide-target={
+                template === "Platformer"
+                  ? "platformer"
+                  : template === "Clicker"
+                    ? "clicker"
+                    : "collector"
+              }
               disabled={atLimit}
               onClick={() => {
                 const project = makeGame(template);
@@ -447,6 +455,7 @@ function ProjectStudio({
               recordStudyAction("play", game.id);
             setPlaying(!playing);
           }}
+          data-guide-target="play"
         >
           {playing ? "Stop" : "Play"}
         </button>
@@ -499,6 +508,7 @@ function ProjectStudio({
             );
             recordStudyAction("export", game.id);
           }}
+          data-guide-target="export"
         >
           Export to Web
         </button>
@@ -615,6 +625,7 @@ function ProjectStudio({
                 <button
                   className="button"
                   key={asset.id}
+                  data-guide-target={asset.name === "Coin" ? "coin" : undefined}
                   draggable
                   onDragStart={(event) => {
                     event.dataTransfer.effectAllowed = "copy";
@@ -766,6 +777,7 @@ function ProjectStudio({
               setMessage(diagnose(game));
               recordStudyAction("diagnosis", game.id);
             }}
+            data-guide-target="diagnose"
           >
             Why doesn't my game work?
           </button>
@@ -851,6 +863,7 @@ function ProjectStudio({
           From node{" "}
           <select
             aria-label="From node"
+            data-guide-target="wire"
             value={wireSource}
             onChange={(event) => setWireSource(event.target.value)}
           >
@@ -911,6 +924,13 @@ function ProjectStudio({
               label: (
                 <span
                   className="studio-node-help"
+                  data-guide-target={
+                    node.block === "Jump"
+                      ? "jump"
+                      : node.block === "Add Score"
+                        ? "score"
+                        : undefined
+                  }
                   tabIndex={0}
                   onDragOver={(event) => {
                     if (

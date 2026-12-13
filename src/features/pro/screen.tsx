@@ -24,14 +24,14 @@ const proFeatures = [
   "Downloadable starter projects",
   "In-editor Helper Plugin for Unity and Unreal",
   "Advanced Code Lab exercises and appearance settings",
-  "Gold Pro badge",
+  "Gold Creator Tier badge",
 ];
 const features: [string, boolean][] = [
   ["Beginner Paths, Hover Tooltips & Glossary", true],
   ["Advanced Paths (Unreal Engine 5, Publishing)", false],
   ["Downloadable Starter Projects", false],
   ["Unity & Unreal In-Editor Helper Plugin", false],
-  ["Advanced Code Lab & Pro Badge", false],
+  ["Advanced Code Lab & Creator Tier Badge", false],
 ];
 function featureList(value: unknown, fallback: string[]) {
   return Array.isArray(value) && value.every((item) => typeof item === "string")
@@ -69,11 +69,12 @@ export function Pricing({ role }: { role: Role }) {
     <div className="pricing stack">
       <Heading
         title="Simple, Friendly Pricing"
-        subtitle="Start building your first game completely free. Upgrade to Pro when you’re ready for advanced engine paths, starter projects, and in-editor helpers."
+        subtitle="Start building your first game completely free. Upgrade to Creator Tier when you’re ready for advanced engine paths, starter projects, and in-editor helpers."
       />
       <div className="bar pricing-toggle">
         <Button
           aria-pressed={period === "monthly"}
+          data-guide-target="monthly"
           onClick={() => setPeriod("monthly")}
         >
           Monthly
@@ -104,7 +105,7 @@ export function Pricing({ role }: { role: Role }) {
           )}
         </Card>
         <Card className="plan pro-plan">
-          <span className="badge pro">PRO · MOST POPULAR</span>
+          <span className="badge pro">Creator Tier · Most popular</span>
           <h3>
             Creator Tier{" "}
             <InlineText
@@ -131,7 +132,7 @@ export function Pricing({ role }: { role: Role }) {
               variant="primary"
               onClick={() => activateDemoPro(session?.id)}
             >
-              Upgrade to Pro · Demo
+              Upgrade to Creator Tier · Demo
             </Button>
           )}
           {app.unlockProForEveryone && (
@@ -139,7 +140,7 @@ export function Pricing({ role }: { role: Role }) {
           )}
         </Card>
       </div>
-      <h2>Free vs Pro Comparison</h2>
+      <h2>Free vs Creator Tier Comparison</h2>
       <Card className="admin-scroll">
         <table className="plan-comparison">
           <thead>
@@ -147,7 +148,7 @@ export function Pricing({ role }: { role: Role }) {
               <th scope="col">Feature</th>
               <th scope="col">Free</th>
               <th scope="col" className="gold">
-                Pro
+                Creator Tier
               </th>
             </tr>
           </thead>

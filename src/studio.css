@@ -372,3 +372,7 @@
     gap: 5px;
   }
 }
+.instruction-highlight {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
