@@ -159,6 +159,12 @@ try {
     audit.getByRole("heading", { name: "MVP user testing" }),
   ).toBeVisible();
   await capture(audit, "user-testing");
+  await audit.goto(base.href);
+  await audit.getByRole("button", { name: "Node", exact: true }).hover();
+  await expect(
+    audit.getByRole("tooltip").filter({ visible: true }).first(),
+  ).toBeVisible();
+  await capture(audit, "node-tooltip");
   const phone = await browser.newPage({ ...devices["Pixel 7"] });
   await open(phone, "/create");
   await expect(
