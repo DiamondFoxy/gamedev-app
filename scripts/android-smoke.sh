@@ -12,11 +12,14 @@ test -n "$package"
 test -n "$activity"
 adb install "$apk"
 adb shell am start -W -n "$package/$activity"
-for attempt in {1..20}; do
+for attempt in {1..25}; do
   if adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity)' | grep -F "$package/"; then
-    adb exec-out screencap -p > proof/android-api34.png
-    test -s proof/android-api34.png
-    exit 0
+    if adb shell uiautomator dump /sdcard/gamedev-window.xml >/dev/null &&
+       adb shell cat /sdcard/gamedev-window.xml | grep -Eq '(Welcome|Learning Paths|Try it now|Search the app|Continue as guest)'; then
+      adb exec-out screencap -p > proof/android-api34.png
+      test -s proof/android-api34.png
+      exit 0
+    fi
   fi
   sleep 1
 done
