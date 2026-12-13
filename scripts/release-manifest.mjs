@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
+  existsSync,
   globSync,
   mkdirSync,
   readFileSync,
@@ -27,6 +28,7 @@ for (const entry of globSync("**/*", { cwd: root })) {
   const file = entry.replaceAll("\\", "/");
   if (!/\.(apk|aab|deb|exe|msi|sig|appimage|tar\.gz|zip)$/i.test(file))
     continue;
+  if (/-debug\.apk$/i.test(file)) continue;
   const original = basename(file).replace(/[^a-zA-Z0-9._-]+/g, "-");
   const name =
     file.startsWith("game-dev-learning-linux-arm64/") &&
@@ -45,21 +47,34 @@ for (const entry of globSync("**/*", { cwd: root })) {
       "linux-" + arch + "-appimage") ||
     (/\.msi(?:\.zip)?\.sig$/i.test(file) && "windows-x86_64-msi") ||
     (/\.exe(?:\.zip)?\.sig$/i.test(file) && "windows-x86_64-nsis");
-  if (installer)
+  if (installer) {
+    const signature = readFileSync(join(root, file), "utf8").trim();
+    if (!signature) throw new Error("Empty updater signature for " + file);
+    if (!existsSync(join(root, file.slice(0, -4))))
+      throw new Error("Missing updater installer for " + file);
     platforms[installer] = {
       url: base + name.slice(0, -4),
-      signature: readFileSync(join(root, file), "utf8").trim(),
+      signature,
     };
+  }
 }
-if (Object.keys(platforms).length)
-  writeFileSync(
-    join(output, "latest.json"),
-    JSON.stringify(
-      { version, pub_date: new Date().toISOString(), platforms },
-      null,
-      2,
-    ) + "\n",
-  );
+for (const platform of [
+  "windows-x86_64-nsis",
+  "windows-x86_64-msi",
+  "linux-x86_64-appimage",
+  "linux-aarch64-appimage",
+]) {
+  if (!platforms[platform])
+    throw new Error("Missing signed updater asset for " + platform);
+}
+writeFileSync(
+  join(output, "latest.json"),
+  JSON.stringify(
+    { version, pub_date: new Date().toISOString(), platforms },
+    null,
+    2,
+  ) + "\n",
+);
 
 const checksums = globSync("*", { cwd: output })
   .filter((name) => name !== "SHA256SUMS.txt")

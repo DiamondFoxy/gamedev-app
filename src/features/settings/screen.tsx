@@ -17,8 +17,10 @@ import { usePreferences } from "../../lib/preferences";
 import { appConfig } from "../../app.config";
 import { signInPath, useSession } from "../account/session";
 import { canRead, type Role } from "../learning/model";
-import { platform } from "../pro/platform";
+import { openExternal, platform } from "../pro/platform";
 import { applyWindow, currentSize, desktop, type Mode } from "./window";
+const githubReleases =
+  "https://github.com/DiamondFoxy/gamedev-app/releases/latest";
 const tabs = ["Display", "Appearance", "General", "Account", "About"] as const;
 export function SettingsScreen({ role }: { role: Role }) {
   const [params, setParams] = useSearchParams();
@@ -269,23 +271,54 @@ function General() {
             onClick={() =>
               void run(async () => {
                 if (!(await invoke<boolean>("updater_configured"))) {
-                  setStatus("Automatic updates are unavailable in this build.");
+                  setStatus(
+                    "This build needs a one-time reinstall from GitHub Releases to enable automatic updates.",
+                  );
                   return;
                 }
                 const { check } = await import("@tauri-apps/plugin-updater");
-                const update = await check();
+                const update = await check({ timeout: 15000 });
                 if (!update) {
                   setStatus("You have the latest version.");
                   return;
                 }
-                if (window.confirm("Install update " + update.version + "?")) {
-                  await update.downloadAndInstall();
-                  setStatus("Update installed. Restart the app to apply it.");
+                try {
+                  if (
+                    window.confirm("Install update " + update.version + "?")
+                  ) {
+                    let received = 0;
+                    let total: number | undefined;
+                    setStatus("Downloading the signed update…");
+                    await update.downloadAndInstall((event) => {
+                      if (event.event === "Started")
+                        total = event.data.contentLength;
+                      if (event.event === "Progress") {
+                        received += event.data.chunkLength;
+                        if (total)
+                          setStatus(
+                            "Downloading update: " +
+                              Math.min(
+                                100,
+                                Math.floor((received / total) * 100),
+                              ) +
+                              "%",
+                          );
+                      }
+                      if (event.event === "Finished")
+                        setStatus("Verifying and installing the update…");
+                    });
+                    setStatus("Update installed. Restart the app to apply it.");
+                  }
+                } finally {
+                  await update.close().catch(() => undefined);
                 }
               })
             }
           >
             Check for updates
+          </Button>
+          <Button onClick={() => void run(() => openExternal(githubReleases))}>
+            Open GitHub Releases
           </Button>
         </>
       )}

@@ -34,6 +34,12 @@ Do not deploy the mock as the production relay. The production implementation st
 
 ## Linux and tagged releases
 
+### Desktop updates from GitHub Releases
+
+The public update feed is `https://github.com/DiamondFoxy/gamedev-app/releases/latest/download/latest.json`. GitHub Actions signs Windows and AppImage builds and publishes the installers, their signatures, the update manifest, and SHA-256 checksums on a matching version tag. The release job requires signed Windows and AppImage artifacts. If Android release credentials are absent, the debug APK stays in Actions artifacts.
+
+Install the first updater-enabled installer from GitHub Releases once, then use **Settings → General → Check for updates** after a higher version is published. A build made without the updater configuration cannot bootstrap itself. Debian and Android users can download a platform package from the release page. Keep the same desktop signing key for subsequent releases.
+
 Run `pnpm build:linux:auto` to try Docker in Linux-container mode, then Debian or Ubuntu under WSL on Windows. To choose the WSL path directly, install a Debian or Ubuntu distro and Node.js 24 inside it and run `pnpm build:deb:wsl`. The WSL script installs the apt build dependencies, installs Rust and pnpm when missing, and copies any successfully built packages to the Windows release folder.
 
 To use CI, push the project to your GitHub repository and push a tag matching the version in package.json. For Android signing, set the repository secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD. For signed Windows and AppImage updater artifacts, set the repo variables TAURI_UPDATER_PUBLIC_KEY and TAURI_UPDATER_ENDPOINT and the repo secret TAURI_SIGNING_PRIVATE_KEY. Set TAURI_SIGNING_PRIVATE_KEY_PASSWORD if the signing key is password protected. The updater endpoint must be HTTPS. Signed artifacts are required for the release script to produce latest.json. Inspect the workflow run before distributing packages.
