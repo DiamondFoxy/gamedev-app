@@ -185,6 +185,32 @@ main {
   margin: 0 auto;
   padding: 32px clamp(18px, 3.4vw, 46px) 44px;
 }
+.study-workspace-content {
+  display: contents;
+}
+.study-panel {
+  margin-bottom: 1rem;
+}
+@media (min-width: 1180px) {
+  .study-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
+    gap: 1rem;
+    align-items: start;
+  }
+  .study-workspace-content {
+    display: block;
+    min-width: 0;
+    grid-area: 1 / 1;
+  }
+  .study-panel {
+    grid-area: 1 / 2;
+    position: sticky;
+    top: 4rem;
+    max-height: calc(100vh - 5rem);
+    overflow: auto;
+  }
+}
 .page-heading,
 .section-title,
 .row {

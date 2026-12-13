@@ -629,162 +629,179 @@ function AppShell({
             </span>
           </Link>
         </aside>
-        <main id="main-content" tabIndex={-1}>
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className={studyEnabled ? "study-workspace" : undefined}
+        >
           {studyEnabled && (
             <Suspense fallback={null}>
               <StudyPanel />
             </Suspense>
           )}
-          <div className="mobile-global-search">
-            <GlobalSearch mobile />
-          </div>
-          {!online && (
-            <Status>Offline. Progress is saved on this device.</Status>
-          )}
-          {settings.app.announcement && (
-            <Status>{settings.app.announcement}</Status>
-          )}
-          <UpdateBanner
-            minimum={settings.app.minimumVersion}
-            android={settings.app.androidRelease}
-          />
-          {!ready ? (
-            <div
-              className="skeleton"
-              role="status"
-              aria-label="Opening your workspace"
-            />
-          ) : recovery && user ? (
-            <div className="form-panel">
-              <PasswordForm recovery />
+          <div className="study-workspace-content">
+            <div className="mobile-global-search">
+              <GlobalSearch mobile />
             </div>
-          ) : settings.app.maintenance &&
-            role !== "admin" &&
-            location.pathname !== "/signin" ? (
-            <Heading title="Maintenance" subtitle="Check back soon." />
-          ) : role !== "admin" &&
-            navigation.some(
-              (feature) =>
-                feature.hidden &&
-                (location.pathname === feature.route ||
-                  location.pathname.startsWith(feature.route + "/")),
-            ) ? (
-            <Heading title="Feature unavailable" />
-          ) : (
-            <Suspense
-              fallback={
-                <p role="status" className="muted">
-                  Loading section…
-                </p>
-              }
-            >
-              <Routes location={signInOpen ? backgroundRoute : undefined}>
-                <Route
-                  index
-                  element={
-                    studio ? (
-                      <StudioHome
-                        tagline={settings.branding.tagline}
-                        role={role}
-                        hero={hero}
-                        widgets={paid ? preferences.widgets : []}
-                      />
-                    ) : (
-                      <HomeScreen
-                        name={name}
-                        tagline={settings.branding.tagline}
-                        hero={hero}
-                        role={role}
-                        widgets={paid ? preferences.widgets : []}
-                        gems={wallet.gems}
-                        streak={wallet.streak}
-                      />
-                    )
-                  }
-                />
-                <Route
-                  path="/create"
-                  element={<CreateScreen paid={canRead(role, true)} />}
-                />
-                <Route path="/create/store" element={<CommunityStore />} />
-                <Route path="/create/tutorials" element={<VisualTutorials />} />
-                <Route path="/admin/user-testing" element={<StudyResults />} />
-                <Route
-                  path="/paths"
-                  element={<Paths key={location.search} role={visualRole} />}
-                />
-                <Route
-                  path="/paths/:id"
-                  element={<PathDetail role={visualRole} />}
-                />
-                <Route
-                  path="/lesson/:id"
-                  element={<LessonPage role={role} />}
-                />
-                <Route path="/glossary" element={<Glossary />} />
-                <Route path="/help/*" element={<HelpScreen />} />
-                <Route path="/code-lab" element={<CodeLab role={role} />} />
-                <Route path="/my-code" element={<MyCode />} />
-                <Route path="/review" element={<Mistakes />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route
-                  path="/more"
-                  element={
-                    <>
-                      <Heading title="More" />
-                      <Card className="stack">
-                        {visibleLinks
-                          .filter(([path]) => path !== "/" && path !== "/paths")
-                          .map(([path, label, Icon]) => (
-                            <Link key={path} to={path} className="button">
-                              <Icon size={16} />
-                              {label}
-                            </Link>
-                          ))}
-                        <Link
-                          className="button"
-                          to={
-                            user
-                              ? "/settings?tab=Account"
-                              : signInPath(
-                                  location.pathname +
-                                    location.search +
-                                    location.hash,
-                                )
-                          }
-                        >
-                          {user ? "Account" : "Sign in"}
-                        </Link>
-                      </Card>
-                    </>
-                  }
-                />
-                <Route path="/rewards" element={<Rewards />} />
-                <Route path="/pro" element={<Pricing role={visualRole} />} />
-                <Route
-                  path="/engine"
-                  element={<EngineConnect role={visualRole} />}
-                />
-                <Route
-                  path="/settings"
-                  element={<SettingsScreen role={role} />}
-                />
-                <Route
-                  path="/admin"
-                  element={
-                    <>
-                      <LocalAdmin
-                        role={role}
-                        configured={settings.app.navigation}
-                      />
-                    </>
-                  }
-                />
-                <Route path="*" element={<Heading title="Page not found" />} />
-              </Routes>
-              {signInOpen && <SignIn />}
-            </Suspense>
-          )}
+            {!online && (
+              <Status>Offline. Progress is saved on this device.</Status>
+            )}
+            {settings.app.announcement && (
+              <Status>{settings.app.announcement}</Status>
+            )}
+            <UpdateBanner
+              minimum={settings.app.minimumVersion}
+              android={settings.app.androidRelease}
+            />
+            {!ready ? (
+              <div
+                className="skeleton"
+                role="status"
+                aria-label="Opening your workspace"
+              />
+            ) : recovery && user ? (
+              <div className="form-panel">
+                <PasswordForm recovery />
+              </div>
+            ) : settings.app.maintenance &&
+              role !== "admin" &&
+              location.pathname !== "/signin" ? (
+              <Heading title="Maintenance" subtitle="Check back soon." />
+            ) : role !== "admin" &&
+              navigation.some(
+                (feature) =>
+                  feature.hidden &&
+                  (location.pathname === feature.route ||
+                    location.pathname.startsWith(feature.route + "/")),
+              ) ? (
+              <Heading title="Feature unavailable" />
+            ) : (
+              <Suspense
+                fallback={
+                  <p role="status" className="muted">
+                    Loading section…
+                  </p>
+                }
+              >
+                <Routes location={signInOpen ? backgroundRoute : undefined}>
+                  <Route
+                    index
+                    element={
+                      studio ? (
+                        <StudioHome
+                          tagline={settings.branding.tagline}
+                          role={role}
+                          hero={hero}
+                          widgets={paid ? preferences.widgets : []}
+                        />
+                      ) : (
+                        <HomeScreen
+                          name={name}
+                          tagline={settings.branding.tagline}
+                          hero={hero}
+                          role={role}
+                          widgets={paid ? preferences.widgets : []}
+                          gems={wallet.gems}
+                          streak={wallet.streak}
+                        />
+                      )
+                    }
+                  />
+                  <Route
+                    path="/create"
+                    element={<CreateScreen paid={canRead(role, true)} />}
+                  />
+                  <Route path="/create/store" element={<CommunityStore />} />
+                  <Route
+                    path="/create/tutorials"
+                    element={<VisualTutorials />}
+                  />
+                  <Route
+                    path="/admin/user-testing"
+                    element={<StudyResults />}
+                  />
+                  <Route
+                    path="/paths"
+                    element={<Paths key={location.search} role={visualRole} />}
+                  />
+                  <Route
+                    path="/paths/:id"
+                    element={<PathDetail role={visualRole} />}
+                  />
+                  <Route
+                    path="/lesson/:id"
+                    element={<LessonPage role={role} />}
+                  />
+                  <Route path="/glossary" element={<Glossary />} />
+                  <Route path="/help/*" element={<HelpScreen />} />
+                  <Route path="/code-lab" element={<CodeLab role={role} />} />
+                  <Route path="/my-code" element={<MyCode />} />
+                  <Route path="/review" element={<Mistakes />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route
+                    path="/more"
+                    element={
+                      <>
+                        <Heading title="More" />
+                        <Card className="stack">
+                          {visibleLinks
+                            .filter(
+                              ([path]) => path !== "/" && path !== "/paths",
+                            )
+                            .map(([path, label, Icon]) => (
+                              <Link key={path} to={path} className="button">
+                                <Icon size={16} />
+                                {label}
+                              </Link>
+                            ))}
+                          <Link
+                            className="button"
+                            to={
+                              user
+                                ? "/settings?tab=Account"
+                                : signInPath(
+                                    location.pathname +
+                                      location.search +
+                                      location.hash,
+                                  )
+                            }
+                          >
+                            {user ? "Account" : "Sign in"}
+                          </Link>
+                        </Card>
+                      </>
+                    }
+                  />
+                  <Route path="/rewards" element={<Rewards />} />
+                  <Route path="/pro" element={<Pricing role={visualRole} />} />
+                  <Route
+                    path="/engine"
+                    element={<EngineConnect role={visualRole} />}
+                  />
+                  <Route
+                    path="/settings"
+                    element={<SettingsScreen role={role} />}
+                  />
+                  <Route
+                    path="/admin"
+                    element={
+                      <>
+                        <LocalAdmin
+                          role={role}
+                          configured={settings.app.navigation}
+                        />
+                      </>
+                    }
+                  />
+                  <Route
+                    path="*"
+                    element={<Heading title="Page not found" />}
+                  />
+                </Routes>
+                {signInOpen && <SignIn />}
+              </Suspense>
+            )}
+          </div>
         </main>
       </div>
       <nav className="mobile-nav" aria-label="Mobile navigation">
