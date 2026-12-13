@@ -9,6 +9,13 @@ try {
   await page.goto(url.href);
   const demo = page.getByRole("heading", { name: "Try it now" });
   await expect(demo).toBeVisible();
+  await page.getByRole("link", { name: "Create a game", exact: true }).click();
+  await page.getByRole("button", { name: "Platformer", exact: true }).click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Stop", exact: true }),
+  ).toBeVisible();
+  await page.goto(url.href);
   await page.getByRole("link", { name: "Start this lesson free" }).click();
   await page
     .getByRole("button", { name: "Sprite", exact: true })
