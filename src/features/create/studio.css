@@ -1,0 +1,38 @@
+.studio-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.studio-workspace {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr) minmax(12rem, 1.3fr);
+  gap: 1rem;
+}
+.studio-preview canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.6rem;
+}
+.studio-workspace input {
+  width: 100%;
+}
+.studio-graph {
+  height: 25rem;
+  background: #181825;
+  border: 1px solid #33334a;
+  border-radius: 0.6rem;
+}
+.studio-graph .react-flow__handle {
+  width: 12px;
+  height: 12px;
+}
+@media (max-width: 900px) {
+  .studio-workspace {
+    grid-template-columns: 1fr;
+  }
+  .studio-preview {
+    grid-row: 1;
+  }
+}

@@ -1,4 +1,4 @@
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -14,16 +14,24 @@ const { stdout } = await run(gh, ["api", "user", "--jq", ".login"]);
 const owner = stdout.trim();
 if (!/^[a-z\d-]+$/i.test(owner)) throw Error("Invalid GitHub account.");
 
-const origin = "http://127.0.0.1:8799";
+const pages = process.argv.includes("--pages");
+const port = pages ? 8800 : 8799;
+const origin = "http://127.0.0.1:" + port;
 const state = randomBytes(32).toString("hex");
-const credentialsFile = ".env.github-app";
+const credentialsFile = pages ? ".env.github-pages-app" : ".env.github-app";
+const appName = pages ? "GameDev Pages Publisher" : "GameDev Relay";
+const repositories = pages
+  ? "gamedev-content"
+  : "gamedev-data and gamedev-support";
 const manifest = {
-  name: owner + " GameDev Relay",
+  name: owner + " " + appName,
   url: "https://github.com/" + owner + "/gamedev-app",
   redirect_url: origin + "/callback",
   public: false,
   hook_attributes: { active: false },
-  default_permissions: { contents: "write", issues: "write" },
+  default_permissions: pages
+    ? { contents: "write" }
+    : { contents: "write", issues: "write" },
   default_events: [],
 };
 const manifestField = JSON.stringify(manifest)
@@ -44,8 +52,8 @@ const server = createServer(async (request, response) => {
   if (url.pathname === "/") {
     return send(
       200,
-      `<!doctype html><title>GameDev Relay setup</title>
-      <h1>Create the GameDev Relay GitHub App</h1>
+      `<!doctype html><title>${appName} setup</title>
+      <h1>Create the ${appName} GitHub App</h1>
       <p>Signed-in GitHub CLI account: ${owner}. Use the same account in the browser.</p>
       <form method="post" action="https://github.com/settings/apps/new?state=${state}">
       <input type="hidden" name="manifest" value="${manifestField}">
@@ -92,10 +100,45 @@ const server = createServer(async (request, response) => {
         "\n",
       { flag: "wx", mode: 0o600 },
     );
+    if (pages) {
+      const repository = owner + "/gamedev-app";
+      await run(gh, [
+        "variable",
+        "set",
+        "MVP_PUBLISH_APP_ID",
+        "--repo",
+        repository,
+        "--body",
+        String(app.id),
+      ]);
+      await new Promise((resolve, reject) => {
+        const child = spawn(
+          gh,
+          [
+            "secret",
+            "set",
+            "MVP_PUBLISH_APP_PRIVATE_KEY",
+            "--repo",
+            repository,
+          ],
+          {
+            stdio: ["pipe", "ignore", "ignore"],
+          },
+        );
+        child.once("error", reject);
+        child.stdin.once("error", reject);
+        child.once("exit", (code) =>
+          code === 0
+            ? resolve()
+            : reject(Error("Could not store the publisher key.")),
+        );
+        child.stdin.end(app.pem);
+      });
+    }
     send(
       200,
-      `<!doctype html><title>Install the GameDev Relay</title><h1>GitHub App credentials saved</h1>
-      <p>Install on only gamedev-data and gamedev-support.</p>
+      `<!doctype html><title>Install ${appName}</title><h1>GitHub App credentials saved</h1>
+      <p>Install on only ${repositories}.</p>
       <a href="https://github.com/apps/${app.slug}/installations/new">Select repositories and install</a>`,
       "text/html",
     );
@@ -108,4 +151,4 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(8799, "127.0.0.1", () => console.log(origin));
+server.listen(port, "127.0.0.1", () => console.log(origin));

@@ -2,12 +2,14 @@ import { useRewards } from "./rewards/service";
 import { SignInLink } from "./account/signin";
 import { EditorPhoto } from "./admin/editor-fields";
 import { Link } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { Flame, Gem, X } from "lucide-react";
 import { Badge, Button, Card, Progress, Slot } from "../components/ui";
 import { useCatalog } from "./learning/catalog";
 import { useGuest, useProgress } from "./learning/progress";
 import { GlossaryText, PathCard } from "./learning/screens";
 import { canRead, type Role } from "./learning/model";
+const HomeDemo = lazy(() => import("./create/home-demo"));
 export function HomeScreen({
   name,
   tagline,
@@ -56,6 +58,7 @@ export function HomeScreen({
           </div>
           <div>
             <h1>Welcome to {name}</h1>
+            <p>Build your first game without writing code.</p>
             <p>{tagline}</p>
           </div>
         </div>
@@ -66,6 +69,12 @@ export function HomeScreen({
 
       <Card className="stack mvp-home-demo">
         <h2>Try it now</h2>
+        <Suspense fallback={null}>
+          <HomeDemo />
+        </Suspense>
+        <Link className="button primary" to="/create">
+          Create a game
+        </Link>
         <p>
           <GlossaryText
             text="Give your Sprite a Collider so the game detects when it touches the ground."

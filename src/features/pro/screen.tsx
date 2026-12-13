@@ -8,6 +8,8 @@ import { InlineText, useDraftValue } from "../admin/inline";
 import { canRead, type Role } from "../learning/model";
 
 const freeFeatures = [
+  "Visual scripting editor and two game projects",
+  "Playable Web export",
   "Beginner learning paths (Game Design, Unity, Godot, 2D Art)",
   "Interactive glossary tooltips in lessons",
   "Searchable Game Dev Glossary",
@@ -16,6 +18,7 @@ const freeFeatures = [
 ];
 const proFeatures = [
   "Everything in Free",
+  "Unlimited visual scripting projects",
   "Advanced paths (Unreal Engine 5, Publishing)",
   "Downloadable starter projects",
   "In-editor Helper Plugin for Unity and Unreal",
@@ -37,7 +40,7 @@ function featureList(value: unknown, fallback: string[]) {
 export function Pricing({ role }: { role: Role }) {
   const session = useSession((state) => state.user);
   const { pricing } = useAppSettings().data;
-  const [period, setPeriod] = useState<"monthly" | "yearly">("yearly");
+  const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
   const price = useDraftValue(
     { scope: "pricing", item: "pricing", field: period },
     pricing[period],
@@ -92,7 +95,7 @@ export function Pricing({ role }: { role: Role }) {
         <Card className="plan pro-plan">
           <span className="badge pro">PRO · MOST POPULAR</span>
           <h3>
-            Pro Game Builder{" "}
+            Creator Tier{" "}
             <InlineText
               buttonOnly
               numeric

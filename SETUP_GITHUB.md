@@ -44,4 +44,10 @@ Run `node scripts/setup-github-app.mjs`, then open http://127.0.0.1:8799 and sel
 
 The callback creates the gitignored `.env.github-app` file with the app ID and the Base64-encoded private key. Treat the Base64 value as a private key. The mock relay does not read this file.
 
+## Public MVP hosting
+
+Run `node scripts/setup-github-app.mjs --pages` and open http://127.0.0.1:8800. Create the private publisher GitHub App and install it on **gamedev-content** only. It requests **Contents: Read and write** with webhooks disabled. The callback sets the source repository’s `MVP_PUBLISH_APP_ID` variable and `MVP_PUBLISH_APP_PRIVATE_KEY` secret and saves a local backup in the ignored `.env.github-pages-app` file.
+
+Run **Publish public MVP through GitHub App** from the Actions tab in `gamedev-app`. It pushes the built site to the public content repository’s `gh-pages` branch. After the first push, open **gamedev-content → Settings → Pages**, choose **Deploy from a branch**, select `gh-pages` and `/` (root), and save. Verify the deployed site before sharing it with testers.
+
 For the separate admin device authorization app, open **Settings → Developer settings → OAuth Apps → New OAuth App**. Set the application name to **GameDev Admin**, homepage to `https://github.com/DiamondFoxy/gamedev-app`, callback to `http://127.0.0.1:8799/oauth`, and enable **Device Flow**. The app client for this flow is still pending.

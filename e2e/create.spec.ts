@@ -1,0 +1,47 @@
+import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { strFromU8, unzipSync } from "fflate";
+
+test("edit a template, undo, persist, and export a game", async ({ page }) => {
+  await page.goto("/#/create");
+  await page.getByRole("button", { name: "Platformer", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Platformer" })).toBeVisible();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Stop", exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Project name").fill("Coin challenge");
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(page.getByLabel("Project name")).toHaveValue("Platformer");
+  await page.getByRole("button", { name: "Redo", exact: true }).click();
+  const downloadable = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export to Web" }).click();
+  const archive = await downloadable;
+  expect(archive.suggestedFilename()).toBe("game-web.zip");
+  const entries = unzipSync(await readFile((await archive.path())!));
+  const exported = await page.context().newPage();
+  const errors: string[] = [];
+  exported.on("pageerror", (failure) => errors.push(failure.message));
+  await exported.setContent(strFromU8(entries["index.html"]));
+  await expect
+    .poll(() =>
+      exported
+        .locator("canvas")
+        .evaluate(
+          (canvas: HTMLCanvasElement) =>
+            canvas.getContext("2d")!.getImageData(0, 0, 1, 1).data[3],
+        ),
+    )
+    .toBe(255);
+  expect(errors).toEqual([]);
+  await exported.close();
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Coin challenge" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Clicker", exact: true }).click();
+  await page.getByRole("button", { name: "Projects", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Top-down collector" }),
+  ).toBeDisabled();
+});

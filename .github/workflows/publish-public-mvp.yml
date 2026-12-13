@@ -1,0 +1,62 @@
+name: Publish public MVP through GitHub App
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-mvp
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: source
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: source/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and scan the public web bundle
+        working-directory: source
+        env:
+          MVP_BASE_PATH: /gamedev-content/
+          PRO_MONTHLY_PRICE: "7.500"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build:web
+          pnpm check:bundle-secrets
+      - name: Mint token for the public repository
+        id: app
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.MVP_PUBLISH_APP_ID }}
+          private-key: ${{ secrets.MVP_PUBLISH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: gamedev-content
+          permission-contents: write
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/gamedev-content
+          token: ${{ steps.app.outputs.token }}
+          path: public-site
+          fetch-depth: 0
+      - name: Push the web build to the Pages branch
+        shell: bash
+        run: |
+          cd public-site
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git switch --track origin/gh-pages
+          else
+            git switch --orphan gh-pages
+          fi
+          git ls-files -z | xargs -0r git rm -f --
+          cp -R ../source/dist/. .
+          touch .nojekyll
+          git add .
+          if git diff --staged --quiet; then exit 0; fi
+          git -c user.name="GameDev Pages Bot" -c user.email="gamedev-pages@users.noreply.github.com" commit -m "Publish MVP from ${GITHUB_SHA}"
+          git push origin HEAD:gh-pages

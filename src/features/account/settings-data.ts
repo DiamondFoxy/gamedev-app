@@ -2,9 +2,9 @@ import type { Feature } from "../admin/feature-settings";
 import { appConfig } from "../../app.config";
 import { useContent } from "../admin/local-data";
 const configuredMonthly = import.meta.env.VITE_PRO_MONTHLY_PRICE?.trim();
-const parsedMonthly = configuredMonthly ? Number(configuredMonthly) : 3;
+const parsedMonthly = configuredMonthly ? Number(configuredMonthly) : 7.5;
 const monthly =
-  Number.isFinite(parsedMonthly) && parsedMonthly >= 0 ? parsedMonthly : 3;
+  Number.isFinite(parsedMonthly) && parsedMonthly >= 0 ? parsedMonthly : 7.5;
 export function formatPrice(value: number, currency: string) {
   const code = /^[A-Z]{3}$/.test(currency) ? currency : "BHD";
   const digits = new Intl.NumberFormat("en", {

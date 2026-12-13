@@ -81,6 +81,10 @@ import {
 } from "./features/account/settings-data";
 import type { Role } from "./features/learning/model";
 const loadLab = () => import("./features/lab/screen");
+const loadCreate = () => import("./features/create/screen");
+const CreateScreen = lazy(() =>
+  loadCreate().then(({ CreateScreen }) => ({ default: CreateScreen })),
+);
 const loadAdmin = () => import("./features/admin/local-screen");
 const loadSettings = () => import("./features/settings/screen");
 const loadHelp = () => import("./features/help/screen");
@@ -100,6 +104,7 @@ const HelpScreen = lazy(() =>
   loadHelp().then(({ HelpScreen }) => ({ default: HelpScreen })),
 );
 const preloads: Record<string, () => Promise<unknown>> = {
+  "/create": loadCreate,
   "/code-lab": loadLab,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -110,6 +115,7 @@ function preload(route: string) {
 }
 const links = [
   ["/", "Home", Home, "Your progress and next lesson"],
+  ["/create", "Create", Code, "Build a game with visual scripting"],
   ["/paths", "Learning Paths", Compass, "Browse courses and lessons"],
   ["/glossary", "Glossary", BookOpen, "Look up game development terms"],
   ["/engine", "Engine Connect", Cpu, "Find your installed editors"],
@@ -671,6 +677,10 @@ function AppShell({
                   }
                 />
                 <Route
+                  path="/create"
+                  element={<CreateScreen paid={canRead(role, true)} />}
+                />
+                <Route
                   path="/paths"
                   element={<Paths key={location.search} role={visualRole} />}
                 />
@@ -751,9 +761,9 @@ function AppShell({
       <nav className="mobile-nav" aria-label="Mobile navigation">
         {[
           links[0],
-          links[1],
-          links[4],
+          links[2],
           links[5],
+          links[6],
           ["/more", "More", Menu] as const,
         ]
           .filter(
