@@ -1,3 +1,4 @@
+import { InstructionLines } from "../create/instructions";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -85,8 +86,8 @@ export function LessonContent({
     return (
       <>
         <Heading
-          title="Pro lesson"
-          subtitle="Sign in with Pro access to open this lesson."
+          title="Creator Tier lesson"
+          subtitle="Sign in with Creator Tier access to open this lesson."
         />
         {role === "guest" && (
           <SignInLink className="button">
@@ -241,7 +242,24 @@ export function LessonContent({
         <div className="stack">
           {current && (
             <Card className="lesson-step">
-              <div id="lesson-step">
+              <InstructionLines
+                instruction={{
+                  what:
+                    "Follow the directions for “" +
+                    current.title +
+                    "”, then complete the step.",
+                  where:
+                    "Tutorials → this lesson → " +
+                    current.title +
+                    ". Follow the step directions below.",
+                  target: "lesson-step",
+                }}
+              />
+              <div
+                id="lesson-step"
+                data-guide-target="lesson-step"
+                tabIndex={-1}
+              >
                 <h2>
                   <InlineText
                     value={current.title}

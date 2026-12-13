@@ -4,12 +4,18 @@ Invite participants individually. Say “We are testing the MVP for a university
 
 Give each participant a code from T1 to T8. Use a fresh browser profile at https://diamondfoxy.github.io/gamedev-app/?test=1. Record consent, date, device, app version, and optional game-development experience. Use Demo mode for practice only. Give one task at a time without showing the answer.
 
-1. Create a project from the Platformer template and press Play.
-2. Change one node so the player jumps higher.
-3. Add a coin from the asset library and connect On Collision to Add Score.
-4. Ask the companion why something does not work.
-5. Export the game to Web.
-6. Find what the Creator Tier includes and its price.
+1. What to do: Create a project from the Platformer template and press Play.
+   Where to go: Sidebar → Create → Platformer, then press Play.
+2. What to do: Increase the player’s jump height.
+   Where to go: Sidebar → Create → your Platformer → Node graph → Jump. Increase Jump height in Inspector.
+3. What to do: Add a coin and connect On Collision to Add Score.
+   Where to go: Sidebar → Create → your Platformer → Assets → Add coin. Use From node and To node, then press Connect nodes.
+4. What to do: Ask the companion why your game doesn't work.
+   Where to go: Sidebar → Create → your Platformer → Offline assistant → Why doesn't my game work?
+5. What to do: Export the game to Web.
+   Where to go: Sidebar → Create → your project → Export to Web.
+6. What to do: Find the Creator Tier and its monthly price.
+   Where to go: Sidebar → Creator Tier → Monthly. Read the price on the Creator Tier card.
 
 For each attempt, record completion, seconds, clicks or taps, and difficulty from 1 (easy) to 5 (hard). Take verbatim notes and omit personal details. Mark a skipped or assisted task accordingly.
 

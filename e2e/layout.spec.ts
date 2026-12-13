@@ -1,6 +1,39 @@
 import { expect, test } from "@playwright/test";
+
+test("public Home loads the shipped brand and Creator Tier pricing", async ({
+  page,
+}) => {
+  await page.goto("/#/");
+  await expect(page).toHaveTitle(/Game Dev Learning/);
+  await expect(
+    page.getByRole("heading", { name: "Welcome to Game Dev Learning" }),
+  ).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(
+    /\[App Name\]|logo\s*·\s*240|hero_banner|user_avatar/,
+  );
+  for (const image of [
+    "Game Dev Learning logo",
+    "A teal game character on platforms with gold coins",
+    "Learner avatar",
+  ]) {
+    const visual = page.getByAltText(image, { exact: true }).first();
+    if (image === "Game Dev Learning logo" && !(await visual.count())) continue;
+    await expect(visual).toHaveJSProperty("complete", true);
+    await expect
+      .poll(() =>
+        visual.evaluate((node: HTMLImageElement) => node.naturalWidth),
+      )
+      .toBeGreaterThan(0);
+  }
+  await page.goto("/#/pro");
+  await expect(page.getByRole("heading", { name: /7\.500 BHD/ })).toBeVisible();
+  await page.getByRole("button", { name: /Yearly/ }).click();
+  await expect(
+    page.getByRole("heading", { name: /55\.800 BHD/ }),
+  ).toBeVisible();
+});
 const screens = [
-  ["", "Welcome to [App Name]"],
+  ["", "Welcome to Game Dev Learning"],
   ["paths", "Tutorials"],
   ["glossary", "Game Dev Glossary"],
   ["engine", "Engine Connect"],

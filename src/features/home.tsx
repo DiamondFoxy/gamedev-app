@@ -9,6 +9,7 @@ import { useCatalog } from "./learning/catalog";
 import { useGuest, useProgress } from "./learning/progress";
 import { GlossaryText, PathCard } from "./learning/screens";
 import { canRead, type Role } from "./learning/model";
+import { InstructionLines } from "./create/instructions";
 const HomeDemo = lazy(() => import("./create/home-demo"));
 export function HomeScreen({
   name,
@@ -54,7 +55,11 @@ export function HomeScreen({
       <header className="page-heading home-heading">
         <div className="bar">
           <div className="avatar">
-            <Slot name="user_avatar" size="128×128" src={avatar} />
+            <Slot
+              name="user_avatar"
+              size="128×128"
+              src={avatar || import.meta.env.BASE_URL + "gdl-avatar.svg"}
+            />
           </div>
           <div>
             <h1>Welcome to {name}</h1>
@@ -69,9 +74,19 @@ export function HomeScreen({
 
       <Card className="stack mvp-home-demo">
         <h2>Try it now</h2>
-        <Suspense fallback={null}>
-          <HomeDemo />
-        </Suspense>
+        <InstructionLines
+          instruction={{
+            what: "Change the jump height, then make the character jump to see the difference.",
+            where:
+              "Home → Try it now. Adjust Try it: change the jump height and press Test jump.",
+            target: "home-demo",
+          }}
+        />
+        <div data-guide-target="home-demo" tabIndex={-1}>
+          <Suspense fallback={null}>
+            <HomeDemo />
+          </Suspense>
+        </div>
         <Link className="button primary" to="/create">
           Create a game
         </Link>

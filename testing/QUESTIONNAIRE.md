@@ -4,12 +4,24 @@ Tester code: ____________________    Date: ____________________
 
 Rate each task from 1 (easy) to 5 (hard).
 
-1. Create a Platformer and press Play: _____
-2. Change the jump height: _____
-3. Add a coin and connect the score nodes: _____
-4. Ask the companion for help: _____
-5. Export to Web: _____
-6. Find the Creator Tier price and features: _____
+1. What to do: Create a project from the Platformer template and press Play.
+   Where to go: Sidebar → Create → Platformer, then press Play.
+   Difficulty (1–5): _____
+2. What to do: Increase the player’s jump height.
+   Where to go: Sidebar → Create → your Platformer → Node graph → Jump. Increase Jump height in Inspector.
+   Difficulty (1–5): _____
+3. What to do: Add a coin and connect On Collision to Add Score.
+   Where to go: Sidebar → Create → your Platformer → Assets → Add coin. Use From node and To node, then press Connect nodes.
+   Difficulty (1–5): _____
+4. What to do: Ask the companion why your game doesn't work.
+   Where to go: Sidebar → Create → your Platformer → Offline assistant → Why doesn't my game work?
+   Difficulty (1–5): _____
+5. What to do: Export the game to Web.
+   Where to go: Sidebar → Create → your project → Export to Web.
+   Difficulty (1–5): _____
+6. What to do: Find the Creator Tier and its monthly price.
+   Where to go: Sidebar → Creator Tier → Monthly. Read the price on the Creator Tier card.
+   Difficulty (1–5): _____
 
 For each System Usability Scale statement, choose 1 (strongly disagree) through 5 (strongly agree).
 

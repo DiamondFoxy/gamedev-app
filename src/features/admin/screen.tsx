@@ -134,7 +134,7 @@ function Dashboard() {
       <div className="grid">
         {[
           ["Users", stats.users],
-          ["Pro subscribers", stats.subscribers],
+          ["Creator Tier subscribers", stats.subscribers],
           ["Lesson completions", stats.completed],
         ].map(([label, value]) => (
           <Card className="stat" key={label}>
@@ -320,7 +320,11 @@ function PathEditor({
           </select>
         </label>
       </div>
-      <Toggle label="Pro path" value={row.pro} set={(pro) => patch({ pro })} />
+      <Toggle
+        label="Creator Tier path"
+        value={row.pro}
+        set={(pro) => patch({ pro })}
+      />
       <MediaField
         label="Cover image"
         value={row.cover}
@@ -410,12 +414,12 @@ function LessonEditor({
         set={(duration) => patch({ duration })}
       />
       <Toggle
-        label="Pro lesson"
+        label="Creator Tier lesson"
         value={row.pro}
         set={(pro) => patch({ pro })}
       />
       <MediaField
-        label="Pro video"
+        label="Creator Tier video"
         privateAsset
         accept="video/mp4,video/webm"
         value={row.video}

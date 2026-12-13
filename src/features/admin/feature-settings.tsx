@@ -8,7 +8,7 @@ export const editorRoutes = [
   ["/engine", "Engine Connect"],
   ["/rewards", "Rewards"],
   ["/rewards#shop", "Gem Shop"],
-  ["/pro", "Pro"],
+  ["/pro", "Creator Tier"],
   ["/code-lab", "Code Lab"],
 ] as const;
 export function FeatureSettings({

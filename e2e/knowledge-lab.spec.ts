@@ -150,6 +150,6 @@ test("long-press opens path shortcuts on a phone", async ({
     touchPoints: [],
   });
   await expect(
-    page.getByRole("heading", { name: "Welcome to [App Name]" }),
+    page.getByRole("heading", { name: "Welcome to Game Dev Learning" }),
   ).toBeVisible();
 });

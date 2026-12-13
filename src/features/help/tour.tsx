@@ -38,7 +38,7 @@ const stops = [
     "Rewards",
     "Claim a check-in, finish quests, and spend your gems.",
   ],
-  ["/pro", "Pro", "Compare the Free and Creator tiers."],
+  ["/pro", "Creator Tier", "Compare the Free and Creator tiers."],
   [
     "/help",
     "Help & Support",

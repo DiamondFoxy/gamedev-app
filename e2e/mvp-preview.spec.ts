@@ -25,7 +25,7 @@ test("home previews an illustrated term and opens the free Unity lesson", async 
   ).toBeVisible();
 });
 
-test("Pro displays Bahrain dinars with three decimal places", async ({
+test("Creator Tier displays Bahrain dinars with three decimal places", async ({
   page,
 }) => {
   await page.goto("/#/pro");

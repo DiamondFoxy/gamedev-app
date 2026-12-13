@@ -91,7 +91,11 @@ export function StudioHome({
             to={learner ? "/settings?tab=Account" : "/signin"}
             className="studio-plan"
           >
-            {role === "admin" ? "Admin" : paid ? "Pro Plan" : "Free Plan"}
+            {role === "admin"
+              ? "Admin"
+              : paid
+                ? "Creator Tier Plan"
+                : "Free Plan"}
           </Link>
         </div>
       </div>
@@ -207,8 +211,8 @@ export function StudioHome({
                     <p
                       className={"studio-overline " + (path.pro ? "" : "muted")}
                     >
-                      {path.pro ? "Pro" : "Free"} · {path.lessons.length}{" "}
-                      lessons
+                      {path.pro ? "Creator Tier" : "Free"} ·{" "}
+                      {path.lessons.length} lessons
                     </p>
                     <h3>{path.title}</h3>
                     <p className="small">{path.description}</p>
@@ -225,7 +229,7 @@ export function StudioHome({
                         className="studio-link"
                         to={allowed ? "/paths/" + path.id : "/pro"}
                       >
-                        {allowed ? "Explore path" : "Unlock with Pro"}
+                        {allowed ? "Explore path" : "Unlock with Creator Tier"}
                         {allowed ? (
                           <ArrowRight size={15} />
                         ) : (

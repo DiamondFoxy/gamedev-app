@@ -90,7 +90,7 @@ export const PathCard = memo(function PathCard({
                 Open Path <ChevronRight size={14} />
               </>
             ) : (
-              <Locked>Pro Required</Locked>
+              <Locked>Creator Tier Required</Locked>
             )}
           </Link>
         </div>
@@ -141,7 +141,7 @@ export function Paths({ role }: { role: Role }) {
     <>
       <Heading
         title="Tutorials"
-        subtitle="Choose an engine or discipline. Core beginner paths are Free; advanced studio workflows unlock with Pro."
+        subtitle="Choose an engine or discipline. Core beginner paths are Free; advanced studio workflows unlock with Creator Tier."
       >
         <SearchBox
           value={search}
@@ -230,7 +230,7 @@ export function Paths({ role }: { role: Role }) {
                         >
                           {canRead(role, path.pro || lesson.pro)
                             ? "Start lesson →"
-                            : "Unlock Pro →"}
+                            : "Unlock Creator Tier →"}
                         </Link>
                       </div>
                     </Card>
@@ -309,7 +309,11 @@ export function PathDetail({ role }: { role: Role }) {
                 className="button"
                 to={allowed ? "/lesson/" + l.id : "/pro"}
               >
-                {allowed ? "Open lesson" : <Locked>Pro Required</Locked>}
+                {allowed ? (
+                  "Open lesson"
+                ) : (
+                  <Locked>Creator Tier Required</Locked>
+                )}
               </Link>
             </div>
           );

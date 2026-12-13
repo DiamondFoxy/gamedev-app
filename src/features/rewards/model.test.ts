@@ -42,7 +42,7 @@ describe("rewards", () => {
   });
 });
 describe("content access", () => {
-  it("allows Free for every role and Pro for entitled roles", () => {
+  it("allows Free for every role and Creator Tier for entitled roles", () => {
     expect(
       ["guest", "free", "pro", "admin"].filter((role) =>
         canRead(role as Parameters<typeof canRead>[0], false),

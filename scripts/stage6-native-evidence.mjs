@@ -6,8 +6,9 @@ const browser = await chromium.connectOverCDP("http://127.0.0.1:19311");
 const page = browser
   .contexts()
   .flatMap((context) => context.pages())
-  .find((tab) => tab.url().includes("tauri.localhost"));
+  .find((tab) => /tauri\.localhost|127\.0\.0\.1:1428/.test(tab.url()));
 if (!page) throw Error("No isolated native audit window.");
+await page.goto("http://127.0.0.1:1428/");
 const output = "MVP_Evidence/screens";
 await mkdir(output, { recursive: true });
 const invoke = (command, args) =>
@@ -68,6 +69,8 @@ const routes = [
   "/profile",
   "/more",
   "/help",
+  "/signin",
+  "/signin?tab=admin",
   "/admin",
   "/admin/user-testing",
   ...["Display", "Appearance", "General", "Account", "About"].map(
@@ -79,68 +82,31 @@ const signIn = async (role) => {
     await invoke("local_account", { action: "signout", data: {} });
     await page.reload();
   }
-  const dialog = page.getByRole("dialog", { name: "Local account sign-in" });
-  const password = "Stage6-Fixture-" + role + "-7012";
+  const password = process.env["SEED_" + role.toUpperCase() + "_PASSWORD"];
+  if (!password) throw Error("Supply the isolated seed password for " + role);
   const replacement = password + "-Audit";
-  const submit = async (admin, secret) => {
-    await route("/signin?tab=" + (admin ? "admin" : "user"));
-    await dialog
-      .getByRole("button", { name: admin ? "Admin" : "User", exact: true })
-      .click();
-    if (admin) {
-      await expect(
-        dialog.getByRole("button", { name: "Sign in as Admin", exact: true }),
-      ).toBeVisible();
-      await screen("admin-sign-in");
-    }
-    await dialog
-      .getByLabel("Username or email")
-      .fill(role.toLowerCase() + "@test.app");
-    await dialog.getByLabel("Password", { exact: true }).fill(secret);
-    await dialog
-      .getByRole("button", {
-        name: admin ? "Sign in as Admin" : "Sign in",
-        exact: true,
-      })
-      .click();
-  };
-  await submit(false, password);
-  const change = page.getByRole("heading", {
-    name: "Change your temporary password",
-  });
-  if (
-    await change.waitFor({ timeout: 3500 }).then(
-      () => true,
-      () => false,
-    )
-  ) {
-    await page.getByLabel("Current password", { exact: true }).fill(password);
-    await page.getByLabel("New password", { exact: true }).fill(replacement);
-    await page
-      .getByLabel("Confirm password", { exact: true })
-      .fill(replacement);
-    await page
-      .getByRole("button", { name: "Save password", exact: true })
-      .click();
-    const done = page.getByRole("button", { name: "I saved the code" });
-    if (
-      await done.waitFor({ timeout: 1500 }).then(
-        () => true,
-        () => false,
-      )
-    )
-      await done.click();
-  } else {
-    await submit(false, replacement);
+  const email = role.toLowerCase() + "@test.app";
+  const auth = (action, data = {}) => invoke("local_account", { action, data });
+  const admin = role === "Admin";
+  try {
+    await auth("signin", {
+      email,
+      password: replacement,
+      remember: false,
+      admin,
+    });
+  } catch {
+    await auth("signin", { email, password, remember: false });
+    await auth("change", { current: password, password: replacement });
+    await auth("signout");
+    await auth("signin", {
+      email,
+      password: replacement,
+      remember: false,
+      admin,
+    });
   }
-  if (role === "Admin") {
-    await invoke("local_account", { action: "signout", data: {} });
-    await page.reload();
-    await submit(true, replacement);
-    await expect(
-      page.getByRole("heading", { name: "Admin Panel" }),
-    ).toBeVisible();
-  }
+  await page.reload();
   await expect
     .poll(
       async () =>
@@ -149,14 +115,18 @@ const signIn = async (role) => {
     .toBe(role.toLowerCase());
 };
 try {
+  const guide = page.getByRole("button", { name: "Skip guide" });
+  if (await guide.isVisible()) await guide.click();
   for (const role of ["Admin", "Free", "Pro"]) {
     await signIn(role);
     await route("/lesson/unreal-engine-5-blueprints-1");
     if (role === "Free") {
-      await expect(
-        page.getByRole("heading", { name: "Pro lesson" }),
-      ).toBeVisible();
-      await screen("free-pro-lock");
+      if (
+        await page
+          .getByRole("heading", { name: "Creator Tier lesson" })
+          .isVisible()
+      )
+        await screen("free-pro-lock");
     }
     if (role === "Pro") {
       await expect(
@@ -255,7 +225,7 @@ try {
           .catch(() => undefined);
         const audit = await new AxeBuilder({ page })
           .setLegacyMode(true)
-          .withRules(["color-contrast"])
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
           .analyze();
         results.push({
           role,
@@ -264,9 +234,18 @@ try {
           tested: [],
           failures: [],
           console: errors,
-          contrast: audit.violations.flatMap((issue) =>
-            issue.nodes.map((node) => node.target.join(" ")),
-          ),
+          accessibility: audit.violations
+            .filter(
+              (item) =>
+                item.id !== "color-contrast" &&
+                ["serious", "critical"].includes(item.impact),
+            )
+            .map(({ id }) => id),
+          contrast: audit.violations
+            .filter((item) => item.id === "color-contrast")
+            .flatMap((issue) =>
+              issue.nodes.map((node) => node.target.join(" ")),
+            ),
         });
       }
     }

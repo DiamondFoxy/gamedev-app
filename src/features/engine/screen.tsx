@@ -218,7 +218,7 @@ export function EngineConnect({ role }: { role: Role }) {
                 disabled={busy}
                 onClick={() => void download(engine, "helper")}
               >
-                Install Helper Plugin (Pro)
+                Install Helper Plugin (Creator Tier)
               </Button>
             </>
           ) : (
@@ -227,7 +227,7 @@ export function EngineConnect({ role }: { role: Role }) {
                 <Locked>Download Starter</Locked>
               </Link>
               <Link className="button" to="/pro">
-                <Locked>Install Helper Plugin (Pro)</Locked>
+                <Locked>Install Helper Plugin (Creator Tier)</Locked>
               </Link>
             </>
           )}

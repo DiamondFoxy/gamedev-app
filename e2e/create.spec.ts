@@ -2,6 +2,32 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { strFromU8, unzipSync } from "fflate";
 
+test("a focused Platformer collects a coin and runs the score node", async ({
+  page,
+}) => {
+  await page.goto("/#/create");
+  await page.getByRole("button", { name: "Platformer", exact: true }).click();
+  await page.getByLabel("Node", { exact: true }).selectOption("Add Score");
+  await page.getByRole("button", { name: "Add node", exact: true }).click();
+  await page
+    .getByLabel("From node")
+    .selectOption({ label: "On Collision (output 4)" });
+  await page
+    .getByLabel("To node")
+    .selectOption({ label: "Add Score (input 5)" });
+  await page.getByRole("button", { name: "Connect nodes" }).click();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const scene = page.getByLabel("Game scene", { exact: true });
+  await scene.focus();
+  await expect(scene).toHaveAttribute("data-score", "0");
+  await page.keyboard.down("ArrowRight");
+  try {
+    await expect(scene).toHaveAttribute("data-score", /^[1-9]\d*$/);
+  } finally {
+    await page.keyboard.up("ArrowRight");
+  }
+});
+
 test("edit a template, undo, persist, and export a game", async ({ page }) => {
   await page.goto("/#/create");
   await page.getByRole("button", { name: "Platformer", exact: true }).click();

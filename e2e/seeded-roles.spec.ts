@@ -20,7 +20,7 @@ for (const [role, password] of users) {
     await page.goto("/#/lesson/unreal-engine-5-blueprints-1");
     if (role === "free")
       await expect(
-        page.getByRole("heading", { name: "Pro lesson" }),
+        page.getByRole("heading", { name: "Creator Tier lesson" }),
       ).toBeVisible();
     else
       await expect(

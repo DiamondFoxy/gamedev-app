@@ -20,7 +20,7 @@ const sections = [
   "Glossary",
   "Engine Connect",
   "Rewards",
-  "Pro",
+  "Creator Tier",
   "Code Lab",
 ];
 export function AppearanceControls({
@@ -87,7 +87,7 @@ export function AppearanceControls({
             <Button
               key={theme.id}
               className="theme-preview"
-              title={allowed ? theme.name : theme.name + " · Pro"}
+              title={allowed ? theme.name : theme.name + " · Creator Tier"}
               disabled={!allowed}
               aria-pressed={(appearance.selected || defaultTheme) === theme.id}
               style={{
@@ -107,7 +107,7 @@ export function AppearanceControls({
               </span>
               <span>
                 {theme.name}
-                {allowed ? "" : " · Pro"}
+                {allowed ? "" : " · Creator Tier"}
               </span>
             </Button>
           );
@@ -153,7 +153,7 @@ export function AppearanceControls({
         </label>
       </div>
       <fieldset disabled={!pro} className="stack">
-        <legend>Pro appearance controls</legend>
+        <legend>Creator Tier appearance controls</legend>
         <div className="actions">
           <Button
             onClick={() =>

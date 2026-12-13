@@ -99,7 +99,7 @@ export function useRewards() {
     const product = config.shop.find((p) => p.id === item);
     if (!product || product.kind === "trial")
       throw new Error(
-        "Online Pro trials are unavailable in the offline edition.",
+        "Online Creator Tier trials are unavailable in the offline edition.",
       );
     const quantity = current.inventory[product.id] ?? 0;
     if (current.gems < product.price || (quantity && product.kind !== "freeze"))
