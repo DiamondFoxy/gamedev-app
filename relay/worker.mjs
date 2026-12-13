@@ -4,6 +4,8 @@ const bytes = new TextEncoder();
 const limit = 64 * 1024;
 const authLimits = new Map();
 const users = new Map();
+const mockCodes = new Map();
+const mockIdentities = new Map();
 const histories = new Map();
 const issues = new Map();
 const reply = (body, status = 200) => Response.json(body, { status });
@@ -103,6 +105,74 @@ async function route(request, env) {
   const secret = env.SESSION_SECRET || mockSecret;
   const { pathname } = new URL(request.url);
   const method = request.method;
+  const oauth = /^\/auth\/oauth\/(google|github)(\/mock-start)?$/.exec(
+    pathname,
+  );
+  if (method === "POST" && oauth) {
+    const [, provider, start] = oauth;
+    if (!rateLimit(request, "oauth:" + provider)) return fail(60);
+    const body = await readBody(request);
+    if (
+      typeof body.state !== "string" ||
+      !/^[A-Za-z0-9_-]{32,128}$/.test(body.state)
+    )
+      return error("Invalid OAuth state.", 400);
+    if (start) {
+      if (
+        typeof body.challenge !== "string" ||
+        !/^[A-Za-z0-9_-]{43}$/.test(body.challenge)
+      )
+        return error("Invalid PKCE challenge.", 400);
+      for (const [code, ticket] of mockCodes)
+        if (ticket.expires <= Date.now()) mockCodes.delete(code);
+      if (mockCodes.size >= 128) return fail(60);
+      const code = crypto.randomUUID();
+      mockCodes.set(code, {
+        provider,
+        state: body.state,
+        challenge: body.challenge,
+        expires: Date.now() + 60_000,
+      });
+      return reply({ code, state: body.state });
+    }
+    const ticket = mockCodes.get(body.code);
+    if (
+      !ticket ||
+      ticket.provider !== provider ||
+      ticket.state !== body.state ||
+      ticket.expires <= Date.now()
+    )
+      return error("OAuth code is invalid or expired.", 401);
+    if (
+      typeof body.verifier !== "string" ||
+      !/^[A-Za-z0-9._~-]{43,128}$/.test(body.verifier)
+    )
+      return error("Invalid PKCE verifier.", 400);
+    const hash = new Uint8Array(
+      await crypto.subtle.digest("SHA-256", bytes.encode(body.verifier)),
+    );
+    const challenge = btoa(String.fromCharCode(...hash))
+      .replaceAll("+", "-")
+      .replaceAll("/", "_")
+      .replace(/=+$/, "");
+    if (
+      !equal(ticket.challenge, challenge) ||
+      mockCodes.get(body.code) !== ticket
+    )
+      return error("OAuth verifier did not match.", 401);
+    mockCodes.delete(body.code);
+    // The identity belongs to the local provider fixture. Never trust identity data from the request.
+    if (!mockIdentities.has(provider))
+      mockIdentities.set(provider, crypto.randomUUID());
+    const id = mockIdentities.get(provider);
+    const claims = id + "." + (Date.now() + 86400000);
+    return reply({
+      id,
+      role: "free",
+      provider,
+      token: claims + "." + (await sign(secret, claims)),
+    });
+  }
   if (
     method === "POST" &&
     ["/auth/register", "/auth/login"].includes(pathname)

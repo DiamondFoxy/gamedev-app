@@ -10,10 +10,24 @@ const stops = [
   ],
   [
     "/paths",
-    "Learning Paths",
+    "Tutorials",
     "Pick a path by engine or browse Free beginner lessons.",
   ],
-  ["/glossary", "Glossary", "Look up game-development terms while you learn."],
+  [
+    "/",
+    "Search",
+    "Press Ctrl+K to search tutorials, steps and glossary terms.",
+  ],
+  [
+    "/create",
+    "Create",
+    "Choose the Platformer template and press Play to run your first game.",
+  ],
+  [
+    "/lesson/unity-2d-starter-path-1",
+    "Glossary tooltips",
+    "Hover or focus an underlined glossary word to see its definition.",
+  ],
   [
     "/code-lab",
     "Code Lab",
@@ -24,7 +38,7 @@ const stops = [
     "Rewards",
     "Claim a check-in, finish quests, and spend your gems.",
   ],
-  ["/settings", "Settings", "Manage themes, accounts, and backups here."],
+  ["/pro", "Pro", "Compare the Free and Creator tiers."],
   [
     "/help",
     "Help & Support",
@@ -33,10 +47,39 @@ const stops = [
 ] as const;
 export const useTour = create<{
   step: number | null;
-  set: (step: number | null) => void;
-}>((set) => ({ step: null, set: (step) => set({ step }) }));
-export function HelpTour() {
-  const { step, set } = useTour();
+  destination?: "/create" | "/create/tutorials";
+  set: (
+    step: number | null,
+    destination?: "/create" | "/create/tutorials",
+  ) => void;
+}>((set) => ({
+  step: null,
+  set: (step, destination) =>
+    set((state) => ({
+      step,
+      destination:
+        step === 0
+          ? destination
+          : step === null
+            ? undefined
+            : state.destination,
+    })),
+}));
+export function HelpTour({ configured }: { configured?: unknown }) {
+  const configuredStops = Array.isArray(configured)
+    ? configured.filter(
+        (entry): entry is [string, string, string] =>
+          Array.isArray(entry) &&
+          entry.length === 3 &&
+          entry.every((value) => typeof value === "string" && value.trim()) &&
+          entry[0].startsWith("/") &&
+          !entry[0].startsWith("//") &&
+          !entry[0].includes("\\"),
+      )
+    : [];
+  const routeStops = configuredStops.length ? configuredStops : stops;
+
+  const { step, set, destination } = useTour();
   const navigate = useNavigate();
   const [position, setPosition] = useState<{
     top: number;
@@ -44,13 +87,19 @@ export function HelpTour() {
     width: number;
     height: number;
   }>();
-  const stop = step === null ? undefined : stops[step];
+  const stop = step === null ? undefined : routeStops[step];
   useEffect(() => {
     if (!stop) return;
     navigate(stop[0]);
     const delay = window.setTimeout(() => {
       const heading =
-        document.querySelector("main h1") ?? document.querySelector("main");
+        document.querySelector(
+          stop[1] === "Search"
+            ? '[aria-label="Search the app"]'
+            : stop[1] === "Home"
+              ? '[aria-label="Main navigation"]'
+              : "main h1",
+        ) ?? document.querySelector("main");
       if (!heading) return;
       const { top, left, width, height } = heading.getBoundingClientRect();
       setPosition({
@@ -87,7 +136,7 @@ export function HelpTour() {
       <aside className="help-tour" aria-label="Guided tour">
         <Card className="stack">
           <p className="small">
-            Step {step + 1} of {stops.length}
+            Step {step + 1} of {routeStops.length}
           </p>
           <h2>{stop[1]}</h2>
           <p>{stop[2]}</p>
@@ -104,14 +153,22 @@ export function HelpTour() {
             <Button
               variant="primary"
               onClick={() => {
-                if (step + 1 === stops.length) end();
-                else {
+                if (step + 1 === routeStops.length) {
+                  end();
+                  if (destination) navigate(destination);
+                } else {
                   setPosition(undefined);
                   set(step + 1);
                 }
               }}
             >
-              {step + 1 === stops.length ? "Finish" : "Next"}
+              {step + 1 === routeStops.length
+                ? destination === "/create"
+                  ? "Start your first project"
+                  : destination
+                    ? "Start the first tutorial"
+                    : "Finish"
+                : "Next"}
             </Button>
             <Button onClick={end}>Exit tour</Button>
           </div>

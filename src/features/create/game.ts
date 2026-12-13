@@ -1,3 +1,5 @@
+import { synthesize } from "./assets";
+
 export type Template = "Platformer" | "Top-down collector" | "Clicker";
 export type Block =
   | "On Start"
@@ -70,12 +72,16 @@ export type GameNode = {
   block: Block;
   value: number;
   text?: string;
+  sound?: number[];
 };
 export type Wire = { source: string; target: string };
 export type Game = {
   id: string;
   name: string;
   template: Template;
+  sceneId?: string;
+  sceneName?: string;
+  scenes?: Scene[];
   nodes: GameNode[];
   wires: Wire[];
   sprite?: string[];
@@ -86,6 +92,38 @@ export type Game = {
     kind?: "Coin" | "Gem" | "Tile";
   }[];
 };
+export type Scene = Pick<Game, "nodes" | "wires" | "coins" | "sprite"> & {
+  id: string;
+  name: string;
+};
+
+export function currentScene(game: Game): Scene {
+  return {
+    id: game.sceneId ?? "main",
+    name: game.sceneName ?? "Main",
+    nodes: game.nodes,
+    wires: game.wires,
+    coins: game.coins,
+    sprite: game.sprite,
+  };
+}
+
+export function selectScene(
+  game: Game,
+  scene: Scene,
+  others: Scene[] = [...(game.scenes ?? []), currentScene(game)],
+) {
+  return {
+    ...game,
+    sceneId: scene.id,
+    sceneName: scene.name,
+    nodes: scene.nodes,
+    wires: scene.wires,
+    coins: scene.coins,
+    sprite: scene.sprite,
+    scenes: others.filter((entry) => entry.id !== scene.id),
+  };
+}
 export const templates: Template[] = [
   "Platformer",
   "Top-down collector",
@@ -156,15 +194,39 @@ export function validWire(game: Game, wire: Wire) {
 }
 
 // This function is also serialized for the standalone Web export.
-export function runGame(canvas: HTMLCanvasElement, game: Game) {
+export function runGame(
+  canvas: HTMLCanvasElement,
+  game: Game,
+  synth = synthesize,
+) {
   const context = canvas.getContext("2d");
   if (!context) return () => {};
   const keys = new Set<string>();
-  const coins = game.coins.map((coin) => ({ ...coin, collected: false }));
-  const nodes = new Map(game.nodes.map((node) => [node.id, node]));
+  const sceneCatalog = new Map(
+    (game.scenes ?? []).map((scene) => [scene.id, scene]),
+  );
+  const initialScene = {
+    id: game.sceneId ?? "main",
+    name: game.sceneName ?? "Main",
+    nodes: game.nodes,
+    coins: game.coins,
+    wires: game.wires,
+    sprite: game.sprite,
+  };
+  sceneCatalog.set(initialScene.id, initialScene);
+  let scene: Scene = initialScene;
+  let pendingScene: string | undefined;
+  let coins = scene.coins.map((coin) => ({ ...coin, collected: false }));
+  const nodes = new Map<string, GameNode>();
   const links = new Map<string, string[]>();
-  for (const { source, target } of game.wires)
-    links.set(source, [...(links.get(source) ?? []), target]);
+  const indexScene = () => {
+    nodes.clear();
+    links.clear();
+    for (const node of scene.nodes) nodes.set(node.id, node);
+    for (const { source, target } of scene.wires)
+      links.set(source, [...(links.get(source) ?? []), target]);
+  };
+  indexScene();
   const variables = new Map<string, number>();
   const scheduled = new Set<ReturnType<typeof setTimeout>>();
   let audio: AudioContext | undefined;
@@ -185,27 +247,10 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
     message = "",
     frame = 0;
   let previous = performance.now();
-  const playSound = (pitch: number) => {
+  const playSound = (notes: number[]) => {
     if (typeof AudioContext === "undefined") return;
     audio ??= new AudioContext();
-    void audio
-      .resume()
-      .then(() => {
-        if (!audio || audio.state !== "running") return;
-        const oscillator = audio.createOscillator();
-        const gain = audio.createGain();
-        oscillator.type = "square";
-        oscillator.frequency.value = Math.max(
-          110,
-          Math.min(1200, pitch || 440),
-        );
-        gain.gain.setValueAtTime(0.04, audio.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.13);
-        oscillator.connect(gain).connect(audio.destination);
-        oscillator.start();
-        oscillator.stop(audio.currentTime + 0.14);
-      })
-      .catch(() => undefined);
+    void synth(audio, notes).catch(() => undefined);
   };
   const execute = (
     targets: string[],
@@ -281,9 +326,13 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
           break;
         }
         case "Play Sound":
-          playSound(target.value);
+          playSound(target.sound ?? [target.value]);
           break;
         case "Change Scene":
+          if (target.text && sceneCatalog.has(target.text)) {
+            pendingScene = target.text;
+            continue;
+          }
           alternate = target.value !== 0;
           x = 45;
           y = 186;
@@ -345,7 +394,7 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
   };
   const trigger = (event: string, delta = 0, key = "", sourceId?: string) => {
     if (gameOver) return;
-    for (const source of game.nodes)
+    for (const source of scene.nodes)
       if (source.block === event && (!sourceId || source.id === sourceId))
         execute(links.get(source.id) ?? [], delta, key);
   };
@@ -373,15 +422,40 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
   canvas.addEventListener("blur", blur);
   canvas.addEventListener("click", click);
   trigger("On Start");
-  const intervals = game.nodes
-    .filter((node) => node.block === "Every X Seconds")
-    .map((node) => ({
-      node,
-      next: previous + Math.max(0.25, node.value) * 1000,
-    }));
+  const makeIntervals = () =>
+    scene.nodes
+      .filter((node) => node.block === "Every X Seconds")
+      .map((node) => ({
+        node,
+        next: previous + Math.max(0.25, node.value) * 1000,
+      }));
+  let intervals = makeIntervals();
   const draw = (now: number) => {
     const delta = Math.min((now - previous) / 1000, 0.04);
     previous = now;
+    if (pendingScene) {
+      scene = sceneCatalog.get(pendingScene) ?? scene;
+      pendingScene = undefined;
+      for (const timer of scheduled) clearTimeout(timer);
+      scheduled.clear();
+      coins = scene.coins.map((coin) => ({ ...coin, collected: false }));
+      x = 45;
+      y = 186;
+      velocity = 0;
+      gravity = 0;
+      grounded = true;
+      collider = true;
+      bounce = 0;
+      health = undefined;
+      gameOver = false;
+      hasButton = false;
+      showScore = true;
+      message = "";
+      alternate = false;
+      indexScene();
+      intervals = makeIntervals();
+      trigger("On Start");
+    }
     if (keys.size) trigger("On Key Pressed", delta);
     for (const timer of intervals) {
       if (now < timer.next) continue;
@@ -436,10 +510,10 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
     }
     context.fillStyle = "#00CEC9";
     if (game.template !== "Clicker") {
-      if (game.sprite) {
-        for (let pixel = 0; pixel < game.sprite.length; pixel++) {
-          if (!game.sprite[pixel]) continue;
-          context.fillStyle = game.sprite[pixel];
+      if (scene.sprite) {
+        for (let pixel = 0; pixel < scene.sprite.length; pixel++) {
+          if (!scene.sprite[pixel]) continue;
+          context.fillStyle = scene.sprite[pixel];
           context.fillRect(
             x - 12 + (pixel % 8) * 3,
             y - 12 + Math.floor(pixel / 8) * 3,

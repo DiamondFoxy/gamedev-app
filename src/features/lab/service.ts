@@ -1,5 +1,5 @@
 import { canRead } from "../learning/model";
-import { useRole } from "../account/session";
+import { useEntitlementRole } from "../pro/entitlement";
 import { mergeRows, useContent } from "../admin/local-data";
 import type { Snippet } from "../../lib/sync";
 import exercises from "./device-exercises.json";
@@ -74,7 +74,7 @@ export function useLabCatalog() {
   };
 }
 export function useExercise(id: string) {
-  const role = useRole();
+  const role = useEntitlementRole();
   const catalog = useLabCatalog();
   const item = catalog.data.find((item) => item.id === id);
   const exercise = {

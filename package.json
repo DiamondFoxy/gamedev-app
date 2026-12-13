@@ -1,6 +1,6 @@
 {
   "name": "game-dev-learning",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
@@ -31,7 +31,7 @@
     "build:deb:wsl": "node scripts/build-linux-wsl.mjs --wsl",
     "build:linux:auto": "node scripts/build-linux-wsl.mjs",
     "relay:dev": "node relay/local.mjs",
-    "relay:test": "node --test relay/worker.test.mjs",
+    "relay:test": "node --test relay/worker.test.mjs relay/oauth.test.mjs",
     "relay:wrangler": "node relay/wrangler-local.mjs"
   },
   "dependencies": {

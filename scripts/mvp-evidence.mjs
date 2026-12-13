@@ -30,6 +30,9 @@ try {
       recordVideo: { dir: output, size: { width: 1440, height: 1000 } },
     });
     const page = await context.newPage();
+    await page.addInitScript(() =>
+      localStorage.setItem("gamedev:first-guide:v1", "{}"),
+    );
     page.on("pageerror", (error) =>
       faults.push({ route: page.url(), error: error.message }),
     );
@@ -129,6 +132,9 @@ try {
     viewport: { width: 1440, height: 1000 },
   });
   const audit = await review.newPage();
+  await audit.addInitScript(() =>
+    localStorage.setItem("gamedev:first-guide:v1", "{}"),
+  );
   audit.on("pageerror", (error) =>
     faults.push({ route: audit.url(), error: error.message }),
   );
@@ -166,6 +172,9 @@ try {
   ).toBeVisible();
   await capture(audit, "node-tooltip");
   const phone = await browser.newPage({ ...devices["Pixel 7"] });
+  await phone.addInitScript(() =>
+    localStorage.setItem("gamedev:first-guide:v1", "{}"),
+  );
   await open(phone, "/create");
   await expect(
     phone.getByRole("heading", { name: "Create", exact: true }),
@@ -180,7 +189,11 @@ await writeFile(
 );
 await writeFile(
   join(output, "LINK.txt"),
-  base.href + "\n" + new URL("?test=1", base).href + "\n",
+  "Published MVP: https://diamondfoxy.github.io/gamedev-app/\n" +
+    "Published testing mode: https://diamondfoxy.github.io/gamedev-app/?test=1\n" +
+    "Evidence captured from: " +
+    base.href +
+    "\n",
 );
 for (const file of ["MVP_README.md", "MVP_AUDIT.md"])
   await cp(file, join(output, file));

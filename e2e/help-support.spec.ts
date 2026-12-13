@@ -63,7 +63,7 @@ test("help search, tour and bug diagnostics work", async ({ page }, info) => {
   ).toBeVisible();
   await tour.getByRole("button", { name: "Next", exact: true }).click();
   await expect(
-    tour.getByRole("heading", { name: "Learning Paths", exact: true }),
+    tour.getByRole("heading", { name: "Tutorials", exact: true }),
   ).toBeVisible();
   await tour.getByRole("button", { name: "Exit tour" }).click();
   await page.getByRole("link", { name: "Report a Bug", exact: true }).click();

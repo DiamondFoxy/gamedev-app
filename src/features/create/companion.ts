@@ -23,7 +23,7 @@ export const nodeHelp: Record<Block, string> = {
   "Play Sound":
     "Plays a short synthesized square-wave sound. The value is its pitch in hertz.",
   "Change Scene":
-    "Resets the player position and selects the original or alternate scene appearance (0 or 1).",
+    "Loads the scene selected in the inspector. Each scene has its own objects and node graph.",
   If: "Runs the next node only when the incoming value is nonzero.",
   Compare:
     "Outputs 1 when the incoming value is at least the inspector value, otherwise 0.",

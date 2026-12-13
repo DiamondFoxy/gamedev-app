@@ -941,8 +941,8 @@ input[type="range"] {
   color: var(--muted);
 }
 .badge.danger {
-  background: var(--danger);
-  color: #181825;
+  background: #ff8989;
+  color: #27101a;
 }
 main {
   font-size: calc(var(--body-size, 16px) * var(--scale-factor, 1));
@@ -1169,4 +1169,22 @@ progress::-moz-progress-bar {
   .mobile-nav .nav-flyout-item > a {
     height: 100%;
   }
+}
+
+.first-guide {
+  width: min(36rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.first-guide-dots {
+  justify-content: center;
+}
+.first-guide-dots span {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.first-guide-dots span[aria-current="step"] {
+  background: var(--accent);
 }

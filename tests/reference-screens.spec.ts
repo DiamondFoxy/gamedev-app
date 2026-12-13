@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 const references = [
   ["home", "/", "Welcome to"],
-  ["learning-paths", "/paths", "Learning Paths"],
+  ["learning-paths", "/paths", "Tutorials"],
   ["glossary", "/glossary", "Game Dev Glossary"],
   ["engine-connect", "/engine", "Engine Connect"],
   ["rewards", "/rewards", "Rewards & Gem Shop"],
@@ -26,7 +26,7 @@ for (const [name, route, title] of references) {
     ).toBeVisible();
     if (name === "home")
       await expect(
-        page.getByRole("heading", { name: "Featured Learning Paths" }),
+        page.getByRole("heading", { name: "Featured Tutorials" }),
       ).toBeVisible();
     if (name === "learning-paths")
       await expect(

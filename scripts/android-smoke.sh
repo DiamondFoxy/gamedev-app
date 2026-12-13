@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p proof
-apk="$(find android-bundles -name '*-debug.apk' -print -quit)"
+apk="$(find android-bundles -name 'app_*.apk' ! -name '*-debug.apk' ! -name '*_*_*.apk' -print -quit)"
+if [ -z "$apk" ]; then apk="$(find android-bundles -name '*-debug.apk' -print -quit)"; fi
 test -n "$apk"
 aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
 test -x "$aapt"
@@ -15,7 +16,7 @@ adb shell am start -W -n "$package/$activity"
 for attempt in {1..25}; do
   if adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity)' | grep -F "$package/"; then
     if adb shell uiautomator dump /sdcard/gamedev-window.xml >/dev/null &&
-       adb shell cat /sdcard/gamedev-window.xml | grep -Eq '(Welcome|Learning Paths|Try it now|Search the app|Continue as guest)'; then
+       adb shell cat /sdcard/gamedev-window.xml | grep -Eq '(Welcome|Tutorials|Try it now|Search the app|Continue as guest)'; then
       adb exec-out screencap -p > proof/android-api34.png
       test -s proof/android-api34.png
       exit 0

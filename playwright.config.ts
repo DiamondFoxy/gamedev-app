@@ -4,7 +4,19 @@ export default defineConfig({
   testIgnore: process.env.E2E_SUPABASE_URL
     ? ["**/seeded-roles.spec.ts"]
     : ["**/account.spec.ts", "**/seeded-roles.spec.ts"],
-  use: { baseURL: "http://127.0.0.1:1420", trace: "retain-on-failure" },
+  use: {
+    baseURL: "http://127.0.0.1:1420",
+    trace: "retain-on-failure",
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: "http://127.0.0.1:1420",
+          localStorage: [{ name: "gamedev:first-guide:v1", value: "{}" }],
+        },
+      ],
+    },
+  },
   projects: [
     {
       name: "desktop",

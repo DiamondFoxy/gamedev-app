@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useContent, mergeRows } from "./admin/local-data";
-import { useRole } from "./account/session";
+import { useEntitlementRole } from "./pro/entitlement";
 import { articles } from "./help/articles";
 import { useSupportConfig } from "./help/service";
 import { localExercises } from "./lab/service";
@@ -137,7 +137,7 @@ export function GlobalSearch({ mobile = false }: { mobile?: boolean }) {
 }
 
 function SearchResults({ close }: { close: () => void }) {
-  const role = useRole();
+  const role = useEntitlementRole();
   const navigate = useNavigate();
   const { data } = useCatalog();
   const published = useContent().data?.content;

@@ -1,5 +1,5 @@
 import { useContent, mergeRows } from "../admin/local-data";
-import { useRole } from "../account/session";
+import { useEntitlementRole } from "../pro/entitlement";
 import { canRead, type Path, type Lesson, type Term } from "./model";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -64,7 +64,7 @@ export function useCatalog(enabled = true) {
   };
 }
 export function useLesson(id: string) {
-  const role = useRole();
+  const role = useEntitlementRole();
   const result = useCatalog();
   const lesson = result.data.lessons.find((lesson) => lesson.id === id);
   const path = result.data.paths.find((path) => path.id === lesson?.path_id);

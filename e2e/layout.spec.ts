@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 const screens = [
   ["", "Welcome to [App Name]"],
-  ["paths", "Learning Paths"],
+  ["paths", "Tutorials"],
   ["glossary", "Game Dev Glossary"],
   ["engine", "Engine Connect"],
   ["rewards", "Rewards & Gem Shop"],

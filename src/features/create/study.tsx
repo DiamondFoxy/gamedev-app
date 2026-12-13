@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Card, Heading, Status } from "../../components/ui";
 import { useSession } from "../account/session";
 import { countTesters, reportDocx, reportLines } from "./study-report";
@@ -283,6 +283,7 @@ const csvValue = (value: unknown) => {
 
 export function StudyResults() {
   const role = useSession((state) => state.user?.role);
+  const [query, setQuery] = useSearchParams();
   const [records, setRecords] = useState(loadStudyRecords);
   const [message, setMessage] = useState("");
   if (role !== "admin")
@@ -292,6 +293,40 @@ export function StudyResults() {
   return (
     <Card className="stack">
       <Heading title="User testing results" />
+      <button
+        className="button"
+        aria-pressed={query.get("demo") === "1"}
+        onClick={() => setQuery(query.get("demo") === "1" ? {} : { demo: "1" })}
+      >
+        {query.get("demo") === "1" ? "Hide demo data" : "Show demo data"}
+      </button>
+      {query.get("demo") === "1" && (
+        <section className="stack" aria-label="Demo data">
+          <h3>Demo data</h3>
+          <p>
+            Illustrative dashboard preview. Excluded from exports, reports and
+            participant counts.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Example metric</th>
+                <th scope="col">Sample display</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Task completion</th>
+                <td>4 of 6</td>
+              </tr>
+              <tr>
+                <th scope="row">Usability score</th>
+                <td>75 / 100</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      )}
       <p>
         {records.length} consented sessions. A report needs five distinct tester
         codes.

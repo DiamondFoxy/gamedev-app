@@ -106,9 +106,9 @@ test("keyboard and pointer can open the learning paths flyout", async ({
   );
   await page.goto("/#/");
   const nav = page.getByRole("navigation", { name: "Main navigation" });
-  const link = nav.getByRole("link", { name: "Learning Paths", exact: true });
+  const link = nav.getByRole("link", { name: "Tutorials", exact: true });
   await link.hover();
-  const popup = page.getByLabel("Learning Paths shortcuts", { exact: true });
+  const popup = page.getByLabel("Tutorials shortcuts", { exact: true });
   await expect(
     popup.getByRole("link", { name: "Unity 2D Starter Path" }),
   ).toBeVisible();
@@ -132,7 +132,7 @@ test("long-press opens path shortcuts on a phone", async ({
   await page.goto("/#/");
   const tab = page
     .getByRole("navigation", { name: "Mobile navigation" })
-    .getByRole("link", { name: "Learning Paths" });
+    .getByRole("link", { name: "Tutorials" });
   await expect(tab).toBeVisible();
   const rect = await tab.boundingBox();
   if (!rect) throw new Error("Could not locate the Paths tab");
@@ -141,7 +141,7 @@ test("long-press opens path shortcuts on a phone", async ({
     type: "touchStart",
     touchPoints: [{ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }],
   });
-  const menu = page.getByLabel("Learning Paths shortcuts", { exact: true });
+  const menu = page.getByLabel("Tutorials shortcuts", { exact: true });
   await expect(
     menu.getByRole("link", { name: "Godot 4 Fundamentals" }),
   ).toBeVisible();

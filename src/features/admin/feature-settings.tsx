@@ -3,7 +3,7 @@ import { Button, Card, Status } from "../../components/ui";
 import { useInlineEditor } from "./inline";
 export type Feature = { route: string; hidden: boolean };
 export const editorRoutes = [
-  ["/paths", "Learning Paths"],
+  ["/paths", "Tutorials"],
   ["/glossary", "Glossary"],
   ["/engine", "Engine Connect"],
   ["/rewards", "Rewards"],

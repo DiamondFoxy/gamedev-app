@@ -1,5 +1,5 @@
 import { usePreferences } from "../../lib/preferences";
-import { useRole } from "../account/session";
+import { useEntitlementRole } from "../pro/entitlement";
 import { canRead } from "../learning/model";
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor/esm/vs/editor/editor.api.js";
@@ -70,6 +70,12 @@ const apis: Record<Track, Record<string, string>> = {
     gravity: "Vertical acceleration pulling the character down.",
   },
 };
+monaco.editor.defineTheme("lab-dark", {
+  base: "vs-dark",
+  inherit: true,
+  rules: [{ token: "comment", foreground: "83A773" }],
+  colors: {},
+});
 monaco.editor.defineTheme("lab-monokai", {
   base: "vs-dark",
   inherit: true,
@@ -113,7 +119,7 @@ export default function LabEditor({
   checks: Result[];
 }) {
   const preferences = usePreferences((state) => state.preferences.appearance);
-  const pro = canRead(useRole(), true);
+  const pro = canRead(useEntitlementRole(), true);
   const element = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const handler = useRef(change);
@@ -127,7 +133,7 @@ export default function LabEditor({
     const model = monaco.editor.createModel(codeRef.current, language);
     const instance = monaco.editor.create(element.current, {
       model,
-      theme: "vs-dark",
+      theme: "lab-dark",
       automaticLayout: true,
       minimap: { enabled: false },
       fontSize: 14,
@@ -148,15 +154,15 @@ export default function LabEditor({
   }, [language]);
   useEffect(() => {
     const names: Record<string, string> = {
-      "Dark+": "vs-dark",
+      "Dark+": "lab-dark",
       Monokai: "lab-monokai",
       "GitHub Light": "lab-github-light",
       Dracula: "lab-dracula",
     };
     monaco.editor.setTheme(
       pro
-        ? (names[preferences?.editorTheme ?? "Dark+"] ?? "vs-dark")
-        : "vs-dark",
+        ? (names[preferences?.editorTheme ?? "Dark+"] ?? "lab-dark")
+        : "lab-dark",
     );
     editor.current?.updateOptions({
       fontSize: pro ? (preferences?.editorSize ?? 14) : 14,

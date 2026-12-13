@@ -80,9 +80,9 @@ export function StudioHome({
           <form className="search studio-search" onSubmit={find}>
             <Search size={16} aria-hidden />
             <input
-              aria-label="Search learning paths"
+              aria-label="Search tutorials"
               type="search"
-              placeholder="Search learning paths…"
+              placeholder="Search tutorials…"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />

@@ -136,3 +136,9 @@ Run `pnpm lint`, `pnpm test`, `pnpm build:web`, and `pnpm e2e`. Run Rust tests w
 ## Search and GitHub content export
 
 Open Search with Ctrl+K or Cmd+K, or use the search control on mobile. Step results open the selected lesson step. See [GitHub content export](SETUP_GITHUB.md) for preparing public content files.
+
+## Testing access
+
+New builds open Pro content for everyone by default, while keeping prices and badges visible. Admin → App Settings → **Unlock Pro for everyone (testing)** changes the local published app setting. Turn it off and publish the setting to restore the usual plan gates. Set `VITE_UNLOCK_PRO_TESTING=false` before building to make that the default for fresh installations. **Upgrade to Pro · Demo** only grants a local demo entitlement and charges nothing.
+
+The local Admin self-registration switch remains under Admin → App Settings. Set `ADMIN_SELF_REGISTRATION=false` before building to disable self-registration on fresh installations after initial administrator setup.

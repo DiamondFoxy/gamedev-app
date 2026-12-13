@@ -357,7 +357,7 @@ enum Enrollment<'a> {
     ByAdmin { actor: &'a str, role: &'a str },
 }
 
-const ASK_EXISTING_ADMIN: &str = "Ask an existing admin to give you access";
+const ASK_EXISTING_ADMIN: &str = "Admin self-registration is disabled on this device.";
 
 fn remove_legacy_admin_setup(db: &Connection) -> Result<(), String> {
     let exists = db.query_row(

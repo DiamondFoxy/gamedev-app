@@ -41,6 +41,28 @@ test("edit a template, undo, persist, and export a game", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Coin challenge" }),
   ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Coin challenge", exact: true })
+    .click();
+  await page.getByLabel("Scene name", { exact: true }).fill("Bonus room");
+  await page.getByRole("button", { name: "Add scene", exact: true }).click();
+  await expect(page.getByLabel("Active scene")).toHaveValue(/^[\da-f-]{36}$/i);
+  await page.getByLabel("Scene name", { exact: true }).fill("Treasure room");
+  await page.getByRole("button", { name: "Rename scene", exact: true }).click();
+  await page.getByLabel("Active scene").selectOption({ label: "Main" });
+  await expect(
+    page
+      .getByLabel("From node")
+      .locator("option")
+      .filter({ hasText: "On Collision" }),
+  ).toHaveCount(1);
+  await page.getByRole("button", { name: "Sounds", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Preview / })).toHaveCount(5);
+  await page.getByLabel("Search sounds").fill("coin");
+  await expect(
+    page.getByRole("button", { name: "Preview Coin", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Projects", exact: true }).click();
   await page.getByRole("button", { name: "Clicker", exact: true }).click();
   await page.getByRole("button", { name: "Projects", exact: true }).click();
   await expect(
@@ -55,7 +77,9 @@ test("community store labels purchases as a demo", async ({ page }) => {
     page.getByText("Creators earn 85%, platform fee 15%."),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Try demo purchase · 1.250 BHD" })
+    .getByRole("button", {
+      name: "Demo purchase (no payment taken) · 1.250 BHD",
+    })
     .click();
   await expect(page.getByRole("status")).toHaveText(
     "Demo purchase completed for Forest tiles.",

@@ -1,3 +1,4 @@
+import { SocialButtons } from "./social-buttons";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -236,6 +237,7 @@ function SignInForm() {
         subtitle="Your account and progress stay on this device."
       />
       <Card className="stack">
+        {mode === "signin" && !setup && !elevate && <SocialButtons />}
         {localAvailable ? (
           <>
             {!setup && !elevate && (
@@ -294,106 +296,113 @@ function SignInForm() {
                 </div>
               )}
             {enrollmentBlocked ? (
-              <Status>Ask an existing admin to give you access</Status>
+              <Status>
+                Admin self-registration is disabled on this device.
+              </Status>
             ) : continuing ? (
               <Button onClick={finish}>Continue</Button>
             ) : (
-              <form className="stack" onSubmit={(event) => void submit(event)}>
-                {mode === "signup" && (
-                  <label className="field">
-                    Name
-                    <input
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      required
-                      maxLength={100}
-                      autoComplete="name"
-                    />
-                  </label>
-                )}
-                {!elevate && (
-                  <label className="field">
-                    Username or email
-                    <input
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      maxLength={254}
-                      autoComplete="username"
-                      readOnly={mode === "upgrade"}
-                    />
-                  </label>
-                )}
-                {mode === "recover" && (
-                  <label className="field">
-                    Recovery code
-                    <input
-                      required
-                      value={code}
-                      onChange={(e) => setCode(e.target.value)}
-                      autoComplete="off"
-                    />
-                  </label>
-                )}
-                <label className="field">
-                  {mode === "signin" || mode === "upgrade"
-                    ? "Password"
-                    : "New password"}
-                  <input
-                    ref={passwordInput}
-                    required
-                    minLength={8}
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    autoComplete={
-                      mode === "signin" || mode === "upgrade"
-                        ? "current-password"
-                        : "new-password"
-                    }
-                  />
-                </label>
-                {(mode === "signup" || mode === "recover") && (
-                  <>
-                    <PasswordStrength value={password} />
+              <>
+                <form
+                  className="stack"
+                  onSubmit={(event) => void submit(event)}
+                >
+                  {mode === "signup" && (
                     <label className="field">
-                      Confirm password
+                      Name
                       <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
                         required
-                        type="password"
-                        value={confirmation}
-                        onChange={(e) => setConfirmation(e.target.value)}
-                        autoComplete="new-password"
+                        maxLength={100}
+                        autoComplete="name"
                       />
                     </label>
-                  </>
-                )}
-                {!elevate &&
-                  (mode === "signin" ||
-                    mode === "signup" ||
-                    mode === "upgrade") &&
-                  !/iPhone|iPad/i.test(navigator.userAgent) && (
-                    <label className="bar">
+                  )}
+                  {!elevate && (
+                    <label className="field">
+                      Username or email
                       <input
-                        type="checkbox"
-                        checked={remember}
-                        onChange={(e) => setRemember(e.target.checked)}
-                      />{" "}
-                      Keep me signed in
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        maxLength={254}
+                        autoComplete="username"
+                        readOnly={mode === "upgrade"}
+                      />
                     </label>
                   )}
-                <Button variant="primary" disabled={busy}>
-                  {busy ? (
-                    <>
-                      <span className="auth-spinner" aria-hidden /> Working…
-                    </>
-                  ) : mode === "upgrade" ? (
-                    "Upgrade to Admin"
-                  ) : (
-                    title
+                  {mode === "recover" && (
+                    <label className="field">
+                      Recovery code
+                      <input
+                        required
+                        value={code}
+                        onChange={(e) => setCode(e.target.value)}
+                        autoComplete="off"
+                      />
+                    </label>
                   )}
-                </Button>
-              </form>
+                  <label className="field">
+                    {mode === "signin" || mode === "upgrade"
+                      ? "Password"
+                      : "New password"}
+                    <input
+                      ref={passwordInput}
+                      required
+                      minLength={8}
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      autoComplete={
+                        mode === "signin" || mode === "upgrade"
+                          ? "current-password"
+                          : "new-password"
+                      }
+                    />
+                  </label>
+                  {(mode === "signup" || mode === "recover") && (
+                    <>
+                      <PasswordStrength value={password} />
+                      <label className="field">
+                        Confirm password
+                        <input
+                          required
+                          type="password"
+                          value={confirmation}
+                          onChange={(e) => setConfirmation(e.target.value)}
+                          autoComplete="new-password"
+                        />
+                      </label>
+                    </>
+                  )}
+                  {!elevate &&
+                    (mode === "signin" ||
+                      mode === "signup" ||
+                      mode === "upgrade") &&
+                    !/iPhone|iPad/i.test(navigator.userAgent) && (
+                      <label className="bar">
+                        <input
+                          type="checkbox"
+                          checked={remember}
+                          onChange={(e) => setRemember(e.target.checked)}
+                        />{" "}
+                        Keep me signed in
+                      </label>
+                    )}
+                  <Button variant="primary" disabled={busy}>
+                    {busy ? (
+                      <>
+                        <span className="auth-spinner" aria-hidden /> Working…
+                      </>
+                    ) : mode === "upgrade" ? (
+                      "Upgrade to Admin"
+                    ) : (
+                      title
+                    )}
+                  </Button>
+                </form>
+              </>
             )}
             {message && <Status error={!continuing}>{message}</Status>}
             {!continuing && adminTab && !setup && !elevate && (

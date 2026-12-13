@@ -1,4 +1,5 @@
 import { Diagnostics, HelpLink } from "../help/screen";
+import { replayGuide } from "../help/first-guide";
 import { AppearanceControls } from "./appearance";
 import { useAppSettings, localSettings } from "../account/settings-data";
 import { auth } from "../account/provider";
@@ -238,6 +239,7 @@ function General() {
   return (
     <Card className="stack">
       <h2>General</h2>
+      <Button onClick={replayGuide}>Replay the guide</Button>
       <label className="field">
         Language
         <select

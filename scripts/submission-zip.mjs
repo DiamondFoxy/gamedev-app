@@ -1,19 +1,25 @@
-import { globSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { unzipSync, zipSync } from "fflate";
 
 const args = process.argv.slice(2);
-const draft = args.length === 0 || args[0] === "--draft";
-const ids = draft ? [] : args.slice(0, 3);
+const draft = args[0] === "--draft";
+if (existsSync(".env")) process.loadEnvFile(".env");
+const ids =
+  args.length >= 3 && !draft
+    ? args.slice(0, 3)
+    : [process.env.SECTION, process.env.STREAM, process.env.LEADER_ID];
 if (
   !draft &&
-  (ids.length !== 3 || !ids.every((value) => /^[a-zA-Z0-9-]+$/.test(value)))
+  !ids.every((value, index) =>
+    [/^\d{3}$/, /^\d+$/, /^\d{9}$/][index].test(value ?? ""),
+  )
 ) {
   throw Error(
-    "Usage: pnpm submission:zip SECTION STREAM LEADER_ID [results.json]",
+    "Set SECTION (3 digits), STREAM (digits only) and LEADER_ID (9 digits) in .env.",
   );
 }
-const recordsPath = args[draft ? 1 : 3];
+const recordsPath = args[draft ? 1 : args.length >= 3 ? 3 : 0];
 let testers = 0;
 if (recordsPath) {
   const records = JSON.parse(readFileSync(recordsPath, "utf8"));
@@ -56,9 +62,12 @@ entries["MVP Evidence/SUBMISSION_STATUS.txt"] = new TextEncoder().encode(
     : "") + `Distinct consented tester codes supplied: ${testers}.\n`,
 );
 writeFileSync(destination, zipSync(entries, { level: 0 }));
-if (
-  Object.keys(unzipSync(readFileSync(destination))).length !==
-  Object.keys(entries).length
-)
-  throw Error("ZIP verification failed.");
+const verified = unzipSync(readFileSync(destination));
+for (const [name, original] of Object.entries(entries)) {
+  const restored = verified[name];
+  if (!restored || !Buffer.from(restored).equals(original))
+    throw Error("ZIP verification failed for " + name);
+  console.log(name);
+}
+console.log("Verified " + Object.keys(verified).length + " readable entries.");
 console.log(destination);

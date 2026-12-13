@@ -1,6 +1,7 @@
 import type { Feature } from "../admin/feature-settings";
 import { appConfig } from "../../app.config";
 import { useContent } from "../admin/local-data";
+import guideCopy from "../help/guide.strings.json";
 const configuredMonthly = import.meta.env.VITE_PRO_MONTHLY_PRICE?.trim();
 const parsedMonthly = configuredMonthly ? Number(configuredMonthly) : 7.5;
 const monthly =
@@ -21,9 +22,17 @@ export function formatPrice(value: number, currency: string) {
   );
 }
 export const localSettings = {
-  branding: { ...appConfig, hero: "" },
+  branding: {
+    ...appConfig,
+    hero: "",
+    guideImage: "",
+    guideEn: guideCopy.en,
+    guideAr: guideCopy.ar,
+  },
   app: {
     maintenance: false,
+    unlockProForEveryone: import.meta.env.VITE_UNLOCK_PRO_TESTING !== "false",
+    guideTour: [] as [string, string, string][],
     announcement: "",
     navigation: [] as Feature[],
     minimumVersion: "",

@@ -140,13 +140,13 @@ export function Paths({ role }: { role: Role }) {
   return (
     <>
       <Heading
-        title="Learning Paths"
+        title="Tutorials"
         subtitle="Choose an engine or discipline. Core beginner paths are Free; advanced studio workflows unlock with Pro."
       >
         <SearchBox
           value={search}
           onChange={setSearch}
-          label="Search learning paths"
+          label="Search tutorials"
         />
       </Heading>
       <Link className="button" to="/create/tutorials">
@@ -259,7 +259,7 @@ export function PathDetail({ role }: { role: Role }) {
   return (
     <>
       <Link to="/paths" className="muted small">
-        ← Learning Paths
+        ← Tutorials
       </Link>
       <Heading title={path.title} subtitle={path.description}>
         <Badge pro={path.pro} />

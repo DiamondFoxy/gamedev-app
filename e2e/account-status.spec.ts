@@ -6,9 +6,7 @@ test("browser guests learn without account services", async ({ page }) => {
     page.getByText(/Local accounts are available in the installed app/),
   ).toBeVisible();
   await page.getByRole("link", { name: "Continue as guest" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Learning Paths" }),
-  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tutorials" })).toBeVisible();
   await page.goto("/#/settings?tab=About");
   await expect(
     page.getByRole("heading", { name: "Device storage" }),

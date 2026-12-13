@@ -39,7 +39,7 @@ export const articles: Article[] = [
     id: "resume",
     category: "Progress & backups",
     title: "Return to your last step",
-    body: "Sign into the same account on this device. Open Home and use Resume lesson, or open the lesson from Learning Paths. The app remembers the last step you visited.",
+    body: "Sign into the same account on this device. Open Home and use Resume lesson, or open the lesson from Tutorials. The app remembers the last step you visited.",
   },
   {
     id: "backup",

@@ -7,6 +7,8 @@ try {
     viewport: { width: 1920, height: 1080 },
   });
   await page.goto(url.href);
+  const guide = page.getByRole("button", { name: "Skip guide" });
+  if (await guide.isVisible()) await guide.click();
   const demo = page.getByRole("heading", { name: "Try it now" });
   await expect(demo).toBeVisible();
   await page.getByRole("link", { name: "Create a game", exact: true }).click();

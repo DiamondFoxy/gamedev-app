@@ -6,15 +6,17 @@ import { Link } from "react-router-dom";
 import { useSession } from "../account/session";
 import {
   blocks,
+  currentScene,
   events,
   logic,
   makeGame,
   runGame,
+  selectScene,
   templates,
   validWire,
 } from "./game";
 import type { Block, Game } from "./game";
-import { studioAssets } from "./assets";
+import { studioAssets, studioSounds, synthesize } from "./assets";
 import { diagnose, generateSprite, nodeHelp } from "./companion";
 import { recordStudyAction } from "./study-model";
 import { formatPrice } from "../account/settings-data";
@@ -137,7 +139,8 @@ export function CommunityStore() {
                 setMessage("Demo purchase completed for " + listing.name + ".")
               }
             >
-              Try demo purchase · {formatPrice(listing.price, "BHD")}
+              Demo purchase (no payment taken) ·{" "}
+              {formatPrice(listing.price, "BHD")}
             </button>
           </article>
         ))}
@@ -163,8 +166,19 @@ function ProjectStudio({
     }
   });
   const [active, setActive] = useState("");
+  const [sceneName, setSceneName] = useState("");
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState("");
+  const [assetTab, setAssetTab] = useState<"Visuals" | "Sounds">("Visuals");
+  const [soundQuery, setSoundQuery] = useState("");
+  const [soundCategory, setSoundCategory] = useState("All categories");
+  const previewAudio = useRef<AudioContext>();
+  useEffect(
+    () => () => {
+      void previewAudio.current?.close().catch(() => undefined);
+    },
+    [],
+  );
   const [wireSource, setWireSource] = useState("");
   const [wireTarget, setWireTarget] = useState("");
   const [block, setBlock] = useState<Block>("On Collision");
@@ -184,6 +198,7 @@ function ProjectStudio({
   }, [projects, storageKey]);
 
   const open = (id: string) => {
+    setSceneName("");
     setActive(id);
     setSelection("");
     setWireSource("");
@@ -280,6 +295,67 @@ function ProjectStudio({
     );
 
   const library = paid ? studioAssets : studioAssets.slice(0, 10);
+  const scene = currentScene(game);
+  const sceneOptions = [scene, ...(game.scenes ?? [])];
+  const switchTo = (id: string) => {
+    const next = sceneOptions.find((option) => option.id === id);
+    if (!next || next.id === scene.id) return;
+    setSelection("");
+    setWireSource("");
+    setWireTarget("");
+    setSceneName("");
+    setPlaying(false);
+    edit(selectScene(game, next));
+  };
+  const changeSceneName = (addScene: boolean) => {
+    const name = sceneName.trim();
+    if (
+      !name ||
+      sceneOptions.some(
+        (option) =>
+          (addScene || option.id !== scene.id) &&
+          option.name.toLowerCase() === name.toLowerCase(),
+      )
+    ) {
+      setMessage("Enter a unique scene name.");
+      return;
+    }
+    if (addScene) {
+      setSelection("");
+      setWireSource("");
+      setWireTarget("");
+      setPlaying(false);
+      edit(
+        selectScene(game, {
+          id: crypto.randomUUID(),
+          name,
+          nodes: [],
+          wires: [],
+          coins: [],
+        }),
+      );
+    } else edit({ ...game, sceneName: name });
+    setSceneName("");
+    setMessage("");
+  };
+  const sounds = paid ? studioSounds : studioSounds.slice(0, 5);
+  const assignSound = (id: string, name: string) => {
+    const sound = sounds.find((entry) => entry[0] === name);
+    if (
+      !sound ||
+      !game.nodes.some((node) => node.id === id && node.block === "Play Sound")
+    )
+      return;
+    edit({
+      ...game,
+      nodes: game.nodes.map((node) =>
+        node.id === id
+          ? { ...node, sound: [...sound[2]], text: sound[0] }
+          : node,
+      ),
+    });
+    setMessage(sound[0] + " assigned to Play Sound.");
+  };
   const placeAsset = (
     asset: (typeof studioAssets)[number],
     x: number,
@@ -315,6 +391,51 @@ function ProjectStudio({
           <p>Connect an event to an action to change how your game plays.</p>
         </div>
       </header>
+      <div className="studio-tools">
+        <label>
+          Active scene{" "}
+          <select
+            aria-label="Active scene"
+            value={scene.id}
+            onChange={(event) => switchTo(event.target.value)}
+          >
+            {sceneOptions.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Scene name{" "}
+          <input
+            value={sceneName}
+            maxLength={50}
+            onChange={(event) => setSceneName(event.target.value)}
+          />
+        </label>
+        <button className="button" onClick={() => changeSceneName(true)}>
+          Add scene
+        </button>
+        <button className="button" onClick={() => changeSceneName(false)}>
+          Rename scene
+        </button>
+        <button
+          className="button"
+          disabled={!game.scenes?.length}
+          onClick={() => {
+            const remaining = game.scenes ?? [];
+            if (!remaining.length) return;
+            setSelection("");
+            setWireSource("");
+            setWireTarget("");
+            setPlaying(false);
+            edit(selectScene(game, remaining[0], remaining));
+          }}
+        >
+          Delete scene
+        </button>
+      </div>
       <div className="studio-tools">
         <button className="button" onClick={() => open("")}>
           Projects
@@ -368,7 +489,9 @@ function ProjectStudio({
               runGame.toString() +
               ')(document.querySelector("canvas"),' +
               data +
-              ");</script>";
+              ",(" +
+              synthesize.toString() +
+              "));</script>";
             const bytes = zipSync({ "index.html": strToU8(html) });
             download(
               "game-web.zip",
@@ -388,42 +511,134 @@ function ProjectStudio({
               )
             }
           >
-            Export to PC / Mobile
+            PC / Mobile export · Preview: available in Creator Tier
           </button>
         ) : (
           <Link className="button" to="/pro">
-            PC / Mobile export · Creator Tier
+            PC / Mobile export · Preview: available in Creator Tier
           </Link>
         )}
       </div>
       <div className="studio-workspace">
         <aside className="card stack">
           <h2>Assets</h2>
-          <small>Royalty-free for your games</small>
-          <div className="studio-asset-list">
-            {library.map((asset) => (
+          <div className="studio-tools">
+            {(["Visuals", "Sounds"] as const).map((tab) => (
               <button
                 className="button"
-                key={asset.id}
-                draggable
-                onDragStart={(event) => {
-                  event.dataTransfer.effectAllowed = "copy";
-                  event.dataTransfer.setData(
-                    "application/x-gamedev-asset",
-                    asset.id,
-                  );
-                }}
-                onClick={() =>
-                  placeAsset(asset, 90 + ((game.coins.length * 32) % 290), 186)
-                }
+                key={tab}
+                aria-pressed={assetTab === tab}
+                onClick={() => setAssetTab(tab)}
               >
-                <span aria-hidden="true" style={{ color: asset.color }}>
-                  ◆{" "}
-                </span>
-                Add {asset.name.toLowerCase()}
+                {tab}
               </button>
             ))}
           </div>
+          <small>Royalty-free for your games</small>
+          {assetTab === "Sounds" ? (
+            <>
+              <label>
+                Search sounds{" "}
+                <input
+                  value={soundQuery}
+                  onChange={(event) => setSoundQuery(event.target.value)}
+                />
+              </label>
+              <label>
+                Sound category{" "}
+                <select
+                  aria-label="Sound category"
+                  value={soundCategory}
+                  onChange={(event) => setSoundCategory(event.target.value)}
+                >
+                  {[
+                    "All categories",
+                    ...new Set(sounds.map((entry) => entry[1])),
+                  ].map((category) => (
+                    <option key={category}>{category}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="studio-asset-list">
+                {sounds
+                  .filter(
+                    ([name, category]) =>
+                      name.toLowerCase().includes(soundQuery.toLowerCase()) &&
+                      (soundCategory === "All categories" ||
+                        category === soundCategory),
+                  )
+                  .map(([name, category, notes]) => (
+                    <div
+                      className="stack"
+                      key={name}
+                      draggable
+                      onDragStart={(event) =>
+                        event.dataTransfer.setData(
+                          "application/x-gamedev-sound",
+                          name,
+                        )
+                      }
+                    >
+                      <small>
+                        {name} · {category}
+                      </small>
+                      <button
+                        className="button"
+                        onClick={() => {
+                          try {
+                            previewAudio.current ??= new AudioContext();
+                            void synthesize(previewAudio.current, notes).catch(
+                              () => setMessage("Audio preview is unavailable."),
+                            );
+                          } catch {
+                            setMessage("Audio preview is unavailable.");
+                          }
+                        }}
+                      >
+                        Preview {name}
+                      </button>
+                      {selected?.block === "Play Sound" && (
+                        <button
+                          className="button"
+                          onClick={() => assignSound(selected.id, name)}
+                        >
+                          Assign {name}
+                        </button>
+                      )}
+                    </div>
+                  ))}
+              </div>
+            </>
+          ) : (
+            <div className="studio-asset-list">
+              {library.map((asset) => (
+                <button
+                  className="button"
+                  key={asset.id}
+                  draggable
+                  onDragStart={(event) => {
+                    event.dataTransfer.effectAllowed = "copy";
+                    event.dataTransfer.setData(
+                      "application/x-gamedev-asset",
+                      asset.id,
+                    );
+                  }}
+                  onClick={() =>
+                    placeAsset(
+                      asset,
+                      90 + ((game.coins.length * 32) % 290),
+                      186,
+                    )
+                  }
+                >
+                  <span aria-hidden="true" style={{ color: asset.color }}>
+                    ◆{" "}
+                  </span>
+                  Add {asset.name.toLowerCase()}
+                </button>
+              ))}
+            </div>
+          )}
         </aside>
         <section
           aria-label="Scene preview"
@@ -484,7 +699,34 @@ function ProjectStudio({
               />
             </label>
           )}
-          <h2>Companion</h2>
+          <h2>Offline assistant</h2>
+          <p className="muted">Advanced AI: coming with Creator Tier</p>
+          {selected?.block === "Change Scene" && (
+            <label>
+              Destination scene
+              <select
+                aria-label="Destination scene"
+                value={selected.text ?? ""}
+                onChange={(event) =>
+                  edit({
+                    ...game,
+                    nodes: game.nodes.map((node) =>
+                      node.id === selected.id
+                        ? { ...node, text: event.target.value }
+                        : node,
+                    ),
+                  })
+                }
+              >
+                <option value="">Choose a scene</option>
+                {sceneOptions.map((option) => (
+                  <option key={option.id} value={option.id}>
+                    {option.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {selected &&
             [
               "Show Text",
@@ -655,7 +897,7 @@ function ProjectStudio({
       <p role="status">{message}</p>
       <div className="studio-graph" aria-label="Node graph">
         <ReactFlow
-          key={game.id}
+          key={game.id + ":" + scene.id}
           colorMode="dark"
           nodes={game.nodes.map((node) => ({
             id: node.id,
@@ -667,7 +909,30 @@ function ProjectStudio({
             position: { x: node.x, y: node.y },
             data: {
               label: (
-                <span className="studio-node-help" tabIndex={0}>
+                <span
+                  className="studio-node-help"
+                  tabIndex={0}
+                  onDragOver={(event) => {
+                    if (
+                      node.block === "Play Sound" &&
+                      event.dataTransfer.types.includes(
+                        "application/x-gamedev-sound",
+                      )
+                    )
+                      event.preventDefault();
+                  }}
+                  onDrop={(event) => {
+                    if (node.block === "Play Sound") {
+                      event.preventDefault();
+                      assignSound(
+                        node.id,
+                        event.dataTransfer.getData(
+                          "application/x-gamedev-sound",
+                        ),
+                      );
+                    }
+                  }}
+                >
                   {node.block}
                   <span role="tooltip">
                     {node.block === "On Collision" && (
@@ -737,6 +1002,27 @@ function validProject(value: unknown): value is Game {
     typeof game.name === "string" &&
     game.name.length <= 80 &&
     templates.includes(game.template) &&
+    (game.sceneId === undefined || typeof game.sceneId === "string") &&
+    (game.sceneName === undefined ||
+      (typeof game.sceneName === "string" && game.sceneName.length <= 50)) &&
+    (game.scenes === undefined ||
+      (Array.isArray(game.scenes) &&
+        game.scenes.length <= 50 &&
+        new Set([
+          game.sceneId ?? "main",
+          ...game.scenes.map((entry) => entry?.id),
+        ]).size ===
+          game.scenes.length + 1 &&
+        game.scenes.every(
+          (entry) =>
+            entry &&
+            typeof entry.id === "string" &&
+            validProject({
+              ...entry,
+              template: game.template,
+              scenes: undefined,
+            }),
+        ))) &&
     Array.isArray(game.nodes) &&
     game.nodes.every(
       (node) =>
@@ -744,6 +1030,10 @@ function validProject(value: unknown): value is Game {
         typeof node.id === "string" &&
         Number.isFinite(node.value) &&
         blocks.includes(node.block) &&
+        (node.sound === undefined ||
+          (Array.isArray(node.sound) &&
+            node.sound.length <= 16 &&
+            node.sound.every((note) => Number.isFinite(note)))) &&
         (node.text === undefined ||
           (typeof node.text === "string" && node.text.length <= 60)),
     ) &&

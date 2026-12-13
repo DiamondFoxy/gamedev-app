@@ -1,7 +1,9 @@
+import { useEntitlementRole } from "./features/pro/entitlement";
 import { GlobalSearch } from "./features/global-search";
 import { LifeBuoy } from "lucide-react";
 
 import { HelpTour } from "./features/help/tour";
+import { FirstGuide } from "./features/help/first-guide";
 import { deviceStorage } from "./lib/device-storage";
 import { useThemeRuntime } from "./features/settings/theme-runtime";
 import { useGuest } from "./features/learning/progress";
@@ -130,7 +132,7 @@ function preload(route: string) {
 const links = [
   ["/", "Home", Home, "Your progress and next lesson"],
   ["/create", "Create", Code, "Build a game with visual scripting"],
-  ["/paths", "Learning Paths", Compass, "Browse courses and lessons"],
+  ["/paths", "Tutorials", Compass, "Browse courses and lessons"],
   ["/glossary", "Glossary", BookOpen, "Look up game development terms"],
   ["/engine", "Engine Connect", Cpu, "Find your installed editors"],
   ["/rewards", "Rewards", Gift, "Claim rewards and spend gems"],
@@ -270,7 +272,9 @@ function AppShell({
     "/signin",
   ].includes(location.pathname);
   const canPreview = role === "admin";
-  const visualRole = canPreview ? (preview ?? "admin") : role;
+  const visualRole = useEntitlementRole(
+    canPreview ? (preview ?? "admin") : undefined,
+  );
   const paid = canRead(visualRole, true);
   const signInOpen = location.pathname === "/signin";
   const backgroundRoute = safeRoute(
@@ -390,7 +394,13 @@ function AppShell({
           {notice}
         </div>
       )}
-      <HelpTour />
+      <FirstGuide
+        name={name}
+        image={settings.branding.guideImage || settings.branding.hero}
+        english={settings.branding.guideEn}
+        arabicCopy={settings.branding.guideAr}
+      />
+      <HelpTour configured={settings.app.guideTour} />
       <header
         className={desktop ? "titlebar native-title" : "titlebar"}
         data-tauri-drag-region={desktop ? "" : undefined}
@@ -404,12 +414,6 @@ function AppShell({
           />
           {name}
         </Link>
-        {editing && (
-          <InlineText
-            target={{ scope: "branding", item: "branding", field: "name" }}
-            value={settings.branding.name}
-          />
-        )}
         {canPreview && (
           <div className="view-as bar small" aria-label="Preview role">
             <span className="muted">View as:</span>
@@ -640,6 +644,19 @@ function AppShell({
             </Suspense>
           )}
           <div className="study-workspace-content">
+            {editing && (
+              <div className="bar">
+                <span>App name</span>
+                <InlineText
+                  target={{
+                    scope: "branding",
+                    item: "branding",
+                    field: "name",
+                  }}
+                  value={settings.branding.name}
+                />
+              </div>
+            )}
             <div className="mobile-global-search">
               <GlobalSearch mobile />
             </div>
@@ -690,7 +707,7 @@ function AppShell({
                       studio ? (
                         <StudioHome
                           tagline={settings.branding.tagline}
-                          role={role}
+                          role={visualRole}
                           hero={hero}
                           widgets={paid ? preferences.widgets : []}
                         />
@@ -699,7 +716,7 @@ function AppShell({
                           name={name}
                           tagline={settings.branding.tagline}
                           hero={hero}
-                          role={role}
+                          role={visualRole}
                           widgets={paid ? preferences.widgets : []}
                           gems={wallet.gems}
                           streak={wallet.streak}
@@ -709,7 +726,7 @@ function AppShell({
                   />
                   <Route
                     path="/create"
-                    element={<CreateScreen paid={canRead(role, true)} />}
+                    element={<CreateScreen paid={canRead(visualRole, true)} />}
                   />
                   <Route path="/create/store" element={<CommunityStore />} />
                   <Route
@@ -730,11 +747,14 @@ function AppShell({
                   />
                   <Route
                     path="/lesson/:id"
-                    element={<LessonPage role={role} />}
+                    element={<LessonPage role={visualRole} />}
                   />
                   <Route path="/glossary" element={<Glossary />} />
                   <Route path="/help/*" element={<HelpScreen />} />
-                  <Route path="/code-lab" element={<CodeLab role={role} />} />
+                  <Route
+                    path="/code-lab"
+                    element={<CodeLab role={visualRole} />}
+                  />
                   <Route path="/my-code" element={<MyCode />} />
                   <Route path="/review" element={<Mistakes />} />
                   <Route path="/profile" element={<Profile />} />
@@ -780,7 +800,7 @@ function AppShell({
                   />
                   <Route
                     path="/settings"
-                    element={<SettingsScreen role={role} />}
+                    element={<SettingsScreen role={visualRole} />}
                   />
                   <Route
                     path="/admin"
@@ -825,7 +845,7 @@ function AppShell({
               className={path === "/more" && more ? "active" : undefined}
             >
               <Icon size={20} />
-              {label === "Learning Paths" ? "Paths" : label}
+              {label === "Tutorials" ? "Paths" : label}
             </NavFlyout>
           ))}
       </nav>

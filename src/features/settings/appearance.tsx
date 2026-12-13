@@ -16,7 +16,7 @@ import {
 } from "./themes";
 const sections = [
   "Home",
-  "Learning Paths",
+  "Tutorials",
   "Glossary",
   "Engine Connect",
   "Rewards",

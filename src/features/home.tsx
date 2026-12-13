@@ -63,7 +63,7 @@ export function HomeScreen({
           </div>
         </div>
         <Link className="button primary" to="/paths">
-          Browse Learning Paths
+          Browse Tutorials
         </Link>
       </header>
 
@@ -172,7 +172,7 @@ export function HomeScreen({
       {!widgets.includes("featured") && (
         <>
           <div className="section-title">
-            <h2>Featured Learning Paths</h2>
+            <h2>Featured Tutorials</h2>
             <Link className="text-link" to="/paths">
               View all paths
             </Link>

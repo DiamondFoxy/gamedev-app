@@ -45,7 +45,7 @@ test("Figma Studio appearance opens the learning workspace and searches the cata
     .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(info.project.use.viewport?.width ?? 412);
   await page.screenshot({ path: info.outputPath("studio-home.png") });
-  const search = page.getByRole("searchbox", { name: "Search learning paths" });
+  const search = page.getByRole("searchbox", { name: "Search tutorials" });
   await search.fill("Godot");
   await search.press("Enter");
   await expect(

@@ -6,6 +6,8 @@ permissions:
   contents: read
 jobs:
   web:
+    env:
+      VITE_UNLOCK_PRO_TESTING: "false"
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

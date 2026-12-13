@@ -156,6 +156,7 @@
 .pricing .pricing-toggle button[aria-pressed="true"] {
   background: var(--accent);
   border-color: var(--accent);
+  color: var(--on-accent);
 }
 .pricing > h2 {
   text-align: center;

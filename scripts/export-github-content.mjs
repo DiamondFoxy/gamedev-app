@@ -8,11 +8,13 @@ const { paths, lessons, glossary } = await source(
   "src/features/learning/device-data.json",
 );
 const exercises = await source("src/features/lab/device-exercises.json");
+const guide = await source("src/features/help/guide.strings.json");
 const files = new Map([
+  ["content/ui/strings.json", { guide }],
   ["content/glossary.json", glossary],
   [
     "content/settings.json",
-    { pricing: { currency: "BHD", symbol: "BD", monthly: 3, yearly: 22.32 } },
+    { pricing: { currency: "BHD", symbol: "BD", monthly: 7.5, yearly: 55.8 } },
   ],
 ]);
 for (const [folder, rows] of [
@@ -35,6 +37,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 1, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 2, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

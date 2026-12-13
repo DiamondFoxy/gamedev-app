@@ -1,8 +1,8 @@
-import { SignInLink } from "../account/signin";
+import { activateDemoPro } from "./entitlement";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Button, Card, Heading } from "../../components/ui";
-import { authNotice, useSession } from "../account/session";
+import { useSession } from "../account/session";
 import { formatPrice, useAppSettings } from "../account/settings-data";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { canRead, type Role } from "../learning/model";
@@ -50,7 +50,7 @@ export function Pricing({ role }: { role: Role }) {
     return () => observer.disconnect();
   }, []);
   const session = useSession((state) => state.user);
-  const { pricing } = useAppSettings().data;
+  const { pricing, app } = useAppSettings().data;
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
   const price = useDraftValue(
     { scope: "pricing", item: "pricing", field: period },
@@ -126,24 +126,16 @@ export function Pricing({ role }: { role: Role }) {
             <Link className="button primary" to="/code-lab">
               Open Code Lab
             </Link>
-          ) : session ? (
+          ) : (
             <Button
               variant="primary"
-              onClick={() =>
-                authNotice(
-                  "Ask a local administrator to enable Pro on this device.",
-                )
-              }
+              onClick={() => activateDemoPro(session?.id)}
             >
-              Upgrade to Pro
+              Upgrade to Pro · Demo
             </Button>
-          ) : (
-            <SignInLink className="button primary">Upgrade to Pro</SignInLink>
           )}
-          {!pro && (
-            <p className="small muted">
-              Pro access is assigned by a local administrator.
-            </p>
+          {app.unlockProForEveryone && (
+            <p className="small muted">Free during testing</p>
           )}
         </Card>
       </div>

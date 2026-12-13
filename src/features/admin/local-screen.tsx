@@ -325,7 +325,7 @@ function AdminSelfRegistration() {
           onChange={(event) => void change(event.target.checked)}
           aria-describedby="admin-enrollment-help"
         />
-        Allow anyone to create or upgrade to admin
+        Allow anyone to become admin
       </label>
       <p className="muted" id="admin-enrollment-help">
         {policy.data?.enabled
@@ -525,7 +525,11 @@ function DraftEditor({
                   checked={Boolean(fields[key] ?? value)}
                   onChange={(event) => onChange(event.target.checked)}
                 />{" "}
-                {key === "pro" ? "Pro only" : fieldName}
+                {key === "pro"
+                  ? "Pro only"
+                  : key === "unlockProForEveryone"
+                    ? "Unlock Pro for everyone (testing)"
+                    : fieldName}
               </label>
             );
           const multiline =

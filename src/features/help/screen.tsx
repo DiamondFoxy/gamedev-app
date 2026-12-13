@@ -22,6 +22,7 @@ import {
   type Ticket,
 } from "./service";
 import { useTour } from "./tour";
+import { replayGuide } from "./first-guide";
 
 export function HelpLink({ article }: { article: string }) {
   return (
@@ -112,6 +113,7 @@ function GettingStarted() {
         <Button variant="primary" onClick={() => start(0)}>
           Start guided tour
         </Button>
+        <Button onClick={replayGuide}>Replay the guide</Button>
         <span>
           {completed.length} of {checklist.length} complete
         </span>
