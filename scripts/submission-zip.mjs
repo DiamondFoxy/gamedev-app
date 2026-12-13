@@ -45,7 +45,7 @@ if (testers < 5)
   );
 if (stage6) {
   const { packageStage6 } = await import("./stage6-package.mjs");
-  await packageStage6(testers);
+  await packageStage6(testers, recordsPath);
   process.exit(0);
 }
 const destination = resolve(

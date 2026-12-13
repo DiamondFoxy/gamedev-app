@@ -24,13 +24,22 @@ const credentials =
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const e = "MVP_Evidence/";
 
-export async function packageStage6(testers) {
+export async function packageStage6(testers, recordsPath) {
   const files = Object.create(null);
+  const privateInput = recordsPath ? resolve(recordsPath) : undefined;
   const add = (from, to) => {
     const name = "stage6/" + to.replaceAll("\\", "/");
     if (badPath.test(name)) throw Error("Excluded path: " + name);
+    if (resolve(from) === privateInput)
+      throw Error("Private input matched an archive path.");
     if (files[name]) throw Error("Duplicate path: " + name);
     const bytes = readFileSync(from);
+    if (
+      /\.json$/i.test(name) &&
+      /"consent"\s*:\s*true/.test(bytes.toString("utf8")) &&
+      /"tester"\s*:/.test(bytes.toString("utf8"))
+    )
+      throw Error("Participant records detected in " + name);
     if (
       /\.(?:txt|js|mjs|cjs|ts|tsx|rs|md|html|json|toml|ya?ml|sql|lock|xml|svg|css)$/i.test(
         name,
@@ -88,15 +97,11 @@ export async function packageStage6(testers) {
     "video-moments.json",
     "stage6-updates.md",
     "stage6-checks.txt",
+    "stage6-evidence-run.txt",
+    "web-update.log",
   ])
     if (existsSync(e + name)) add(e + name, "evidence/" + name);
-  const gitFiles = execFileSync("git", [
-    "ls-files",
-    "-z",
-    "--cached",
-    "--others",
-    "--exclude-standard",
-  ])
+  const gitFiles = execFileSync("git", ["ls-files", "-z", "--cached"])
     .toString()
     .split("\0");
   for (const name of new Set(gitFiles)) {

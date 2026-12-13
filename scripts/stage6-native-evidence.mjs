@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { checkSafeControls } from "./stage6-safe-controls.mjs";
 
 const browser = await chromium.connectOverCDP("http://127.0.0.1:19311");
 const page = browser
@@ -35,7 +36,10 @@ const results = [];
 let errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 page.on("console", (message) => {
-  if (message.type() === "error") errors.push(message.text());
+  if (message.type() === "error")
+    errors.push(
+      [message.text(), message.location().url].filter(Boolean).join(" "),
+    );
 });
 const adminTabs = [
   "Dashboard",
@@ -136,6 +140,7 @@ try {
       await route("/create");
       await page
         .getByRole("button", { name: "Platformer", exact: true })
+        .last()
         .click();
       await expect(
         page.getByRole("button", { name: /PC \/ Mobile export/ }),
@@ -223,6 +228,16 @@ try {
           .first()
           .waitFor({ timeout: 3000 })
           .catch(() => undefined);
+        const section = new URLSearchParams(target.split("?")[1]).get(
+          "section",
+        );
+        if (section && role === "Admin") {
+          await page
+            .getByRole("navigation", { name: "Admin sections" })
+            .getByRole("button", { name: section, exact: true })
+            .click();
+        }
+        const controls = await checkSafeControls(page);
         const audit = await new AxeBuilder({ page })
           .setLegacyMode(true)
           .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -231,8 +246,7 @@ try {
           role,
           theme,
           screen: target,
-          tested: [],
-          failures: [],
+          ...controls,
           console: errors,
           accessibility: audit.violations
             .filter(

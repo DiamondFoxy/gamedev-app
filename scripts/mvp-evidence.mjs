@@ -97,6 +97,10 @@ try {
       .locator(".studio-asset-list button")
       .filter({ hasText: /Add coin$/ })
       .click();
+    await page.locator('[data-guide-target="score"]').first().click();
+    await page
+      .getByRole("button", { name: "Remove selected node", exact: true })
+      .click();
     await page.getByLabel("Node", { exact: true }).selectOption("Add Score");
     await page.getByRole("button", { name: "Add node", exact: true }).click();
     await page
@@ -104,7 +108,7 @@ try {
       .selectOption({ label: "On Collision (output 4)" });
     await page
       .getByLabel("To node")
-      .selectOption({ label: "Add Score (input 5)" });
+      .selectOption({ label: "Add Score (input 4)" });
     await page.getByRole("button", { name: "Connect nodes" }).click();
     await show(
       "assets",
@@ -132,6 +136,15 @@ try {
     } finally {
       await page.keyboard.up("ArrowRight");
     }
+    await page.keyboard.down("ArrowRight");
+    await page.waitForTimeout(1_500);
+    await page.keyboard.up("ArrowRight");
+    await page.keyboard.down("ArrowLeft");
+    await page.waitForTimeout(2_000);
+    await page.keyboard.up("ArrowLeft");
+    await page.keyboard.down("ArrowRight");
+    await page.waitForTimeout(1_500);
+    await page.keyboard.up("ArrowRight");
     await show(
       "gameplay-scored",
       "Touching the coin runs Add Score. The score is now above zero.",

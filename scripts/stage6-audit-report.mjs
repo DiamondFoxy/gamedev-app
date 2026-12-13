@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { format } from "prettier";
 
 const evidence = "MVP_Evidence/";
 const readReport = (name) =>
@@ -65,8 +66,8 @@ for (const role of ["Guest", "Free", "Creator Tier", "Admin"]) {
   report.push(
     `### ${role}`,
     "",
-    "| Screen | Theme | Buttons tested | Contrast | Console | Status |",
-    "| --- | --- | --- | --- | --- | --- |",
+    "| Screen | Theme | Buttons tested | Contrast | Console | Other serious axe findings | Status |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
   );
   for (const theme of ["dark", "light"]) {
     for (const screen of knownScreens) {
@@ -83,7 +84,9 @@ for (const role of ["Guest", "Free", "Creator Tier", "Admin"]) {
             entry.console?.length ||
             entry.accessibility?.length
           ? "FAIL"
-          : "PASS (sampled)";
+          : entry.tested?.length
+            ? "PASS (sampled)"
+            : "PASS (scan only)";
       const buttons = entry?.tested?.join(", ") || "—";
       report.push(
         "| " +
@@ -93,6 +96,7 @@ for (const role of ["Guest", "Free", "Creator Tier", "Admin"]) {
             buttons,
             entry?.contrast?.length ?? "—",
             entry?.console?.length ?? "—",
+            entry?.accessibility?.length ?? "—",
             status,
           ]
             .map(cell)
@@ -103,5 +107,9 @@ for (const role of ["Guest", "Free", "Creator Tier", "Admin"]) {
   }
   report.push("");
 }
-writeFileSync("MVP_AUDIT.md", report.join("\n") + "\n");
-writeFileSync(evidence + "MVP_AUDIT.md", report.join("\n") + "\n");
+report.push(
+  "The raw JSON lists controls skipped by the safety allowlist. Destructive actions, changes to study records, and native dialogs were excluded.",
+);
+const markdown = await format(report.join("\n") + "\n", { parser: "markdown" });
+writeFileSync("MVP_AUDIT.md", markdown);
+writeFileSync(evidence + "MVP_AUDIT.md", markdown);

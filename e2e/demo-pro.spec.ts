@@ -28,4 +28,9 @@ test("Demo upgrade unlocks a Creator Tier lesson without sign-in or admin approv
   await expect(
     page.getByRole("heading", { name: "Intro to UE5 & Blueprints" }),
   ).toBeVisible();
+  await page.goto("/#/create");
+  await page.getByRole("button", { name: "Platformer", exact: true }).click();
+  await expect(page.locator(".studio-asset-list button")).toHaveCount(33);
+  await page.getByRole("button", { name: "Sounds", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Preview / })).toHaveCount(15);
 });
