@@ -77,18 +77,28 @@ export function HomeScreen({
         </Link>
         <p>
           <GlossaryText
-            text="Give your Sprite a Collider so the game detects when it touches the ground."
-            terms={data.glossary.map((term) => {
-              const diagram = { sprite: "sprite", collider: "collider" }[
-                term.id
-              ];
-              return diagram && !term.image
-                ? {
-                    ...term,
-                    image: import.meta.env.BASE_URL + diagram + ".svg",
-                  }
-                : term;
-            })}
+            text="Connect a Node in the visual editor. Give your Sprite a Collider so the game detects when it touches the ground."
+            terms={[
+              {
+                id: "visual-node",
+                term: "Node",
+                category: "Visual scripting",
+                definition:
+                  "A block that starts an event, checks a condition, or changes the game. Wires connect nodes in the order they run.",
+                image: "",
+              },
+              ...data.glossary.map((term) => {
+                const diagram = { sprite: "sprite", collider: "collider" }[
+                  term.id
+                ];
+                return diagram && !term.image
+                  ? {
+                      ...term,
+                      image: import.meta.env.BASE_URL + diagram + ".svg",
+                    }
+                  : term;
+              }),
+            ]}
           />
         </p>
         <div>

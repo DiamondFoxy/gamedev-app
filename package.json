@@ -5,6 +5,8 @@
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
+    "mvp:evidence": "node scripts/mvp-evidence.mjs",
+    "submission:zip": "node scripts/submission-zip.mjs",
     "dev": "node scripts/pack-offline-engines.mjs && vite --configLoader native",
     "build": "node scripts/pack-offline-engines.mjs && tsc --noEmit && vite build --configLoader native",
     "preview": "vite preview --configLoader native",
@@ -61,6 +63,7 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.57.0",

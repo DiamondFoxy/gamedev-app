@@ -1,6 +1,6 @@
 import { SignInLink } from "./account/signin";
 import { EditorPhoto } from "./admin/editor-fields";
-import { useState, type FormEvent } from "react";
+import { lazy, Suspense, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Card, Progress, Status } from "../components/ui";
@@ -10,6 +10,7 @@ import { canRead, type Role } from "./learning/model";
 import { activityKey, useGuest, useProgress } from "./learning/progress";
 import { useRewards } from "./rewards/service";
 import { boundaries, dateKey } from "./rewards/model";
+const HomeDemo = lazy(() => import("./create/home-demo"));
 
 export function StudioHome({
   tagline,
@@ -100,8 +101,18 @@ export function StudioHome({
             ? "Welcome, " + firstName + "."
             : "Welcome, game developer."}
         </h2>
+        <p>Build your first game without writing code.</p>
         <p>{tagline}</p>
       </div>
+      <Card className="stack">
+        <h2>Try it now</h2>
+        <Suspense fallback={null}>
+          <HomeDemo />
+        </Suspense>
+        <Link className="button primary" to="/create">
+          Create a game
+        </Link>
+      </Card>
       {isError && <Status error>Learning paths could not be loaded.</Status>}
       <div className="studio-summary">
         {!widgets.includes("continue") && (

@@ -303,7 +303,7 @@ export function StudyResults() {
           onClick={() =>
             downloadStudyFile(
               "MVP_User_Testing_Report.md",
-              reportLines(records).join("\n\n"),
+              reportLines(records).join("\n"),
               "text/markdown",
             )
           }

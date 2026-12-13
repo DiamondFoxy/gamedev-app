@@ -38,5 +38,7 @@ github-content-export/
 
 relay/.local/
 .wrangler/
+MVP_Evidence/
+MVP_Submission_DRAFT.zip
 src-tauri/plugins/*/android/build/
 src-tauri/plugins/*/android/.tauri/
