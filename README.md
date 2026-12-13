@@ -2,9 +2,13 @@
 
 The installed app stores accounts, progress, preferences, Code Lab snippets, and published admin edits on the device. You can open it without a Supabase project or internet connection. The web build supports the guest learning experience using IndexedDB.
 
-## Install version 0.5.0
+## Windows downloads
 
-The builds are collected in `release/0.5.0/`.
+Download the [Windows x64 setup EXE](https://github.com/DiamondFoxy/gamedev-app/releases/download/v0.8.0/app_0.8.0_x64-setup.exe) or the [Windows x64 MSI installer](https://github.com/DiamondFoxy/gamedev-app/releases/download/v0.8.0/app_0.8.0_x64.msi) from the [v0.8.0 release](https://github.com/DiamondFoxy/gamedev-app/releases/tag/v0.8.0). Install only one of the two packages. For later versions, open the [latest release](https://github.com/DiamondFoxy/gamedev-app/releases/latest) or use **Settings → General → Check for updates** from an updater-enabled installation.
+
+## Linux and Android installation
+
+The current Linux packages are on the [latest GitHub release](https://github.com/DiamondFoxy/gamedev-app/releases/latest). Replace the example filenames below with the package you downloaded. Signed Android packages appear there when Android release signing is configured.
 
 ### Debian and Linux
 
