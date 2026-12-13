@@ -1,0 +1,146 @@
+{
+  "rules": {
+    "id": "main",
+    "check_in": [25, 30, 35, 40, 45, 50, 75],
+    "step_xp": 5,
+    "quiz_xp": 10,
+    "complete_xp": 25,
+    "level_xp": 100
+  },
+  "quests": [
+    {
+      "id": "step-daily",
+      "title": "Practice a step",
+      "period": "daily",
+      "kind": "step",
+      "target": 2,
+      "gems": 10
+    },
+    {
+      "id": "quiz-daily",
+      "title": "Pass a knowledge check",
+      "period": "daily",
+      "kind": "quiz",
+      "target": 1,
+      "gems": 15
+    },
+    {
+      "id": "lesson-daily",
+      "title": "Finish a lesson",
+      "period": "daily",
+      "kind": "complete",
+      "target": 1,
+      "gems": 20
+    },
+    {
+      "id": "weekly",
+      "title": "Weekly Milestone",
+      "period": "weekly",
+      "kind": "step",
+      "target": 3,
+      "gems": 150
+    },
+    {
+      "id": "monthly",
+      "title": "Monthly Master",
+      "period": "monthly",
+      "kind": "complete",
+      "target": 10,
+      "gems": 500
+    }
+  ],
+  "shop": [
+    {
+      "id": "pixel",
+      "title": "Pixel Pioneer Badge",
+      "kind": "badge",
+      "price": 75,
+      "description": "A badge for your game development profile.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "neon",
+      "title": "Cyber Neon Theme",
+      "kind": "theme",
+      "price": 120,
+      "description": "A crisp cyan accent on a midnight background.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "retro",
+      "title": "Retro DevKit Theme",
+      "kind": "theme",
+      "price": 140,
+      "description": "An amber accent for your studio.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "gold",
+      "title": "Golden Creator Frame",
+      "kind": "frame",
+      "price": 150,
+      "description": "A gold ring for your avatar.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "holo",
+      "title": "Holo Prism Frame",
+      "kind": "frame",
+      "price": 180,
+      "description": "A teal ring for your avatar.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "juice",
+      "title": "Game Juice Mini-Workshop",
+      "kind": "lesson",
+      "price": 200,
+      "description": "Add impact to a jump with feedback you can tune.",
+      "image": "",
+      "content": "Record a jump without effects. Add a brief landing sound, a dust burst, and a slight squash. Change one parameter at a time and compare the feel with your original recording."
+    },
+    {
+      "id": "freeze",
+      "title": "Streak Freeze",
+      "kind": "freeze",
+      "price": 55,
+      "description": "Automatically covers one missed check-in day.",
+      "image": "",
+      "content": ""
+    },
+    {
+      "id": "trial",
+      "title": "3-Day Pro Trial Pass",
+      "kind": "trial",
+      "price": 300,
+      "description": "Unlock Pro for three days, once every 90 days.",
+      "image": "",
+      "content": ""
+    }
+  ],
+  "achievements": [
+    {
+      "id": "first-step",
+      "title": "First Step",
+      "kind": "step",
+      "target": 1
+    },
+    {
+      "id": "first-lesson",
+      "title": "First Lesson",
+      "kind": "complete",
+      "target": 1
+    },
+    {
+      "id": "builder",
+      "title": "Game Builder",
+      "kind": "complete",
+      "target": 10
+    }
+  ]
+}

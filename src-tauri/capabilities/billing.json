@@ -1,0 +1,6 @@
+{
+  "identifier": "billing",
+  "windows": ["main"],
+  "platforms": ["android", "iOS"],
+  "permissions": ["mobile-billing:allow-store"]
+}

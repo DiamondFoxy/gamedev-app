@@ -1,0 +1,41 @@
+name: Verify
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec prettier --check .
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm check:bundle-secrets
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start clean local Supabase
+        run: |
+          supabase start
+          supabase db reset
+          supabase status -o env > "$RUNNER_TEMP/supabase.env"
+          node scripts/ci-local-supabase.mjs "$RUNNER_TEMP/supabase.env"
+      - name: Verify real authentication and admin CRUD
+        run: |
+          pnpm build
+          pnpm e2e e2e/account.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-results
+          path: test-results

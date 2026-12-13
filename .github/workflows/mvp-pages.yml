@@ -1,0 +1,40 @@
+name: Publish guest MVP
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/configure-pages@v5
+        id: pages
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:web
+        env:
+          MVP_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          PRO_MONTHLY_PRICE: ${{ vars.PRO_MONTHLY_PRICE }}
+      - run: pnpm check:bundle-secrets
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: node scripts/verify-mvp-link.mjs "$PUBLIC_URL"
+        env:
+          PUBLIC_URL: ${{ steps.deploy.outputs.page_url }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-mvp-proof
+          path: public-mvp-proof.png

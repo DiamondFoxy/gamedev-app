@@ -1,0 +1,7 @@
+{
+  "identifier": "com.gamedev.learning.session-smoke-072",
+  "productName": "Game Dev Learning Admin Upgrade Verification",
+  "build": {
+    "beforeBuildCommand": null
+  }
+}

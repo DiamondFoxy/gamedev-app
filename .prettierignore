@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+supabase/seed.sql
+src-tauri/gen
+src-tauri/target
+dist
+playwright-report
+test-results
+.toolchain
+src-tauri/icons
+src-tauri/plugins/*/.tauri
+

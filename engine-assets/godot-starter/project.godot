@@ -1,0 +1,8 @@
+; Open this project with Godot 4.
+config_version=5
+[application]
+config/name="Learning Lab Godot Starter"
+run/main_scene="res://main.tscn"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+

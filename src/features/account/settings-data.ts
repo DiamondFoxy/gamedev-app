@@ -1,0 +1,62 @@
+import type { Feature } from "../admin/feature-settings";
+import { appConfig } from "../../app.config";
+import { useContent } from "../admin/local-data";
+const configuredMonthly = import.meta.env.VITE_PRO_MONTHLY_PRICE?.trim();
+const parsedMonthly = configuredMonthly ? Number(configuredMonthly) : 3;
+const monthly =
+  Number.isFinite(parsedMonthly) && parsedMonthly >= 0 ? parsedMonthly : 3;
+export function formatPrice(value: number, currency: string) {
+  const code = /^[A-Z]{3}$/.test(currency) ? currency : "BHD";
+  const digits = new Intl.NumberFormat("en", {
+    style: "currency",
+    currency: code,
+  }).resolvedOptions().maximumFractionDigits;
+  return (
+    new Intl.NumberFormat("en", {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    }).format(value) +
+    " " +
+    code
+  );
+}
+export const localSettings = {
+  branding: { ...appConfig, hero: "" },
+  app: {
+    maintenance: false,
+    announcement: "",
+    navigation: [] as Feature[],
+    minimumVersion: "",
+    androidRelease: { version: "", url: "" },
+    defaultTheme: "midnight-purple",
+  },
+  pricing: {
+    monthly,
+    yearly: Math.round(monthly * 12 * 0.62 * 1000) / 1000,
+    currency: "BHD",
+    symbol: "BD",
+  },
+};
+export function useAppSettings() {
+  const data = useContent();
+  const content = data.data?.content;
+  const app = { ...localSettings.app, ...content?.app };
+  return {
+    ...data,
+    data: {
+      branding: { ...localSettings.branding, ...content?.branding },
+      app: {
+        ...app,
+        navigation: Array.isArray(app.navigation)
+          ? app.navigation.filter(
+              (item) =>
+                item &&
+                typeof item.route === "string" &&
+                typeof item.hidden === "boolean",
+            )
+          : [],
+      },
+      pricing: { ...localSettings.pricing, ...content?.pricing },
+    },
+  };
+}

@@ -1,0 +1,2513 @@
+[
+  {
+    "lesson_id": "unity-2d-starter-path-1",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Create a 2D scene. Add a Sprite for the player, create a ground object, and give it a Collider.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Create a 2D scene. Add a Sprite for the player, create a ground object, and give it a Collider.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-1",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-1",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Setting Up Your First 2D Scene”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-1",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-1",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-2",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Read the horizontal axis in Update, then set the Rigidbody2D horizontal velocity in FixedUpdate while preserving its vertical velocity.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Read the horizontal axis in Update, then set the Rigidbody2D horizontal velocity in FixedUpdate while preserving its vertical velocity.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-2",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-2",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Player Movement & Physics”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-2",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-2",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-3",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Make a coin Prefab with a trigger Collider, then update the score once when the player overlaps it.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Make a coin Prefab with a trigger Collider, then update the score once when the player overlaps it.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-3",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-3",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Collectible Coins & Prefabs”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-3",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "unity-2d-starter-path-3",
+    "lab_id": null,
+    "topic": "Unity",
+    "id": "unity-2d-starter-path-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-design-basics-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Write a verb, a goal, and a reward for a 20-second paper Prototype.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Write a verb, a goal, and a reward for a 20-second paper Prototype.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-design-basics-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-design-basics-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Core loops”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-design-basics-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-design-basics-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-design-basics-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Change one rule and ask a partner to narrate the feedback they notice.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Change one rule and ask a partner to narrate the feedback they notice.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-design-basics-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-design-basics-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Rules and feedback”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-design-basics-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-design-basics-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-design-basics-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Record where three testers hesitate and revise the first unclear rule.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Record where three testers hesitate and revise the first unclear rule.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-design-basics-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-design-basics-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Playtest a prototype”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-design-basics-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-design-basics-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "game-design-basics-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-1",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Create a Node2D root with a Sprite2D child and save the Scene.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Create a Node2D root with a Sprite2D child and save the Scene.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-1",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-1",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Build a node tree”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-1",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-1",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-2",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Connect a Button pressed Signal to a script and update a Label.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Connect a Button pressed Signal to a script and update a Label.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-2",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-2",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Connect a signal”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-2",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-2",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-3",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Map four actions in Input Map and call move_and_slide in the physics callback.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Map four actions in Input Map and call move_and_slide in the physics callback.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-3",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-3",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Move a CharacterBody2D”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-3",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "godot-4-fundamentals-3",
+    "lab_id": null,
+    "topic": "Godot",
+    "id": "godot-4-fundamentals-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "c-for-game-developers-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "code",
+    "prompt": "Fill in the missing code: int score = ___;",
+    "options": [],
+    "answer": "0",
+    "explanation": "Starting at 0 makes future additions to the score easier to test."
+  },
+  {
+    "lesson_id": "c-for-game-developers-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "c-for-game-developers-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Variables and state”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "c-for-game-developers-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "c-for-game-developers-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "bug",
+    "prompt": "Find the bug: bool roundEnded = true;  // New round just started",
+    "options": [
+      "The boolean starts as true",
+      "The variable needs a decimal value",
+      "The name must end with a number"
+    ],
+    "answer": "The boolean starts as true",
+    "explanation": "A newly started round has not ended, so initialize roundEnded as false."
+  },
+  {
+    "lesson_id": "c-for-game-developers-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Use a loop to inspect three inventory slots without repeating code.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Use a loop to inspect three inventory slots without repeating code.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "c-for-game-developers-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "c-for-game-developers-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Conditions and loops”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "c-for-game-developers-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "c-for-game-developers-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "c-for-game-developers-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Extract AddScore and test zero, positive, and negative input.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Extract AddScore and test zero, positive, and negative input.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "c-for-game-developers-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "c-for-game-developers-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Methods and testing”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "c-for-game-developers-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "c-for-game-developers-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "c-for-game-developers-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Draw a 16 by 16 character using one color and check it at native size.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Draw a 16 by 16 character using one color and check it at native size.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Silhouette first”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Pick one hue and three values, then compare the outline on light and dark backgrounds.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Pick one hue and three values, then compare the outline on light and dark backgrounds.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Choose a palette”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Draw two frames, offset the torso by one pixel, and preview the loop.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Draw two frames, offset the torso by one pixel, and preview the loop.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Animate an idle”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "intro-to-pixel-art-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "intro-to-pixel-art-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-audio-basics-1",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Record three versions of one footstep and trim silence before the attack.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Record three versions of one footstep and trim silence before the attack.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-audio-basics-1",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-audio-basics-1",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Record a sound”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-audio-basics-1",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-audio-basics-1",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-audio-basics-2",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Lower music while dialogue plays and check intelligibility on small speakers.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Lower music while dialogue plays and check intelligibility on small speakers.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-audio-basics-2",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-audio-basics-2",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Balance the mix”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-audio-basics-2",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-audio-basics-2",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "game-audio-basics-3",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Randomly select between similar clips and avoid playing the same one twice in a row.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Randomly select between similar clips and avoid playing the same one twice in a row.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "game-audio-basics-3",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "game-audio-basics-3",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Add variation”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "game-audio-basics-3",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "game-audio-basics-3",
+    "lab_id": null,
+    "topic": "Audio",
+    "id": "game-audio-basics-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "level-design-101-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Use rectangles to build a start, a challenge, and an exit.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Use rectangles to build a start, a challenge, and an exit.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "level-design-101-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "level-design-101-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Graybox a route”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "level-design-101-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "level-design-101-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "level-design-101-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Place one high-contrast landmark where the path splits.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Place one high-contrast landmark where the path splits.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "level-design-101-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "level-design-101-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Guide player attention”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "level-design-101-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "level-design-101-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "level-design-101-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Time three runs and use the longest pause to choose one area to revise.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Time three runs and use the longest pause to choose one area to revise.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "level-design-101-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "level-design-101-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Measure traversal”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "level-design-101-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "level-design-101-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "level-design-101-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "your-first-game-jam-1",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Choose one mechanic and list three features you can cut.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Choose one mechanic and list three features you can cut.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "your-first-game-jam-1",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "your-first-game-jam-1",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Scope a weekend game”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "your-first-game-jam-1",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "your-first-game-jam-1",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "your-first-game-jam-2",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Export a build early and ask a teammate to run it from a fresh folder.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Export a build early and ask a teammate to run it from a fresh folder.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "your-first-game-jam-2",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "your-first-game-jam-2",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Make a playable build”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "your-first-game-jam-2",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "your-first-game-jam-2",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "your-first-game-jam-3",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Write controls and credits, then note one lesson for the next jam.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Write controls and credits, then note one lesson for the next jam.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "your-first-game-jam-3",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "your-first-game-jam-3",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Submit and reflect”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "your-first-game-jam-3",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "your-first-game-jam-3",
+    "lab_id": null,
+    "topic": "Publishing",
+    "id": "your-first-game-jam-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "id": "lab-unity-1",
+    "lesson_id": null,
+    "lab_id": "unity-1",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unity",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "Rigidbody2D",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "Rigidbody2D",
+    "explanation": "The code checks look for Rigidbody2D as one part of the exercise."
+  },
+  {
+    "id": "lab-unity-2",
+    "lesson_id": null,
+    "lab_id": "unity-2",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unity",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "OnTriggerEnter2D",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "OnTriggerEnter2D",
+    "explanation": "The code checks look for OnTriggerEnter2D as one part of the exercise."
+  },
+  {
+    "id": "lab-unity-3",
+    "lesson_id": null,
+    "lab_id": "unity-3",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unity",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "GetButtonDown",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "GetButtonDown",
+    "explanation": "The code checks look for GetButtonDown as one part of the exercise."
+  },
+  {
+    "id": "lab-unreal-1",
+    "lesson_id": null,
+    "lab_id": "unreal-1",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unreal",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "BeginPlay",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "BeginPlay",
+    "explanation": "The code checks look for BeginPlay as one part of the exercise."
+  },
+  {
+    "id": "lab-unreal-2",
+    "lesson_id": null,
+    "lab_id": "unreal-2",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unreal",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "BeginOverlap",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "BeginOverlap",
+    "explanation": "The code checks look for BeginOverlap as one part of the exercise."
+  },
+  {
+    "id": "lab-unreal-3",
+    "lesson_id": null,
+    "lab_id": "unreal-3",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "unreal",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "Enhanced Input",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "Enhanced Input",
+    "explanation": "The code checks look for Enhanced Input as one part of the exercise."
+  },
+  {
+    "id": "lab-godot-1",
+    "lesson_id": null,
+    "lab_id": "godot-1",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "godot",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "CharacterBody2D",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "CharacterBody2D",
+    "explanation": "The code checks look for CharacterBody2D as one part of the exercise."
+  },
+  {
+    "id": "lab-godot-2",
+    "lesson_id": null,
+    "lab_id": "godot-2",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "godot",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "_ready",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "_ready",
+    "explanation": "The code checks look for _ready as one part of the exercise."
+  },
+  {
+    "id": "lab-godot-3",
+    "lesson_id": null,
+    "lab_id": "godot-3",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "godot",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "Area2D",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "Area2D",
+    "explanation": "The code checks look for Area2D as one part of the exercise."
+  },
+  {
+    "id": "lab-web-1",
+    "lesson_id": null,
+    "lab_id": "web-1",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.player.speed",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.player.speed",
+    "explanation": "The code checks look for game.player.speed as one part of the exercise."
+  },
+  {
+    "id": "lab-web-2",
+    "lesson_id": null,
+    "lab_id": "web-2",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.player.color",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.player.color",
+    "explanation": "The code checks look for game.player.color as one part of the exercise."
+  },
+  {
+    "id": "lab-web-3",
+    "lesson_id": null,
+    "lab_id": "web-3",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.player.jump",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.player.jump",
+    "explanation": "The code checks look for game.player.jump as one part of the exercise."
+  },
+  {
+    "id": "lab-web-4",
+    "lesson_id": null,
+    "lab_id": "web-4",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.world.gravity",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.world.gravity",
+    "explanation": "The code checks look for game.world.gravity as one part of the exercise."
+  },
+  {
+    "id": "lab-web-5",
+    "lesson_id": null,
+    "lab_id": "web-5",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.world.background",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.world.background",
+    "explanation": "The code checks look for game.world.background as one part of the exercise."
+  },
+  {
+    "id": "lab-web-6",
+    "lesson_id": null,
+    "lab_id": "web-6",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.player.size",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.player.size",
+    "explanation": "The code checks look for game.player.size as one part of the exercise."
+  },
+  {
+    "id": "lab-web-7",
+    "lesson_id": null,
+    "lab_id": "web-7",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.player.speed",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.player.speed",
+    "explanation": "The code checks look for game.player.speed as one part of the exercise."
+  },
+  {
+    "id": "lab-web-8",
+    "lesson_id": null,
+    "lab_id": "web-8",
+    "scope": "lab",
+    "step_index": null,
+    "position": 0,
+    "topic": "web",
+    "question_type": "multiple",
+    "prompt": "Which element is part of the checks for this exercise?",
+    "options": [
+      "game.world.ground",
+      "An unrelated setup flag",
+      "A second copy of the same file"
+    ],
+    "answer": "game.world.ground",
+    "explanation": "The code checks look for game.world.ground as one part of the exercise."
+  }
+]

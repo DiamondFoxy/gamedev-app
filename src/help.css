@@ -1,0 +1,54 @@
+.help-page {
+  max-width: 1024px;
+}
+.help-nav {
+  flex-wrap: wrap;
+}
+.help-page details,
+.help-break {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.help-image {
+  width: min(100%, 480px);
+  height: auto;
+  border-radius: 8px;
+}
+.help-tour {
+  position: fixed;
+  right: 16px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 140;
+  width: min(400px, calc(100vw - 32px));
+}
+.help-tour-highlight {
+  position: fixed;
+  pointer-events: none;
+  z-index: 139;
+  box-shadow:
+    0 0 0 3px var(--free),
+    0 0 0 250vmax #06061666;
+  border-radius: 8px;
+}
+.help-tour .card {
+  margin: 0;
+}
+.help-page dl,
+.settings-panel dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  gap: 10px;
+}
+.help-page dd,
+.settings-panel dd {
+  margin: 0;
+}
+.help-page summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+@media (max-width: 767px) {
+  .help-tour {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}

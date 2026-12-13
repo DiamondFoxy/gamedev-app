@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[node name="LearningLab" type="Node2D"]
+[node name="Instructions" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 32.0
+text = "Code Lab: Add a CharacterBody2D, attach your script, and test it."
+

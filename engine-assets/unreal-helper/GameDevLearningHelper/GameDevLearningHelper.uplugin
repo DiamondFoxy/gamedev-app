@@ -1,0 +1,6 @@
+{
+ "FileVersion":3,"Version":1,"VersionName":"1.0.0","FriendlyName":"Game Dev Learning Helper",
+ "Description":"Adds beginner scene validation to the Unreal Editor.", "Category":"Editor",
+ "EnabledByDefault":true,"CanContainContent":false,
+ "Modules":[{"Name":"GameDevLearningHelper","Type":"Editor","LoadingPhase":"PostEngineInit"}]
+}

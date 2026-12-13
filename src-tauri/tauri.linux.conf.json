@@ -1,0 +1,26 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "[App Name]",
+        "width": 1280,
+        "height": 850,
+        "minWidth": 420,
+        "minHeight": 420,
+        "decorations": false
+      }
+    ]
+  },
+  "bundle": {
+    "targets": ["appimage", "deb", "rpm"],
+    "category": "Education",
+    "linux": {
+      "deb": {
+        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "librsvg2-2"],
+        "recommends": ["libayatana-appindicator3-1", "gnome-keyring"],
+        "desktopTemplate": "learning.desktop"
+      }
+    }
+  }
+}

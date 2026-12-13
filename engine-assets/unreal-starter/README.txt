@@ -1,0 +1,1 @@
+Open BlueprintStarter.uproject with Unreal Engine 5. Create a Basic level and save it to /Game/Maps. Set it as the Editor Startup Map in Project Settings. Add an Actor Blueprint with a collision component and connect BeginOverlap to Print String. Follow the Unreal Engine 5 Blueprints path to build an interaction.

@@ -1,0 +1,21 @@
+{
+  "identifier": "main",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open",
+    "opener:allow-default-urls",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "mailto:*" },
+        { "url": "http://127.0.0.1:54321/*" },
+        { "url": "https://apps.apple.com/*" },
+        { "url": "https://play.google.com/*" },
+        { "url": "https://checkout.stripe.com/*" },
+        { "url": "https://billing.stripe.com/*" }
+      ]
+    },
+    "deep-link:default"
+  ]
+}

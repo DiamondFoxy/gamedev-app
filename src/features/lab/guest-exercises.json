@@ -1,0 +1,577 @@
+[
+  {
+    "id": "unity-1",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Move a 2D character",
+    "instructions": "Declare a Rigidbody2D, read a horizontal axis, and use it to set the velocity without replacing the vertical component.",
+    "position": 0,
+    "pro": false,
+    "starter": "// Declare a Rigidbody2D, read a horizontal axis, and use it to set the velocity without replacing the vertical component.\n",
+    "tests": [
+      {
+        "token": "Rigidbody2D",
+        "label": "Contains Rigidbody2D"
+      },
+      {
+        "token": "FixedUpdate",
+        "label": "Contains FixedUpdate"
+      },
+      {
+        "token": "GetAxisRaw",
+        "label": "Contains GetAxisRaw"
+      }
+    ],
+    "hints": [
+      "Preserve the existing Y velocity in the new Vector2."
+    ],
+    "solution": "using UnityEngine;\npublic class Movement : MonoBehaviour {\n Rigidbody2D body;\n void Awake() { body = GetComponent<Rigidbody2D>(); }\n void FixedUpdate() { body.velocity = new Vector2(Input.GetAxisRaw(\"Horizontal\") * 4f, body.velocity.y); }\n}"
+  },
+  {
+    "id": "unity-2",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Collect a coin",
+    "instructions": "Use a 2D trigger and destroy the coin when the Player tag enters.",
+    "position": 1,
+    "pro": false,
+    "starter": "// Use a 2D trigger and destroy the coin when the Player tag enters.\n",
+    "tests": [
+      {
+        "token": "OnTriggerEnter2D",
+        "label": "Contains OnTriggerEnter2D"
+      },
+      {
+        "token": "CompareTag",
+        "label": "Contains CompareTag"
+      },
+      {
+        "token": "Destroy",
+        "label": "Contains Destroy"
+      }
+    ],
+    "hints": [
+      "Put the trigger collider on the coin and match the Player tag."
+    ],
+    "solution": "using UnityEngine;\npublic class Coin : MonoBehaviour {\n void OnTriggerEnter2D(Collider2D other) { if (other.CompareTag(\"Player\")) Destroy(gameObject); }\n}"
+  },
+  {
+    "id": "unity-3",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Jump on command",
+    "instructions": "Read the jump button and apply an impulse to a Rigidbody2D. Test while grounded and while already airborne.",
+    "position": 2,
+    "pro": false,
+    "starter": "// Read the jump button and apply an impulse to a Rigidbody2D. Test while grounded and while already airborne.\n",
+    "tests": [
+      {
+        "token": "GetButtonDown",
+        "label": "Contains GetButtonDown"
+      },
+      {
+        "token": "AddForce",
+        "label": "Contains AddForce"
+      },
+      {
+        "token": "ForceMode2D.Impulse",
+        "label": "Contains ForceMode2D.Impulse"
+      }
+    ],
+    "hints": [
+      "The button down event represents one press."
+    ],
+    "solution": "using UnityEngine;\npublic class Jump : MonoBehaviour {\n [SerializeField] Rigidbody2D body;\n [SerializeField] bool grounded;\n void Update() { if (grounded && Input.GetButtonDown(\"Jump\")) body.AddForce(Vector2.up * 6f, ForceMode2D.Impulse); }\n}"
+  },
+  {
+    "id": "unity-4",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Follow the player",
+    "instructions": "Move a camera toward a target in LateUpdate using a smooth interpolation.",
+    "position": 3,
+    "pro": true
+  },
+  {
+    "id": "unity-5",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Start a projectile",
+    "instructions": "Instantiate a projectile prefab and give its rigidbody a direction.",
+    "position": 4,
+    "pro": true
+  },
+  {
+    "id": "unity-6",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Wait before spawning",
+    "instructions": "Use an IEnumerator coroutine and WaitForSeconds before instantiating a prefab.",
+    "position": 5,
+    "pro": true
+  },
+  {
+    "id": "unity-7",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Play impact audio",
+    "instructions": "Play a short impact clip through an AudioSource when a collider hits the object.",
+    "position": 6,
+    "pro": true
+  },
+  {
+    "id": "unity-8",
+    "track": "unity",
+    "language": "csharp",
+    "title": "Change scenes",
+    "instructions": "Use the SceneManager to load a named level when a UI button calls a public method.",
+    "position": 7,
+    "pro": true
+  },
+  {
+    "id": "unreal-1",
+    "track": "unreal",
+    "language": "blueprint",
+    "title": "Print on BeginPlay",
+    "instructions": "Write the event graph as a node plan. Connect BeginPlay to Print String and set a readable message.",
+    "position": 0,
+    "pro": false,
+    "starter": "// Write the event graph as a node plan. Connect BeginPlay to Print String and set a readable message.\n",
+    "tests": [
+      {
+        "token": "BeginPlay",
+        "label": "Contains BeginPlay"
+      },
+      {
+        "token": "Print String",
+        "label": "Contains Print String"
+      }
+    ],
+    "hints": [
+      "Print String is useful while testing an event."
+    ],
+    "solution": "BeginPlay -> Print String(\"Level ready\")"
+  },
+  {
+    "id": "unreal-2",
+    "track": "unreal",
+    "language": "blueprint",
+    "title": "Respond to overlap",
+    "instructions": "Describe the graph that checks the entering actor before opening a door.",
+    "position": 1,
+    "pro": false,
+    "starter": "// Describe the graph that checks the entering actor before opening a door.\n",
+    "tests": [
+      {
+        "token": "BeginOverlap",
+        "label": "Contains BeginOverlap"
+      },
+      {
+        "token": "Cast To",
+        "label": "Contains Cast To"
+      },
+      {
+        "token": "Set Relative Rotation",
+        "label": "Contains Set Relative Rotation"
+      }
+    ],
+    "hints": [
+      "Connect the cast’s success output to the door movement."
+    ],
+    "solution": "BeginOverlap -> Cast To PlayerCharacter -> Set Relative Rotation(0,90,0)"
+  },
+  {
+    "id": "unreal-3",
+    "track": "unreal",
+    "language": "blueprint",
+    "title": "Apply a movement vector",
+    "instructions": "Write a node plan from an enhanced input action to movement with a forward direction.",
+    "position": 2,
+    "pro": false,
+    "starter": "// Write a node plan from an enhanced input action to movement with a forward direction.\n",
+    "tests": [
+      {
+        "token": "Enhanced Input",
+        "label": "Contains Enhanced Input"
+      },
+      {
+        "token": "Get Forward Vector",
+        "label": "Contains Get Forward Vector"
+      },
+      {
+        "token": "Add Movement Input",
+        "label": "Contains Add Movement Input"
+      }
+    ],
+    "hints": [
+      "Forward direction and input magnitude are separate inputs."
+    ],
+    "solution": "Enhanced Input Move -> Get Forward Vector -> Add Movement Input"
+  },
+  {
+    "id": "unreal-4",
+    "track": "unreal",
+    "language": "blueprint",
+    "title": "Change material on hit",
+    "instructions": "Write an event graph that changes the mesh material after a blocking hit.",
+    "position": 3,
+    "pro": true
+  },
+  {
+    "id": "unreal-5",
+    "track": "unreal",
+    "language": "cpp",
+    "title": "Log from an actor",
+    "instructions": "Write an Unreal C++ BeginPlay implementation that calls its parent and logs a message.",
+    "position": 4,
+    "pro": true
+  },
+  {
+    "id": "unreal-6",
+    "track": "unreal",
+    "language": "cpp",
+    "title": "Clamp an input value",
+    "instructions": "Write a C++ function that limits an input axis to minus one through one.",
+    "position": 5,
+    "pro": true
+  },
+  {
+    "id": "unreal-7",
+    "track": "unreal",
+    "language": "cpp",
+    "title": "Read an actor location",
+    "instructions": "Write a snippet that reads position, adds a horizontal offset, and assigns it back.",
+    "position": 6,
+    "pro": true
+  },
+  {
+    "id": "unreal-8",
+    "track": "unreal",
+    "language": "cpp",
+    "title": "Move a character with an axis",
+    "instructions": "In an Unreal Character method, apply a forward movement request scaled by the value of the input axis.",
+    "position": 7,
+    "pro": true
+  },
+  {
+    "id": "godot-1",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Move with input",
+    "instructions": "Extend CharacterBody2D, read the input axes, and move the body in a physics step.",
+    "position": 0,
+    "pro": false,
+    "starter": "# Extend CharacterBody2D, read the input axes, and move the body in a physics step.\n",
+    "tests": [
+      {
+        "token": "CharacterBody2D",
+        "label": "Contains CharacterBody2D"
+      },
+      {
+        "token": "Input.get_vector",
+        "label": "Contains Input.get_vector"
+      },
+      {
+        "token": "move_and_slide",
+        "label": "Contains move_and_slide"
+      }
+    ],
+    "hints": [
+      "The body already has a velocity property."
+    ],
+    "solution": "extends CharacterBody2D\n\nfunc _physics_process(_delta):\n    velocity = Input.get_vector(\"left\", \"right\", \"up\", \"down\") * 160.0\n    move_and_slide()"
+  },
+  {
+    "id": "godot-2",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Connect a signal",
+    "instructions": "Connect a button's pressed signal when the scene is ready and respond to it.",
+    "position": 1,
+    "pro": false,
+    "starter": "# Connect a button's pressed signal when the scene is ready and respond to it.\n",
+    "tests": [
+      {
+        "token": "_ready",
+        "label": "Contains _ready"
+      },
+      {
+        "token": "pressed.connect",
+        "label": "Contains pressed.connect"
+      },
+      {
+        "token": "print",
+        "label": "Contains print"
+      }
+    ],
+    "hints": [
+      "Connect to the callback by name without parentheses."
+    ],
+    "solution": "extends Control\n\nfunc _ready():\n    $Button.pressed.connect(_on_pressed)\n\nfunc _on_pressed():\n    print(\"Pressed\")"
+  },
+  {
+    "id": "godot-3",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Count a pickup",
+    "instructions": "Extend Area2D, connect body_entered, and free the pickup after a player touches it.",
+    "position": 2,
+    "pro": false,
+    "starter": "# Extend Area2D, connect body_entered, and free the pickup after a player touches it.\n",
+    "tests": [
+      {
+        "token": "Area2D",
+        "label": "Contains Area2D"
+      },
+      {
+        "token": "body_entered",
+        "label": "Contains body_entered"
+      },
+      {
+        "token": "queue_free",
+        "label": "Contains queue_free"
+      }
+    ],
+    "hints": [
+      "Group membership identifies the player without a hardcoded node path."
+    ],
+    "solution": "extends Area2D\n\nfunc _ready():\n    body_entered.connect(_on_body_entered)\n\nfunc _on_body_entered(body):\n    if body.is_in_group(\"player\"):\n        queue_free()"
+  },
+  {
+    "id": "godot-4",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Update a label",
+    "instructions": "Store a score, increase it, and display it in a child Label.",
+    "position": 3,
+    "pro": true
+  },
+  {
+    "id": "godot-5",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Wait for a timer",
+    "instructions": "Use a SceneTree timer and await its timeout before printing a message.",
+    "position": 4,
+    "pro": true
+  },
+  {
+    "id": "godot-6",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Instantiate a scene",
+    "instructions": "Export a PackedScene, instantiate it, and add the result as a child.",
+    "position": 5,
+    "pro": true
+  },
+  {
+    "id": "godot-7",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Clamp the camera",
+    "instructions": "Use clampf to prevent a camera from moving past two horizontal bounds.",
+    "position": 6,
+    "pro": true
+  },
+  {
+    "id": "godot-8",
+    "track": "godot",
+    "language": "gdscript",
+    "title": "Start an animation",
+    "instructions": "Play an AnimatedSprite2D animation when a directional action is held.",
+    "position": 7,
+    "pro": true
+  },
+  {
+    "id": "web-1",
+    "track": "web",
+    "language": "javascript",
+    "title": "Set movement speed",
+    "instructions": "Set player speed to 160 and use the arrow keys in the live preview.",
+    "position": 0,
+    "pro": false,
+    "starter": "// Set player speed to 160 and use the arrow keys in the live preview.\n",
+    "tests": [
+      {
+        "token": "game.player.speed",
+        "label": "Contains game.player.speed"
+      },
+      {
+        "token": "160",
+        "label": "Contains 160"
+      }
+    ],
+    "hints": [
+      "The preview uses pixels per second for speed."
+    ],
+    "solution": "game.player.speed = 160;"
+  },
+  {
+    "id": "web-2",
+    "track": "web",
+    "language": "javascript",
+    "title": "Change the player color",
+    "instructions": "Set the player color to teal using a hex color string.",
+    "position": 1,
+    "pro": false,
+    "starter": "// Set the player color to teal using a hex color string.\n",
+    "tests": [
+      {
+        "token": "game.player.color",
+        "label": "Contains game.player.color"
+      },
+      {
+        "token": "#00cec9",
+        "label": "Contains #00cec9"
+      }
+    ],
+    "hints": [
+      "Quote the color, including its # prefix."
+    ],
+    "solution": "game.player.color = \"#00cec9\";"
+  },
+  {
+    "id": "web-3",
+    "track": "web",
+    "language": "javascript",
+    "title": "Build a stronger jump",
+    "instructions": "Set a larger jump value and compare the jump with the starting one.",
+    "position": 2,
+    "pro": false,
+    "starter": "// Set a larger jump value and compare the jump with the starting one.\n",
+    "tests": [
+      {
+        "token": "game.player.jump",
+        "label": "Contains game.player.jump"
+      },
+      {
+        "token": "520",
+        "label": "Contains 520"
+      }
+    ],
+    "hints": [
+      "The preview converts this positive value into upward velocity."
+    ],
+    "solution": "game.player.jump = 520;"
+  },
+  {
+    "id": "web-4",
+    "track": "web",
+    "language": "javascript",
+    "title": "Set scene gravity",
+    "instructions": "Increase world gravity to 900 and describe how the jump changes.",
+    "position": 3,
+    "pro": false,
+    "starter": "// Increase world gravity to 900 and describe how the jump changes.\n",
+    "tests": [
+      {
+        "token": "game.world.gravity",
+        "label": "Contains game.world.gravity"
+      },
+      {
+        "token": "900",
+        "label": "Contains 900"
+      }
+    ],
+    "hints": [
+      "Gravity pulls the player back down after jumping."
+    ],
+    "solution": "game.world.gravity = 900;"
+  },
+  {
+    "id": "web-5",
+    "track": "web",
+    "language": "javascript",
+    "title": "Change the scene background",
+    "instructions": "Set a new background color and keep the player visible against it.",
+    "position": 4,
+    "pro": false,
+    "starter": "// Set a new background color and keep the player visible against it.\n",
+    "tests": [
+      {
+        "token": "game.world.background",
+        "label": "Contains game.world.background"
+      },
+      {
+        "token": "#203047",
+        "label": "Contains #203047"
+      }
+    ],
+    "hints": [
+      "Use enough contrast to keep the player easy to see."
+    ],
+    "solution": "game.world.background = \"#203047\";"
+  },
+  {
+    "id": "web-6",
+    "track": "web",
+    "language": "javascript",
+    "title": "Scale up the character",
+    "instructions": "Set player size to 40 so the collider and visual grow together.",
+    "position": 5,
+    "pro": false,
+    "starter": "// Set player size to 40 so the collider and visual grow together.\n",
+    "tests": [
+      {
+        "token": "game.player.size",
+        "label": "Contains game.player.size"
+      },
+      {
+        "token": "40",
+        "label": "Contains 40"
+      }
+    ],
+    "hints": [
+      "Choose an integer size in pixels."
+    ],
+    "solution": "game.player.size = 40;"
+  },
+  {
+    "id": "web-7",
+    "track": "web",
+    "language": "javascript",
+    "title": "Tune a fast jumping character",
+    "instructions": "Adjust both speed and jump height. Compare one value at a time.",
+    "position": 6,
+    "pro": false,
+    "starter": "// Adjust both speed and jump height. Compare one value at a time.\n",
+    "tests": [
+      {
+        "token": "game.player.speed",
+        "label": "Contains game.player.speed"
+      },
+      {
+        "token": "game.player.jump",
+        "label": "Contains game.player.jump"
+      }
+    ],
+    "hints": [
+      "Use separate assignments so you can change them independently."
+    ],
+    "solution": "game.player.speed = 230;\ngame.player.jump = 500;"
+  },
+  {
+    "id": "web-8",
+    "track": "web",
+    "language": "javascript",
+    "title": "Make the ground distinctive",
+    "instructions": "Set the ground color and a slightly lower gravity.",
+    "position": 7,
+    "pro": false,
+    "starter": "// Set the ground color and a slightly lower gravity.\n",
+    "tests": [
+      {
+        "token": "game.world.ground",
+        "label": "Contains game.world.ground"
+      },
+      {
+        "token": "game.world.gravity",
+        "label": "Contains game.world.gravity"
+      }
+    ],
+    "hints": [
+      "Change only the ground property when comparing colors."
+    ],
+    "solution": "game.world.ground = \"#936AE8\";\ngame.world.gravity = 450;"
+  }
+]

@@ -1,0 +1,133 @@
+import { useContent } from "../admin/local-data";
+import { deviceStorage, registerProfileStore } from "../../lib/device-storage";
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { useProgress } from "../learning/progress";
+import data from "./defaults.json";
+import {
+  checkin,
+  emptyRewards,
+  dateKey,
+  questProgress,
+  type RewardConfig,
+  type RewardState,
+} from "./model";
+export const defaultRewards = data as RewardConfig;
+const useGuestRewards = create<{
+  state: RewardState;
+  set: (state: RewardState) => void;
+}>()(
+  persist((set) => ({ state: emptyRewards, set: (state) => set({ state }) }), {
+    name: "guest-rewards",
+    storage: createJSONStorage(() => deviceStorage),
+    skipHydration: true,
+  }),
+);
+export const useRewardWallet = () => useGuestRewards((store) => store.state);
+export function spendGuestGems(amount: number) {
+  const current = useGuestRewards.getState();
+  if (current.state.gems < amount)
+    throw new Error("You need " + amount + " gems for this hint.");
+  current.set({ ...current.state, gems: current.state.gems - amount });
+}
+export function giveGuestCheckReward(xp: number, gems: number) {
+  const current = useGuestRewards.getState();
+  current.set({
+    ...current.state,
+    xp: current.state.xp + xp,
+    gems: current.state.gems + gems,
+    earned_gems: (current.state.earned_gems ?? current.state.gems) + gems,
+  });
+}
+export function useRewards() {
+  const { activities } = useProgress();
+  const guest = useGuestRewards();
+  const published = useContent().data?.content.rewards;
+  const config: RewardConfig = {
+    ...defaultRewards,
+    ...published,
+    rules: {
+      ...defaultRewards.rules,
+      ...((published?.rules as Partial<RewardConfig["rules"]>) ?? {}),
+    },
+  };
+  const events = Object.values(activities);
+  const state = {
+    ...guest.state,
+    xp: events.reduce(
+      (sum, event) =>
+        sum +
+        {
+          step: config.rules.step_xp,
+          quiz: config.rules.quiz_xp,
+          complete: config.rules.complete_xp,
+        }[event.kind],
+      guest.state.xp,
+    ),
+  };
+  const quests = config.quests.map((quest) =>
+    questProgress(quest, events, new Date()),
+  );
+  async function action(action: "checkin" | "quest" | "buy", item?: string) {
+    const current = useGuestRewards.getState().state;
+    if (action === "checkin") {
+      guest.set(
+        checkin(
+          current,
+          new Date(),
+          config.rules,
+          config.shop.find((i) => i.kind === "freeze")?.id,
+        ),
+      );
+      return;
+    }
+    if (action === "quest") {
+      const q = config.quests.find((q) => q.id === item);
+      if (!q) throw new Error("Quest unavailable.");
+      const quest = questProgress(q, events, new Date());
+      if (quest.progress < quest.target || current.claims.includes(quest.key))
+        throw new Error("Quest cannot be claimed yet.");
+      guest.set({
+        ...current,
+        gems: current.gems + quest.gems,
+        earned_gems: (current.earned_gems ?? current.gems) + quest.gems,
+        claimed_at: { ...current.claimed_at, [quest.key]: dateKey(new Date()) },
+        claims: [...current.claims, quest.key],
+      });
+      return;
+    }
+    const product = config.shop.find((p) => p.id === item);
+    if (!product || product.kind === "trial")
+      throw new Error(
+        "Online Pro trials are unavailable in the offline edition.",
+      );
+    const quantity = current.inventory[product.id] ?? 0;
+    if (current.gems < product.price || (quantity && product.kind !== "freeze"))
+      throw new Error("This item cannot be purchased.");
+    guest.set({
+      ...current,
+      gems: current.gems - product.price,
+      inventory: { ...current.inventory, [product.id]: quantity + 1 },
+    });
+  }
+  return {
+    state,
+    config,
+    quests,
+    events,
+    action,
+    error: false,
+    loading: false,
+  };
+}
+export async function bonusLesson(
+  id: string,
+  config: RewardConfig = defaultRewards,
+) {
+  return config.shop.find((item) => item.id === id)?.content ?? "";
+}
+
+registerProfileStore(
+  () => useGuestRewards.setState(useGuestRewards.getInitialState(), true),
+  () => useGuestRewards.persist.rehydrate(),
+);

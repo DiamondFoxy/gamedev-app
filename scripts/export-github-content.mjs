@@ -1,0 +1,40 @@
+import { createHash } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+
+const output = resolve(process.argv[2] ?? "github-content-export");
+const source = async (path) => JSON.parse(await readFile(path, "utf8"));
+const { paths, lessons, glossary } = await source(
+  "src/features/learning/device-data.json",
+);
+const exercises = await source("src/features/lab/device-exercises.json");
+const files = new Map([
+  ["content/glossary.json", glossary],
+  [
+    "content/settings.json",
+    { pricing: { currency: "BHD", symbol: "BD", monthly: 3, yearly: 22.32 } },
+  ],
+]);
+for (const [folder, rows] of [
+  ["paths", paths],
+  ["lessons", lessons],
+  ["codelab", exercises],
+]) {
+  for (const row of rows) {
+    if (!/^[a-z\d-]+$/i.test(row.id)) throw Error("Invalid content ID");
+    files.set("content/" + folder + "/" + row.id + ".json", row);
+  }
+}
+const hashes = {};
+for (const [path, value] of files) {
+  const file = join(output, path);
+  const bytes = JSON.stringify(value, null, 2) + "\n";
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, bytes);
+  hashes[path] = createHash("sha256").update(bytes).digest("hex");
+}
+await writeFile(
+  join(output, "content/manifest.json"),
+  JSON.stringify({ version: 1, sha256: hashes }, null, 2) + "\n",
+);
+console.log("Exported " + files.size + " public content files to " + output);

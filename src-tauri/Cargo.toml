@@ -1,0 +1,57 @@
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+
+[package]
+name = "game-dev-learning"
+version = "0.2.0"
+edition = "2021"
+
+[lib]
+name = "game_dev_learning"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+dotenvy = "0.15"
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-deep-link = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.38", features = ["bundled", "backup"] }
+
+argon2 = "0.5"
+rand_core = { version = "0.6", features = ["getrandom"] }
+chacha20poly1305 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3.6", features = ["windows-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3.6", features = ["sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3.6", features = ["apple-native"] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-mobile-billing = { path = "plugins/mobile-billing" }
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-autostart = "2"
+tauri-plugin-updater = "2"
+
+
+tauri-plugin-single-instance = { version = "2", features = ["deep-link"] }
+tempfile = "3"
+zip = { version = "4.6", default-features = false, features = ["deflate"] }

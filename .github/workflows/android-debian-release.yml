@@ -1,0 +1,172 @@
+name: Publish offline desktop and Android builds
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SEED_TEST_ACCOUNTS: "false"
+  ADMIN_SELF_REGISTRATION: "false"
+
+jobs:
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: amd64
+          - runner: ubuntu-24.04-arm
+            arch: arm64
+    runs-on: ${{ matrix.runner }}
+    container: debian:12
+    steps:
+      - name: Install Debian 12 development libraries
+        run: |
+          apt-get update
+          apt-get install -y build-essential curl ca-certificates file git pkg-config patchelf libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev libdbus-1-dev libxdo-dev
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:deb
+      - name: Install and launch the Debian package
+        shell: bash
+        run: |
+          apt-get install -y xvfb xauth xdotool libgtk-3-bin desktop-file-utils dbus-x11 fonts-dejavu
+          mapfile -t packages < <(find src-tauri/target/release/bundle/deb -name '*.deb')
+          apt-get install -y "./${packages[0]}"
+          entry="$(find /usr/share/applications -iname '*game*dev*learning*.desktop' | head -1)"
+          test -f "$entry"
+          desktop-file-validate "$entry"
+          useradd --create-home --shell /bin/bash smoke
+          desktop="$(basename "$entry" .desktop)"
+          runuser -u smoke -- xvfb-run -a dbus-run-session -- bash -eu -c '
+            cd "$HOME"
+            export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
+            gtk-launch "$1"
+            timeout 25 xdotool search --sync --onlyvisible --name "App Name"
+            pkill -f "^/usr/bin/game-dev-learning" || true
+            game-dev-learning &
+            timeout 25 xdotool search --sync --onlyvisible --name "App Name"
+          ' smoke "$desktop"
+      - name: Build AppImage on the same Debian base
+        env:
+          TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          TAURI_UPDATER_ENDPOINT: ${{ vars.TAURI_UPDATER_ENDPOINT }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: pnpm build:appimage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-dev-learning-linux-${{ matrix.arch }}
+          path: |
+            release/*/*.deb
+            release/*/*.AppImage
+            release/*/*.AppImage.sig
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: pnpm install --frozen-lockfile
+      - name: Build Windows installers
+        env:
+          TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
+          TAURI_UPDATER_ENDPOINT: ${{ vars.TAURI_UPDATER_ENDPOINT }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: pnpm build:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-dev-learning-windows
+          path: |
+            release/*/*setup.exe
+            release/*/*.msi
+            release/*/*.sig
+          if-no-files-found: error
+
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.1.13356709'
+      - run: echo "NDK_HOME=$ANDROID_HOME/ndk/28.1.13356709" >> "$GITHUB_ENV"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm tauri android init --skip-targets-install --ci
+      - run: pnpm build:apk:debug
+      - name: Sign Android release
+        env:
+          KEYSTORE_DATA: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          if [ -z "$KEYSTORE_DATA" ]; then echo "Set the Android signing secrets in this repository."; exit 1; fi
+          export ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/game-dev-learning-release.jks"
+          trap 'rm -f -- "$ANDROID_KEYSTORE_PATH"' EXIT
+          umask 077
+          printf '%s' "$KEYSTORE_DATA" | base64 --decode > "$ANDROID_KEYSTORE_PATH"
+          pnpm build:apk:release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-dev-learning-android
+          path: |
+            release/*/*.apk
+
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [android, linux, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: game-dev-learning-*
+          path: bundles
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          node scripts/release-manifest.mjs bundles packages
+          mapfile -d '' artifacts < <(find packages -type f -print0)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${artifacts[@]}" --clobber
+          else
+            gh release create "$TAG" "${artifacts[@]}" --verify-tag --generate-notes
+          fi

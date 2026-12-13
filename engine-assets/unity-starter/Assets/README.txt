@@ -1,0 +1,1 @@
+Open this project folder in Unity Hub. Create and save a 2D scene in Assets. Place a SpriteRenderer on a player object, add a Rigidbody2D and BoxCollider2D, then create a ground sprite with a static collider. Press Play and observe how the player settles against the ground. Follow the Unity 2D Starter Path for movement and pickups.
