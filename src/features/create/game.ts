@@ -10,7 +10,24 @@ export type Block =
   | "Add Score"
   | "Gravity"
   | "Collider"
-  | "Show Text";
+  | "Show Text"
+  | "Set Velocity"
+  | "Spawn"
+  | "Destroy"
+  | "Play Sound"
+  | "Change Scene"
+  | "If"
+  | "Compare"
+  | "And / Or"
+  | "Random"
+  | "Get Variable"
+  | "Set Variable"
+  | "Timer"
+  | "Bounce"
+  | "Score Label"
+  | "Health Bar"
+  | "Button"
+  | "Game Over Screen";
 export const events: Block[] = [
   "On Start",
   "On Key Pressed",
@@ -25,13 +42,34 @@ export const actions: Block[] = [
   "Gravity",
   "Collider",
   "Show Text",
+  "Set Velocity",
+  "Spawn",
+  "Destroy",
+  "Play Sound",
+  "Change Scene",
+  "Bounce",
+  "Score Label",
+  "Health Bar",
+  "Button",
+  "Game Over Screen",
 ];
+export const logic: Block[] = [
+  "If",
+  "Compare",
+  "And / Or",
+  "Random",
+  "Get Variable",
+  "Set Variable",
+  "Timer",
+];
+export const blocks = [...events, ...actions, ...logic];
 export type GameNode = {
   id: string;
   x: number;
   y: number;
   block: Block;
   value: number;
+  text?: string;
 };
 export type Wire = { source: string; target: string };
 export type Game = {
@@ -40,6 +78,7 @@ export type Game = {
   template: Template;
   nodes: GameNode[];
   wires: Wire[];
+  sprite?: string[];
   coins: {
     x: number;
     y: number;
@@ -93,11 +132,23 @@ export function makeGame(template: Template): Game {
 export function validWire(game: Game, wire: Wire) {
   const source = game.nodes.find((node) => node.id === wire.source);
   const target = game.nodes.find((node) => node.id === wire.target);
+  const visited = new Set<string>();
+  const reachesSource = (id: string): boolean => {
+    if (id === wire.source) return true;
+    if (visited.has(id)) return false;
+    visited.add(id);
+    return game.wires.some(
+      (edge) => edge.source === id && reachesSource(edge.target),
+    );
+  };
   return (
     !!source &&
     !!target &&
-    events.includes(source.block) &&
-    actions.includes(target.block) &&
+    (events.includes(source.block) ||
+      logic.includes(source.block) ||
+      source.block === "Button") &&
+    !events.includes(target.block) &&
+    !reachesSource(target.id) &&
     !game.wires.some(
       (entry) => entry.source === wire.source && entry.target === wire.target,
     )
@@ -110,6 +161,19 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
   if (!context) return () => {};
   const keys = new Set<string>();
   const coins = game.coins.map((coin) => ({ ...coin, collected: false }));
+  const nodes = new Map(game.nodes.map((node) => [node.id, node]));
+  const links = new Map<string, string[]>();
+  for (const { source, target } of game.wires)
+    links.set(source, [...(links.get(source) ?? []), target]);
+  const variables = new Map<string, number>();
+  const scheduled = new Set<ReturnType<typeof setTimeout>>();
+  let audio: AudioContext | undefined;
+  let bounce = 0,
+    health: number | undefined,
+    hasButton = false,
+    gameOver = false,
+    showScore = true,
+    alternate = false;
   let score = 0,
     gravity = 0,
     speed = 0,
@@ -121,16 +185,51 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
     message = "",
     frame = 0;
   let previous = performance.now();
-  const trigger = (event: string, delta = 0, key = "", sourceId?: string) => {
-    for (const wire of game.wires) {
-      const source = game.nodes.find((node) => node.id === wire.source);
-      const target = game.nodes.find((node) => node.id === wire.target);
+  const playSound = (pitch: number) => {
+    if (typeof AudioContext === "undefined") return;
+    audio ??= new AudioContext();
+    void audio
+      .resume()
+      .then(() => {
+        if (!audio || audio.state !== "running") return;
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = "square";
+        oscillator.frequency.value = Math.max(
+          110,
+          Math.min(1200, pitch || 440),
+        );
+        gain.gain.setValueAtTime(0.04, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.13);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start();
+        oscillator.stop(audio.currentTime + 0.14);
+      })
+      .catch(() => undefined);
+  };
+  const execute = (
+    targets: string[],
+    delta: number,
+    key: string,
+    value = 0,
+    seen = new Set<string>(),
+  ) => {
+    for (const id of targets) {
+      const target = nodes.get(id);
+      if (!target || seen.has(id)) continue;
+      seen.add(id);
+      const next = links.get(id) ?? [];
+      const name = target.text || "score";
+      let output = value;
       if (
-        source?.block !== event ||
-        !target ||
-        (sourceId && source.id !== sourceId)
-      )
+        delta &&
+        !["Move", "Compare", "If", "And / Or", "Get Variable"].includes(
+          target.block,
+        )
+      ) {
+        execute(next, delta, key, output, seen);
         continue;
+      }
       switch (target.block) {
         case "Move":
           speed = target.value;
@@ -145,7 +244,7 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
               delta;
           break;
         case "Jump":
-          if (grounded && key === " ") {
+          if (grounded && (key === " " || !key)) {
             velocity = -target.value;
             grounded = false;
           }
@@ -160,10 +259,95 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
           score += target.value;
           break;
         case "Show Text":
-          message = "Event fired";
+          message = target.text || "Event fired";
+          break;
+        case "Set Velocity":
+          velocity = target.value;
+          break;
+        case "Spawn":
+          if (coins.length < 1000)
+            coins.push({
+              x: Math.max(14, Math.min(386, target.value)),
+              y: 186,
+              collected: false,
+              kind: "Coin",
+            });
+          break;
+        case "Destroy": {
+          const object = coins.find(
+            (coin) => !coin.collected && coin.kind !== "Tile",
+          );
+          if (object) object.collected = true;
+          break;
+        }
+        case "Play Sound":
+          playSound(target.value);
+          break;
+        case "Change Scene":
+          alternate = target.value !== 0;
+          x = 45;
+          y = 186;
+          velocity = 0;
+          break;
+        case "Compare":
+          output = Number(value >= target.value);
+          break;
+        case "If":
+          if (!value) continue;
+          break;
+        case "And / Or":
+          output = Number(
+            target.text?.toLowerCase() === "or"
+              ? Boolean(value || target.value)
+              : Boolean(value && target.value),
+          );
+          break;
+        case "Random":
+          output = Math.floor(Math.random() * Math.max(1, target.value));
+          break;
+        case "Get Variable":
+          output = variables.get(name) ?? 0;
+          break;
+        case "Set Variable":
+          variables.set(name, target.value);
+          output = target.value;
+          break;
+        case "Timer": {
+          const timer = setTimeout(
+            () => {
+              scheduled.delete(timer);
+              execute(next, 0, key, output, new Set(seen));
+            },
+            Math.max(0.05, Math.min(60, target.value)) * 1000,
+          );
+          scheduled.add(timer);
+          continue;
+        }
+        case "Bounce":
+          bounce = Math.max(0, Math.min(1, target.value));
+          break;
+        case "Score Label":
+          showScore = target.value !== 0;
+          break;
+        case "Health Bar":
+          health = Math.max(0, Math.min(100, target.value));
+          break;
+        case "Button":
+          hasButton = true;
+          continue;
+        case "Game Over Screen":
+          gameOver = true;
+          message = target.text || "Game over";
           break;
       }
+      execute(next, delta, key, output, seen);
     }
+  };
+  const trigger = (event: string, delta = 0, key = "", sourceId?: string) => {
+    if (gameOver) return;
+    for (const source of game.nodes)
+      if (source.block === event && (!sourceId || source.id === sourceId))
+        execute(links.get(source.id) ?? [], delta, key);
   };
   const down = (event: KeyboardEvent) => {
     if (event.key.startsWith("Arrow") || event.key === " ")
@@ -173,8 +357,15 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
   };
   const up = (event: KeyboardEvent) => keys.delete(event.key);
   const blur = () => keys.clear();
-  const click = () => {
+  const click = (event: MouseEvent) => {
     canvas.focus();
+    const bounds = canvas.getBoundingClientRect();
+    if (
+      hasButton &&
+      (event.clientX - bounds.left) / bounds.width >= 0.7 &&
+      (event.clientY - bounds.top) / bounds.height <= 0.22
+    )
+      trigger("Button");
     trigger("On Click");
   };
   canvas.addEventListener("keydown", down);
@@ -197,17 +388,20 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
       timer.next = now + Math.max(0.25, timer.node.value) * 1000;
       trigger("Every X Seconds", 0, "", timer.node.id);
     }
-    velocity += gravity * delta;
-    y += velocity * delta;
+    if (!gameOver) {
+      velocity += gravity * delta;
+      y += velocity * delta;
+    }
     if (gravity && y >= 186) {
       y = 186;
-      velocity = 0;
-      grounded = true;
+      velocity = velocity > 30 ? -velocity * bounce : 0;
+      grounded = velocity === 0;
     }
     x = Math.max(12, Math.min(388, x));
     y = Math.max(12, Math.min(202, y));
     for (const coin of coins) {
       if (
+        !gameOver &&
         collider &&
         coin.kind !== "Tile" &&
         !coin.collected &&
@@ -217,7 +411,7 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
         trigger("On Collision");
       }
     }
-    context.fillStyle = "#181825";
+    context.fillStyle = alternate ? "#243452" : "#181825";
     context.fillRect(0, 0, 400, 220);
     context.fillStyle = "#33334A";
     context.fillRect(0, 198, 400, 22);
@@ -241,9 +435,35 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
       }
     }
     context.fillStyle = "#00CEC9";
-    if (game.template !== "Clicker") context.fillRect(x - 12, y - 12, 24, 24);
+    if (game.template !== "Clicker") {
+      if (game.sprite) {
+        for (let pixel = 0; pixel < game.sprite.length; pixel++) {
+          if (!game.sprite[pixel]) continue;
+          context.fillStyle = game.sprite[pixel];
+          context.fillRect(
+            x - 12 + (pixel % 8) * 3,
+            y - 12 + Math.floor(pixel / 8) * 3,
+            3,
+            3,
+          );
+        }
+      } else context.fillRect(x - 12, y - 12, 24, 24);
+    }
     context.font = "16px system-ui";
-    context.fillText("Score: " + score, 15, 25);
+    if (showScore) context.fillText("Score: " + score, 15, 25);
+    if (health !== undefined) {
+      context.fillStyle = "#883f55";
+      context.fillRect(15, 62, 100, 8);
+      context.fillStyle = "#00cec9";
+      context.fillRect(15, 62, health, 8);
+    }
+    if (hasButton) {
+      context.fillStyle = "#c3f36b";
+      context.fillRect(280, 0, 120, 48);
+      context.fillStyle = "#181825";
+      context.fillText("Action", 315, 29);
+      context.fillStyle = "#00cec9";
+    }
     context.fillText(
       message ||
         (game.template === "Clicker" ? "Click to score" : "Arrow keys to move"),
@@ -255,6 +475,8 @@ export function runGame(canvas: HTMLCanvasElement, game: Game) {
   frame = requestAnimationFrame(draw);
   return () => {
     cancelAnimationFrame(frame);
+    for (const timer of scheduled) clearTimeout(timer);
+    void audio?.close().catch(() => undefined);
     canvas.removeEventListener("keydown", down);
     canvas.removeEventListener("keyup", up);
     canvas.removeEventListener("blur", blur);

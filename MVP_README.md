@@ -1,13 +1,13 @@
 # Game Dev Learning MVP
 
-Game Dev Learning helps beginners make a game through short lessons, explanations of game-development terms, knowledge checks, Code Lab exercises and rewards. The guest journey starts on Home with the interactive lesson preview.
+Game Dev Learning helps beginners build a game without writing code. Start on Home with the playable jump demo, then open **Create** to edit a template, test the node graph, and export a playable Web game.
 
 ## Public test link
 
-Publication is pending. This checkout has no GitHub remote or configured deployment destination. The Publish guest MVP workflow builds and publishes to GitHub Pages after the repository owner enables GitHub Actions as the Pages deployment source. It verifies the hosted lesson and tooltip and uploads a proof screenshot.
+The public site is configured at [Game Dev Learning MVP](https://diamondfoxy.github.io/gamedev-app/). Testers can start the consent form and six-task journey at [MVP user testing](https://diamondfoxy.github.io/gamedev-app/?test=1). Share the testing link after the Publish guest MVP workflow verifies the deployment.
 
 ## Local testing
 
 Run `pnpm build:web`, then `pnpm preview`. Open the printed URL as a guest. For the installed app, use the release installer and first-admin setup where applicable. Use the tester script in the testing folder.
 
-The local default is 3.000 BHD monthly until the team supplies its financial-plan price via `PRO_MONTHLY_PRICE` before building, or edits Plans & Pricing in a local Admin session.
+Creator Tier defaults to 7.500 BHD monthly. The team can change pricing with `PRO_MONTHLY_PRICE` before building or through Plans & Pricing in an Admin session.

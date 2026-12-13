@@ -82,6 +82,17 @@ import {
 import type { Role } from "./features/learning/model";
 const loadLab = () => import("./features/lab/screen");
 const loadCreate = () => import("./features/create/screen");
+const VisualTutorials = lazy(() => import("./features/create/tutorials"));
+const StudyPanel = lazy(() =>
+  import("./features/create/study").then(({ StudyPanel }) => ({
+    default: StudyPanel,
+  })),
+);
+const StudyResults = lazy(() =>
+  import("./features/create/study").then(({ StudyResults }) => ({
+    default: StudyResults,
+  })),
+);
 const CreateScreen = lazy(() =>
   loadCreate().then(({ CreateScreen }) => ({ default: CreateScreen })),
 );
@@ -187,6 +198,13 @@ function AppShell({
   const [preview, setPreview] = useState<Role | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
   const location = useLocation();
+  const [studyEnabled, setStudyEnabled] = useState(
+    () => new URLSearchParams(window.location.search).get("test") === "1",
+  );
+  useEffect(() => {
+    if (new URLSearchParams(location.search).get("test") === "1")
+      setStudyEnabled(true);
+  }, [location.search]);
   const navigate = useNavigate();
   const previousOwner = useRef(owner);
   const lessonRoute = /^\/lesson\/([^/]+)$/.exec(location.pathname);
@@ -612,6 +630,11 @@ function AppShell({
           </Link>
         </aside>
         <main id="main-content" tabIndex={-1}>
+          {studyEnabled && (
+            <Suspense fallback={null}>
+              <StudyPanel />
+            </Suspense>
+          )}
           <div className="mobile-global-search">
             <GlobalSearch mobile />
           </div>
@@ -684,6 +707,8 @@ function AppShell({
                   element={<CreateScreen paid={canRead(role, true)} />}
                 />
                 <Route path="/create/store" element={<CommunityStore />} />
+                <Route path="/create/tutorials" element={<VisualTutorials />} />
+                <Route path="/admin/user-testing" element={<StudyResults />} />
                 <Route
                   path="/paths"
                   element={<Paths key={location.search} role={visualRole} />}

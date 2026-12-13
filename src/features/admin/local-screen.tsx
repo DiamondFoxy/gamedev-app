@@ -131,6 +131,9 @@ export function LocalAdmin({
         subtitle="Manage learning content, accounts, and appearance on this device."
       >
         <div className="actions">
+          <a className="button" href="#/admin/user-testing">
+            User Testing
+          </a>
           <Button
             aria-pressed={editor?.preview}
             disabled={!editor?.dirty}

@@ -1,11 +1,12 @@
 import { SignInLink } from "../account/signin";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Button, Card, Heading } from "../../components/ui";
 import { authNotice, useSession } from "../account/session";
 import { formatPrice, useAppSettings } from "../account/settings-data";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { canRead, type Role } from "../learning/model";
+import { recordStudyAction } from "../create/study-model";
 
 const freeFeatures = [
   "Visual scripting editor and two game projects",
@@ -38,6 +39,16 @@ function featureList(value: unknown, fallback: string[]) {
     : fallback;
 }
 export function Pricing({ role }: { role: Role }) {
+  const creatorPrice = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const heading = creatorPrice.current;
+    if (!heading) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) recordStudyAction("pricing");
+    });
+    observer.observe(heading);
+    return () => observer.disconnect();
+  }, []);
   const session = useSession((state) => state.user);
   const { pricing } = useAppSettings().data;
   const [period, setPeriod] = useState<"monthly" | "yearly">("monthly");
@@ -103,7 +114,7 @@ export function Pricing({ role }: { role: Role }) {
               value={String(price)}
             />
           </h3>
-          <h2>
+          <h2 ref={creatorPrice}>
             {amount} / {period === "monthly" ? "month" : "year"}
           </h2>
           <ul>

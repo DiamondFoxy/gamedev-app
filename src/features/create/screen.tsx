@@ -5,8 +5,9 @@ import { strToU8, zipSync } from "fflate";
 import { Link } from "react-router-dom";
 import { useSession } from "../account/session";
 import {
-  actions,
+  blocks,
   events,
+  logic,
   makeGame,
   runGame,
   templates,
@@ -14,6 +15,8 @@ import {
 } from "./game";
 import type { Block, Game } from "./game";
 import { studioAssets } from "./assets";
+import { diagnose, generateSprite, nodeHelp } from "./companion";
+import { recordStudyAction } from "./study-model";
 import { formatPrice } from "../account/settings-data";
 import "./studio.css";
 
@@ -162,6 +165,8 @@ function ProjectStudio({
   const [active, setActive] = useState("");
   const [playing, setPlaying] = useState(false);
   const [selection, setSelection] = useState("");
+  const [wireSource, setWireSource] = useState("");
+  const [wireTarget, setWireTarget] = useState("");
   const [block, setBlock] = useState<Block>("On Collision");
   const [message, setMessage] = useState("");
   const [past, setPast] = useState<Game[]>([]);
@@ -181,6 +186,8 @@ function ProjectStudio({
   const open = (id: string) => {
     setActive(id);
     setSelection("");
+    setWireSource("");
+    setWireTarget("");
     setPlaying(false);
     setPast([]);
     setFuture([]);
@@ -211,6 +218,7 @@ function ProjectStudio({
           </div>
         </header>
         <h2>New project</h2>
+        <Link to="/create/tutorials">Visual scripting tutorials</Link>
         <Link to="/create/store">Community store</Link>
         <div className="studio-tools">
           {templates.map((template) => (
@@ -218,7 +226,12 @@ function ProjectStudio({
               className="button primary"
               key={template}
               disabled={atLimit}
-              onClick={() => add(makeGame(template))}
+              onClick={() => {
+                const project = makeGame(template);
+                add(project);
+                if (template === "Platformer")
+                  recordStudyAction("create", project.id);
+              }}
             >
               {template}
             </button>
@@ -271,11 +284,29 @@ function ProjectStudio({
     asset: (typeof studioAssets)[number],
     x: number,
     y: number,
-  ) =>
+  ) => {
     edit({
       ...game,
       coins: [...game.coins, { x, y, color: asset.color, kind: asset.kind }],
     });
+    if (asset.kind === "Coin") recordStudyAction("coin", game.id);
+  };
+  const connect = (wire: { source: string; target: string }) => {
+    if (!validWire(game, wire)) {
+      setMessage(
+        "Connect a node output to a logic or action input. Duplicate links and loops are invalid.",
+      );
+      return;
+    }
+    edit({ ...game, wires: [...game.wires, wire] });
+    setMessage("");
+    if (
+      game.nodes.find((node) => node.id === wire.source)?.block ===
+        "On Collision" &&
+      game.nodes.find((node) => node.id === wire.target)?.block === "Add Score"
+    )
+      recordStudyAction("wire", game.id);
+  };
   return (
     <div className="stack">
       <header className="page-heading">
@@ -290,7 +321,11 @@ function ProjectStudio({
         </button>
         <button
           className="button primary"
-          onClick={() => setPlaying((value) => !value)}
+          onClick={() => {
+            if (!playing && game.template === "Platformer")
+              recordStudyAction("play", game.id);
+            setPlaying(!playing);
+          }}
         >
           {playing ? "Stop" : "Play"}
         </button>
@@ -339,6 +374,7 @@ function ProjectStudio({
               "game-web.zip",
               new Blob([new Uint8Array(bytes)], { type: "application/zip" }),
             );
+            recordStudyAction("export", game.id);
           }}
         >
           Export to Web
@@ -434,37 +470,85 @@ function ProjectStudio({
               <input
                 type="number"
                 value={selected.value}
-                onChange={(event) =>
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  if (selected.block === "Jump" && value > selected.value)
+                    recordStudyAction("jump", game.id);
                   edit({
                     ...game,
                     nodes: game.nodes.map((node) =>
-                      node.id === selected.id
-                        ? { ...node, value: Number(event.target.value) }
-                        : node,
+                      node.id === selected.id ? { ...node, value } : node,
                     ),
-                  })
-                }
+                  });
+                }}
               />
             </label>
           )}
           <h2>Companion</h2>
+          {selected &&
+            [
+              "Show Text",
+              "Game Over Screen",
+              "Get Variable",
+              "Set Variable",
+              "And / Or",
+            ].includes(selected.block) && (
+              <label>
+                Node text or name{" "}
+                <input
+                  value={selected.text ?? ""}
+                  maxLength={60}
+                  onChange={(event) =>
+                    edit({
+                      ...game,
+                      nodes: game.nodes.map((node) =>
+                        node.id === selected.id
+                          ? { ...node, text: event.target.value }
+                          : node,
+                      ),
+                    })
+                  }
+                />
+              </label>
+            )}
+          <button
+            className="button"
+            disabled={!selected}
+            onClick={() => selected && setMessage(nodeHelp[selected.block])}
+          >
+            Explain this node
+          </button>
+          <button
+            className="button"
+            onClick={() => {
+              setMessage(diagnose(game));
+              recordStudyAction("diagnosis", game.id);
+            }}
+          >
+            Why doesn't my game work?
+          </button>
+          <button
+            className="button"
+            onClick={() => {
+              edit({ ...game, sprite: generateSprite() });
+              setMessage(
+                "Generated a new pixel-art player sprite for this project.",
+              );
+            }}
+          >
+            Generate placeholder sprite
+          </button>
           <button
             className="button"
             onClick={() =>
               setMessage(
-                !game.nodes.some((node) => node.block === "On Start")
-                  ? "This graph has no On Start event. Add one if the game needs to set gravity or other starting values."
-                  : game.nodes.some(
-                        (node) =>
-                          node.block === "Move" &&
-                          !game.wires.some((wire) => wire.target === node.id),
-                      )
-                    ? "Connect the Move node to an event."
-                    : "The graph has no obvious wiring problems. Press Play and focus the game scene to test keyboard input.",
+                game.template === "Clicker"
+                  ? "Shopkeeper: “Keep trying. Every click brings us closer to opening the shop.”"
+                  : "Guide: “A few coins fell near the path. Collect them and check whether your score changes.”",
               )
             }
           >
-            Why doesn't my game work?
+            Write NPC dialogue
           </button>
         </aside>
       </div>
@@ -472,10 +556,11 @@ function ProjectStudio({
         <label>
           Node{" "}
           <select
+            aria-label="Node"
             value={block}
             onChange={(event) => setBlock(event.target.value as Block)}
           >
-            {[...events, ...actions].map((name) => (
+            {blocks.map((name) => (
               <option key={name}>{name}</option>
             ))}
           </select>
@@ -519,6 +604,54 @@ function ProjectStudio({
           Remove selected node
         </button>
       </div>
+      <div className="studio-tools">
+        <label>
+          From node{" "}
+          <select
+            aria-label="From node"
+            value={wireSource}
+            onChange={(event) => setWireSource(event.target.value)}
+          >
+            <option value="">Choose output</option>
+            {game.nodes
+              .filter(
+                (node) =>
+                  events.includes(node.block) ||
+                  logic.includes(node.block) ||
+                  node.block === "Button",
+              )
+              .map((node, index) => (
+                <option value={node.id} key={node.id}>
+                  {node.block} (output {index + 1})
+                </option>
+              ))}
+          </select>
+        </label>
+        <label>
+          To node{" "}
+          <select
+            aria-label="To node"
+            value={wireTarget}
+            onChange={(event) => setWireTarget(event.target.value)}
+          >
+            <option value="">Choose input</option>
+            {game.nodes
+              .filter((node) => !events.includes(node.block))
+              .map((node, index) => (
+                <option value={node.id} key={node.id}>
+                  {node.block} (input {index + 1})
+                </option>
+              ))}
+          </select>
+        </label>
+        <button
+          className="button"
+          disabled={!wireSource || !wireTarget}
+          onClick={() => connect({ source: wireSource, target: wireTarget })}
+        >
+          Connect nodes
+        </button>
+      </div>
       <p role="status">{message}</p>
       <div className="studio-graph" aria-label="Node graph">
         <ReactFlow
@@ -526,9 +659,28 @@ function ProjectStudio({
           colorMode="dark"
           nodes={game.nodes.map((node) => ({
             id: node.id,
-            type: events.includes(node.block) ? "input" : "output",
+            type: events.includes(node.block)
+              ? "input"
+              : logic.includes(node.block) || node.block === "Button"
+                ? "default"
+                : "output",
             position: { x: node.x, y: node.y },
-            data: { label: node.block },
+            data: {
+              label: (
+                <span className="studio-node-help" tabIndex={0}>
+                  {node.block}
+                  <span role="tooltip">
+                    {node.block === "On Collision" && (
+                      <img
+                        alt="Collider diagram"
+                        src={import.meta.env.BASE_URL + "collider.svg"}
+                      />
+                    )}
+                    {nodeHelp[node.block]}
+                  </span>
+                </span>
+              ),
+            },
             selected: node.id === selection,
           }))}
           edges={game.wires.map((wire) => ({
@@ -545,22 +697,11 @@ function ProjectStudio({
             })
           }
           isValidConnection={(wire) => validWire(game, wire)}
-          onConnect={(wire) => {
-            if (validWire(game, wire)) {
-              edit({
-                ...game,
-                wires: [
-                  ...game.wires,
-                  { source: wire.source, target: wire.target },
-                ],
-              });
-              setMessage("");
-            }
-          }}
+          onConnect={({ source, target }) => connect({ source, target })}
           onConnectEnd={(_, state) => {
             if (state.toHandle && !state.isValid)
               setMessage(
-                "Connect an event output to an action input. Each pair can connect once.",
+                "Connect an output to a logic or action input. Duplicate links and loops are invalid.",
               );
           }}
           onEdgesDelete={(edges) =>
@@ -602,11 +743,20 @@ function validProject(value: unknown): value is Game {
         point(node) &&
         typeof node.id === "string" &&
         Number.isFinite(node.value) &&
-        [...events, ...actions].includes(node.block),
+        blocks.includes(node.block) &&
+        (node.text === undefined ||
+          (typeof node.text === "string" && node.text.length <= 60)),
     ) &&
     new Set(game.nodes.map((node) => node.id)).size === game.nodes.length &&
     Array.isArray(game.coins) &&
     game.coins.every(point) &&
+    (game.sprite === undefined ||
+      (Array.isArray(game.sprite) &&
+        game.sprite.length === 64 &&
+        game.sprite.every(
+          (pixel) =>
+            typeof pixel === "string" && /^(?:#[\da-f]{6})?$/i.test(pixel),
+        ))) &&
     Array.isArray(game.wires) &&
     game.wires.every(
       (wire, index) =>

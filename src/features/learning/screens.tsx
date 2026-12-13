@@ -149,6 +149,9 @@ export function Paths({ role }: { role: Role }) {
           label="Search learning paths"
         />
       </Heading>
+      <Link className="button" to="/create/tutorials">
+        Visual scripting tutorials
+      </Link>
       <div className="bar filters">
         {categories.map((c) => (
           <Button
