@@ -8,6 +8,10 @@ on:
         description: "Build signed release artifacts without publishing"
         type: boolean
         default: false
+      android_only:
+        description: "Build and test the signed Android APK only"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -19,6 +23,7 @@ env:
 
 jobs:
   linux:
+    if: ${{ !inputs.android_only }}
     strategy:
       fail-fast: false
       matrix:
@@ -98,6 +103,7 @@ jobs:
           if-no-files-found: error
 
   windows:
+    if: ${{ !inputs.android_only }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -147,10 +153,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm tauri android init --skip-targets-install --ci
       - run: pnpm build:apk:debug
+        if: ${{ !inputs.android_only }}
         env:
           LEARNING_ANDROID_TARGET: "aarch64 x86_64"
       - name: Sign Android release
-        if: startsWith(github.ref, 'refs/tags/') || inputs.signed_candidate
+        if: startsWith(github.ref, 'refs/tags/') || inputs.signed_candidate || inputs.android_only
         env:
           LEARNING_ANDROID_TARGET: "aarch64 x86_64"
           KEYSTORE_DATA: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

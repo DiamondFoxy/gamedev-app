@@ -343,6 +343,14 @@
 .update-control {
   position: relative;
 }
+.profile-initials {
+  display: inline-grid;
+  place-items: center;
+  background: #6c5ce7;
+  color: white;
+  font-weight: 700;
+}
+
 .engine-guide {
   grid-template-columns: minmax(0, 1fr);
 }

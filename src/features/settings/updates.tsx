@@ -12,6 +12,7 @@ import { Button, Status } from "../../components/ui";
 import { appConfig } from "../../app.config";
 import { openExternal, platform } from "../pro/platform";
 import { desktop } from "./window";
+import { useUpdateNotice } from "../rewards/notifications";
 import {
   androidRelease,
   androidReleaseApi,
@@ -134,6 +135,10 @@ export function UpdateBanner({
     verifiedDownload?.version ??
     androidUpdate?.version ??
     (required ? minimum : undefined);
+  useEffect(() => {
+    if (available && isNewer(available))
+      useUpdateNotice.setState({ version: available });
+  }, [available]);
   const controls = available ? (
     <Status>
       {required ? "Update required" : "Update available"} ·{" "}

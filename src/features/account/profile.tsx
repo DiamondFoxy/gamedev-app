@@ -23,22 +23,23 @@ const avatarIcons = [
   "🧩",
   "🎨",
 ];
+const avatarSize = 400;
 function avatarCanvas() {
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 256;
+  canvas.width = canvas.height = avatarSize;
   const drawing = canvas.getContext("2d");
   if (!drawing) throw Error("This device could not open the image editor.");
   drawing.beginPath();
-  drawing.arc(128, 128, 128, 0, 2 * Math.PI);
+  drawing.arc(avatarSize / 2, avatarSize / 2, avatarSize / 2, 0, 2 * Math.PI);
   drawing.clip();
   return { canvas, drawing };
 }
 async function cropAvatar(file: File, zoom: number) {
   if (
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
-    file.size > 12_000_000
+    file.size > 5_000_000
   )
-    throw Error("Choose a PNG, JPG or WebP image under 12 MB.");
+    throw Error("Choose a PNG, JPG or WebP image up to 5 MB.");
   const picture = await createImageBitmap(file);
   try {
     const { canvas, drawing } = avatarCanvas();
@@ -51,8 +52,8 @@ async function cropAvatar(file: File, zoom: number) {
       side,
       0,
       0,
-      256,
-      256,
+      avatarSize,
+      avatarSize,
     );
     return canvas.toDataURL("image/webp", 0.9);
   } finally {
@@ -140,7 +141,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
     </Card>
   );
 }
-export function Profile() {
+export function Profile({ embedded = false }: { embedded?: boolean }) {
   const user = useSession((state) => state.user);
   const [name, setName] = useState<string>();
   const [photo, setPhoto] = useState<string>();
@@ -183,23 +184,46 @@ export function Profile() {
   }
   return (
     <>
-      <Heading title="Profile" subtitle={user.email}>
-        <Link className="button" to="/settings?tab=Account">
-          Account settings
-        </Link>
-      </Heading>
-      <div className="settings-panel stack">
+      {!embedded && (
+        <Heading title="Profile" subtitle={user.email}>
+          <Link className="button" to="/settings?tab=Account">
+            Account settings
+          </Link>
+        </Heading>
+      )}
+      <div className={embedded ? "stack" : "settings-panel stack"}>
         <Card className="stack">
           <h2>Your profile</h2>
-          {avatar && (
-            <img
-              className="local-avatar large"
-              src={avatar}
-              alt="Account avatar"
-            />
-          )}
+          <div className="row">
+            {avatar ? (
+              <img
+                className="local-avatar large"
+                src={avatar}
+                alt="Account avatar"
+              />
+            ) : (
+              <span className="local-avatar large profile-initials" aria-hidden>
+                {user.name
+                  .trim()
+                  .split(/\s+/)
+                  .slice(0, 2)
+                  .map((part) => Array.from(part)[0])
+                  .join("")
+                  .toLocaleUpperCase()}
+              </span>
+            )}
+            <div className="stack">
+              <span>{user.email}</span>
+              <div className="actions">
+                <span className="tag">
+                  {user.role === "admin" ? "Admin" : "User"}
+                </span>
+                {user.role === "pro" && <span className="tag">PRO</span>}
+              </div>
+            </div>
+          </div>
           <label className="field">
-            Avatar photo
+            Change photo
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -239,11 +263,11 @@ export function Profile() {
                 onClick={() => {
                   const { canvas, drawing } = avatarCanvas();
                   drawing.fillStyle = "#2c2650";
-                  drawing.fillRect(0, 0, 256, 256);
-                  drawing.font = "120px Segoe UI Emoji";
+                  drawing.fillRect(0, 0, avatarSize, avatarSize);
+                  drawing.font = "185px Segoe UI Emoji";
                   drawing.textAlign = "center";
                   drawing.textBaseline = "middle";
-                  drawing.fillText(icon, 128, 135);
+                  drawing.fillText(icon, avatarSize / 2, avatarSize / 2 + 10);
                   setFile(undefined);
                   setPhoto(canvas.toDataURL("image/png"));
                 }}
@@ -299,13 +323,15 @@ export function Profile() {
             Save profile
           </Button>
         </Card>
-        <PasswordForm />
-        <Card className="stack">
-          <h2>Account removal</h2>
-          <p>
-            Another administrator can remove this account from Admin → Users.
-          </p>
-        </Card>
+        {!embedded && <PasswordForm />}
+        {!embedded && (
+          <Card className="stack">
+            <h2>Account removal</h2>
+            <p>
+              Another administrator can remove this account from Admin → Users.
+            </p>
+          </Card>
+        )}
         {message && <Status error={error}>{message}</Status>}
       </div>
     </>

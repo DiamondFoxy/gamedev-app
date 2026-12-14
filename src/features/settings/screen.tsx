@@ -4,6 +4,7 @@ import { AppearanceControls } from "./appearance";
 import { useAppSettings, localSettings } from "../account/settings-data";
 import { auth } from "../account/provider";
 import { ProgressFile } from "../account/progress-file";
+import { PasswordForm, Profile } from "../account/profile";
 import { ConnectionStatus } from "../account/connection";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
@@ -346,51 +347,56 @@ function Account() {
   const user = useSession((state) => state.user);
   const [status, setStatus] = useState("");
   return (
-    <Card className="stack">
-      <h2>Account</h2>
-      {user ? (
+    <div className="stack">
+      {user && (
         <>
-          <p>
-            {user.name} · {user.email} · {user.role}
-          </p>
-          <ProgressFile owner={user.id} />
-          <div className="actions">
-            <Link className="button" to="/profile">
-              Edit profile
-            </Link>
-            <Button onClick={() => navigate(signInPath(route, true))}>
-              Switch account
-            </Button>
-            <Button
-              onClick={() =>
-                void auth.signOut().catch((error) => setStatus(error.message))
-              }
-            >
-              Sign out
-            </Button>
-            <Button
-              onClick={() =>
-                void auth
-                  .signOutAll()
-                  .catch((error) => setStatus(error.message))
-              }
-            >
-              Sign out of all sessions
-            </Button>
-          </div>
-        </>
-      ) : (
-        <>
-          <p>
-            Use a local account to keep your progress separate on this device.
-          </p>
-          <Link className="button primary" to={signInPath(route)}>
-            Sign in
-          </Link>
+          <Profile embedded />
+          <PasswordForm />
         </>
       )}
-      {status && <Status error>{status}</Status>}
-    </Card>
+      <Card className="stack">
+        <h2>Account</h2>
+        {user ? (
+          <>
+            <p>
+              {user.name} · {user.email} · {user.role}
+            </p>
+            <ProgressFile owner={user.id} />
+            <div className="actions">
+              <Button onClick={() => navigate(signInPath(route, true))}>
+                Switch account
+              </Button>
+              <Button
+                onClick={() =>
+                  void auth.signOut().catch((error) => setStatus(error.message))
+                }
+              >
+                Sign out
+              </Button>
+              <Button
+                onClick={() =>
+                  void auth
+                    .signOutAll()
+                    .catch((error) => setStatus(error.message))
+                }
+              >
+                Sign out of all sessions
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>
+              Use a local account to keep your progress separate on this device.
+            </p>
+            <Link className="button primary" to={signInPath(route)}>
+              Sign in
+            </Link>
+          </>
+        )}
+        {status && <Status error>{status}</Status>}
+      </Card>
+    </div>
   );
 }
 function About() {

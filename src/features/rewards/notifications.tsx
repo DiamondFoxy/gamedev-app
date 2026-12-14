@@ -13,6 +13,7 @@ const types = {
   streak: "Streak at risk",
   quests: "Quest progress",
   other: "Weekly and monthly rewards",
+  updates: "Update notifications",
 };
 type Preferences = Record<keyof typeof types, boolean> & {
   time: string;
@@ -33,6 +34,7 @@ const useInbox = create<Inbox>()(
         streak: true,
         quests: true,
         other: true,
+        updates: true,
         time: "18:00",
         quietStart: "22:00",
         quietEnd: "07:00",
@@ -49,6 +51,8 @@ const useInbox = create<Inbox>()(
   ),
 );
 
+export const useUpdateNotice = create<{ version?: string }>(() => ({}));
+
 export function NotificationSettings() {
   const { preferences, set } = useInbox();
   return (
@@ -58,7 +62,7 @@ export function NotificationSettings() {
         <label key={key} className="bar">
           <input
             type="checkbox"
-            checked={preferences[key as keyof typeof types]}
+            checked={preferences[key as keyof typeof types] !== false}
             onChange={(event) => set({ [key]: event.target.checked })}
           />
           {label}
@@ -88,6 +92,7 @@ export function NotificationSettings() {
 export function Notifications() {
   const { state, quests } = useRewards();
   const { preferences, read, dismiss } = useInbox();
+  const updateVersion = useUpdateNotice((state) => state.version);
   const [date, setDate] = useState(() => new Date());
   useEffect(() => {
     const timer = window.setInterval(() => setDate(new Date()), 60_000);
@@ -102,6 +107,12 @@ export function Notifications() {
       ? now >= preferences.quietStart && now < preferences.quietEnd
       : now >= preferences.quietStart || now < preferences.quietEnd;
   const items: Notice[] = [];
+  if (updateVersion && preferences.updates !== false)
+    items.push({
+      id: "update:" + updateVersion,
+      text: "Update available: v" + updateVersion,
+      url: "/?updates=1",
+    });
   if (!quiet) {
     if (
       preferences.daily &&

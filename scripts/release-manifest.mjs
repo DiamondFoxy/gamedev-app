@@ -16,6 +16,18 @@ const GITHUB_REF_NAME = process.env.GITHUB_REF_NAME?.replace(
   "",
 );
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
+const changelog = existsSync("CHANGELOG.md")
+  ? readFileSync("CHANGELOG.md", "utf8").split(/^## /m).slice(1)
+  : [];
+const notes =
+  changelog
+    .find(
+      (section) => section.split("\n")[0].trim().split(/\s+/)[0] === version,
+    )
+    ?.split("\n")
+    .slice(1)
+    .join("\n")
+    .trim() ?? "";
 if (!root || !output || !GITHUB_REPOSITORY || GITHUB_REF_NAME !== "v" + version)
   throw new Error(
     "The release tag must match package.json (v" + version + ").",
@@ -77,7 +89,32 @@ platforms["linux-aarch64"] = platforms["linux-aarch64-appimage"];
 writeFileSync(
   join(output, "latest.json"),
   JSON.stringify(
-    { version, pub_date: new Date().toISOString(), platforms },
+    { version, notes, pub_date: new Date().toISOString(), platforms },
+    null,
+    2,
+  ) + "\n",
+);
+
+const downloads = {};
+for (const [key, file] of Object.entries({
+  "windows-portable-x86_64": `app_${version}_x64-standalone.exe`,
+  "debian-x86_64": `app_${version}_amd64.deb`,
+  "debian-aarch64": `app_${version}_arm64.deb`,
+  android: `app_${version}.apk`,
+})) {
+  const assetPath = join(output, file);
+  if (existsSync(assetPath))
+    downloads[key] = {
+      url: base + file,
+      sha256: createHash("sha256")
+        .update(readFileSync(assetPath))
+        .digest("hex"),
+    };
+}
+writeFileSync(
+  join(output, "update.json"),
+  JSON.stringify(
+    { version, minimumVersion: "0.9.1", notes, critical: false, downloads },
     null,
     2,
   ) + "\n",
