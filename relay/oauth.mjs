@@ -41,6 +41,34 @@ const providerConfig = {
   },
 };
 
+export function oauthHealth(env) {
+  const origin = (() => {
+    try {
+      const supplied = new URL(env.RELAY_PUBLIC_URL);
+      return supplied.protocol === "https:" ? supplied.origin : null;
+    } catch {
+      return null;
+    }
+  })();
+  return reply({
+    ok: true,
+    storageConfigured: Boolean(env.OAUTH_DB),
+    sessionConfigured:
+      typeof env.SESSION_SECRET === "string" && env.SESSION_SECRET.length >= 32,
+    webReturn: env.OAUTH_WEB_RETURN || null,
+    providers: Object.fromEntries(
+      Object.entries(providerConfig).map(([name, provider]) => [
+        name,
+        {
+          configured: Boolean(credentials(env, name)),
+          callback: origin ? origin + "/auth/" + name + "/callback" : null,
+          scopes: provider.scope.split(" "),
+        },
+      ]),
+    ),
+  });
+}
+
 function appReturn(raw, web) {
   try {
     const url = new URL(raw);

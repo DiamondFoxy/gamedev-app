@@ -1,5 +1,12 @@
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import {
+  applyPublicContent,
+  checkPublicContent,
+  usePublicContent,
+} from "./public-content";
 import type { Update } from "@tauri-apps/plugin-updater";
 import { Button, Status } from "../../components/ui";
 import { appConfig } from "../../app.config";
@@ -23,13 +30,34 @@ export function isNewer(candidate?: string) {
 export function UpdateBanner({
   minimum,
   android,
+  compact = false,
 }: {
   minimum?: string;
   android?: { version: string; url: string };
+  compact?: boolean;
 }) {
   const [update, setUpdate] = useState<Update | null>(null);
   const [message, setMessage] = useState("");
   const [installing, setInstalling] = useState(false);
+  const [content, setContent] = useState<number>();
+  const [checkedAt, setCheckedAt] = useState<Date>();
+  const [checkError, setCheckError] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { search } = useLocation();
+  const currentContent = usePublicContent((state) => state.version);
+  const refresh = () => {
+    setCheckedAt(undefined);
+    setCheckError(false);
+    void checkPublicContent()
+      .then(setContent, () => setCheckError(true))
+      .finally(() => setCheckedAt(new Date()));
+  };
+  useEffect(() => {
+    if (compact && new URLSearchParams(search).get("updates") === "1") {
+      setOpen(true);
+      refresh();
+    }
+  }, [compact, search]);
   const [publishedAndroid, setPublishedAndroid] =
     useState<ReturnType<typeof androidRelease>>();
   const [verifiedDownload, setVerifiedDownload] = useState<{
@@ -88,8 +116,12 @@ export function UpdateBanner({
             candidate.url.startsWith("https:"),
         )
       : undefined;
-  if (!required && !update && !androidUpdate && !verifiedDownload) return null;
-  return (
+  const available =
+    update?.version ??
+    verifiedDownload?.version ??
+    androidUpdate?.version ??
+    (required ? minimum : undefined);
+  const controls = available ? (
     <Status>
       {required ? "Update required" : "Update available"} ·{" "}
       {update?.version ??
@@ -110,7 +142,7 @@ export function UpdateBanner({
             );
           }}
         >
-          Install
+          {compact ? "Update now" : "Install"}
         </Button>
       )}
       {verifiedDownload && (
@@ -145,5 +177,62 @@ export function UpdateBanner({
       )}
       {message && <span>{message}</span>}
     </Status>
+  ) : null;
+  if (!compact) return controls;
+  const label = available
+    ? "Update available: v" + available
+    : content && content > currentContent
+      ? "Content update available: " + content
+      : "Update";
+  return (
+    <div className="update-control">
+      <Button
+        variant="quiet"
+        aria-label="Update"
+        title={label}
+        aria-expanded={open}
+        onClick={() => {
+          if (!open) refresh();
+          setOpen(!open);
+        }}
+      >
+        <RefreshCw size={16} />
+        {(available || (content && content > currentContent)) && (
+          <span className="update-dot" aria-hidden />
+        )}
+      </Button>
+      {open && (
+        <section className="card stack update-panel" aria-label="Updates">
+          <strong>Updates</strong>
+          {controls}
+          {update?.body && <p>{update.body}</p>}
+          {content && content > currentContent ? (
+            <Button
+              onClick={() => {
+                void applyPublicContent().then(
+                  () => setMessage("Content updated."),
+                  (error: unknown) => setMessage(String(error)),
+                );
+              }}
+            >
+              Update content to version {content}
+            </Button>
+          ) : null}
+          {!available && !(content && content > currentContent) && (
+            <p>
+              {!checkedAt
+                ? "Checking…"
+                : checkError
+                  ? "Content update check unavailable."
+                  : "You're up to date"}
+            </p>
+          )}
+          {checkedAt && (
+            <small>Last checked {checkedAt.toLocaleTimeString()}</small>
+          )}
+          {!available && message && <p role="status">{message}</p>}
+        </section>
+      )}
+    </div>
   );
 }

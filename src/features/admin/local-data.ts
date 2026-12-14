@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
+import { usePublicContent } from "../settings/public-content";
 
 export type Pack = Record<string, Record<string, unknown>>;
 export type ContentVersion = { content: Pack; revision: number };
@@ -20,6 +22,7 @@ export function contentAction<T>(action: string, value?: unknown) {
 export const useLocalPreview = create<{ content?: Pack }>(() => ({}));
 export function useContent(publishedOnly = false) {
   const preview = useLocalPreview((state) => state.content);
+  const remote = usePublicContent((state) => state.pack);
   const result = useQuery({
     queryKey: ["local-content"],
     networkMode: "always",
@@ -30,10 +33,18 @@ export function useContent(publishedOnly = false) {
     staleTime: Infinity,
     retry: false,
   });
-  return preview && !publishedOnly
+  const local = preview && !publishedOnly ? preview : result.data?.content;
+  const merged = useMemo(() => {
+    if (!remote) return local;
+    const contents = { ...remote, ...local };
+    for (const scope of Object.keys(remote))
+      contents[scope] = { ...remote[scope], ...local?.[scope] };
+    return contents;
+  }, [local, remote]);
+  return merged
     ? {
         ...result,
-        data: { content: preview, revision: result.data?.revision ?? 0 },
+        data: { content: merged, revision: result.data?.revision ?? 0 },
       }
     : result;
 }

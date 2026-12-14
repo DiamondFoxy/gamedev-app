@@ -20,9 +20,18 @@ import { signInPath, useSession } from "../account/session";
 import { canRead, type Role } from "../learning/model";
 import { openExternal, platform } from "../pro/platform";
 import { applyWindow, currentSize, desktop, type Mode } from "./window";
+import { SignInDiagnostics } from "./sign-in-diagnostics";
+import { NotificationSettings } from "../rewards/notifications";
 const githubReleases =
   "https://github.com/DiamondFoxy/gamedev-releases/releases/latest";
-const tabs = ["Display", "Appearance", "General", "Account", "About"] as const;
+const tabs = [
+  "Display",
+  "Appearance",
+  "General",
+  "Account",
+  "Notifications",
+  "About",
+] as const;
 export function SettingsScreen({ role }: { role: Role }) {
   const [params, setParams] = useSearchParams();
   const tab = tabs.find((t) => t === params.get("tab")) ?? "Display";
@@ -53,6 +62,8 @@ export function SettingsScreen({ role }: { role: Role }) {
           <General />
         ) : tab === "Account" ? (
           <Account />
+        ) : tab === "Notifications" ? (
+          <NotificationSettings />
         ) : (
           <>
             <About />
@@ -384,15 +395,18 @@ function Account() {
 }
 function About() {
   return (
-    <Card>
-      <h2>About</h2>
-      <p>
-        Version {appConfig.version} · {platform}
-      </p>
-      <p>
-        Designed for Windows 10 and 11, Linux, Android, iOS, and modern web
-        browsers.
-      </p>
-    </Card>
+    <div className="stack">
+      <Card>
+        <h2>About</h2>
+        <p>
+          Version {appConfig.version} · {platform}
+        </p>
+        <p>
+          Designed for Windows 10 and 11, Linux, Android, iOS, and modern web
+          browsers.
+        </p>
+      </Card>
+      <SignInDiagnostics />
+    </div>
   );
 }

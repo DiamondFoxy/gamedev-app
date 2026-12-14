@@ -208,7 +208,7 @@ try {
       contents,
     ]),
   );
-  const archive = zipSync(entries, { level: 0 });
+  const archive = zipSync(entries, { level: 6 });
   const restored = unzipSync(archive);
   if (Object.keys(restored).length !== Object.keys(entries).length)
     throw Error("Standalone ZIP entry count changed.");

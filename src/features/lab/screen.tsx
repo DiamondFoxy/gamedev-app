@@ -35,6 +35,7 @@ import {
   type Track,
 } from "./model";
 import { useExercise, useLabCatalog, useSnippets } from "./service";
+import { explainLines } from "./explain";
 const LabEditor = lazy(() => import("./editor"));
 
 function download(script: string, name: string) {
@@ -136,6 +137,7 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
   const { recent, saved } = useEngines();
   const knowledge = useKnowledge(undefined, summary.id);
   const [checks, setChecks] = useState<Result[]>([]);
+  const [showExplanation, setShowExplanation] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -295,6 +297,21 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
               Run checks
             </Button>
             <Button
+              onClick={() => {
+                draft(item.starter);
+                setChecks([]);
+                setShowExplanation(false);
+              }}
+            >
+              Reset
+            </Button>
+            <Button
+              aria-expanded={showExplanation}
+              onClick={() => setShowExplanation(!showExplanation)}
+            >
+              Explain my code
+            </Button>
+            <Button
               disabled={busy}
               onClick={() =>
                 void run(async () => {
@@ -316,6 +333,19 @@ function ExercisePane({ summary }: { summary: ExerciseSummary }) {
               </Button>
             )}
           </div>
+          {showExplanation && (
+            <section className="stack" aria-label="What it does">
+              <h3>What it does</h3>
+              <p>Offline explanation based on common code patterns.</p>
+              <ul>
+                {explainLines(code).map(({ line, text }) => (
+                  <li key={line}>
+                    Line {line} · {text}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <form
             className="bar"
             onSubmit={(event) => {

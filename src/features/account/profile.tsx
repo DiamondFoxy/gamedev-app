@@ -1,10 +1,64 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { Button, Card, Heading, Status } from "../../components/ui";
-import { auth } from "./provider";
+import { auth, localAction, localAvailable } from "./provider";
 import { PasswordStrength, RecoveryCode } from "./signin";
 import { acceptIdentity, useSession } from "./session";
-import { resizePhoto } from "../admin/local-data";
+
+const avatarIcons = [
+  "🎮",
+  "🚀",
+  "🦊",
+  "🐱",
+  "🐸",
+  "🦉",
+  "🐙",
+  "🐝",
+  "🌙",
+  "☀️",
+  "🌈",
+  "⭐",
+  "🍀",
+  "🎲",
+  "🧩",
+  "🎨",
+];
+function avatarCanvas() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 256;
+  const drawing = canvas.getContext("2d");
+  if (!drawing) throw Error("This device could not open the image editor.");
+  drawing.beginPath();
+  drawing.arc(128, 128, 128, 0, 2 * Math.PI);
+  drawing.clip();
+  return { canvas, drawing };
+}
+async function cropAvatar(file: File, zoom: number) {
+  if (
+    !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
+    file.size > 12_000_000
+  )
+    throw Error("Choose a PNG, JPG or WebP image under 12 MB.");
+  const picture = await createImageBitmap(file);
+  try {
+    const { canvas, drawing } = avatarCanvas();
+    const side = Math.min(picture.width, picture.height) / zoom;
+    drawing.drawImage(
+      picture,
+      (picture.width - side) / 2,
+      (picture.height - side) / 2,
+      side,
+      side,
+      0,
+      0,
+      256,
+      256,
+    );
+    return canvas.toDataURL("image/webp", 0.9);
+  } finally {
+    picture.close();
+  }
+}
 
 export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
   const [current, setCurrent] = useState("");
@@ -90,8 +144,32 @@ export function Profile() {
   const user = useSession((state) => state.user);
   const [name, setName] = useState<string>();
   const [photo, setPhoto] = useState<string>();
+  const [file, setFile] = useState<File>();
+  const [zoom, setZoom] = useState(1);
+  const [username, setUsername] = useState<string>();
+  const [availability, setAvailability] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
+  useEffect(() => {
+    if (!localAvailable || !username || username === user?.username) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      void localAction<boolean>("usernameAvailable", { username })
+        .then((available) => {
+          if (active)
+            setAvailability(
+              available ? "Username available." : "Username unavailable.",
+            );
+        })
+        .catch(() => {
+          if (active) setAvailability("Could not check the username.");
+        });
+    }, 300);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [username, user?.username]);
   if (!user) return <Navigate replace to="/signin" />;
   const avatar = photo ?? user.avatar;
   async function run(task: () => Promise<void>) {
@@ -126,26 +204,94 @@ export function Profile() {
               type="file"
               accept="image/png,image/jpeg,image/webp"
               onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file)
-                  void run(async () =>
-                    setPhoto(await resizePhoto(file, "128×128")),
-                  );
+                const image = event.target.files?.[0];
+                if (image)
+                  void run(async () => {
+                    setPhoto(await cropAvatar(image, 1));
+                    setFile(image);
+                    setZoom(1);
+                  });
               }}
             />
           </label>
+          {file && (
+            <label>
+              Zoom{" "}
+              <input
+                type="range"
+                min="1"
+                max="3"
+                step=".1"
+                value={zoom}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  setZoom(value);
+                  void run(async () => setPhoto(await cropAvatar(file, value)));
+                }}
+              />
+            </label>
+          )}
+          <div className="bar" aria-label="Built-in avatars">
+            {avatarIcons.map((icon, index) => (
+              <Button
+                key={icon}
+                aria-label={"Avatar " + (index + 1) + " " + icon}
+                onClick={() => {
+                  const { canvas, drawing } = avatarCanvas();
+                  drawing.fillStyle = "#2c2650";
+                  drawing.fillRect(0, 0, 256, 256);
+                  drawing.font = "120px Segoe UI Emoji";
+                  drawing.textAlign = "center";
+                  drawing.textBaseline = "middle";
+                  drawing.fillText(icon, 128, 135);
+                  setFile(undefined);
+                  setPhoto(canvas.toDataURL("image/png"));
+                }}
+              >
+                {icon}
+              </Button>
+            ))}
+          </div>
+          <Button
+            onClick={() => {
+              setFile(undefined);
+              setPhoto("");
+            }}
+          >
+            Remove picture
+          </Button>
+          {localAvailable && (
+            <label className="field">
+              Username
+              <input
+                value={username ?? user.username ?? ""}
+                minLength={3}
+                maxLength={20}
+                pattern="[A-Za-z0-9_]{3,20}"
+                onChange={(event) => {
+                  setAvailability("");
+                  setUsername(event.target.value);
+                }}
+              />
+              <span role="status">{availability}</span>
+            </label>
+          )}
           <label className="field">
-            Display name
+            Nickname
             <input
               value={name ?? user.name}
               onChange={(event) => setName(event.target.value)}
-              maxLength={100}
+              maxLength={30}
             />
           </label>
           <Button
             onClick={() =>
               void run(async () => {
-                await auth.update(name ?? user.name, avatar);
+                await auth.update(
+                  name ?? user.name,
+                  avatar,
+                  username || undefined,
+                );
                 setMessage("Profile saved.");
               })
             }

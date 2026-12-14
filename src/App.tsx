@@ -9,6 +9,7 @@ import { deviceStorage } from "./lib/device-storage";
 import { useThemeRuntime } from "./features/settings/theme-runtime";
 import { useGuest } from "./features/learning/progress";
 import { UpdateBanner } from "./features/settings/updates";
+import { Notifications } from "./features/rewards/notifications";
 import {
   InlineEditor,
   InlineText,
@@ -85,6 +86,9 @@ import {
 import type { Role } from "./features/learning/model";
 const loadLab = () => import("./features/lab/screen");
 const loadCreate = () => import("./features/create/screen");
+const loadChapters = () => import("./features/chapters/screen");
+const Chapters = lazy(loadChapters);
+const Unlocks = lazy(() => import("./features/rewards/unlocks"));
 const VisualTutorials = lazy(() => import("./features/create/tutorials"));
 const StudyPanel = lazy(() =>
   import("./features/create/study").then(({ StudyPanel }) => ({
@@ -122,6 +126,7 @@ const HelpScreen = lazy(() =>
 );
 const preloads: Record<string, () => Promise<unknown>> = {
   "/create": loadCreate,
+  "/chapters": loadChapters,
   "/code-lab": loadLab,
   "/admin": loadAdmin,
   "/settings": loadSettings,
@@ -134,9 +139,11 @@ const links = [
   ["/", "Home", Home, "Your progress and next lesson"],
   ["/create", "Create", Code, "Build a game with visual scripting"],
   ["/paths", "Tutorials", Compass, "Browse courses and lessons"],
+  ["/chapters", "Chapters", BookOpen, "Build your first 2D or 3D game"],
   ["/glossary", "Glossary", BookOpen, "Look up game development terms"],
   ["/engine", "Engine Connect", Cpu, "Find your installed editors"],
   ["/rewards", "Rewards", Gift, "Claim rewards and spend gems"],
+  ["/unlocks", "Unlocks", Gem, "See the features earned through learning"],
   ["/pro", "Creator Tier", Crown, "View plans and Creator Tier features"],
   ["/settings", "Settings", Settings, "Display, appearance, and account"],
   ["/code-lab", "Code Lab", Code, "Write and test game scripts"],
@@ -442,6 +449,12 @@ function AppShell({
             </Button>
           )}
 
+          <Notifications />
+          <UpdateBanner
+            compact
+            minimum={settings.app.minimumVersion}
+            android={settings.app.androidRelease}
+          />
           {user ? (
             <details className="account-menu">
               <summary
@@ -475,6 +488,9 @@ function AppShell({
                 )}
                 <Link className="button" to="/settings?tab=Account">
                   Settings
+                </Link>
+                <Link className="button" to="/profile">
+                  Profile
                 </Link>
                 <Link
                   className="button"
@@ -669,6 +685,12 @@ function AppShell({
             )}
             <div className="mobile-global-search">
               <GlobalSearch mobile />
+              <Notifications />
+              <UpdateBanner
+                compact
+                minimum={settings.app.minimumVersion}
+                android={settings.app.androidRelease}
+              />
             </div>
             {!online && (
               <Status>Offline. Progress is saved on this device.</Status>
@@ -760,6 +782,10 @@ function AppShell({
                     element={<LessonPage role={visualRole} />}
                   />
                   <Route path="/glossary" element={<Glossary />} />
+                  <Route
+                    path="/chapters/:course?/:chapter?"
+                    element={<Chapters />}
+                  />
                   <Route path="/help/*" element={<HelpScreen />} />
                   <Route
                     path="/code-lab"
@@ -803,6 +829,7 @@ function AppShell({
                     }
                   />
                   <Route path="/rewards" element={<Rewards />} />
+                  <Route path="/unlocks" element={<Unlocks />} />
                   <Route path="/pro" element={<Pricing role={visualRole} />} />
                   <Route
                     path="/engine"

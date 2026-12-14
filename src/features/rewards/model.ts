@@ -42,6 +42,7 @@ export interface RewardState {
   claims: string[];
   claimed_at?: Record<string, string>;
   earned_gems?: number;
+  chapter_attempts?: Record<string, number>;
   inventory: Record<string, number>;
 }
 export const emptyRewards: RewardState = {

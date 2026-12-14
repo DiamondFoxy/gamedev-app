@@ -16,11 +16,11 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: pnpm standalone:web
-      - run: pnpm check:bundle-secrets release/0.9.2/web-standalone
+      - run: pnpm check:bundle-secrets "release/$(node -p 'require(\"./package.json\").version')/web-standalone"
       - uses: actions/upload-artifact@v4
         with:
           name: offline-single-file-web
-          path: release/0.9.2/web-standalone/index.html
+          path: release/*/web-standalone/index.html
   windows-update:
     runs-on: windows-latest
     steps:

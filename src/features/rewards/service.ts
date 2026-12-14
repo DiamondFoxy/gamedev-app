@@ -39,6 +39,31 @@ export function giveGuestCheckReward(xp: number, gems: number) {
     earned_gems: (current.state.earned_gems ?? current.state.gems) + gems,
   });
 }
+export function awardChapter(id: string, xp: number, gems: number) {
+  const current = useGuestRewards.getState();
+  const key = "chapter:" + id;
+  if (current.state.claims.includes(key)) return false;
+  const bonus = current.state.chapter_attempts?.[id] ? 1 : 1.5;
+  xp = Math.floor(xp * bonus);
+  gems = Math.floor(gems * bonus);
+  current.set({
+    ...current.state,
+    xp: current.state.xp + xp,
+    gems: current.state.gems + gems,
+    earned_gems: (current.state.earned_gems ?? current.state.gems) + gems,
+    claimed_at: { ...current.state.claimed_at, [key]: dateKey(new Date()) },
+    claims: [...current.state.claims, key],
+  });
+  return { xp, gems };
+}
+export function recordChapterAttempt(id: string) {
+  const current = useGuestRewards.getState();
+  const attempts = current.state.chapter_attempts ?? {};
+  current.set({
+    ...current.state,
+    chapter_attempts: { ...attempts, [id]: (attempts[id] ?? 0) + 1 },
+  });
+}
 export function useRewards() {
   const { activities } = useProgress();
   const guest = useGuestRewards();

@@ -62,6 +62,7 @@ pub struct User {
     name: String,
     pub role: String,
     avatar: String,
+    username: Option<String>,
     must_change: bool,
     admin_mode: bool,
 }
@@ -79,6 +80,11 @@ const SCHEMA: &str = "
     );
     CREATE TABLE IF NOT EXISTS admin_locks(user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE);
     CREATE TABLE IF NOT EXISTS local_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS profile_names(
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+        changed_at INTEGER NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS app_state(name TEXT PRIMARY KEY,value TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS learner_state(
         user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -95,6 +101,9 @@ const SCHEMA: &str = "
 ";
 pub fn failure(error: impl std::fmt::Display) -> String {
     error.to_string()
+}
+fn valid_username(name: &str) -> bool {
+    (3..=20).contains(&name.len()) && name.bytes().all(|value| value.is_ascii_alphanumeric() || value == b'_')
 }
 pub fn now() -> i64 {
     SystemTime::now()
@@ -256,7 +265,7 @@ fn seed(db: &mut Connection) -> Result<(), String> {
 }
 fn user(db: &Connection, id: &str) -> Result<User, String> {
     db.query_row(
-        "SELECT id,email,name,role,avatar,must_change FROM users WHERE id=?1",
+        "SELECT id,email,name,role,avatar,must_change,(SELECT username FROM profile_names WHERE user_id=users.id) FROM users WHERE id=?1",
         [id],
         |r| {
             Ok(User {
@@ -265,6 +274,7 @@ fn user(db: &Connection, id: &str) -> Result<User, String> {
                 name: r.get(2)?,
                 role: r.get(3)?,
                 avatar: r.get(4)?,
+                username: r.get(6)?,
                 must_change: r.get(5)?,
                 admin_mode: false,
             })
@@ -643,6 +653,13 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                 Ok(json!(rows.collect::<Result<Vec<_>,_>>().map_err(failure)?))
             }
             "adminEnrollmentStatus" => enrollment_status(&db),
+            "usernameAvailable" => {
+                let id = owner.ok_or("Sign in first.")?;
+                let username = field(&data,"username")?;
+                if !valid_username(username) {return Ok(json!(false));}
+                let used = db.query_row("SELECT EXISTS(SELECT 1 FROM profile_names WHERE username=?1 AND user_id!=?2)",params![username,id],|row| row.get::<_,bool>(0)).map_err(failure)?;
+                Ok(json!(!used))
+            }
             "adminAudit" | "adminStats" | "adminCreate" | "adminSelfRegistration" => {
                 let id=owner.ok_or("Administrator access required.")?;
                 let caller=user(&db,&id)?;
@@ -825,7 +842,26 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                     if name.is_empty() || name.chars().count()>100 || !crate::local_content::valid_photo(avatar,500_000) {
                         return Err("Use a name up to 100 characters and a supported avatar.".into());
                     }
-                    db.execute("UPDATE users SET name=?1,avatar=?2 WHERE id=?3",params![name,avatar,id]).map_err(failure)?;
+                    let tx = db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(failure)?;
+                    if let Some(username) = data["username"].as_str() {
+                        if !valid_username(username) || name.chars().count() > 30 {
+                            return Err("Use 3–20 letters, numbers or underscores for the username and up to 30 characters for the nickname.".into());
+                        }
+                        let previous: Option<(String,i64)> = tx.query_row("SELECT username,changed_at FROM profile_names WHERE user_id=?1",[&id],|r| Ok((r.get(0)?,r.get(1)?))).optional().map_err(failure)?;
+                        if previous.as_ref().is_none_or(|(name,_)| !name.eq_ignore_ascii_case(username)) {
+                            if previous.is_some_and(|(_,changed)| changed + 30 * 86400 > now()) {
+                                return Err("You can change your username every 30 days.".into());
+                            }
+                            let changed = tx.execute("INSERT INTO profile_names(user_id,username,changed_at) VALUES(?1,?2,?3) ON CONFLICT(user_id) DO UPDATE SET username=excluded.username,changed_at=excluded.changed_at",params![id,username,now()]);
+                            match changed {
+                                Ok(_) => {}
+                                Err(rusqlite::Error::SqliteFailure(error,_)) if error.code == rusqlite::ErrorCode::ConstraintViolation => return Err("That username is already taken.".into()),
+                                Err(error) => return Err(failure(error)),
+                            }
+                        }
+                    }
+                    tx.execute("UPDATE users SET name=?1,avatar=?2 WHERE id=?3",params![name,avatar,id]).map_err(failure)?;
+                    tx.commit().map_err(failure)?;
                     return Ok(json!(identity(&db,&session)));
                 }
                 if action=="delete" {return Err("You cannot delete the account you’re signed in with.".into());}

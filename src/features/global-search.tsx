@@ -18,10 +18,12 @@ import { localExercises } from "./lab/service";
 import { localQuestions } from "./knowledge/service";
 import { useCatalog } from "./learning/catalog";
 import { canRead } from "./learning/model";
+import { courses } from "./chapters/catalog";
 
 const icons = {
   Paths: Layers,
   Lessons: BookOpen,
+  Chapters: BookOpen,
   Steps: ListChecks,
   Questions: ListChecks,
   Glossary: BookOpen,
@@ -214,6 +216,20 @@ function SearchResults({ close }: { close: () => void }) {
           to: "/settings?tab=" + title,
         }),
       ),
+      ...courses.flatMap((course) =>
+        course.topics.map(([title, detail], index): Entry => ({
+          kind: "Chapters",
+          title,
+          detail: course.title + " · " + detail,
+          to: "/chapters/" + course.id + "/" + (index + 1),
+        })),
+      ),
+      {
+        kind: "Settings",
+        title: "Update",
+        to: "/settings?tab=About&updates=1",
+        detail: "Check for app and content updates",
+      } satisfies Entry,
       ...(role === "admin"
         ? [
             "Dashboard",

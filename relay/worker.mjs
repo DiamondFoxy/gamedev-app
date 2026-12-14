@@ -1,5 +1,5 @@
 import { argon2id, argon2Verify } from "hash-wasm";
-import { oauthRoute } from "./oauth.mjs";
+import { oauthHealth, oauthRoute } from "./oauth.mjs";
 
 const bytes = new TextEncoder();
 const limit = 64 * 1024;
@@ -300,6 +300,8 @@ async function route(request, env) {
 }
 export default {
   async fetch(request, env) {
+    if (request.method === "GET" && new URL(request.url).pathname === "/health")
+      return oauthHealth(env);
     try {
       return (
         (await oauthRoute(request, env, {

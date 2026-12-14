@@ -20,6 +20,7 @@ import { studioAssets, studioSounds, synthesize } from "./assets";
 import { diagnose, generateSprite, nodeHelp } from "./companion";
 import { recordStudyAction } from "./study-model";
 import { formatPrice } from "../account/settings-data";
+import { useEarnedUnlocks } from "../rewards/unlocks";
 import "./studio.css";
 
 function download(name: string, file: Blob) {
@@ -188,7 +189,8 @@ function ProjectStudio({
   const [future, setFuture] = useState<Game[]>([]);
   const game = projects.find((project) => project.id === active);
   const selected = game?.nodes.find((node) => node.id === selection);
-  const atLimit = !paid && projects.length >= 2;
+  const unlocks = useEarnedUnlocks();
+  const atLimit = !paid && projects.length >= (unlocks.extraProject ? 3 : 2);
 
   useEffect(() => {
     try {
@@ -262,7 +264,9 @@ function ProjectStudio({
         </div>
         {atLimit && (
           <p>
-            Free includes two projects.{" "}
+            {unlocks.extraProject
+              ? "You’ve unlocked a third project slot."
+              : "Free includes two projects."}{" "}
             <Link to="/pro">Explore Creator Tier</Link> for unlimited projects.
           </p>
         )}
@@ -346,7 +350,8 @@ function ProjectStudio({
     setSceneName("");
     setMessage("");
   };
-  const sounds = paid ? studioSounds : studioSounds.slice(0, 5);
+  const sounds =
+    paid || unlocks.soundLibrary ? studioSounds : studioSounds.slice(0, 5);
   const assignSound = (id: string, name: string) => {
     const sound = sounds.find((entry) => entry[0] === name);
     if (

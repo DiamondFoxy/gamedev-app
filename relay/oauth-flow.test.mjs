@@ -3,7 +3,28 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createHash, randomBytes } from "node:crypto";
 import { PGlite } from "@electric-sql/pglite";
-import { oauthRoute } from "./oauth.mjs";
+import { oauthHealth, oauthRoute } from "./oauth.mjs";
+
+test("relay health identifies callback configuration without returning credentials", async () => {
+  const marker = "oauth-test-only-confidential-value";
+  const response = oauthHealth({
+    RELAY_PUBLIC_URL: "https://relay.example.test",
+    GOOGLE_CLIENT_ID: "fixture",
+    GOOGLE_CLIENT_SECRET: marker,
+    SESSION_SECRET: marker.repeat(2),
+    OAUTH_DB: {},
+  });
+  const text = await response.text();
+  assert.equal(response.status, 200);
+  assert.equal(text.includes(marker), false);
+  const data = JSON.parse(text);
+  assert.equal(data.providers.google.configured, true);
+  assert.equal(data.providers.github.configured, false);
+  assert.equal(
+    data.providers.google.callback,
+    "https://relay.example.test/auth/google/callback",
+  );
+});
 
 const random = () => randomBytes(32).toString("base64url");
 const hash = (text) => createHash("sha256").update(text).digest("base64url");

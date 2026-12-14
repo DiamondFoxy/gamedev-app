@@ -16,6 +16,7 @@ export type LocalUser = {
   email: string;
   role: "free" | "pro" | "admin";
   avatar: string;
+  username?: string | null;
   must_change: boolean;
   admin_mode: boolean;
 };
@@ -65,7 +66,7 @@ export interface AuthProvider {
     password: string,
     remember: boolean,
   ): Promise<Result>;
-  update(name: string, avatar: string): Promise<LocalUser>;
+  update(name: string, avatar: string, username?: string): Promise<LocalUser>;
 }
 export const localAvailable = isTauri();
 export function localAction<T>(
@@ -159,8 +160,12 @@ export const auth: AuthProvider = {
       password,
       remember,
     }),
-  update: async (name, avatar) => {
-    const user = await localAction<LocalUser>("update", { name, avatar });
+  update: async (name, avatar, username) => {
+    const user = await localAction<LocalUser>("update", {
+      name,
+      avatar,
+      username,
+    });
     acceptIdentity(user);
     return user;
   },
