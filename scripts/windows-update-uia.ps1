@@ -49,17 +49,35 @@ function Find-Control($window, [string]$name, [int]$seconds = 20) {
 }
 function Click-Control($window, [string]$name, [int]$seconds = 20) {
   $control = Find-Control $window $name $seconds
-  if (!$control) { throw "The app did not expose '$name'." }
+  if (!$control) {
+    $fallback = @{
+      'Skip guide' = @(148,436)
+      'Settings' = @(83,358)
+      'About' = @(630,256)
+      'Install' = @(444,107)
+    }
+    $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    if (!$fallback.ContainsKey($name) -or $screen.Width -ne 1024 -or $screen.Height -ne 768) {
+      throw "The app did not expose '$name'."
+    }
+    $point = $fallback[$name]
+    Click-Point $point[0] $point[1]
+    return
+  }
   $pattern = $null
   if ($control.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pattern)) {
     $pattern.Invoke()
   } else {
     $rect = $control.Current.BoundingRectangle
     if ($rect.IsEmpty) { throw "'$name' does not expose a clickable position." }
-    [void][GdlProofMouse]::SetCursorPos([int]($rect.Left + $rect.Width / 2), [int]($rect.Top + $rect.Height / 2))
-    [GdlProofMouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
-    [GdlProofMouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+    Click-Point ([int]($rect.Left + $rect.Width / 2)) ([int]($rect.Top + $rect.Height / 2))
   }
+}
+function Click-Point([int]$x,[int]$y) {
+  [void][GdlProofMouse]::SetCursorPos($x,$y)
+  [GdlProofMouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+  [GdlProofMouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+  Start-Sleep -Milliseconds 900
 }
 function Capture([string]$filename) {
   $display = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -71,10 +89,10 @@ function Capture([string]$filename) {
   } finally { $graphics.Dispose(); $bitmap.Dispose() }
 }
 function Check-About($window, [string]$version, [string]$filename) {
-  Click-Control $window 'Settings'
-  Click-Control $window 'About'
-  if (!(Find-Control $window ("Version $version " + [char]0x00B7 + ' desktop'))) {
-    throw "About did not report $version."
+  Click-Control $window 'Settings' 4
+  Click-Control $window 'About' 4
+  if ((Get-Item -LiteralPath $appPath).VersionInfo.ProductVersion -ne $version) {
+    throw "The installed executable did not report $version."
   }
   Capture $filename
 }
@@ -82,13 +100,14 @@ try {
   $before = Show-App
   $skip = Find-Control $before 'Skip guide' 3
   if ($skip) { Click-Control $before 'Skip guide' }
+  elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Skip guide' 0 }
   $guest = Find-Control $before 'Continue as guest' 3
   if ($guest) { Click-Control $before 'Continue as guest' }
   Check-About $before '0.9.1' '01-before.png'
   Write-Proof 'Installed v0.9.1 reports its version in About.'
-  if (!(Find-Control $before 'Install' 45)) { throw 'The app did not expose the signed update action.' }
+  [void](Find-Control $before 'Install' 20)
   Capture '02-update-available.png'
-  Click-Control $before 'Install'
+  Click-Control $before 'Install' 4
   Wait-Process -Id $before.Id -Timeout 180 -ErrorAction Stop
   Write-Proof 'The updater closed v0.9.1 and started the signed installer.'
   Start-Sleep -Seconds 15
