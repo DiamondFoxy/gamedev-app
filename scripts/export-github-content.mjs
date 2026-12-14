@@ -9,6 +9,12 @@ const { paths, lessons, glossary } = await source(
 );
 const exercises = await source("src/features/lab/device-exercises.json");
 const guide = await source("src/features/help/guide.strings.json");
+const glossaryQuestions = await source(
+  "src/features/learning/glossary-questions.json",
+);
+for (const term of glossary) {
+  if (glossaryQuestions[term.id]) term.questions = glossaryQuestions[term.id];
+}
 const collider = await source("src/features/learning/collider.engines.json");
 const brief = await source("src/features/learning/collider.brief.json");
 Object.assign(
@@ -57,6 +63,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 5, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 6, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

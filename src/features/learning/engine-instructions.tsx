@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ListOrdered, MapPin, Target } from "lucide-react";
 import { Button } from "../../components/ui";
 import { guideKey } from "../help/first-guide";
 import collider from "./collider.engines.json";
@@ -8,9 +9,19 @@ import { EditorPhoto } from "../admin/editor-fields";
 import type { EngineGuide, InstructionBrief } from "./model";
 export { colliderBrief };
 
-export function TaskBrief({ brief }: { brief: InstructionBrief }) {
+export function TaskBrief({
+  brief,
+  glossary = false,
+}: {
+  brief: InstructionBrief;
+  glossary?: boolean;
+}) {
   return (
     <section className="stack">
+      <h3 className="instruction-heading">
+        <Target size={17} aria-hidden /> ①{" "}
+        {glossary ? "WHAT IT IS" : "WHAT TO DO"}
+      </h3>
       <p>{brief.description}</p>
       <h3>Setup</h3>
       <ul>
@@ -57,10 +68,12 @@ export function EngineInstructions({
   guides,
   target,
   title = "How to do it in each engine",
+  glossary = false,
 }: {
   guides: EngineGuide[];
   target?: { scope: "lessons" | "glossary"; item: string; field: string };
   title?: string;
+  glossary?: boolean;
 }) {
   const [choice, setChoice] = useState(() => {
     try {
@@ -80,6 +93,9 @@ export function EngineInstructions({
   return (
     <details className="card stack engine-guide">
       <summary>{title}</summary>
+      <h3 className="instruction-heading">
+        <MapPin size={17} aria-hidden /> ② WHERE TO FIND IT
+      </h3>
       <div className="engine-guide-options" aria-label="Engine">
         {guides.map(({ engine }) => (
           <Button
@@ -103,10 +119,19 @@ export function EngineInstructions({
         <strong>{guide.version}</strong>
         {!guide.verified && " · ⚠ Check in your version"}
       </p>
-      <p>
-        <strong>Where to find it</strong> {guide.where.join(" ▸ ")} ·{" "}
-        {guide.panel}
-      </p>
+      <ol className="instruction-breadcrumbs" aria-label="Engine location">
+        {guide.where.map((location, index) => (
+          <li key={location}>
+            {index > 0 && <span aria-hidden>▸ </span>}
+            <span className="tag">{location}</span>
+          </li>
+        ))}
+      </ol>
+      <p>{guide.panel}</p>
+      <h3 className="instruction-heading">
+        <ListOrdered size={17} aria-hidden /> ③{" "}
+        {glossary ? "HOW TO USE IT" : "HOW TO DO IT"}
+      </h3>
       <ol>
         {guide.steps.map((step) => (
           <li key={step}>{step}</li>

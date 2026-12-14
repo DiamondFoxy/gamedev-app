@@ -3,6 +3,7 @@ import { useSession } from "../account/session";
 import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
+import { GlossaryQuestions, glossaryQuestions } from "./glossary-questions";
 import {
   termInstructions,
   EngineInstructions,
@@ -471,13 +472,17 @@ export function Glossary() {
                 src={t.image}
               />
               {(t.brief || termInstructions(t.id)?.brief) && (
-                <TaskBrief brief={t.brief ?? termInstructions(t.id).brief} />
+                <TaskBrief
+                  brief={t.brief ?? termInstructions(t.id).brief}
+                  glossary
+                />
               )}
               {(t.engines ?? termInstructions(t.id)?.engines) && (
                 <EngineInstructions
                   guides={t.engines ?? termInstructions(t.id).engines}
                   target={{ scope: "glossary", item: t.id, field: "engines" }}
                   title="In each engine"
+                  glossary
                 />
               )}
               {t.id === "collider" && (
@@ -499,6 +504,12 @@ export function Glossary() {
                   </Link>
                   <Link to="/chapters/2d/2">Window and drawing chapter</Link>
                 </div>
+              )}
+              {(t.questions ?? glossaryQuestions(t.id)) && (
+                <GlossaryQuestions
+                  id={t.id}
+                  questions={t.questions ?? glossaryQuestions(t.id) ?? []}
+                />
               )}
             </Card>
           ))}

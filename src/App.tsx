@@ -493,7 +493,7 @@ function AppShell({
                 <Link className="button" to="/settings?tab=Account">
                   Settings
                 </Link>
-                <Link className="button" to="/profile">
+                <Link className="button" to="/settings?tab=Account">
                   Profile
                 </Link>
                 <Link

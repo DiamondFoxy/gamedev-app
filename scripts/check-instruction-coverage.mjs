@@ -5,6 +5,10 @@ const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const { lessons, glossary } = read("src/features/learning/device-data.json");
 const colliderBrief = read("src/features/learning/collider.brief.json");
 const colliderEngines = read("src/features/learning/collider.engines.json");
+const glossaryQuestions = read("src/features/learning/glossary-questions.json");
+for (const term of glossary) {
+  if (glossaryQuestions[term.id]) term.questions = glossaryQuestions[term.id];
+}
 Object.assign(
   glossary.find((term) => term.id === "sprite"),
   read("src/features/learning/sprite.instructions.json"),
@@ -52,8 +56,17 @@ const groups = {
 };
 let incomplete = false;
 for (const [label, entries] of Object.entries(groups)) {
-  const count = entries.filter(complete).length;
-  console.log(`${label}: ${count}/${entries.length} complete`);
+  const requiredQuestions = label === "Glossary terms" ? 2 : 3;
+  const count = entries.filter(
+    (entry) => complete(entry) && entry.questions?.length === requiredQuestions,
+  ).length;
+  const questionCount = entries.reduce(
+    (total, entry) => total + (entry.questions?.length ?? 0),
+    0,
+  );
+  console.log(
+    `${label}: ${count}/${entries.length} complete, ${questionCount} structured questions`,
+  );
   incomplete ||= count < entries.length;
 }
 if (incomplete) process.exitCode = 1;

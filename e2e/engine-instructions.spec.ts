@@ -1,5 +1,17 @@
 import { expect, test } from "@playwright/test";
 
+test("both Collider questions award a learned mark that survives a reload", async ({
+  page,
+}) => {
+  await page.goto("/#/glossary?term=Box%20Collider%202D");
+  await page.getByLabel("A shape the engine tests for contact").check();
+  await page.getByLabel("Inspector → Add Component").check();
+  await page.getByRole("button", { name: "Check answers" }).click();
+  await expect(page.getByText("Learned ✓")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("Learned ✓")).toBeVisible();
+});
+
 test("engine terms are searchable and the selected engine follows the learner", async ({
   page,
 }) => {

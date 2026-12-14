@@ -39,6 +39,19 @@ export function giveGuestCheckReward(xp: number, gems: number) {
     earned_gems: (current.state.earned_gems ?? current.state.gems) + gems,
   });
 }
+export function awardGlossary(id: string) {
+  const current = useGuestRewards.getState();
+  const key = "glossary:" + id;
+  if (current.state.claims.includes(key)) return;
+  current.set({
+    ...current.state,
+    xp: current.state.xp + 5,
+    gems: current.state.gems + 1,
+    earned_gems: (current.state.earned_gems ?? current.state.gems) + 1,
+    claimed_at: { ...current.state.claimed_at, [key]: dateKey(new Date()) },
+    claims: [...current.state.claims, key],
+  });
+}
 export function awardChapter(id: string, xp: number, gems: number) {
   const current = useGuestRewards.getState();
   const key = "chapter:" + id;

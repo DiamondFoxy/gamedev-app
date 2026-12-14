@@ -62,6 +62,13 @@ export interface Term {
   image: string;
   engines?: EngineGuide[];
   brief?: InstructionBrief;
+  questions?: GlossaryQuestion[];
+}
+export interface GlossaryQuestion {
+  prompt: string;
+  options: string[];
+  correct: number;
+  explanation: string;
 }
 export type Role = "guest" | "free" | "pro" | "admin";
 export const canRead = (role: Role, pro: boolean) =>
