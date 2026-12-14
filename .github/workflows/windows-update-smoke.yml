@@ -6,6 +6,21 @@ permissions:
   contents: read
 
 jobs:
+  offline-web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm standalone:web
+      - run: pnpm check:bundle-secrets release/0.9.2/web-standalone
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-single-file-web
+          path: release/0.9.2/web-standalone/index.html
   windows-update:
     runs-on: windows-latest
     steps:
