@@ -1,6 +1,15 @@
 name: Verify Windows GitHub update
 on:
   workflow_dispatch:
+    inputs:
+      base_version:
+        description: Published version to install before testing
+        type: string
+        default: "0.9.3"
+      latest_version:
+        description: Expected version at the public update endpoint
+        type: string
+        default: "0.9.4"
 
 permissions:
   contents: read
@@ -30,16 +39,21 @@ jobs:
           node-version: 24
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
-      - name: Install v0.9.2 in the isolated runner
+      - name: Install the baseline in the isolated runner
         shell: pwsh
+        env:
+          GDL_BASE_VERSION: ${{ inputs.base_version }}
+          GDL_LATEST_VERSION: ${{ inputs.latest_version }}
         run: |
           $base = "https://github.com/${{ github.repository_owner }}/gamedev-releases/releases"
           $latest = Invoke-RestMethod "$base/latest/download/latest.json"
-          if ($latest.version -ne '0.9.3') { throw "Publish signed v0.9.3 first." }
-          $installer = Join-Path $env:RUNNER_TEMP 'game-dev-0.9.2-setup.exe'
-          Invoke-WebRequest "$base/download/v0.9.2/app_0.9.2_x64-setup.exe" -OutFile $installer
-          $sums = (Invoke-RestMethod "$base/download/v0.9.2/SHA256SUMS.txt").Split("`n")
-          $row = $sums | Where-Object { $_ -match '  app_0\.9\.2_x64-setup\.exe\s*$' }
+          if ($env:GDL_BASE_VERSION -notmatch '^\d+\.\d+\.\d+$' -or $env:GDL_LATEST_VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Expected numeric versions." }
+          if ($latest.version -ne $env:GDL_LATEST_VERSION) { throw "Public latest feed differs from target." }
+          $file = "app_${env:GDL_BASE_VERSION}_x64-setup.exe"
+          $installer = Join-Path $env:RUNNER_TEMP $file
+          Invoke-WebRequest "$base/download/v$env:GDL_BASE_VERSION/$file" -OutFile $installer
+          $sums = (Invoke-RestMethod "$base/download/v$env:GDL_BASE_VERSION/SHA256SUMS.txt").Split("`n")
+          $row = $sums | Where-Object { $_ -match ("  " + [regex]::Escape($file) + "\s*$") }
           if (!$row -or (Get-FileHash -LiteralPath $installer).Hash -ne ($row -split ' ')[0]) { throw "Baseline checksum mismatch." }
           $install = Start-Process -FilePath $installer -ArgumentList '/S','/D=C:\gdl-update-smoke' -WindowStyle Hidden -Wait -PassThru
           if ($install.ExitCode -ne 0) { throw "Baseline install failed." }
@@ -47,30 +61,33 @@ jobs:
           if (!(Test-Path -LiteralPath $exe)) { throw "Baseline executable missing." }
           Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $exe | Stop-Process
           "GDL_UPDATE_EXE=$exe" >> $env:GITHUB_ENV
+          "GDL_BASE_VERSION=$env:GDL_BASE_VERSION" >> $env:GITHUB_ENV
+          "GDL_LATEST_VERSION=$env:GDL_LATEST_VERSION" >> $env:GITHUB_ENV
       - name: Prove update detection, installation and restart
         shell: powershell
         run: ./scripts/windows-update-uia.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: windows-v0.9.2-to-v0.9.3
+          name: windows-v${{ inputs.base_version }}-to-v${{ inputs.latest_version }}
           path: update-proof/
   appimage:
     runs-on: ubuntu-24.04
     steps:
       - name: Launch the published AppImage
         env:
-          RELEASE_ROOT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/download/v0.9.3
+          RELEASE_ROOT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/download/v${{ inputs.latest_version }}
+          VERSION: ${{ inputs.latest_version }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb xauth xdotool imagemagick libwebkit2gtk-4.1-0 libgtk-3-0 librsvg2-2
-          curl -fsSLO "$RELEASE_ROOT/app_0.9.3.AppImage"
+          curl -fsSLO "$RELEASE_ROOT/app_${VERSION}.AppImage"
           curl -fsSLo SHA256SUMS.txt "$RELEASE_ROOT/SHA256SUMS.txt"
-          grep -E '  app_0\.9\.3\.AppImage$' SHA256SUMS.txt | sha256sum -c -
-          chmod +x app_0.9.3.AppImage
+          awk -v name="app_${VERSION}.AppImage" '$2 == name' SHA256SUMS.txt | sha256sum -c -
+          chmod +x "app_${VERSION}.AppImage"
           mkdir proof
           xvfb-run -a -s "-screen 0 1440x900x24" bash -eu -c '
-            APPIMAGE_EXTRACT_AND_RUN=1 ./app_0.9.3.AppImage &
+            APPIMAGE_EXTRACT_AND_RUN=1 "./app_${VERSION}.AppImage" &
             pid=$!
             trap "kill $pid 2>/dev/null || true" EXIT
             timeout 60 xdotool search --sync --onlyvisible --name "Game Dev Learning"
