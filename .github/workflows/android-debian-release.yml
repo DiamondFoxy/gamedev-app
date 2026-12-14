@@ -54,7 +54,7 @@ jobs:
             cd "$HOME"
             export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
             gtk-launch "$1"
-            window="$(timeout 25 xdotool search --sync --onlyvisible --name "App Name" | head -1)"
+            window="$(timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning" | head -1)"
             xdotool windowfocus --sync "$window"
             xdotool key ctrl+k
             sleep 1
@@ -66,7 +66,7 @@ jobs:
             import -window root "$2/lesson.png"
             pkill -f "^/usr/bin/game-dev-learning" || true
             game-dev-learning &
-            timeout 25 xdotool search --sync --onlyvisible --name "App Name"
+            timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning"
           ' smoke "$desktop" "$proof"
           mkdir -p proof
           cp "$proof/"*.png proof/
@@ -209,6 +209,7 @@ jobs:
           GH_REPO: ${{ github.repository_owner }}/gamedev-releases
           TAG: ${{ github.ref_name }}
         run: |
+          TAG="${TAG%%-rebuild.*}"
           if [ -z "$GH_TOKEN" ]; then
             echo "::notice::Download signed-public-release and publish using the authenticated GitHub CLI, or configure RELEASE_REPO_TOKEN."
             exit 0

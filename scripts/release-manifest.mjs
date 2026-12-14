@@ -10,7 +10,8 @@ import {
 import { basename, join } from "node:path";
 
 const [root, output] = process.argv.slice(2);
-const { GITHUB_REPOSITORY, GITHUB_REF_NAME } = process.env;
+const { GITHUB_REPOSITORY } = process.env;
+const GITHUB_REF_NAME = process.env.GITHUB_REF_NAME?.replace(/-rebuild\.\d+$/, "");
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 if (!root || !output || !GITHUB_REPOSITORY || GITHUB_REF_NAME !== "v" + version)
   throw new Error(
