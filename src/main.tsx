@@ -15,7 +15,12 @@ import "./appearance.css";
 import "./help.css";
 import "./reference.css";
 import { App } from "./App";
-if (!isTauri() && import.meta.env.PROD && "serviceWorker" in navigator) {
+if (
+  !isTauri() &&
+  import.meta.env.PROD &&
+  location.protocol !== "file:" &&
+  "serviceWorker" in navigator
+) {
   void navigator.serviceWorker
     .register(import.meta.env.BASE_URL + "sw.js")
     .catch((error) =>
@@ -31,9 +36,15 @@ function Bootstrap() {
   useEffect(() => {
     if (launched) return;
     launched = true;
-    void restoreAccountBeforeLaunch((route) =>
-      navigate(route, { replace: true }),
-    );
+    const go = (route: string) => navigate(route, { replace: true });
+    void restoreAccountBeforeLaunch(go)
+      .then(async () => {
+        if (!import.meta.env.VITE_RELAY_URL) return;
+        const { initializeSocialReturns } =
+          await import("./features/account/social-flow");
+        await initializeSocialReturns(go);
+      })
+      .catch(console.warn);
   }, [navigate]);
   return <App />;
 }

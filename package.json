@@ -1,12 +1,14 @@
 {
   "name": "game-dev-learning",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.25.0",
   "scripts": {
     "mvp:evidence": "node scripts/mvp-evidence.mjs",
     "submission:zip": "node scripts/submission-zip.mjs",
+    "standalone:zip": "node scripts/standalone-zip.mjs",
+    "standalone:web": "node scripts/build-standalone-web.mjs",
     "dev": "node scripts/pack-offline-engines.mjs && vite --configLoader native",
     "build": "node scripts/pack-offline-engines.mjs && tsc --noEmit && vite build --configLoader native",
     "preview": "vite preview --configLoader native",
@@ -31,7 +33,7 @@
     "build:deb:wsl": "node scripts/build-linux-wsl.mjs --wsl",
     "build:linux:auto": "node scripts/build-linux-wsl.mjs",
     "relay:dev": "node relay/local.mjs",
-    "relay:test": "node --test relay/worker.test.mjs relay/oauth.test.mjs",
+    "relay:test": "node --test relay/worker.test.mjs relay/oauth.test.mjs relay/oauth-flow.test.mjs",
     "relay:wrangler": "node relay/wrangler-local.mjs"
   },
   "dependencies": {

@@ -237,7 +237,13 @@ function SignInForm() {
         subtitle="Your account and progress stay on this device."
       />
       <Card className="stack">
-        {mode === "signin" && !setup && !elevate && <SocialButtons />}
+        {(mode === "signin" || setup) && !elevate && (
+          <SocialButtons
+            admin={adminTab || setup}
+            remember={remember}
+            destination={destination}
+          />
+        )}
         {localAvailable ? (
           <>
             {!setup && !elevate && (

@@ -142,3 +142,11 @@ Open Search with Ctrl+K or Cmd+K, or use the search control on mobile. Step resu
 New builds open Creator Tier content for everyone by default, while keeping prices and badges visible. Admin → App Settings → **Unlock Creator Tier for everyone (testing)** changes the local published app setting. Turn it off and publish the setting to restore the usual plan gates. Set `VITE_UNLOCK_PRO_TESTING=false` before building to make that the default for fresh installations. **Upgrade to Creator Tier · Demo** only grants a local demo entitlement and charges nothing.
 
 The local Admin self-registration switch remains under Admin → App Settings. Set `ADMIN_SELF_REGISTRATION=false` before building to disable self-registration on fresh installations after initial administrator setup.
+
+## Installer-only public repository
+
+Download installers and checksums from [Game Dev Learning Releases](https://github.com/DiamondFoxy/gamedev-releases/releases). Builds older than 0.9.1 use the former feed and require a one-time reinstall from the new repository. Windows and AppImage updates use the Tauri signature and the configured public key. Debian and Android downloads verify the published SHA-256 checksum before offering the saved installer.
+
+The release workflow builds signed artifacts on version tags. For automatic cross-repository publishing, set the source repository Actions secret `RELEASE_REPO_TOKEN` to a fine-grained token with Contents write permission on `gamedev-releases`. Otherwise download the `signed-public-release` workflow artifact and publish its files to that repository with the authenticated GitHub CLI. The public repository only contains releases. Keep content updates on `gamedev-content`.
+
+Run `pnpm standalone:web` to build the double-click offline guest file. With the published assets and SHA256SUMS.txt under `release/<version>/`, run `pnpm standalone:zip`. Use `pnpm standalone:zip <version>` when assembling an older release with its corresponding web build.

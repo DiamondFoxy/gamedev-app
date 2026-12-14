@@ -5,7 +5,11 @@ import { Button, Status } from "../../components/ui";
 import { appConfig } from "../../app.config";
 import { openExternal, platform } from "../pro/platform";
 import { desktop } from "./window";
-import { androidRelease, androidReleaseApi } from "./android-release";
+import {
+  androidRelease,
+  androidReleaseApi,
+  stableRelease,
+} from "./android-release";
 
 export function isNewer(candidate?: string) {
   if (!candidate || !/^\d+\.\d+\.\d+$/.test(candidate)) return false;
@@ -28,16 +32,28 @@ export function UpdateBanner({
   const [installing, setInstalling] = useState(false);
   const [publishedAndroid, setPublishedAndroid] =
     useState<ReturnType<typeof androidRelease>>();
+  const [verifiedDownload, setVerifiedDownload] = useState<{
+    kind: "deb" | "apk";
+    version: string;
+  }>();
   useEffect(() => {
-    if (platform !== "android") return;
+    if (platform === "web" || platform === "ios") return;
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 8000);
-    void fetch(androidReleaseApi, { signal: controller.signal })
-      .then(async (response) =>
-        response.ok ? androidRelease(await response.json()) : undefined,
-      )
-      .then((release) => {
-        if (!controller.signal.aborted) setPublishedAndroid(release);
+    void invoke<"deb" | "apk" | null>("release_download_kind")
+      .then(async (kind) => {
+        if (!kind || controller.signal.aborted) return;
+        const response = await fetch(androidReleaseApi, {
+          signal: controller.signal,
+        });
+        if (!response.ok) return;
+        const data: unknown = await response.json();
+        const androidAsset = kind === "apk" ? androidRelease(data) : undefined;
+        const version =
+          kind === "apk" ? androidAsset?.version : stableRelease(data)?.version;
+        if (controller.signal.aborted) return;
+        setPublishedAndroid(androidAsset);
+        if (version && isNewer(version)) setVerifiedDownload({ kind, version });
       })
       .catch(() => undefined)
       .finally(() => window.clearTimeout(timeout));
@@ -72,11 +88,14 @@ export function UpdateBanner({
             candidate.url.startsWith("https:"),
         )
       : undefined;
-  if (!required && !update && !androidUpdate) return null;
+  if (!required && !update && !androidUpdate && !verifiedDownload) return null;
   return (
     <Status>
       {required ? "Update required" : "Update available"} ·{" "}
-      {update?.version ?? androidUpdate?.version ?? minimum}{" "}
+      {update?.version ??
+        verifiedDownload?.version ??
+        androidUpdate?.version ??
+        minimum}{" "}
       {update && (
         <Button
           disabled={installing}
@@ -94,7 +113,26 @@ export function UpdateBanner({
           Install
         </Button>
       )}
-      {androidUpdate && (
+      {verifiedDownload && (
+        <Button
+          disabled={installing}
+          onClick={() => {
+            setInstalling(true);
+            setMessage("Downloading and verifying the checksum…");
+            void invoke<string>("download_verified_release", {
+              version: verifiedDownload.version,
+            })
+              .then((path) => setMessage("Verified installer saved at " + path))
+              .catch((error: unknown) => setMessage(String(error)))
+              .finally(() => setInstalling(false));
+          }}
+        >
+          {verifiedDownload.kind === "apk"
+            ? "Download verified APK"
+            : "Download verified Debian package"}
+        </Button>
+      )}
+      {androidUpdate && !verifiedDownload && (
         <Button
           onClick={() =>
             void openExternal(androidUpdate.url).catch((error) =>

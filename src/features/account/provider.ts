@@ -103,6 +103,19 @@ function switchAction<T>(action: string, data: Record<string, unknown> = {}) {
     return result;
   });
 }
+export function socialNativeSignIn(data: Record<string, unknown>) {
+  return switchAction<Result>("socialSignIn", data);
+}
+function signOut() {
+  if (localAvailable) return switchAction<void>("signout");
+  return serializeAuth(async () => {
+    const { clearWebSocialSession } = await import("./social-flow");
+    clearWebSocialSession();
+    await flushDeviceStorage();
+    await loadDeviceProfile(null);
+    acceptIdentity(null);
+  });
+}
 export async function refreshProfile() {
   return serializeAuth(async () => {
     await flushDeviceStorage();
@@ -135,7 +148,7 @@ export const auth: AuthProvider = {
     }),
   recover: (email, code, password) =>
     switchAction("recover", { email, code, password }),
-  signOut: () => switchAction("signout"),
+  signOut,
   signOutAll: () => switchAction("signoutAll"),
   changePassword: (current, password) =>
     localAction("change", { current, password }),

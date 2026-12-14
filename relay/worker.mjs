@@ -1,4 +1,5 @@
 import { argon2id, argon2Verify } from "hash-wasm";
+import { oauthRoute } from "./oauth.mjs";
 
 const bytes = new TextEncoder();
 const limit = 64 * 1024;
@@ -300,7 +301,14 @@ async function route(request, env) {
 export default {
   async fetch(request, env) {
     try {
-      return await route(request, env);
+      return (
+        (await oauthRoute(request, env, {
+          sign,
+          verify: session,
+          readBody,
+          limit: rateLimit,
+        })) ?? (await route(request, env))
+      );
     } catch (err) {
       if (
         err instanceof SyntaxError ||

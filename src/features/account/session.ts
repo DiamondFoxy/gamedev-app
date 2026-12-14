@@ -75,6 +75,10 @@ export async function restoreAccountBeforeLaunch(
   navigate: (route: string) => void,
 ) {
   return serializeAuth(async () => {
+    if (!localAvailable && import.meta.env.VITE_RELAY_URL) {
+      const { restoreWebSocialSession } = await import("./social-flow");
+      if (await restoreWebSocialSession()) return;
+    }
     let user: LocalUser | null = null;
     const initial = location.hash;
     try {

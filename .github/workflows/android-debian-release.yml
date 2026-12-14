@@ -10,6 +10,7 @@ permissions:
 env:
   SEED_TEST_ACCOUNTS: "false"
   ADMIN_SELF_REGISTRATION: "false"
+  VITE_RELAY_URL: ${{ vars.VITE_RELAY_URL }}
 
 jobs:
   linux:
@@ -53,7 +54,7 @@ jobs:
             cd "$HOME"
             export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
             gtk-launch "$1"
-            window="$(timeout 25 xdotool search --sync --onlyvisible --name "App Name" | head -1)"
+            window="$(timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning" | head -1)"
             xdotool windowfocus --sync "$window"
             xdotool key ctrl+k
             sleep 1
@@ -65,7 +66,7 @@ jobs:
             import -window root "$2/lesson.png"
             pkill -f "^/usr/bin/game-dev-learning" || true
             game-dev-learning &
-            timeout 25 xdotool search --sync --onlyvisible --name "App Name"
+            timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning"
           ' smoke "$desktop" "$proof"
           mkdir -p proof
           cp "$proof/"*.png proof/
@@ -77,7 +78,7 @@ jobs:
       - name: Build AppImage on the same Debian base
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
-          TAURI_UPDATER_ENDPOINT: ${{ vars.TAURI_UPDATER_ENDPOINT }}
+          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/latest/download/latest.json
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPIMAGE_EXTRACT_AND_RUN: "1"
@@ -104,7 +105,7 @@ jobs:
       - name: Build Windows installers
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
-          TAURI_UPDATER_ENDPOINT: ${{ vars.TAURI_UPDATER_ENDPOINT }}
+          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/latest/download/latest.json
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: pnpm build:win
@@ -113,6 +114,7 @@ jobs:
           name: game-dev-learning-windows
           path: |
             release/*/*setup.exe
+            release/*/*standalone.exe
             release/*/*.msi
             release/*/*.sig
           if-no-files-found: error
@@ -187,21 +189,47 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: pnpm/action-setup@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: game-dev-learning-*
           path: bundles
-      - name: Publish installers
+      - name: Assemble signed release
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          RELEASE_REPOSITORY: ${{ github.repository_owner }}/gamedev-releases
         run: |
           node scripts/release-manifest.mjs bundles packages
+      - name: Build and verify Standalone Setup
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          mkdir -p "release/$version"
+          cp -R packages/. "release/$version/"
+          pnpm standalone:web
+          pnpm standalone:zip
+          cp "release/$version/Standalone Setup.zip" packages/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-public-release
+          path: packages/
+          if-no-files-found: error
+      - name: Publish installers
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
+          GH_REPO: ${{ github.repository_owner }}/gamedev-releases
+          TAG: ${{ github.ref_name }}
+        run: |
+          TAG="${TAG%%-rebuild.*}"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::Download signed-public-release and publish using the authenticated GitHub CLI, or configure RELEASE_REPO_TOKEN."
+            exit 0
+          fi
           mapfile -d '' artifacts < <(find packages -type f -print0)
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "${artifacts[@]}" --clobber
+            echo "::error::Release already exists; refusing to overwrite published binaries."
+            exit 1
           else
-            gh release create "$TAG" "${artifacts[@]}" --draft --verify-tag --generate-notes
+            gh release create "$TAG" "${artifacts[@]}" --draft --target main --generate-notes
             gh release edit "$TAG" --draft=false --latest
           fi
