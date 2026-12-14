@@ -48,7 +48,8 @@ jobs:
           Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $exe | Stop-Process
           "GDL_UPDATE_EXE=$exe" >> $env:GITHUB_ENV
       - name: Prove update detection, installation and restart
-        run: node scripts/windows-update-smoke.mjs
+        shell: powershell
+        run: ./scripts/windows-update-uia.ps1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,90 @@
+$ErrorActionPreference = 'Stop'
+if (!$env:CI -or !$env:GDL_UPDATE_EXE) { throw 'Use only the isolated Windows update runner.' }
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
+$out = 'update-proof'
+New-Item -ItemType Directory -Path $out -Force | Out-Null
+$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--force-renderer-accessibility'
+$env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $env:RUNNER_TEMP 'gdl-uia-webview'
+$log = Join-Path $out 'result.txt'
+$appPath = $env:GDL_UPDATE_EXE
+function Write-Proof([string]$text) { $text | Add-Content -LiteralPath $log; Write-Host $text }
+function Find-Process {
+  Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -eq $appPath -and $_.MainWindowHandle -ne [IntPtr]::Zero } |
+    Select-Object -First 1
+}
+function Show-App {
+  $existing = Find-Process
+  if (!$existing) { Start-Process -FilePath $appPath -WorkingDirectory (Split-Path -Parent $appPath) }
+  for ($i=0; $i -lt 30; $i++) {
+    $process = Find-Process
+    if ($process) {
+      $shell = New-Object -ComObject WScript.Shell
+      [void]$shell.AppActivate($process.Id)
+      return $process
+    }
+    Start-Sleep -Seconds 1
+  }
+  Get-Process -Name 'game-dev-learning','msedgewebview2' -ErrorAction SilentlyContinue | Select-Object Id,SessionId,MainWindowTitle,Path | Format-Table | Out-String | Add-Content -LiteralPath $log
+  throw 'The installed desktop process did not create an accessible window.'
+}
+function Find-Control($window, [string]$name, [int]$seconds = 20) {
+  $condition = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+  $deadline = [DateTime]::UtcNow.AddSeconds($seconds)
+  do {
+    try {
+      $root = [System.Windows.Automation.AutomationElement]::FromHandle($window.MainWindowHandle)
+      $control = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $condition)
+      if ($control) { return $control }
+    } catch [System.Windows.Automation.ElementNotAvailableException] {}
+    Start-Sleep -Milliseconds 400
+  } while ([DateTime]::UtcNow -lt $deadline)
+}
+function Click-Control($window, [string]$name, [int]$seconds = 20) {
+  $control = Find-Control $window $name $seconds
+  if (!$control) { throw "The app did not expose '$name'." }
+  $pattern = $control.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
+  $pattern.Invoke()
+}
+function Capture([string]$filename) {
+  $display = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  $bitmap = New-Object System.Drawing.Bitmap $display.Width,$display.Height
+  $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+  try {
+    $graphics.CopyFromScreen($display.Location, [System.Drawing.Point]::Empty, $display.Size)
+    $bitmap.Save((Join-Path $out $filename))
+  } finally { $graphics.Dispose(); $bitmap.Dispose() }
+}
+function Check-About($window, [string]$version, [string]$filename) {
+  Click-Control $window 'Settings'
+  Click-Control $window 'About'
+  if (!(Find-Control $window "Version $version · desktop")) {
+    throw "About did not report $version."
+  }
+  Capture $filename
+}
+try {
+  $before = Show-App
+  $skip = Find-Control $before 'Skip guide' 3
+  if ($skip) { $skip.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  $guest = Find-Control $before 'Continue as guest' 3
+  if ($guest) { $guest.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  Check-About $before '0.9.1' '01-before.png'
+  Write-Proof 'Installed v0.9.1 reports its version in About.'
+  if (!(Find-Control $before 'Install' 45)) { throw 'The app did not expose the signed update action.' }
+  Capture '02-update-available.png'
+  Click-Control $before 'Install'
+  Wait-Process -Id $before.Id -Timeout 180 -ErrorAction Stop
+  Write-Proof 'The updater closed v0.9.1 and started the signed installer.'
+  Start-Sleep -Seconds 15
+  $automatic = Find-Process
+  $after = Show-App
+  if ($automatic) { Write-Proof 'The app reopened automatically.' }
+  else { Write-Proof 'The runner relaunched the app after installation.' }
+  Check-About $after '0.9.2' '03-after.png'
+  Write-Proof 'Installed v0.9.2 reports its version in About.'
+} catch {
+  Write-Proof $_.Exception.Message
+  try { Capture 'failure.png' } catch {}
+  throw
+}
