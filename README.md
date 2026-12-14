@@ -4,11 +4,11 @@ The installed app stores accounts, progress, preferences, Code Lab snippets, and
 
 ## Windows downloads
 
-Download the [Windows x64 setup EXE](https://github.com/DiamondFoxy/gamedev-app/releases/download/v0.8.0/app_0.8.0_x64-setup.exe) or the [Windows x64 MSI installer](https://github.com/DiamondFoxy/gamedev-app/releases/download/v0.8.0/app_0.8.0_x64.msi) from the [v0.8.0 release](https://github.com/DiamondFoxy/gamedev-app/releases/tag/v0.8.0). Install only one of the two packages. For later versions, open the [latest release](https://github.com/DiamondFoxy/gamedev-app/releases/latest) or use **Settings → General → Check for updates** from an updater-enabled installation.
+Download the Windows x64 setup EXE or MSI from the [latest public release](https://github.com/DiamondFoxy/gamedev-releases/releases/latest). Install one package. The Standalone Setup archive also contains a portable executable. Use **Settings → General → Check for updates** on v0.9.1 or later.
 
 ## Linux and Android installation
 
-The current Linux packages are on the [latest GitHub release](https://github.com/DiamondFoxy/gamedev-app/releases/latest). Replace the example filenames below with the package you downloaded. Signed Android packages appear there when Android release signing is configured.
+The Linux packages and signed Android APK are on the [latest public release](https://github.com/DiamondFoxy/gamedev-releases/releases/latest). Replace the example filenames below with the package you downloaded.
 
 ### Debian and Linux
 

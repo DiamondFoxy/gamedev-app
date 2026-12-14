@@ -47,10 +47,9 @@ test("detect all six testing tasks and exclude the demo from storage", async ({
     name: "Platformer",
     exact: true,
   });
-  await template.evaluate((element) =>
-    element.scrollIntoView({ block: "center" }),
-  );
-  await template.click();
+  await expect(template).toBeVisible();
+  await expect(template).toBeEnabled();
+  await template.press("Enter");
   await page.getByRole("button", { name: "Play", exact: true }).click();
   const next = async () => {
     await expect(panel.getByText("Task detected.")).toBeVisible();

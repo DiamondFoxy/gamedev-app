@@ -36,7 +36,7 @@ Do not deploy the mock as the production relay. The production implementation st
 
 ### Desktop updates from GitHub Releases
 
-The public update feed is `https://github.com/DiamondFoxy/gamedev-app/releases/latest/download/latest.json`. GitHub Actions signs Windows and AppImage builds and publishes the installers, their signatures, the update manifest, and SHA-256 checksums on a matching version tag. The release job requires signed Windows and AppImage artifacts. If Android release credentials are absent, the debug APK stays in Actions artifacts.
+The public update feed is `https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/latest.json`. GitHub Actions builds signed Windows and AppImage updates and a signed Android release when Android keys are configured. The release job uploads the installers, signatures, update manifest, and SHA-256 checksums as an Actions artifact. Set `RELEASE_REPO_TOKEN` with Contents write permission on the public release repository for automatic publication.
 
 Install the first updater-enabled installer from GitHub Releases once, then use **Settings → General → Check for updates** after a higher version is published. A build made without the updater configuration cannot bootstrap itself. Debian and Android users can download a platform package from the release page. Keep the same desktop signing key for subsequent releases.
 
