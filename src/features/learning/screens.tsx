@@ -9,6 +9,7 @@ import {
   EngineInstructions,
   TaskBrief,
   engineSearch,
+  usePreferredEngine,
 } from "./engine-instructions";
 import { certificate } from "../pro/downloads";
 import { useId, useState } from "react";
@@ -332,6 +333,7 @@ export function PathDetail({ role }: { role: Role }) {
 const escapeRegex = (value: string) => value.replace(/[^a-z0-9 ]/gi, "\\$&");
 export function GlossaryText({ text, terms }: { text: string; terms: Term[] }) {
   const prefix = useId();
+  const preferred = usePreferredEngine();
   if (!terms.length) return <>{text}</>;
   const words = new Map(terms.map((t) => [t.term.toLowerCase(), t]));
   const pattern = new RegExp(
@@ -349,6 +351,11 @@ export function GlossaryText({ text, terms }: { text: string; terms: Term[] }) {
       {text.split(pattern).map((part, index) => {
         const term =
           index % 2 === 1 ? words.get(part.toLowerCase()) : undefined;
+        const guide =
+          term &&
+          (term.engines ?? termInstructions(term.id)?.engines)?.find(
+            (entry) => entry.engine === preferred,
+          );
         return term ? (
           <span className="term" key={index}>
             <button type="button" aria-describedby={prefix + index}>
@@ -357,6 +364,13 @@ export function GlossaryText({ text, terms }: { text: string; terms: Term[] }) {
             <span className="term-tooltip" id={prefix + index} role="tooltip">
               <strong>{term.term}</strong>
               <span>{term.definition}</span>
+              {guide && (
+                <span>
+                  <strong>Where to find it</strong> ({guide.version}) ·{" "}
+                  {guide.where.join(" ▸ ")}
+                  {!guide.verified && " · ⚠ Check in your version"}
+                </span>
+              )}
               <Slot name="tooltip_image" size="320×180" src={term.image} />
               <Link to={"/glossary?term=" + encodeURIComponent(term.term)}>
                 Learn more

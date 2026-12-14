@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ListOrdered, MapPin, Target } from "lucide-react";
 import { Button } from "../../components/ui";
 import { guideKey } from "../help/first-guide";
@@ -49,6 +49,53 @@ export function TaskBrief({
 const engines = ["visual", "unity", "unreal", "godot"];
 const names = ["Our Visual Editor", "Unity", "Unreal", "Godot"];
 const imageKey = (engine: string) => engine + "_step_image";
+const preferenceKey = "gamedev:engine-guide";
+const preferenceEvent = "gamedev:engine-guide:change";
+let currentEngine: string | undefined;
+
+function readPreferredEngine() {
+  if (currentEngine) return currentEngine;
+  try {
+    const saved = localStorage.getItem(preferenceKey);
+    if (saved && engines.includes(saved)) return saved;
+    return (
+      engines[JSON.parse(localStorage.getItem(guideKey) ?? "{}").engine] ??
+      "visual"
+    );
+  } catch {
+    return "visual";
+  }
+}
+function subscribePreferredEngine(listener: () => void) {
+  const syncStorage = (event: StorageEvent) => {
+    if (event.key === preferenceKey || event.key === null) {
+      currentEngine = undefined;
+      listener();
+    }
+  };
+  window.addEventListener(preferenceEvent, listener);
+  window.addEventListener("storage", syncStorage);
+  return () => {
+    window.removeEventListener(preferenceEvent, listener);
+    window.removeEventListener("storage", syncStorage);
+  };
+}
+export function usePreferredEngine() {
+  return useSyncExternalStore(
+    subscribePreferredEngine,
+    readPreferredEngine,
+    () => "visual",
+  );
+}
+function setPreferredEngine(engine: string) {
+  currentEngine = engine;
+  try {
+    localStorage.setItem(preferenceKey, engine);
+  } catch {
+    /* Keep the current session's selection. */
+  }
+  window.dispatchEvent(new Event(preferenceEvent));
+}
 
 export function colliderGuide(id: string): EngineGuide[] | undefined {
   return id === "collider" ? collider : undefined;
@@ -86,18 +133,7 @@ export function EngineInstructions({
   task?: string;
   anchorPrefix?: string;
 }) {
-  const [choice, setChoice] = useState(() => {
-    try {
-      const saved = localStorage.getItem("gamedev:engine-guide");
-      if (saved && engines.includes(saved)) return saved;
-      return (
-        engines[JSON.parse(localStorage.getItem(guideKey) ?? "{}").engine] ??
-        "visual"
-      );
-    } catch {
-      return "visual";
-    }
-  });
+  const choice = usePreferredEngine();
   const [message, setMessage] = useState("");
   const guide = guides.find((item) => item.engine === choice) ?? guides[0];
   if (!guide) return null;
@@ -117,13 +153,8 @@ export function EngineInstructions({
             key={engine}
             aria-pressed={guide.engine === engine}
             onClick={() => {
-              setChoice(engine);
+              setPreferredEngine(engine);
               setMessage("");
-              try {
-                localStorage.setItem("gamedev:engine-guide", engine);
-              } catch {
-                /* Storage unavailable. */
-              }
             }}
           >
             {names[engines.indexOf(engine)] ?? engine}
