@@ -58,7 +58,7 @@ function Capture([string]$filename) {
 function Check-About($window, [string]$version, [string]$filename) {
   Click-Control $window 'Settings'
   Click-Control $window 'About'
-  if (!(Find-Control $window "Version $version · desktop")) {
+  if (!(Find-Control $window ("Version $version " + [char]0x00B7 + ' desktop'))) {
     throw "About did not report $version."
   }
   Capture $filename
