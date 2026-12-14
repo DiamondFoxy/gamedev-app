@@ -343,6 +343,10 @@
 .update-control {
   position: relative;
 }
+.engine-guide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .engine-guide-options {
   display: flex;
   flex-wrap: wrap;

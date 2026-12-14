@@ -46,7 +46,7 @@ export function EngineInstructions({
   const guide = guides.find((item) => item.engine === choice) ?? guides[0];
   if (!guide) return null;
   return (
-    <details className="card stack">
+    <details className="card stack engine-guide">
       <summary>{title}</summary>
       <div className="engine-guide-options" aria-label="Engine">
         {guides.map(({ engine }) => (
