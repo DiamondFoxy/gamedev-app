@@ -1,6 +1,13 @@
 $ErrorActionPreference = 'Stop'
 if (!$env:CI -or !$env:GDL_UPDATE_EXE) { throw 'Use only the isolated Windows update runner.' }
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
+Add-Type @'
+using System.Runtime.InteropServices;
+public static class GdlProofMouse {
+    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint x, uint y, uint data, System.UIntPtr extra);
+}
+'@
 $out = 'update-proof'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--force-renderer-accessibility'
@@ -43,8 +50,16 @@ function Find-Control($window, [string]$name, [int]$seconds = 20) {
 function Click-Control($window, [string]$name, [int]$seconds = 20) {
   $control = Find-Control $window $name $seconds
   if (!$control) { throw "The app did not expose '$name'." }
-  $pattern = $control.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
-  $pattern.Invoke()
+  $pattern = $null
+  if ($control.TryGetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern, [ref]$pattern)) {
+    $pattern.Invoke()
+  } else {
+    $rect = $control.Current.BoundingRectangle
+    if ($rect.IsEmpty) { throw "'$name' does not expose a clickable position." }
+    [void][GdlProofMouse]::SetCursorPos([int]($rect.Left + $rect.Width / 2), [int]($rect.Top + $rect.Height / 2))
+    [GdlProofMouse]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero)
+    [GdlProofMouse]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero)
+  }
 }
 function Capture([string]$filename) {
   $display = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
@@ -66,9 +81,9 @@ function Check-About($window, [string]$version, [string]$filename) {
 try {
   $before = Show-App
   $skip = Find-Control $before 'Skip guide' 3
-  if ($skip) { $skip.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  if ($skip) { Click-Control $before 'Skip guide' }
   $guest = Find-Control $before 'Continue as guest' 3
-  if ($guest) { $guest.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+  if ($guest) { Click-Control $before 'Continue as guest' }
   Check-About $before '0.9.1' '01-before.png'
   Write-Proof 'Installed v0.9.1 reports its version in About.'
   if (!(Find-Control $before 'Install' 45)) { throw 'The app did not expose the signed update action.' }
