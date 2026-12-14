@@ -99,18 +99,28 @@ function Check-About($window, [string]$version, [string]$filename) {
 }
 try {
   $before = Show-App
+  [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
+  Start-Sleep -Seconds 2
   $skip = Find-Control $before 'Skip guide' 3
   if ($skip) { Click-Control $before 'Skip guide' }
   elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Skip guide' 0 }
   $guest = Find-Control $before 'Continue as guest' 3
   if ($guest) { Click-Control $before 'Continue as guest' }
   elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Continue as guest' 0 }
-  Check-About $before $env:GDL_BASE_VERSION '01-before.png'
+  if ((Get-Item -LiteralPath $appPath).VersionInfo.ProductVersion -ne $env:GDL_BASE_VERSION) { throw 'Wrong baseline version.' }
+  Capture '01-before.png'
   Write-Proof "Installed v$env:GDL_BASE_VERSION was verified from executable metadata."
-  if (Find-Control $before 'Update' 4) { Click-Control $before 'Update' 0 }
-  [void](Find-Control $before 'Install' 20)
+  if (Find-Control $before 'Update' 4) {
+    Click-Control $before 'Update' 0
+  } elseif ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width -eq 1024) {
+    Click-Point 686 22
+  }
+  $install = Find-Control $before 'Install' 20
   Capture '02-update-available.png'
-  Click-Control $before 'Install' 4
+  if (!$install) { throw 'The update panel did not expose an Install button.' }
+  $rect = $install.Current.BoundingRectangle
+  if ($rect.IsEmpty) { throw 'The Install button is outside the visible window.' }
+  Click-Point ([int]($rect.Left + $rect.Width / 2)) ([int]($rect.Top + $rect.Height / 2))
   Wait-Process -Id $before.Id -Timeout 180 -ErrorAction Stop
   Write-Proof "The updater closed v$env:GDL_BASE_VERSION and started the signed installer."
   Start-Sleep -Seconds 15
