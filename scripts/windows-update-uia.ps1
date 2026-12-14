@@ -102,8 +102,12 @@ try {
   [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
   Start-Sleep -Seconds 2
   $skip = Find-Control $before 'Skip guide' 3
-  if ($skip) { Click-Control $before 'Skip guide' }
-  elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Skip guide' 0 }
+  $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+  if ($bounds.Width -eq 1024 -and $bounds.Height -eq 768) {
+    Click-Point 148 436
+  } elseif ($skip) {
+    Click-Control $before 'Skip guide'
+  }
   $guest = Find-Control $before 'Continue as guest' 3
   if ($guest) { Click-Control $before 'Continue as guest' }
   elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Continue as guest' 0 }
