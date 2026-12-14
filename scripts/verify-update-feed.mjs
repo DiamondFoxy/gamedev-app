@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const [, , repository, version, expectedPath] = process.argv;
 assert.match(repository ?? "", /^[\w.-]+\/[\w.-]+$/);
@@ -48,5 +49,28 @@ for (const [key, entry] of Object.entries(feed.platforms)) {
   );
   urls.add(entry.url);
 }
+const downloadsPath =
+  expectedPath && join(dirname(expectedPath), "update.json");
+if (downloadsPath && existsSync(downloadsPath)) {
+  const downloadsResponse = await get(root + "latest/download/update.json");
+  const downloaded = await downloadsResponse.json();
+  assert.deepEqual(downloaded, JSON.parse(readFileSync(downloadsPath, "utf8")));
+  assert.equal(downloaded.version, version);
+  for (const key of [
+    "windows-portable-x86_64",
+    "debian-x86_64",
+    "debian-aarch64",
+    "android",
+  ]) {
+    const entry = downloaded.downloads[key];
+    assert.ok(
+      entry?.url.startsWith(releasePrefix),
+      `Invalid download for ${key}`,
+    );
+    assert.match(entry.url.slice(releasePrefix.length), /^[\w.-]+$/);
+    assert.match(entry.sha256, /^[a-f\d]{64}$/);
+    urls.add(entry.url);
+  }
+}
 await Promise.all([...urls].map((url) => get(url, "HEAD")));
-console.log(`Verified latest v${version} and ${urls.size} signed asset URLs.`);
+console.log(`Verified latest v${version} and ${urls.size} release asset URLs.`);

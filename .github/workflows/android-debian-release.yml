@@ -22,7 +22,21 @@ env:
   VITE_RELAY_URL: ${{ vars.VITE_RELAY_URL }}
 
 jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        if: startsWith(github.ref, 'refs/tags/')
+      - uses: actions/setup-node@v4
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          node-version: 24
+      - name: Require complete instructions before stable builds
+        if: startsWith(github.ref, 'refs/tags/')
+        run: node scripts/check-instruction-coverage.mjs
+
   linux:
+    needs: readiness
     if: ${{ !inputs.android_only }}
     strategy:
       fail-fast: false
@@ -103,6 +117,7 @@ jobs:
           if-no-files-found: error
 
   windows:
+    needs: readiness
     if: ${{ !inputs.android_only }}
     runs-on: windows-latest
     steps:
@@ -131,6 +146,7 @@ jobs:
           if-no-files-found: error
 
   android:
+    needs: readiness
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

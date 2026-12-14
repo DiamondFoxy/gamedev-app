@@ -31,6 +31,7 @@
     "check:bundle-secrets": "node scripts/check-bundle-secrets.mjs",
     "export:github-content": "node scripts/export-github-content.mjs",
     "content:check": "node scripts/check-instruction-coverage.mjs",
+    "release": "node scripts/release.mjs",
     "build:deb:wsl": "node scripts/build-linux-wsl.mjs --wsl",
     "build:linux:auto": "node scripts/build-linux-wsl.mjs",
     "relay:dev": "node relay/local.mjs",
