@@ -32,7 +32,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - name: Make room for the emulator userdata image
         run: |
-          if [ "$(df -Pk "$HOME" | awk 'NR == 2 {print $4}')" -lt 12000000 ]; then
+          # The emulator SDK image is downloaded after this check.
+          if [ "$(df -Pk "$HOME" | awk 'NR == 2 {print $4}')" -lt 20000000 ]; then
             sudo rm -rf -- /usr/share/dotnet /usr/share/swift
           fi
           df -h "$HOME"
