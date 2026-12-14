@@ -52,6 +52,7 @@ test("Google and GitHub browser callbacks link a verified email and redeem a bou
       GITHUB_CLIENT_SECRET: "fixture",
     };
     let expectedVerifier;
+    let devicePolls = 0;
     const signed = async (secret, value) => hash(secret + value);
     const call = (path, options) =>
       oauthRoute(new Request(new URL(path, origin), options), env, {
@@ -68,7 +69,21 @@ test("Google and GitHub browser callbacks link a verified email and redeem a bou
             : undefined;
         },
         fetcher: async (url, init) => {
+          if (url.endsWith("/device/code"))
+            return Response.json({
+              device_code: "fixture-device",
+              user_code: "MOCK-CODE",
+              verification_uri: "https://github.com/login/device",
+              expires_in: 60,
+              interval: 5,
+            });
           if (url.includes("token")) {
+            if (init.body.get("device_code") === "fixture-device")
+              return Response.json(
+                ++devicePolls === 1
+                  ? { error: "authorization_pending" }
+                  : { access_token: "fixture-only" },
+              );
             assert.equal(
               hash(init.body.get("code_verifier")),
               expectedVerifier,
@@ -144,6 +159,49 @@ test("Google and GitHub browser callbacks link a verified email and redeem a bou
     const github = await login("github");
     assert.equal(google.user.id, github.user.id);
     assert.deepEqual(github.user.providers, ["github", "google"]);
+    const state = random(),
+      verifier = random();
+    const start = await post("/auth/github/device-start", {
+      state,
+      challenge: hash(verifier),
+    });
+    const device = await start.json();
+    assert.equal(device.userCode, "MOCK-CODE");
+    assert.equal(
+      (
+        await post("/auth/github/device-poll", {
+          id: device.id,
+          state,
+          verifier: random(),
+        })
+      ).status,
+      401,
+    );
+    const clock = async () => {
+      const row = (
+        await database.query("SELECT value FROM oauth_attempts WHERE id=$1", [
+          device.id,
+        ])
+      ).rows[0];
+      const attempt = JSON.parse(row.value);
+      await database.query("UPDATE oauth_attempts SET value=$1 WHERE id=$2", [
+        JSON.stringify({ ...attempt, next: 0 }),
+        device.id,
+      ]);
+    };
+    await clock();
+    const waiting = await (
+      await post("/auth/github/device-poll", { id: device.id, state, verifier })
+    ).json();
+    assert.equal(waiting.pending, true);
+    await clock();
+    const authorized = await (
+      await post("/auth/github/device-poll", { id: device.id, state, verifier })
+    ).json();
+    const deviceSession = await (
+      await post("/auth/exchange", { state, verifier, code: authorized.code })
+    ).json();
+    assert.equal(deviceSession.user.id, github.user.id);
     assert.deepEqual(
       (
         await (
