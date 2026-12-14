@@ -1421,7 +1421,7 @@ dependencies = [
 
 [[package]]
 name = "game-dev-learning"
-version = "0.2.0"
+version = "0.9.3"
 dependencies = [
  "argon2",
  "base64 0.22.1",

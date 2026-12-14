@@ -1,8 +1,8 @@
 export const chapterRewards = {
-  Easy: [10, 5],
-  Medium: [25, 10],
-  Hard: [50, 20],
-  Expert: [100, 40],
+  Easy: [20, 10],
+  Medium: [50, 25],
+  Hard: [100, 50],
+  Boss: [250, 100],
 } as const;
 type Difficulty = keyof typeof chapterRewards;
 type Topic = [
@@ -100,7 +100,7 @@ const twoD: Topic[] = [
     "Choose a winning score, then finish a test run without restarting.",
     "A target score",
     "The current screen resolution",
-    "Expert",
+    "Boss",
     "won = score >= target",
     "bool won = score >= target;",
     "bool won = score >= target;",
@@ -190,7 +190,7 @@ const threeD: Topic[] = [
     "Write a checklist for starting the game, reaching the goal and sharing the correct build.",
     "Test the packaged build",
     "Send only the source scene file",
-    "Expert",
+    "Boss",
     "ready = startup and can_finish",
     "bool ready = startup && canFinish;",
     "bool ready = startup && canFinish;",

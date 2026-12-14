@@ -4,7 +4,7 @@ Game Dev Learning helps beginners build a game without writing code. Start on Ho
 
 ## Public test link
 
-The public site is configured at [Game Dev Learning MVP](https://diamondfoxy.github.io/gamedev-app/). Testers can start the consent form and six-task journey at [MVP user testing](https://diamondfoxy.github.io/gamedev-app/?test=1). Share the testing link after the Publish guest MVP workflow verifies the deployment.
+The public site is configured at [Game Dev Learning MVP](https://diamondfoxy.github.io/gamedev-content/). Testers can start the consent form and six-task journey at [MVP user testing](https://diamondfoxy.github.io/gamedev-content/?test=1). Share the testing link after the Publish guest MVP workflow verifies the deployment.
 
 ## Local testing
 

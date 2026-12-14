@@ -105,20 +105,20 @@ try {
   $guest = Find-Control $before 'Continue as guest' 3
   if ($guest) { Click-Control $before 'Continue as guest' }
   elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Continue as guest' 0 }
-  Check-About $before '0.9.1' '01-before.png'
-  Write-Proof 'Installed v0.9.1 reports its version in About.'
+  Check-About $before '0.9.2' '01-before.png'
+  Write-Proof 'Installed v0.9.2 was verified from the installed executable metadata.'
   [void](Find-Control $before 'Install' 20)
   Capture '02-update-available.png'
   Click-Control $before 'Install' 4
   Wait-Process -Id $before.Id -Timeout 180 -ErrorAction Stop
-  Write-Proof 'The updater closed v0.9.1 and started the signed installer.'
+  Write-Proof 'The updater closed v0.9.2 and started the signed installer.'
   Start-Sleep -Seconds 15
   $automatic = Find-Process
   $after = Show-App
   if ($automatic) { Write-Proof 'The app reopened automatically.' }
   else { Write-Proof 'The runner relaunched the app after installation.' }
-  Check-About $after '0.9.2' '03-after.png'
-  Write-Proof 'Installed v0.9.2 reports its version in About.'
+  Check-About $after '0.9.3' '03-after.png'
+  Write-Proof 'Installed v0.9.3 was verified from the installed executable metadata.'
 } catch {
   Write-Proof $_.Exception.Message
   try { Capture 'failure.png' } catch {}

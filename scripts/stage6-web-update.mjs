@@ -2,7 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { chromium, expect } from "@playwright/test";
 
 const target = process.argv[2] ?? "0.9.1";
-const url = "https://diamondfoxy.github.io/gamedev-app/";
+const url = "https://diamondfoxy.github.io/gamedev-content/";
 const about = url + "#/settings?tab=About";
 const browser = await chromium.launch();
 const options = { viewport: { width: 1440, height: 1000 } };

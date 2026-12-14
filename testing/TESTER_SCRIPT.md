@@ -2,7 +2,7 @@
 
 Invite participants individually. Say “We are testing the MVP for a university project. Participation is voluntary. May we record task measurements and anonymous comments? You may skip a question or stop at any time.”
 
-Give each participant a code from T1 to T8. Use a fresh browser profile at https://diamondfoxy.github.io/gamedev-app/?test=1. Record consent, date, device, app version, and optional game-development experience. Use Demo mode for practice only. Give one task at a time without showing the answer.
+Give each participant a code from T1 to T8. Use a fresh browser profile at https://diamondfoxy.github.io/gamedev-content/?test=1. Record consent, date, device, app version, and optional game-development experience. Use Demo mode for practice only. Give one task at a time without showing the answer.
 
 1. What to do: Create a project from the Platformer template and press Play.
    Where to go: Sidebar → Create → Platformer, then press Play.

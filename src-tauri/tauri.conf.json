@@ -35,6 +35,9 @@
       "icons/icon.ico"
     ],
     "category": "Education",
+    "android": {
+      "versionCode": 9003
+    },
     "linux": {
       "deb": {
         "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "librsvg2-2"]

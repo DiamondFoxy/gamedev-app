@@ -9,7 +9,7 @@ import AxeBuilder from "@axe-core/playwright";
 const args = process.argv.slice(2);
 const base = new URL(
   args.find((arg) => !arg.startsWith("--")) ??
-    "https://diamondfoxy.github.io/gamedev-app/",
+    "https://diamondfoxy.github.io/gamedev-content/",
 );
 const output = resolve("MVP_Evidence");
 const screens = join(output, "screens");
@@ -319,8 +319,8 @@ await writeFile(
 );
 await writeFile(
   join(output, "LINK.txt"),
-  "Published MVP: https://diamondfoxy.github.io/gamedev-app/\n" +
-    "Published testing mode: https://diamondfoxy.github.io/gamedev-app/?test=1\n" +
+  "Published MVP: https://diamondfoxy.github.io/gamedev-content/\n" +
+    "Published testing mode: https://diamondfoxy.github.io/gamedev-content/?test=1\n" +
     "Evidence captured from: " +
     base.href +
     "\n",

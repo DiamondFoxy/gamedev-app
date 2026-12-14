@@ -71,6 +71,9 @@ for (const platform of [
   if (!platforms[platform])
     throw new Error("Missing signed updater asset for " + platform);
 }
+platforms["windows-x86_64"] = platforms["windows-x86_64-nsis"];
+platforms["linux-x86_64"] = platforms["linux-x86_64-appimage"];
+platforms["linux-aarch64"] = platforms["linux-aarch64-appimage"];
 writeFileSync(
   join(output, "latest.json"),
   JSON.stringify(

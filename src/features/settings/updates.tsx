@@ -39,6 +39,9 @@ export function UpdateBanner({
   const [update, setUpdate] = useState<Update | null>(null);
   const [message, setMessage] = useState("");
   const [installing, setInstalling] = useState(false);
+  const [progress, setProgress] = useState<number>();
+  const [installed, setInstalled] = useState(false);
+  const [installFailed, setInstallFailed] = useState(false);
   const [content, setContent] = useState<number>();
   const [checkedAt, setCheckedAt] = useState<Date>();
   const [checkError, setCheckError] = useState(false);
@@ -143,16 +146,35 @@ export function UpdateBanner({
           disabled={installing}
           onClick={() => {
             setInstalling(true);
-            void update.downloadAndInstall().then(
-              () => setMessage("Update installed. Restart the app."),
-              (error) => {
-                setMessage(String(error));
-                setInstalling(false);
-              },
-            );
+            setInstallFailed(false);
+            setProgress(undefined);
+            let total = 0;
+            let received = 0;
+            void update
+              .downloadAndInstall((event) => {
+                if (event.event === "Started")
+                  total = event.data.contentLength ?? 0;
+                if (event.event === "Progress")
+                  received += event.data.chunkLength;
+                if (total)
+                  setProgress(
+                    Math.min(100, Math.floor((received * 100) / total)),
+                  );
+              })
+              .then(
+                () => {
+                  setInstalled(true);
+                  setMessage("Update installed. Restart the app.");
+                },
+                (error) => {
+                  setMessage(String(error));
+                  setInstallFailed(true);
+                  setInstalling(false);
+                },
+              );
           }}
         >
-          {compact ? "Update now" : "Install"}
+          {compact && installFailed ? "Retry" : "Install"}
         </Button>
       )}
       {verifiedDownload && (
@@ -189,11 +211,19 @@ export function UpdateBanner({
     </Status>
   ) : null;
   if (!compact) return controls;
-  const label = available
-    ? "Update available: v" + available
-    : content && content > currentContent
-      ? "Content update available: " + content
-      : "Update";
+  const label = installed
+    ? "Restart to update"
+    : installFailed
+      ? "Update failed — Retry"
+      : installing
+        ? "Downloading" + (progress === undefined ? "…" : ` ${progress}%`)
+        : available
+          ? "Update available: v" + available
+          : content && content > currentContent
+            ? "Content update available: " + content
+            : checkedAt && !checkError
+              ? "Up to date · v" + appConfig.version
+              : "Update";
   return (
     <div className="update-control">
       <Button
@@ -202,11 +232,22 @@ export function UpdateBanner({
         title={label}
         aria-expanded={open}
         onClick={() => {
-          if (!open) refresh();
+          if (!open && !installing) setCheckCycle((cycle) => cycle + 1);
           setOpen(!open);
         }}
       >
-        <RefreshCw size={16} />
+        {installing && progress !== undefined && !installed ? (
+          <span
+            className="update-progress"
+            style={{
+              background: `conic-gradient(var(--primary, #6c5ce7) ${progress}%, #33334a 0)`,
+            }}
+          >
+            {progress}%
+          </span>
+        ) : (
+          <RefreshCw size={16} />
+        )}
         {(available || (content && content > currentContent)) && (
           <span className="update-dot" aria-hidden />
         )}
@@ -214,6 +255,16 @@ export function UpdateBanner({
       {open && (
         <section className="card stack update-panel" aria-label="Updates">
           <strong>Updates</strong>
+          <p>
+            Current version v{appConfig.version} · Latest version v
+            {available ?? appConfig.version}
+          </p>
+          <Button
+            disabled={installing}
+            onClick={() => setCheckCycle((cycle) => cycle + 1)}
+          >
+            Check again
+          </Button>
           {controls}
           {update?.body && <p>{update.body}</p>}
           {content && content > currentContent ? (

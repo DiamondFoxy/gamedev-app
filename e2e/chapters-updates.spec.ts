@@ -13,13 +13,13 @@ test("chapter rewards are shown once and completion loads after refresh", async 
   await page
     .getByRole("link", { name: "Game idea and loop", exact: true })
     .click();
-  await expect(page.getByText("Easy · +10 XP · +5 gems")).toBeVisible();
+  await expect(page.getByText("Easy · +20 XP · +10 gems")).toBeVisible();
   await page.getByRole("button", { name: "C#", exact: true }).click();
   await expect(page.locator("pre")).toContainText("Console.WriteLine");
   await page.getByRole("radio", { name: "Read input, update, draw" }).check();
   await page.getByRole("button", { name: "Check answer" }).click();
   await expect(
-    page.getByText(/Chapter complete! \+15 XP · \+7 gems/),
+    page.getByText(/Chapter complete! \+30 XP · \+15 gems/),
   ).toBeVisible();
   await page.reload();
   await expect(
