@@ -129,6 +129,15 @@ try {
     await page.keyboard.down("ArrowRight");
     await expect(scene).toHaveAttribute("data-score", /^[1-9]\d*$/);
     await page.keyboard.up("ArrowRight");
+    await page.goto(pathToFileURL(index).href + "#/code-lab?track=web");
+    const editor = page.getByRole("textbox", { name: "Code editor" });
+    await expect(editor).toBeVisible();
+    await editor.press("Control+a");
+    await page.keyboard.insertText("game.player.speed = 160;");
+    await page.getByRole("button", { name: "Run checks", exact: true }).click();
+    await expect(
+      page.frameLocator('iframe[title="Live game canvas"]').locator("canvas"),
+    ).toBeVisible();
     if (errors.length)
       throw Error("Offline app logged errors: " + errors.join(" | "));
   } finally {
