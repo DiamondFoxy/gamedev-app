@@ -21,7 +21,7 @@ import { canRead, type Role } from "../learning/model";
 import { openExternal, platform } from "../pro/platform";
 import { applyWindow, currentSize, desktop, type Mode } from "./window";
 const githubReleases =
-  "https://github.com/DiamondFoxy/gamedev-app/releases/latest";
+  "https://github.com/DiamondFoxy/gamedev-releases/releases/latest";
 const tabs = ["Display", "Appearance", "General", "Account", "About"] as const;
 export function SettingsScreen({ role }: { role: Role }) {
   const [params, setParams] = useSearchParams();

@@ -189,6 +189,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: pnpm/action-setup@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: game-dev-learning-*
@@ -198,6 +199,16 @@ jobs:
           RELEASE_REPOSITORY: ${{ github.repository_owner }}/gamedev-releases
         run: |
           node scripts/release-manifest.mjs bundles packages
+      - name: Build and verify Standalone Setup
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          mkdir -p "release/$version"
+          cp -R packages/. "release/$version/"
+          pnpm standalone:web
+          pnpm standalone:zip
+          cp "release/$version/Standalone Setup.zip" packages/
       - uses: actions/upload-artifact@v4
         with:
           name: signed-public-release

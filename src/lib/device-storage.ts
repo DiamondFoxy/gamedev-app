@@ -39,7 +39,7 @@ async function commit() {
       else
         await Promise.all(
           Object.entries(values).map(([name, value]) =>
-            browserState(name, value),
+            browserState(storageKey(name, id), value),
           ),
         );
       for (const [name, value] of Object.entries(values)) {
@@ -107,7 +107,9 @@ function queue(name: string, value: string | null) {
 export const deviceStorage: StateStorage = {
   async getItem(name) {
     const backup = localStorage.getItem(storageKey(name, owner));
-    const saved = native ? cache[name] : await browserState(name);
+    const saved = native
+      ? cache[name]
+      : await browserState(storageKey(name, owner));
     if (backup !== null && backup !== saved) {
       if (hydrating && !waiting.has(name)) {
         cache[name] = backup;

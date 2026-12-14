@@ -4,8 +4,24 @@ import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig(({ mode }) => ({
-  base: process.env.MVP_BASE_PATH || "/",
+  base: mode === "standalone" ? "./" : process.env.MVP_BASE_PATH || "/",
+  build:
+    mode === "standalone"
+      ? {
+          assetsInlineLimit: Number.MAX_SAFE_INTEGER,
+          cssCodeSplit: false,
+          modulePreload: false,
+          rollupOptions: { output: { inlineDynamicImports: true } },
+        }
+      : undefined,
   define: {
+    "import.meta.env.VITE_RELAY_URL": JSON.stringify(
+      mode === "standalone"
+        ? ""
+        : loadEnv(mode, process.cwd(), "VITE_RELAY_URL").VITE_RELAY_URL ||
+            loadEnv(mode, process.cwd(), "RELAY_URL").RELAY_URL ||
+            "",
+    ),
     "import.meta.env.VITE_PRO_MONTHLY_PRICE": JSON.stringify(
       loadEnv(mode, process.cwd(), "PRO_MONTHLY_PRICE").PRO_MONTHLY_PRICE ?? "",
     ),
@@ -42,6 +58,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwind(),
     VitePWA({
+      disable: mode === "standalone",
       registerType: "autoUpdate",
       injectRegister: null,
       manifest: {

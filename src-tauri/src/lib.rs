@@ -6,6 +6,9 @@ mod local_sessions;
 mod local_support;
 mod local_content;
 mod local_export;
+mod update_download;
+#[cfg(desktop)]
+mod oauth_loopback;
 
 #[cfg(desktop)]
 fn has_updater_config(config: &tauri::Config) -> bool {
@@ -61,7 +64,10 @@ pub fn run() {
             engines::install_helper,
             engines::lab::send_lab_script,
             updater_configured,
+            update_download::release_download_kind,
+            update_download::download_verified_release,
             local_accounts::local_account,
+            oauth_loopback::oauth_loopback,
             local_support::local_support,
             local_content::local_content,
             device_state::local_backup,
@@ -85,6 +91,8 @@ pub fn run() {
             local_content::local_content,
             device_state::local_backup,
             local_export::save_local_export
+            ,update_download::release_download_kind,
+            update_download::download_verified_release
         ]);
 
     app.run(context).expect("failed to start application");

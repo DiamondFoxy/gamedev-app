@@ -34,7 +34,7 @@ const SEED: &[(&str, &str, &str, Option<&str>)] = &[
     ),
     (
         "pro@test.app",
-        "Pro Learner",
+        "Creator Tier Learner",
         "pro",
         option_env!("SEEDED_PRO_HASH"),
     ),
@@ -406,7 +406,9 @@ fn add_user(db: &mut Connection, data: &Value, enrollment: Enrollment<'_>) -> Re
         Enrollment::FirstAdmin => ("admin", Some((email.clone(), "Created first admin"))),
         Enrollment::ByAdmin { actor, role } if ["free", "pro", "admin"].contains(&role) =>
             (role, Some((actor.to_owned(), if role=="admin" {"Created admin"} else {"Created user"}))),
-        Enrollment::ByAdmin { .. } => return Err("Choose Free, Pro, or Admin.".into()),
+        Enrollment::ByAdmin { .. } => {
+            return Err("Choose Free, Creator Tier, or Admin.".into())
+        }
         Enrollment::SelfRegistration => {
             if needs_first_admin(&tx)? { return Err("Use first-admin setup for this device.".into()); }
             require_self_registration(&tx)?;
@@ -565,7 +567,24 @@ fn remember_requested(app: &AppHandle, db: &Connection, id: &str, data: &Value) 
 }
 #[tauri::command]
 pub async fn local_account(app: AppHandle, action: String, data: Value) -> Result<Value, String> {
-    let broadcast = matches!(action.as_str(), "signup"|"signin"|"recover"|"signout"|"signoutAll"|"delete"|"update"|"change"|"adminRole"|"adminReset"|"adminLock"|"adminDelete"|"adminEdit"|"adminCreate"|"adminMode"|"userMode"|"setupAdmin"|"registerAdmin"|"upgradeAdmin");
+    let social = if action == "socialSignIn" {
+        let origin = option_env!("GDL_RELAY_ORIGIN").ok_or("Social sign-in isn’t set up yet.")?;
+        let relay = reqwest::Url::parse(origin).map_err(|_| "Invalid relay configuration.")?;
+        if relay.scheme() != "https" || !relay.username().is_empty() || relay.password().is_some() {
+            return Err("Invalid relay configuration.".into());
+        }
+        let client = reqwest::Client::builder()
+            .redirect(reqwest::redirect::Policy::none())
+            .timeout(std::time::Duration::from_secs(15))
+            .build().map_err(|_| "Could not initialize sign-in.")?;
+        let response = client.post(relay.join("/auth/exchange").map_err(|_| "Invalid relay configuration.")?)
+            .json(&json!({"code": field(&data,"code")?, "state": field(&data,"state")?, "verifier": field(&data,"verifier")?}))
+            .send().await.map_err(|_| "Could not reach the sign-in relay.")?
+            .error_for_status().map_err(|_| "The sign-in code expired or could not be verified.")?
+            .json::<Value>().await.map_err(|_| "The relay returned an invalid account.")?;
+        Some(response["user"].clone())
+    } else { None };
+    let broadcast = matches!(action.as_str(), "socialSignIn"|"signup"|"signin"|"recover"|"signout"|"signoutAll"|"delete"|"update"|"change"|"adminRole"|"adminReset"|"adminLock"|"adminDelete"|"adminEdit"|"adminCreate"|"adminMode"|"userMode"|"setupAdmin"|"registerAdmin"|"upgradeAdmin");
     let events = app.clone();
     let result = tauri::async_runtime::spawn_blocking(move || {
         let mut db=database(&app)?;
@@ -573,6 +592,44 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
         let mut session=lock_state(&manager,&app,&db)?;
         let owner=session.owner.clone();
         match action.as_str() {
+            "socialSignIn" => {
+                let profile = social.ok_or("Invalid relay account.")?;
+                let relay_id = Uuid::parse_str(field(&profile,"id")?).map_err(|_| "Invalid relay account.")?;
+                let key = format!("relay-owner:{relay_id}");
+                let linked: Option<String> = db.query_row("SELECT value FROM local_meta WHERE key=?1", [&key], |row| row.get(0))
+                    .optional().map_err(failure)?;
+                let admin = data["admin"].as_bool().unwrap_or(false);
+                let id = if let Some(id) = linked.filter(|id| user(&db,id).is_ok()) {
+                    if locked_by_admin(&db,&id)? {return Err("This device account is locked.".into());}
+                    id
+                } else {
+                    let enrollment = if !admin { Enrollment::Free }
+                        else if needs_first_admin(&db)? { Enrollment::FirstAdmin }
+                        else { Enrollment::SelfRegistration };
+                    let data = json!({
+                        "email": field(&profile,"email")?,
+                        "name": field(&profile,"name")?,
+                        "password": format!("{}{}",Uuid::new_v4(),Uuid::new_v4())
+                    });
+                    let (account, _) = add_user(&mut db,&data,enrollment)?;
+                    db.execute("INSERT OR REPLACE INTO local_meta(key,value) VALUES(?1,?2)",params![key,account.id]).map_err(failure)?;
+                    account.id
+                };
+                let account = user(&db,&id)?;
+                if admin && account.role != "admin" {
+                    let tx = db.transaction().map_err(failure)?;
+                    require_self_registration(&tx)?;
+                    tx.execute("UPDATE users SET role='admin' WHERE id=?1",[&id]).map_err(failure)?;
+                    audit(&tx,&account.email,"Self-registered as admin using social sign-in",&account.email)?;
+                    tx.commit().map_err(failure)?;
+                }
+                local_sessions::revoke(&app,&db,session.owner.as_deref())?;
+                session.owner = Some(id.clone());
+                session.signed_until = now() + local_sessions::LIFETIME;
+                let warning = remember_requested(&app,&db,&id,&data);
+                set_admin_mode(&db,&mut session,admin)?;
+                Ok(json!({"user":identity(&db,&session),"warning":warning}))
+            }
             "session" => Ok(json!(identity(&db,&session))),
             "bootstrap" => {
                 let route = if let Some(id)=owner.as_deref() {

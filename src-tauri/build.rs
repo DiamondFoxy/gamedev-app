@@ -12,6 +12,11 @@ fn main() {
         .filter_map(Result::ok)
         .collect::<std::collections::HashMap<_, _>>();
     let read = |key: &str| std::env::var(key).ok().or_else(|| local.get(key).cloned());
+    println!("cargo:rerun-if-env-changed=VITE_RELAY_URL");
+    if let Some(origin) = read("VITE_RELAY_URL").filter(|value| !value.trim().is_empty()).or_else(|| read("RELAY_URL")) {
+        assert!(!origin.trim().contains(['\r', '\n']), "Invalid relay URL");
+        println!("cargo:rustc-env=GDL_RELAY_ORIGIN={}", origin.trim());
+    }
     println!("cargo:rerun-if-env-changed=ADMIN_SELF_REGISTRATION");
     let enabled = match read("ADMIN_SELF_REGISTRATION") {
         None => true,

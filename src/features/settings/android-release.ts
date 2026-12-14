@@ -1,9 +1,9 @@
 export const androidReleaseApi =
-  "https://api.github.com/repos/DiamondFoxy/gamedev-app/releases/latest";
+  "https://api.github.com/repos/DiamondFoxy/gamedev-releases/releases/latest";
 const downloads =
-  "https://github.com/DiamondFoxy/gamedev-app/releases/download/";
+  "https://github.com/DiamondFoxy/gamedev-releases/releases/download/";
 
-export function androidRelease(data: unknown) {
+export function stableRelease(data: unknown) {
   if (!data || typeof data !== "object") return undefined;
   const release = data as Record<string, unknown>;
   if (
@@ -14,9 +14,15 @@ export function androidRelease(data: unknown) {
     !Array.isArray(release.assets)
   )
     return undefined;
-  const version = release.tag_name.slice(1);
+  return { version: release.tag_name.slice(1), assets: release.assets };
+}
+
+export function androidRelease(data: unknown) {
+  const release = stableRelease(data);
+  if (!release) return undefined;
+  const { version } = release;
   const name = "app_" + version + ".apk";
-  const url = downloads + release.tag_name + "/" + name;
+  const url = downloads + "v" + version + "/" + name;
   return release.assets.some(
     (asset: unknown) =>
       asset &&
