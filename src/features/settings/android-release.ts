@@ -2,9 +2,6 @@ export const androidReleaseApi =
   "https://api.github.com/repos/DiamondFoxy/gamedev-releases/releases/latest";
 const downloads =
   "https://github.com/DiamondFoxy/gamedev-releases/releases/download/";
-export const updateMetadataUrl =
-  "https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/update.json";
-
 export function releaseMetadata(data: unknown, kind: "deb" | "apk") {
   if (!data || typeof data !== "object") return undefined;
   const feed = data as Record<string, unknown>;

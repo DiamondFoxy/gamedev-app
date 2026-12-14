@@ -66,6 +66,7 @@ pub fn run() {
             engines::lab::send_lab_script,
             updater_configured,
             update_download::release_download_kind,
+            update_download::fetch_release_metadata,
             update_download::download_verified_release,
             local_accounts::local_account,
             oauth_loopback::oauth_loopback,
@@ -91,8 +92,9 @@ pub fn run() {
             local_support::local_support,
             local_content::local_content,
             device_state::local_backup,
-            local_export::save_local_export
-            ,update_download::release_download_kind,
+            local_export::save_local_export,
+            update_download::release_download_kind,
+            update_download::fetch_release_metadata,
             update_download::download_verified_release
         ]);
 

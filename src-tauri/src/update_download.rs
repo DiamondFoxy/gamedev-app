@@ -9,6 +9,28 @@ use tauri::Manager;
 const RELEASES: &str = "https://github.com/DiamondFoxy/gamedev-releases/releases/download/";
 
 #[tauri::command]
+pub async fn fetch_release_metadata() -> Result<Option<serde_json::Value>, String> {
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(4))
+        .build().map_err(|_| "Could not initialize the update check.")?;
+    let mut response = client
+        .get("https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/update.json")
+        .send().await.map_err(|_| "The update metadata is unavailable.")?;
+    if response.status() == reqwest::StatusCode::NOT_FOUND {
+        return Ok(None);
+    }
+    response = response.error_for_status().map_err(|_| "The update metadata is unavailable.")?;
+    let mut bytes = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(|_| "The update metadata was interrupted.")? {
+        if bytes.len() + chunk.len() > 65_536 {
+            return Err("The update metadata was unexpectedly large.".into());
+        }
+        bytes.extend_from_slice(&chunk);
+    }
+    serde_json::from_slice(&bytes).map(Some).map_err(|_| "Invalid update metadata.".into())
+}
+
+#[tauri::command]
 pub fn release_download_kind() -> Option<&'static str> {
     match std::env::consts::OS {
         "android" => Some("apk"),

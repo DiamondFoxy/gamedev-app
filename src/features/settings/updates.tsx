@@ -18,7 +18,6 @@ import {
   androidReleaseApi,
   releaseMetadata,
   stableRelease,
-  updateMetadataUrl,
 } from "./android-release";
 
 export function isNewer(candidate?: string) {
@@ -88,15 +87,8 @@ export function UpdateBanner({
     void invoke<"deb" | "apk" | null>("release_download_kind")
       .then(async (kind) => {
         if (!kind || controller.signal.aborted) return;
-        const metadata = await fetch(updateMetadataUrl, {
-          signal: controller.signal,
-          credentials: "omit",
-        })
-          .then(async (response) =>
-            response.ok
-              ? releaseMetadata(await response.json(), kind)
-              : undefined,
-          )
+        const metadata = await invoke("fetch_release_metadata")
+          .then((value) => releaseMetadata(value, kind))
           .catch(() => undefined);
         if (controller.signal.aborted) return;
         if (metadata) {
