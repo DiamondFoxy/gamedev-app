@@ -1,0 +1,26 @@
+[
+  {
+    "prompt": "Where do you give a Godot StaticBody2D a collision shape?",
+    "options": [
+      "In the player's animation timeline",
+      "Add a CollisionShape2D child in the Scene dock"
+    ],
+    "correct": 1,
+    "explanation": "The CollisionShape2D child provides the shape the static platform uses for contact."
+  },
+  {
+    "prompt": "True or false. A visible platform always stops the player from falling.",
+    "options": ["True", "False"],
+    "correct": 1,
+    "explanation": "The platform also needs working collision geometry and matching collision settings."
+  },
+  {
+    "prompt": "The Unity ground collider is set to Is Trigger. The player falls through. What should you check first?",
+    "options": [
+      "Disable Is Trigger for the solid platform",
+      "Increase the sprite's brightness"
+    ],
+    "correct": 0,
+    "explanation": "A trigger reports an overlap. An ordinary solid ground collider blocks the player's physics body."
+  }
+]

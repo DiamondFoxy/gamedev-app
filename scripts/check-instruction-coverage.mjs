@@ -6,6 +6,9 @@ const { lessons, glossary } = read("src/features/learning/device-data.json");
 const colliderBrief = read("src/features/learning/collider.brief.json");
 const colliderEngines = read("src/features/learning/collider.engines.json");
 const glossaryQuestions = read("src/features/learning/glossary-questions.json");
+const collisionQuestions = read(
+  "src/features/chapters/collision-questions.json",
+);
 for (const term of glossary) {
   if (glossaryQuestions[term.id]) term.questions = glossaryQuestions[term.id];
 }
@@ -48,7 +51,11 @@ const groups = {
   Chapters: courses.flatMap((course) =>
     course.topics.map((topic) =>
       course.id === "2d" && topic[0] === "Collisions"
-        ? { brief: colliderBrief.chapter, engines: colliderEngines }
+        ? {
+            brief: colliderBrief.chapter,
+            engines: colliderEngines,
+            questions: collisionQuestions,
+          }
         : {},
     ),
   ),

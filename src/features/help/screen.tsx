@@ -236,10 +236,14 @@ function Shortcuts() {
 function TicketForm({ bug }: { bug: boolean }) {
   const cache = useQueryClient();
   const config = useSupportConfig().data ?? {};
+  const [params] = useSearchParams();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState(bug ? "Bug report" : "");
-  const [message, setMessage] = useState("");
+  const task = bug ? params.get("task")?.slice(0, 120) : undefined;
+  const [topic, setTopic] = useState(
+    task ? "Mistake in learning content" : bug ? "Bug report" : "",
+  );
+  const [message, setMessage] = useState(task ? "Task: " + task + "\n\n" : "");
   const [image, setImage] = useState("");
   const [diagnostics, setDiagnostics] = useState<string>();
   const [notice, setNotice] = useState("");

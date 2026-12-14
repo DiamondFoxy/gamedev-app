@@ -315,6 +315,7 @@ export function LessonContent({
                 {engineGuides && (
                   <EngineInstructions
                     guides={engineGuides}
+                    task={`lesson:${id}:${step}`}
                     target={{
                       scope: "lessons",
                       item: id,
@@ -489,6 +490,15 @@ export function LessonContent({
             Next lesson
           </Link>
         )}
+        <Link
+          className="button"
+          to={
+            "/help/bug?task=" +
+            encodeURIComponent(`${lessonTitle}, step ${step + 1}`)
+          }
+        >
+          Report a mistake in this task
+        </Link>
       </div>
     </>
   );

@@ -39,6 +39,15 @@ const files = new Map([
   ["content/ui/strings.json", { guide }],
   ["content/glossary.json", glossary],
   [
+    "content/chapters/2d-4.json",
+    {
+      id: "2d-4",
+      brief: brief.chapter,
+      engines: collider,
+      questions: await source("src/features/chapters/collision-questions.json"),
+    },
+  ],
+  [
     "content/settings.json",
     { pricing: { currency: "BHD", symbol: "BD", monthly: 7.5, yearly: 55.8 } },
   ],
@@ -63,6 +72,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 6, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 7, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

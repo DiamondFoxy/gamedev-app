@@ -4,6 +4,7 @@ import { Button, Card, Heading, Status } from "../../components/ui";
 import { auth, localAction, localAvailable } from "./provider";
 import { PasswordStrength, RecoveryCode } from "./signin";
 import { acceptIdentity, useSession } from "./session";
+import { useRewards } from "../rewards/service";
 
 const avatarIcons = [
   "🎮",
@@ -143,6 +144,7 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
 }
 export function Profile({ embedded = false }: { embedded?: boolean }) {
   const user = useSession((state) => state.user);
+  const { state: rewards, config } = useRewards();
   const [name, setName] = useState<string>();
   const [photo, setPhoto] = useState<string>();
   const [file, setFile] = useState<File>();
@@ -214,6 +216,11 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
             )}
             <div className="stack">
               <span>{user.email}</span>
+              <span>
+                Level{" "}
+                {1 + Math.floor(rewards.xp / (config.rules.level_xp || 100))} ·{" "}
+                {rewards.gems} gems
+              </span>
               <div className="actions">
                 <span className="tag">
                   {user.role === "admin" ? "Admin" : "User"}

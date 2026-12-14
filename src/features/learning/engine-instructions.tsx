@@ -7,18 +7,25 @@ import colliderBrief from "./collider.brief.json";
 import sprite from "./sprite.instructions.json";
 import { EditorPhoto } from "../admin/editor-fields";
 import type { EngineGuide, InstructionBrief } from "./model";
+import { InstructionChecklist } from "./instruction-checklist";
 export { colliderBrief };
 
 export function TaskBrief({
   brief,
   glossary = false,
+  id,
 }: {
   brief: InstructionBrief;
   glossary?: boolean;
+  id?: string;
 }) {
   return (
     <section className="stack">
-      <h3 className="instruction-heading">
+      <h3
+        className="instruction-heading"
+        id={id}
+        tabIndex={id ? -1 : undefined}
+      >
         <Target size={17} aria-hidden /> ①{" "}
         {glossary ? "WHAT IT IS" : "WHAT TO DO"}
       </h3>
@@ -69,11 +76,15 @@ export function EngineInstructions({
   target,
   title = "How to do it in each engine",
   glossary = false,
+  task,
+  anchorPrefix,
 }: {
   guides: EngineGuide[];
   target?: { scope: "lessons" | "glossary"; item: string; field: string };
   title?: string;
   glossary?: boolean;
+  task?: string;
+  anchorPrefix?: string;
 }) {
   const [choice, setChoice] = useState(() => {
     try {
@@ -93,7 +104,11 @@ export function EngineInstructions({
   return (
     <details className="card stack engine-guide">
       <summary>{title}</summary>
-      <h3 className="instruction-heading">
+      <h3
+        className="instruction-heading"
+        id={anchorPrefix && anchorPrefix + "-where"}
+        tabIndex={anchorPrefix ? -1 : undefined}
+      >
         <MapPin size={17} aria-hidden /> ② WHERE TO FIND IT
       </h3>
       <div className="engine-guide-options" aria-label="Engine">
@@ -128,15 +143,26 @@ export function EngineInstructions({
         ))}
       </ol>
       <p>{guide.panel}</p>
-      <h3 className="instruction-heading">
+      <h3
+        className="instruction-heading"
+        id={anchorPrefix && anchorPrefix + "-how"}
+        tabIndex={anchorPrefix ? -1 : undefined}
+      >
         <ListOrdered size={17} aria-hidden /> ③{" "}
         {glossary ? "HOW TO USE IT" : "HOW TO DO IT"}
       </h3>
-      <ol>
-        {guide.steps.map((step) => (
-          <li key={step}>{step}</li>
-        ))}
-      </ol>
+      {task ? (
+        <InstructionChecklist
+          task={task + ":" + guide.engine}
+          steps={guide.steps}
+        />
+      ) : (
+        <ol>
+          {guide.steps.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
       {guide.code && (
         <>
           <pre>

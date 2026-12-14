@@ -362,6 +362,35 @@
   gap: 0.5rem;
 }
 
+.instruction-layout {
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.instruction-index {
+  position: sticky;
+  top: 1rem;
+}
+
+.instruction-heading[id] {
+  scroll-margin-top: 4rem;
+}
+
+@media (max-width: 767px) {
+  .instruction-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .instruction-index {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
 .instruction-breadcrumbs {
   flex-wrap: wrap;
   list-style: none;

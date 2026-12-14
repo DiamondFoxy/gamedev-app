@@ -62,9 +62,8 @@ export async function applyPublicContent() {
     const text = decoder.decode(asset.bytes);
     files.push([path, asset.hash, text]);
     const row: unknown = JSON.parse(text);
-    const entry = /^content\/(paths|lessons|codelab)\/([\w-]+)\.json$/.exec(
-      path,
-    );
+    const entry =
+      /^content\/(paths|lessons|codelab|chapters)\/([\w-]+)\.json$/.exec(path);
     if (
       entry &&
       row &&
