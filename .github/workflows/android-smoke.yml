@@ -36,6 +36,7 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          disk-size: 2G
           script: bash scripts/android-smoke.sh
       - uses: actions/upload-artifact@v4
         with:
