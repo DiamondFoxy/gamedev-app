@@ -52,6 +52,7 @@ function Click-Control($window, [string]$name, [int]$seconds = 20) {
   if (!$control) {
     $fallback = @{
       'Skip guide' = @(148,436)
+      'Continue as guest' = @(93,570)
       'Settings' = @(83,358)
       'About' = @(630,256)
       'Install' = @(444,107)
@@ -103,6 +104,7 @@ try {
   elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Skip guide' 0 }
   $guest = Find-Control $before 'Continue as guest' 3
   if ($guest) { Click-Control $before 'Continue as guest' }
+  elseif (!(Find-Control $before 'Settings' 2)) { Click-Control $before 'Continue as guest' 0 }
   Check-About $before '0.9.1' '01-before.png'
   Write-Proof 'Installed v0.9.1 reports its version in About.'
   [void](Find-Control $before 'Install' 20)
