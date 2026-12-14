@@ -34,17 +34,40 @@ test("detect all six testing tasks and exclude the demo from storage", async ({
   await panel.getByLabel("Tester code").fill("DEMO");
   await panel.getByLabel("Demo mode").check();
   await panel.getByRole("button", { name: "Start testing" }).click();
+  const namesInDirections = async (...names: string[]) => {
+    const directions = panel.locator("p").filter({ hasText: /^Where to go:/ });
+    for (const name of names) await expect(directions).toContainText(name);
+    await expect(
+      panel.getByRole("button", { name: "Show me", exact: true }),
+    ).toBeVisible();
+  };
+  await namesInDirections("Create", "Platformer", "Play");
   await panel.getByRole("link", { name: "Open Create" }).click();
-  await page.getByRole("button", { name: "Platformer", exact: true }).click();
+  const template = page.getByRole("button", {
+    name: "Platformer",
+    exact: true,
+  });
+  await template.evaluate((element) =>
+    element.scrollIntoView({ block: "center" }),
+  );
+  await template.click();
   await page.getByRole("button", { name: "Play", exact: true }).click();
   const next = async () => {
     await expect(panel.getByText("Task detected.")).toBeVisible();
     await panel.getByRole("button", { name: "Next task" }).click();
   };
   await next();
+  await namesInDirections("Node graph", "Jump", "Jump height", "Inspector");
   await page.locator(".studio-node-help").filter({ hasText: /^Jump/ }).click();
   await page.getByLabel("Jump height").fill("440");
   await next();
+  await namesInDirections(
+    "Assets",
+    "Add coin",
+    "From node",
+    "To node",
+    "Connect nodes",
+  );
   await page.getByRole("button", { name: "Add coin", exact: true }).click();
   await page.getByLabel("Node", { exact: true }).selectOption("Add Score");
   await page.getByRole("button", { name: "Add node", exact: true }).click();
@@ -56,12 +79,15 @@ test("detect all six testing tasks and exclude the demo from storage", async ({
     .selectOption({ label: "Add Score (input 5)" });
   await page.getByRole("button", { name: "Connect nodes" }).click();
   await next();
+  await namesInDirections("Offline assistant", "Why doesn't my game work?");
   await page.getByRole("button", { name: "Why doesn't my game work?" }).click();
   await next();
+  await namesInDirections("Export to Web");
   await page
     .getByRole("button", { name: "Export to Web", exact: true })
     .click();
   await next();
+  await namesInDirections("Creator Tier", "Monthly");
   await panel.getByRole("link", { name: "Open plan comparison" }).click();
   await page
     .getByRole("heading", { name: /7\.500 BHD \/ month/ })
