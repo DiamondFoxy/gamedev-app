@@ -26,7 +26,12 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["deb", "appimage", "nsis", "msi"],
+    "targets": [
+      "deb",
+      "appimage",
+      "nsis",
+      "msi"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -37,8 +42,20 @@
     "category": "Education",
     "linux": {
       "deb": {
-        "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "librsvg2-2"]
+        "depends": [
+          "libwebkit2gtk-4.1-0",
+          "libgtk-3-0",
+          "librsvg2-2"
+        ]
       }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEM2Mzk5MzIyMzA2RjM1MkMKUldRc05XOHdJcE01eGxieE0rbXAvelBVTi9TSDNrWjd2Z3c4Nml4c2NKRDRjRThOSzJxUFhmd1gK",
+      "endpoints": [
+        "https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/latest.json"
+      ]
     }
   }
 }

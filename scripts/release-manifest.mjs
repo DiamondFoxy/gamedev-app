@@ -19,7 +19,7 @@ if (!root || !output || !GITHUB_REPOSITORY || GITHUB_REF_NAME !== "v" + version)
 mkdirSync(output, { recursive: true });
 const base =
   "https://github.com/" +
-  GITHUB_REPOSITORY +
+  (process.env.RELEASE_REPOSITORY || GITHUB_REPOSITORY) +
   "/releases/download/" +
   GITHUB_REF_NAME +
   "/";
