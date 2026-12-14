@@ -25,7 +25,9 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: pnpm standalone:web
-      - run: pnpm check:bundle-secrets "release/$(node -p 'require(\"./package.json\").version')/web-standalone"
+      - run: |
+          version="$(node -p 'require("./package.json").version')"
+          pnpm check:bundle-secrets "release/$version/web-standalone"
       - uses: actions/upload-artifact@v4
         with:
           name: offline-single-file-web
