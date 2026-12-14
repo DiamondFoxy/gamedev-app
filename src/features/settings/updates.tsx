@@ -43,6 +43,7 @@ export function UpdateBanner({
   const [checkedAt, setCheckedAt] = useState<Date>();
   const [checkError, setCheckError] = useState(false);
   const [open, setOpen] = useState(false);
+  const [checkCycle, setCheckCycle] = useState(0);
   const { search } = useLocation();
   const currentContent = usePublicContent((state) => state.version);
   const refresh = () => {
@@ -52,6 +53,15 @@ export function UpdateBanner({
       .then(setContent, () => setCheckError(true))
       .finally(() => setCheckedAt(new Date()));
   };
+  useEffect(() => {
+    if (!compact) return;
+    refresh();
+    const timer = window.setInterval(
+      () => setCheckCycle((cycle) => cycle + 1),
+      6 * 60 * 60 * 1000,
+    );
+    return () => window.clearInterval(timer);
+  }, [compact, checkCycle]);
   useEffect(() => {
     if (compact && new URLSearchParams(search).get("updates") === "1") {
       setOpen(true);
@@ -89,7 +99,7 @@ export function UpdateBanner({
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, []);
+  }, [checkCycle]);
   useEffect(() => {
     if (!desktop) return;
     let disposed = false;
@@ -105,7 +115,7 @@ export function UpdateBanner({
       disposed = true;
       void available?.close();
     };
-  }, []);
+  }, [checkCycle]);
   const required = isNewer(minimum);
   const androidUpdate =
     platform === "android"

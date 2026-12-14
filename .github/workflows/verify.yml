@@ -24,6 +24,16 @@ jobs:
       - run: pnpm check:bundle-secrets
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
+      - name: Verify Google and GitHub browser sign-in with mock providers
+        env:
+          VITE_RELAY_URL: https://relay.example.test
+        run: |
+          pnpm build
+          pnpm preview --host 127.0.0.1 --port 1432 --strictPort &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:1432/ >/dev/null
+          node scripts/social-browser-smoke.mjs
       - uses: supabase/setup-cli@v1
         if: vars.VERIFY_LEGACY_SUPABASE == 'true'
         with:

@@ -41,7 +41,9 @@ test("the Update panel and sign-in diagnostics are accessible from Settings", as
   await expect(
     page.getByRole("button", { name: "Copy diagnostics" }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Update", exact: true }).click();
+  const update = page.getByRole("button", { name: "Update", exact: true });
+  await expect(update).toHaveAttribute("title", "Content update available: 2");
+  await update.click();
   const panel = page.getByRole("region", { name: "Updates", exact: true });
   await expect(
     panel.getByRole("button", { name: "Update content to version 2" }),
