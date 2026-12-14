@@ -9,7 +9,9 @@ import {
 import { chapterRewards, courses } from "./catalog";
 import {
   colliderGuide,
+  colliderBrief,
   EngineInstructions,
+  TaskBrief,
 } from "../learning/engine-instructions";
 
 const languages = ["Python", "C++", "C#"] as const;
@@ -113,7 +115,10 @@ function Chapter({
         <h2>Visual practice</h2>
         <p>{practice}</p>
         {course.id === "2d" && title === "Collisions" && (
-          <EngineInstructions guides={colliderGuide("collider") ?? []} />
+          <>
+            <TaskBrief brief={colliderBrief.chapter} />
+            <EngineInstructions guides={colliderGuide("collider") ?? []} />
+          </>
         )}
         {course.id === "2d" ? (
           <Link className="button" to="/create">

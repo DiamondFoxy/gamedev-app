@@ -1,7 +1,12 @@
 import { InstructionLines } from "../create/instructions";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
-import { colliderGuide, EngineInstructions } from "./engine-instructions";
+import {
+  colliderBrief,
+  colliderGuide,
+  EngineInstructions,
+  TaskBrief,
+} from "./engine-instructions";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SignInLink } from "../account/signin";
 import { Link } from "react-router-dom";
@@ -108,6 +113,11 @@ export function LessonContent({
     );
   const content = lesson.data;
   const current = content.steps[step];
+  const brief =
+    current.brief ??
+    (id === "unity-2d-starter-path-1" && step === 0
+      ? colliderBrief.tutorial
+      : undefined);
   const engineGuides =
     current.engines ??
     (id === "unity-2d-starter-path-1" && step === 0
@@ -301,6 +311,7 @@ export function LessonContent({
                   size="960×540"
                   src={current.image}
                 />
+                {brief && <TaskBrief brief={brief} />}
                 {engineGuides && (
                   <EngineInstructions
                     guides={engineGuides}

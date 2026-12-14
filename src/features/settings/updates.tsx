@@ -16,7 +16,9 @@ import { useUpdateNotice } from "../rewards/notifications";
 import {
   androidRelease,
   androidReleaseApi,
+  releaseMetadata,
   stableRelease,
+  updateMetadataUrl,
 } from "./android-release";
 
 export function isNewer(candidate?: string) {
@@ -77,6 +79,7 @@ export function UpdateBanner({
   const [verifiedDownload, setVerifiedDownload] = useState<{
     kind: "deb" | "apk";
     version: string;
+    notes?: string;
   }>();
   useEffect(() => {
     if (platform === "web" || platform === "ios") return;
@@ -85,6 +88,23 @@ export function UpdateBanner({
     void invoke<"deb" | "apk" | null>("release_download_kind")
       .then(async (kind) => {
         if (!kind || controller.signal.aborted) return;
+        const metadata = await fetch(updateMetadataUrl, {
+          signal: controller.signal,
+          credentials: "omit",
+        })
+          .then(async (response) =>
+            response.ok
+              ? releaseMetadata(await response.json(), kind)
+              : undefined,
+          )
+          .catch(() => undefined);
+        if (controller.signal.aborted) return;
+        if (metadata) {
+          setVerifiedDownload(
+            isNewer(metadata.version) ? { kind, ...metadata } : undefined,
+          );
+          return;
+        }
         const response = await fetch(androidReleaseApi, {
           signal: controller.signal,
         });
@@ -272,6 +292,9 @@ export function UpdateBanner({
           </Button>
           {controls}
           {update?.body && <p>{update.body}</p>}
+          {!update?.body && verifiedDownload?.notes && (
+            <p>{verifiedDownload.notes}</p>
+          )}
           {content && content > currentContent ? (
             <Button
               onClick={() => {

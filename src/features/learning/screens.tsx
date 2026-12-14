@@ -5,7 +5,9 @@ import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
 import {
   colliderGuide,
+  colliderBrief,
   EngineInstructions,
+  TaskBrief,
   engineSearch,
 } from "./engine-instructions";
 import { certificate } from "../pro/downloads";
@@ -463,12 +465,24 @@ export function Glossary() {
                 size="320×180"
                 src={t.image}
               />
+              {(t.brief || t.id === "collider") && (
+                <TaskBrief brief={t.brief ?? colliderBrief.glossary} />
+              )}
               {(t.engines ?? colliderGuide(t.id)) && (
                 <EngineInstructions
                   guides={t.engines ?? colliderGuide(t.id) ?? []}
                   target={{ scope: "glossary", item: t.id, field: "engines" }}
                   title="In each engine"
                 />
+              )}
+              {t.id === "collider" && (
+                <div className="engine-guide-options">
+                  <Link to="/glossary?term=Trigger">Related term: Trigger</Link>
+                  <Link to="/lesson/unity-2d-starter-path-1">
+                    Starter tutorial
+                  </Link>
+                  <Link to="/chapters/2d/4">Collisions chapter</Link>
+                </div>
               )}
             </Card>
           ))}

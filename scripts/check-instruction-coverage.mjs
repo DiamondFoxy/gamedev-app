@@ -3,13 +3,29 @@ import { courses } from "../src/features/chapters/catalog.ts";
 
 const read = (file) => JSON.parse(readFileSync(file, "utf8"));
 const { lessons, glossary } = read("src/features/learning/device-data.json");
+const colliderBrief = read("src/features/learning/collider.brief.json");
+const colliderEngines = read("src/features/learning/collider.engines.json");
+Object.assign(
+  lessons.find((lesson) => lesson.id === "unity-2d-starter-path-1").steps[0],
+  {
+    brief: colliderBrief.tutorial,
+    engines: colliderEngines,
+  },
+);
+Object.assign(
+  glossary.find((term) => term.id === "collider"),
+  {
+    brief: colliderBrief.glossary,
+    engines: colliderEngines,
+  },
+);
 const requiredEngines = ["visual", "unity", "unreal", "godot"];
 const present = (value) =>
   typeof value === "string" ? value.trim().length > 0 : Boolean(value?.length);
 const complete = (entry) =>
-  present(entry.description) &&
-  present(entry.setup) &&
-  present(entry.steps) &&
+  present(entry.brief?.description) &&
+  present(entry.brief?.setup) &&
+  present(entry.brief?.steps) &&
   requiredEngines.every((engine) =>
     entry.engines?.some(
       (guide) =>
@@ -21,7 +37,13 @@ const complete = (entry) =>
   );
 const groups = {
   "Tutorial steps": lessons.flatMap((lesson) => lesson.steps),
-  Chapters: courses.flatMap((course) => course.topics),
+  Chapters: courses.flatMap((course) =>
+    course.topics.map((topic) =>
+      course.id === "2d" && topic[0] === "Collisions"
+        ? { brief: colliderBrief.chapter, engines: colliderEngines }
+        : {},
+    ),
+  ),
   "Glossary terms": glossary,
 };
 let incomplete = false;

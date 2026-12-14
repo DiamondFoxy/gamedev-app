@@ -37,14 +37,6 @@ function Capture([string]$filename) {
     $bitmap.Save((Join-Path $out $filename))
   } finally { $graphics.Dispose(); $bitmap.Dispose() }
 }
-function Check-About($window, [string]$version, [string]$filename) {
-  Click-Control $window 'Settings' 4
-  Click-Control $window 'About' 4
-  if ((Get-Item -LiteralPath $appPath).VersionInfo.ProductVersion -ne $version) {
-    throw "The installed executable did not report $version."
-  }
-  Capture $filename
-}
 try {
   $before = Show-App
   if ((Get-Item -LiteralPath $appPath).VersionInfo.ProductVersion -ne $env:GDL_BASE_VERSION) { throw 'Wrong baseline version.' }

@@ -2,8 +2,30 @@ import { useState } from "react";
 import { Button } from "../../components/ui";
 import { guideKey } from "../help/first-guide";
 import collider from "./collider.engines.json";
+import colliderBrief from "./collider.brief.json";
 import { EditorPhoto } from "../admin/editor-fields";
-import type { EngineGuide } from "./model";
+import type { EngineGuide, InstructionBrief } from "./model";
+export { colliderBrief };
+
+export function TaskBrief({ brief }: { brief: InstructionBrief }) {
+  return (
+    <section className="stack">
+      <p>{brief.description}</p>
+      <h3>Setup</h3>
+      <ul>
+        {brief.setup.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <h3>Steps</h3>
+      <ol>
+        {brief.steps.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 const engines = ["visual", "unity", "unreal", "godot"];
 const names = ["Our Visual Editor", "Unity", "Unreal", "Godot"];

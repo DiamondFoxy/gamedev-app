@@ -4,6 +4,7 @@
   "permissions": [
     "core:default",
     "dialog:allow-open",
+    "notification:default",
     "opener:allow-default-urls",
     {
       "identifier": "opener:allow-open-url",

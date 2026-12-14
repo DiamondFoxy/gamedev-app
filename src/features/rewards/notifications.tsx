@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { isTauri } from "@tauri-apps/api/core";
 import { Bell } from "lucide-react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { Button, Card } from "../../components/ui";
 import { useRewards } from "./service";
 import { dateKey } from "./model";
+import { platform } from "../pro/platform";
 
 type Notice = { id: string; text: string; url: string };
 const types = {
@@ -52,9 +54,57 @@ const useInbox = create<Inbox>()(
 );
 
 export const useUpdateNotice = create<{ version?: string }>(() => ({}));
+const updateToastId = 905;
+
+export function useSystemUpdateNotice() {
+  const version = useUpdateNotice((state) => state.version);
+  const enabled = useInbox((state) => state.preferences.updates !== false);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!isTauri()) return;
+    let active = true;
+    let removeListener: (() => void) | undefined;
+    void import("@tauri-apps/plugin-notification")
+      .then(async ({ onAction }) => {
+        const listener = await onAction(({ notification }) => {
+          if (active && notification?.id === updateToastId)
+            navigate("/?updates=1");
+        });
+        if (active) removeListener = () => void listener.unregister();
+        else await listener.unregister();
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+      removeListener?.();
+    };
+  }, [navigate]);
+  useEffect(() => {
+    if (!isTauri() || !enabled || !version) return;
+    let active = true;
+    void import("@tauri-apps/plugin-notification")
+      .then(async ({ isPermissionGranted, sendNotification }) => {
+        if (!(await isPermissionGranted()) || !active) return;
+        const key = "gamedev:system-update-notice";
+        if (localStorage.getItem(key) === version) return;
+        sendNotification({
+          id: updateToastId,
+          title: "Update available: v" + version,
+          body: "Open the app’s Update panel to install it.",
+          ...(platform === "android" ? { icon: "gdl_notification" } : {}),
+        });
+        localStorage.setItem(key, version);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [enabled, version]);
+}
 
 export function NotificationSettings() {
   const { preferences, set } = useInbox();
+  const [systemStatus, setSystemStatus] = useState("");
   return (
     <Card className="stack">
       <h2>Notifications</h2>
@@ -85,6 +135,36 @@ export function NotificationSettings() {
         </label>
       ))}
       <p className="muted">Reminders appear in the app while it is running.</p>
+      {isTauri() && (
+        <div className="stack">
+          <p className="muted">
+            Allow system notifications to see update alerts outside the app
+            window.
+          </p>
+          <Button
+            onClick={() => {
+              void import("@tauri-apps/plugin-notification")
+                .then(async ({ isPermissionGranted, requestPermission }) => {
+                  const allowed =
+                    (await isPermissionGranted()) ||
+                    (await requestPermission()) === "granted";
+                  if (allowed) set({ updates: true });
+                  setSystemStatus(
+                    allowed
+                      ? "System notifications are allowed."
+                      : "Enable notifications in your device settings.",
+                  );
+                })
+                .catch(() =>
+                  setSystemStatus("System notifications are unavailable."),
+                );
+            }}
+          >
+            Allow system update alerts
+          </Button>
+          <span role="status">{systemStatus}</span>
+        </div>
+      )}
     </Card>
   );
 }

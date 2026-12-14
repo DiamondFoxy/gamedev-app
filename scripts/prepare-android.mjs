@@ -1,4 +1,10 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 
 const file = "src-tauri/gen/android/app/build.gradle.kts";
 if (!existsSync(file))
@@ -21,6 +27,12 @@ if (
 if (updated !== original) writeFileSync(file, updated);
 
 const res = "src-tauri/gen/android/app/src/main/res";
+cpSync("src-tauri/icons/android", res, { recursive: true });
+mkdirSync(res + "/drawable", { recursive: true });
+writeFileSync(
+  res + "/drawable/gdl_notification.xml",
+  '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFF" android:pathData="M7,6h10c2,0 3,1 3.5,3l1.5,6c0.7,3 -2,4 -3.5,2.5L16,15H8l-2.5,2.5C4,19 1.3,18 2,15l1.5,-6C4,7 5,6 7,6z" /></vector>\n',
+);
 const theme = "Theme.game_dev_learning";
 const parent = "Theme.Material3.DayNight.NoActionBar";
 const background = '<item name="android:windowBackground">#181825</item>';
@@ -44,11 +56,17 @@ writeFileSync(
 );
 const manifest = "src-tauri/gen/android/app/src/main/AndroidManifest.xml";
 const manifestText = readFileSync(manifest, "utf8");
-if (!manifestText.includes("android.permission.INTERNET"))
+const permissions = [
+  "android.permission.INTERNET",
+  "android.permission.POST_NOTIFICATIONS",
+]
+  .filter((permission) => !manifestText.includes(permission))
+  .map((permission) => `    <uses-permission android:name="${permission}" />`);
+if (permissions.length)
   writeFileSync(
     manifest,
     manifestText.replace(
       /(<manifest\b[^>]*>)/,
-      '$1\n    <uses-permission android:name="android.permission.INTERNET" />',
+      (opening) => opening + "\n" + permissions.join("\n"),
     ),
   );

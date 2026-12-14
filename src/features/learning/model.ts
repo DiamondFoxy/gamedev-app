@@ -13,6 +13,12 @@ export interface Step {
   code: string;
   language: string;
   engines?: EngineGuide[];
+  brief?: InstructionBrief;
+}
+export interface InstructionBrief {
+  description: string;
+  setup: string[];
+  steps: string[];
 }
 export interface EngineGuide {
   engine: string;
@@ -55,6 +61,7 @@ export interface Term {
   definition: string;
   image: string;
   engines?: EngineGuide[];
+  brief?: InstructionBrief;
 }
 export type Role = "guest" | "free" | "pro" | "admin";
 export const canRead = (role: Role, pro: boolean) =>

@@ -9,7 +9,10 @@ import { deviceStorage } from "./lib/device-storage";
 import { useThemeRuntime } from "./features/settings/theme-runtime";
 import { useGuest } from "./features/learning/progress";
 import { UpdateBanner } from "./features/settings/updates";
-import { Notifications } from "./features/rewards/notifications";
+import {
+  Notifications,
+  useSystemUpdateNotice,
+} from "./features/rewards/notifications";
 import {
   InlineEditor,
   InlineText,
@@ -151,6 +154,7 @@ const links = [
   ["/admin", "Admin", Shield, "Manage content and learners"],
 ] as const;
 export function App() {
+  useSystemUpdateNotice();
   const owner = useSession((s) => s.user?.id);
   const role = useRole();
   const [editingOwner, setEditingOwner] = useState<string>();
