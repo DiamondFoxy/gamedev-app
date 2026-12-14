@@ -6,6 +6,10 @@ const { lessons, glossary } = read("src/features/learning/device-data.json");
 const colliderBrief = read("src/features/learning/collider.brief.json");
 const colliderEngines = read("src/features/learning/collider.engines.json");
 Object.assign(
+  glossary.find((term) => term.id === "sprite"),
+  read("src/features/learning/sprite.instructions.json"),
+);
+Object.assign(
   lessons.find((lesson) => lesson.id === "unity-2d-starter-path-1").steps[0],
   {
     brief: colliderBrief.tutorial,

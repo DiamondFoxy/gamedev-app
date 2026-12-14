@@ -3,6 +3,7 @@ import { Button } from "../../components/ui";
 import { guideKey } from "../help/first-guide";
 import collider from "./collider.engines.json";
 import colliderBrief from "./collider.brief.json";
+import sprite from "./sprite.instructions.json";
 import { EditorPhoto } from "../admin/editor-fields";
 import type { EngineGuide, InstructionBrief } from "./model";
 export { colliderBrief };
@@ -34,6 +35,15 @@ const imageKey = (engine: string) => engine + "_step_image";
 export function colliderGuide(id: string): EngineGuide[] | undefined {
   return id === "collider" ? collider : undefined;
 }
+
+const bundledTerms: Record<
+  string,
+  { brief: InstructionBrief; engines: EngineGuide[] }
+> = {
+  collider: { brief: colliderBrief.glossary, engines: collider },
+  sprite,
+};
+export const termInstructions = (id: string) => bundledTerms[id];
 
 export function engineSearch(guides?: EngineGuide[]) {
   return (

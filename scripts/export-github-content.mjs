@@ -12,6 +12,10 @@ const guide = await source("src/features/help/guide.strings.json");
 const collider = await source("src/features/learning/collider.engines.json");
 const brief = await source("src/features/learning/collider.brief.json");
 Object.assign(
+  glossary.find((term) => term.id === "sprite"),
+  await source("src/features/learning/sprite.instructions.json"),
+);
+Object.assign(
   glossary.find((term) => term.id === "collider"),
   {
     engines: collider,
@@ -53,6 +57,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 4, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 5, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

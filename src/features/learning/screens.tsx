@@ -4,8 +4,7 @@ import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
 import {
-  colliderGuide,
-  colliderBrief,
+  termInstructions,
   EngineInstructions,
   TaskBrief,
   engineSearch,
@@ -398,7 +397,11 @@ export function Glossary() {
   const filtered = terms.filter(
     (t) =>
       (category === "All" || t.category === category) &&
-      [t.term, t.definition, engineSearch(t.engines ?? colliderGuide(t.id))]
+      [
+        t.term,
+        t.definition,
+        engineSearch(t.engines ?? termInstructions(t.id)?.engines),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -442,7 +445,9 @@ export function Glossary() {
             <Card
               key={t.id}
               className={
-                (t.engines ?? colliderGuide(t.id)) ? "" : "offscreen-card"
+                (t.engines ?? termInstructions(t.id)?.engines)
+                  ? ""
+                  : "offscreen-card"
               }
             >
               <div className="row">
@@ -465,12 +470,12 @@ export function Glossary() {
                 size="320×180"
                 src={t.image}
               />
-              {(t.brief || t.id === "collider") && (
-                <TaskBrief brief={t.brief ?? colliderBrief.glossary} />
+              {(t.brief || termInstructions(t.id)?.brief) && (
+                <TaskBrief brief={t.brief ?? termInstructions(t.id).brief} />
               )}
-              {(t.engines ?? colliderGuide(t.id)) && (
+              {(t.engines ?? termInstructions(t.id)?.engines) && (
                 <EngineInstructions
-                  guides={t.engines ?? colliderGuide(t.id) ?? []}
+                  guides={t.engines ?? termInstructions(t.id).engines}
                   target={{ scope: "glossary", item: t.id, field: "engines" }}
                   title="In each engine"
                 />
@@ -482,6 +487,17 @@ export function Glossary() {
                     Starter tutorial
                   </Link>
                   <Link to="/chapters/2d/4">Collisions chapter</Link>
+                </div>
+              )}
+              {t.id === "sprite" && (
+                <div className="engine-guide-options">
+                  <Link to="/glossary?term=Texture">
+                    Related terms: textures
+                  </Link>
+                  <Link to="/lesson/unity-2d-starter-path-1">
+                    Starter tutorial
+                  </Link>
+                  <Link to="/chapters/2d/2">Window and drawing chapter</Link>
                 </div>
               )}
             </Card>
