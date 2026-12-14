@@ -1,6 +1,7 @@
 import { InstructionLines } from "../create/instructions";
 import { InlineText, useDraftValue } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
+import { colliderGuide, EngineInstructions } from "./engine-instructions";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SignInLink } from "../account/signin";
 import { Link } from "react-router-dom";
@@ -107,6 +108,11 @@ export function LessonContent({
     );
   const content = lesson.data;
   const current = content.steps[step];
+  const engineGuides =
+    current.engines ??
+    (id === "unity-2d-starter-path-1" && step === 0
+      ? colliderGuide("collider")
+      : undefined);
   function selectStep(index: number) {
     setStep({ lesson: id, step: index });
     resume(id, index);
@@ -295,6 +301,16 @@ export function LessonContent({
                   size="960×540"
                   src={current.image}
                 />
+                {engineGuides && (
+                  <EngineInstructions
+                    guides={engineGuides}
+                    target={{
+                      scope: "lessons",
+                      item: id,
+                      field: "steps/" + step + "/engines",
+                    }}
+                  />
+                )}
                 {current.code && (
                   <>
                     <div className="row actions">

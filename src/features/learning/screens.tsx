@@ -3,6 +3,11 @@ import { useSession } from "../account/session";
 import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
+import {
+  colliderGuide,
+  EngineInstructions,
+  engineSearch,
+} from "./engine-instructions";
 import { certificate } from "../pro/downloads";
 import { useId, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -391,7 +396,7 @@ export function Glossary() {
   const filtered = terms.filter(
     (t) =>
       (category === "All" || t.category === category) &&
-      [t.term, t.definition]
+      [t.term, t.definition, engineSearch(t.engines ?? colliderGuide(t.id))]
         .join(" ")
         .toLowerCase()
         .includes(search.toLowerCase()),
@@ -432,7 +437,12 @@ export function Glossary() {
       ) : filtered.length ? (
         <div className="split glossary-grid">
           {filtered.map((t) => (
-            <Card key={t.id} className="offscreen-card">
+            <Card
+              key={t.id}
+              className={
+                (t.engines ?? colliderGuide(t.id)) ? "" : "offscreen-card"
+              }
+            >
               <div className="row">
                 <h3>{t.term}</h3>
                 <span className="tag">{t.category}</span>
@@ -453,6 +463,13 @@ export function Glossary() {
                 size="320×180"
                 src={t.image}
               />
+              {(t.engines ?? colliderGuide(t.id)) && (
+                <EngineInstructions
+                  guides={t.engines ?? colliderGuide(t.id) ?? []}
+                  target={{ scope: "glossary", item: t.id, field: "engines" }}
+                  title="In each engine"
+                />
+              )}
             </Card>
           ))}
         </div>

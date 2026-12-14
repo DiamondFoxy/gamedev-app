@@ -17,6 +17,7 @@ import { useSupportConfig } from "./help/service";
 import { localExercises } from "./lab/service";
 import { localQuestions } from "./knowledge/service";
 import { useCatalog } from "./learning/catalog";
+import { colliderGuide, engineSearch } from "./learning/engine-instructions";
 import { canRead } from "./learning/model";
 import { courses } from "./chapters/catalog";
 
@@ -193,7 +194,12 @@ function SearchResults({ close }: { close: () => void }) {
       ...data.glossary.map((term): Entry => ({
         kind: "Glossary",
         title: term.term,
-        detail: term.definition,
+        detail: [
+          term.definition,
+          engineSearch(term.engines ?? colliderGuide(term.id)),
+        ]
+          .filter(Boolean)
+          .join(" · "),
         to: "/glossary?term=" + encodeURIComponent(term.term),
       })),
       ...lab.map((exercise): Entry => ({

@@ -12,6 +12,20 @@ export interface Step {
   image: string;
   code: string;
   language: string;
+  engines?: EngineGuide[];
+}
+export interface EngineGuide {
+  engine: string;
+  version: string;
+  where: string[];
+  panel: string;
+  steps: string[];
+  check: string;
+  mistakes: string[];
+  code?: { lang: string; text: string };
+  image?: string;
+  docs?: string;
+  verified: boolean;
 }
 export interface Quiz {
   question: string;
@@ -40,6 +54,7 @@ export interface Term {
   category: string;
   definition: string;
   image: string;
+  engines?: EngineGuide[];
 }
 export type Role = "guest" | "free" | "pro" | "admin";
 export const canRead = (role: Role, pro: boolean) =>

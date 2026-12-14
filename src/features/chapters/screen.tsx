@@ -7,6 +7,10 @@ import {
   useRewardWallet,
 } from "../rewards/service";
 import { chapterRewards, courses } from "./catalog";
+import {
+  colliderGuide,
+  EngineInstructions,
+} from "../learning/engine-instructions";
 
 const languages = ["Python", "C++", "C#"] as const;
 
@@ -108,6 +112,9 @@ function Chapter({
       <Card className="stack">
         <h2>Visual practice</h2>
         <p>{practice}</p>
+        {course.id === "2d" && title === "Collisions" && (
+          <EngineInstructions guides={colliderGuide("collider") ?? []} />
+        )}
         {course.id === "2d" ? (
           <Link className="button" to="/create">
             Open Create

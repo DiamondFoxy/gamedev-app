@@ -6,7 +6,7 @@ strip = true
 
 [package]
 name = "game-dev-learning"
-version = "0.9.3"
+version = "0.9.4"
 edition = "2021"
 
 [lib]

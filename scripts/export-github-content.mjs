@@ -9,6 +9,11 @@ const { paths, lessons, glossary } = await source(
 );
 const exercises = await source("src/features/lab/device-exercises.json");
 const guide = await source("src/features/help/guide.strings.json");
+const collider = await source("src/features/learning/collider.engines.json");
+glossary.find((term) => term.id === "collider").engines = collider;
+lessons.find(
+  (lesson) => lesson.id === "unity-2d-starter-path-1",
+).steps[0].engines = collider;
 const files = new Map([
   ["content/ui/strings.json", { guide }],
   ["content/glossary.json", glossary],
@@ -37,6 +42,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 2, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 3, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

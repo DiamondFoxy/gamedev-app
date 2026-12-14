@@ -343,6 +343,12 @@
 .update-control {
   position: relative;
 }
+.engine-guide-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .update-progress {
   display: grid;
   place-items: center;
