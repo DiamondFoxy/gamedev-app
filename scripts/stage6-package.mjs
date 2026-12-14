@@ -98,6 +98,7 @@ export async function packageStage6(testers, recordsPath) {
     "stage6-updates.md",
     "stage6-checks.txt",
     "stage6-evidence-run.txt",
+    "stage6-mobile-audit.json",
     "web-update.log",
   ])
     if (existsSync(e + name)) add(e + name, "evidence/" + name);

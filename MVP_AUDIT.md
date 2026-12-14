@@ -8,7 +8,7 @@
 | Coach                       | Pass with limits | The offline assistant checks graph wiring. Server AI remains planned.                                                                                                                                                                |
 | Packaged platforms          | Pass with limits | Native workflow 49145888937 built Windows EXE/MSI, both Debian architectures, AppImages and Android. Debian ran lesson and search checks. Android ran on the API 34 emulator. The Windows installers have no installer launch proof. |
 | Real consented results      | Pending          | Collect real sessions. Ask each tester to download their consented JSON and share it privately. In Admin → User Testing, import the files. The report requires at least five distinct tester codes.                                  |
-| Demo media                  | Recorded         | WebM duration from ffprobe: 1:59.                                                                                                                                                                                                    |
+| Demo media                  | Recorded         | WebM duration from ffprobe: 2:04.                                                                                                                                                                                                    |
 
 ## Updates from GitHub
 
@@ -20,6 +20,7 @@
 | Android           | Pass with limits | Run 49145888937 installed and launched the 0.9.0 APK on Android API 34. Source includes a stable GitHub APK link check with a unit test. No Android version-to-version install was exercised.      |
 
 The 0.9.0 update feed remains the stable native channel. No update-test pre-release was published and no keys or tokens were created for Stage 6.
+Follow-up public deploy and smoke test passed in workflow run 49150528102.
 
 ## Screen checks
 
