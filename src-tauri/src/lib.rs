@@ -25,6 +25,12 @@ fn updater_configured(app: tauri::AppHandle) -> bool {
     has_updater_config(app.config())
 }
 
+#[cfg(desktop)]
+#[tauri::command]
+fn restart_after_update(app: tauri::AppHandle) {
+    app.restart();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let context = tauri::generate_context!();
@@ -65,6 +71,7 @@ pub fn run() {
             engines::install_helper,
             engines::lab::send_lab_script,
             updater_configured,
+            restart_after_update,
             update_download::release_download_kind,
             update_download::fetch_release_metadata,
             update_download::download_verified_release,
