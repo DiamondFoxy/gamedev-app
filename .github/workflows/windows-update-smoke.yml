@@ -45,6 +45,7 @@ jobs:
           if ($install.ExitCode -ne 0) { throw "Baseline install failed." }
           $exe = 'C:\gdl-update-smoke\game-dev-learning.exe'
           if (!(Test-Path -LiteralPath $exe)) { throw "Baseline executable missing." }
+          Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $exe | Stop-Process
           "GDL_UPDATE_EXE=$exe" >> $env:GITHUB_ENV
       - name: Prove update detection, installation and restart
         run: node scripts/windows-update-smoke.mjs
