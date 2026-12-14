@@ -19,6 +19,7 @@ jobs:
       - run: pnpm exec prettier --check .
       - run: pnpm lint
       - run: pnpm test
+      - run: pnpm relay:test
       - run: pnpm build
       - run: pnpm check:bundle-secrets
       - run: pnpm exec playwright install --with-deps chromium
