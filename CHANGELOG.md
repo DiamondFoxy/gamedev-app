@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.8
 
 - Rename Game Dev Learning to GameSprout: the window, installers, Start menu, help, and the Unity, Unreal and Godot plugin menus. Your progress, accounts and plugins carry over. On Windows the update keeps your install folder and renames its shortcuts. On Debian the new `game-sprout` package replaces `game-dev-learning`.
 - Move downloads and updates to github.com/DiamondFoxy/gamesprout-releases. Links to the old address redirect there.
