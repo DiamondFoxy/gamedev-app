@@ -38,6 +38,9 @@ const panel = page.getByRole("region", { name: "Updates" });
 await expect(panel).toContainText(process.env.GDL_LATEST_VERSION, {
   timeout: 30000,
 });
+// Opening the panel starts a fresh check that replaces the update handle.
+// Installing before it finishes uses the closed handle, so let it settle.
+await page.waitForTimeout(12000);
 const install = panel.getByRole("button", { name: "Install", exact: true });
 await expect(install).toBeVisible();
 await page.screenshot({ path: "update-proof/02-update-available.png" });
