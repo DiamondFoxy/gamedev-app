@@ -37,7 +37,18 @@ function Capture([string]$filename) {
     $bitmap.Save((Join-Path $out $filename))
   } finally { $graphics.Dispose(); $bitmap.Dispose() }
 }
+function Stop-Installed {
+  for ($i=0; $i -lt 20; $i++) {
+    $running = Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $appPath
+    if (!$running) { return }
+    $running | Stop-Process -Force -ErrorAction SilentlyContinue
+    Start-Sleep -Seconds 1
+  }
+  throw 'A copy started by the installer kept running.'
+}
 try {
+  Start-Sleep -Seconds 5
+  Stop-Installed
   $before = Show-App
   if ((Get-Item -LiteralPath $appPath).VersionInfo.ProductVersion -ne $env:GDL_BASE_VERSION) { throw 'Wrong baseline version.' }
   Write-Proof "Installed v$env:GDL_BASE_VERSION was verified from executable metadata."

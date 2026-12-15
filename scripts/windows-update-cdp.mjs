@@ -3,7 +3,7 @@ import { chromium, expect } from "@playwright/test";
 if (!process.env.CI || !process.env.GDL_UPDATE_EXE)
   throw new Error("Use only the isolated Windows update runner.");
 let browser;
-for (let retry = 0; retry < 30 && !browser; retry += 1) {
+for (let retry = 0; retry < 90 && !browser; retry += 1) {
   browser = await chromium
     .connectOverCDP("http://127.0.0.1:9222", { timeout: 1500 })
     .catch(() => undefined);
