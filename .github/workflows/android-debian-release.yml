@@ -67,7 +67,11 @@ jobs:
           apt-get install -y xvfb xauth xdotool imagemagick libgtk-3-bin desktop-file-utils dbus-x11 fonts-dejavu
           mapfile -t packages < <(find src-tauri/target/release/bundle/deb -name '*.deb')
           apt-get install -y "./${packages[0]}"
-          entry="$(find /usr/share/applications -iname '*game*dev*learning*.desktop' | head -1)"
+          package="$(dpkg-deb -f "${packages[0]}" Package)"
+          entry="$(dpkg -L "$package" | grep '^/usr/share/applications/.*\.desktop$' | head -1)"
+          binary="$(dpkg -L "$package" | grep '^/usr/bin/' | head -1)"
+          echo "Installed $package: $entry runs $binary"
+          test -x "$binary"
           test -f "$entry"
           desktop-file-validate "$entry"
           useradd --create-home --shell /bin/bash smoke
@@ -88,10 +92,10 @@ jobs:
             xdotool key Return
             sleep 2
             import -window root "$2/lesson.png"
-            pkill -f "^/usr/bin/game-dev-learning" || true
-            game-dev-learning &
+            pkill -f "^$3" || true
+            "$3" &
             timeout 25 xdotool search --sync --onlyvisible --name "GameSprout"
-          ' smoke "$desktop" "$proof"
+          ' smoke "$desktop" "$proof" "$binary"
           mkdir -p proof
           cp "$proof/"*.png proof/
       - uses: actions/upload-artifact@v4
