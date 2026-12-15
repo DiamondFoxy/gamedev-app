@@ -5,9 +5,13 @@ $out = 'update-proof'
 New-Item -ItemType Directory -Path $out -Force | Out-Null
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = '--force-renderer-accessibility --remote-debugging-port=9222'
 $env:WEBVIEW2_USER_DATA_FOLDER = Join-Path $env:RUNNER_TEMP 'gdl-uia-webview'
-$policy = 'HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
-New-Item -Path $policy -Force | Out-Null
-New-ItemProperty -Path $policy -Name (Split-Path -Leaf $env:GDL_UPDATE_EXE) -Value $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS -PropertyType String -Force | Out-Null
+foreach ($hive in 'HKLM:','HKCU:') {
+  $policy = "$hive\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+  New-Item -Path $policy -Force | Out-Null
+  foreach ($name in (Split-Path -Leaf $env:GDL_UPDATE_EXE), '*') {
+    New-ItemProperty -Path $policy -Name $name -Value $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS -PropertyType String -Force | Out-Null
+  }
+}
 $log = Join-Path $out 'result.txt'
 $appPath = $env:GDL_UPDATE_EXE
 function Write-Proof([string]$text) { $text | Add-Content -LiteralPath $log; Write-Host $text }
