@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.7
 
 - Add 5 gem courses that unlock only with reward gems, on every plan: Puzzle Game Design, Roguelike Dungeons, Boss Battle Design, Inventory & Crafting, and Tilemaps & World Building. They have 15 lessons and 30 tasks, each with ① What to do, ② Where to find it, ③ How to do it and ④ Questions for our editor, Unity, Unreal and Godot. Unlock them from the course page, the lesson page or Rewards → Gem courses.
 - Add 48 built-in profile pictures in six groups, with 10 backgrounds to choose from. Reward icons you own can also be your picture, and Take photo uses your camera.
