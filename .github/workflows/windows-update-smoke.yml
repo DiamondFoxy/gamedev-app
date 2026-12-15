@@ -68,6 +68,41 @@ jobs:
       - name: Prove update detection, installation and restart
         shell: powershell
         run: ./scripts/windows-update-uia.ps1
+      - name: Apply the signed installer over the baseline
+        if: always()
+        shell: pwsh
+        run: |
+          $base = "https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/download/v$env:GDL_LATEST_VERSION"
+          $file = "app_${env:GDL_LATEST_VERSION}_x64-setup.exe"
+          $installer = Join-Path $env:RUNNER_TEMP $file
+          New-Item -ItemType Directory -Path update-proof -Force | Out-Null
+          $log = 'update-proof/in-place.txt'
+          Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $env:GDL_UPDATE_EXE | Stop-Process -Force
+          Start-Sleep -Seconds 3
+          "Before: v$((Get-Item -LiteralPath $env:GDL_UPDATE_EXE).VersionInfo.ProductVersion)" | Add-Content $log
+          Invoke-WebRequest "$base/$file" -OutFile $installer
+          $sums = (Invoke-RestMethod "$base/SHA256SUMS.txt").Split("`n")
+          $row = $sums | Where-Object { $_ -match ("  " + [regex]::Escape($file) + "\s*$") }
+          if (!$row -or (Get-FileHash -LiteralPath $installer).Hash -ne ($row -split ' ')[0]) { throw "Installer checksum mismatch." }
+          "Downloaded $file from the public release and matched SHA256SUMS.txt." | Add-Content $log
+          $install = Start-Process -FilePath $installer -ArgumentList '/S','/D=C:\gdl-update-smoke' -Wait -PassThru
+          if ($install.ExitCode -ne 0) { throw "In-place install failed." }
+          Start-Sleep -Seconds 5
+          Get-Process -Name 'game-dev-learning' -ErrorAction SilentlyContinue | Where-Object Path -EQ $env:GDL_UPDATE_EXE | Stop-Process -Force
+          $version = (Get-Item -LiteralPath $env:GDL_UPDATE_EXE).VersionInfo.ProductVersion
+          "After: v$version" | Add-Content $log
+          if ($version -ne $env:GDL_LATEST_VERSION) { throw "Expected v$env:GDL_LATEST_VERSION after install." }
+          $app = Start-Process -FilePath $env:GDL_UPDATE_EXE -WorkingDirectory C:\gdl-update-smoke -PassThru
+          Start-Sleep -Seconds 20
+          if ($app.HasExited) { throw "The updated app exited on launch." }
+          Add-Type -AssemblyName System.Drawing, System.Windows.Forms
+          $display = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $bitmap = New-Object System.Drawing.Bitmap $display.Width,$display.Height
+          $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+          $graphics.CopyFromScreen($display.Location, [System.Drawing.Point]::Empty, $display.Size)
+          $bitmap.Save((Resolve-Path update-proof).Path + '\04-in-place-after.png')
+          $graphics.Dispose(); $bitmap.Dispose()
+          "The updated v$version app launched and stayed open." | Add-Content $log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
