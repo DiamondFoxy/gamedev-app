@@ -23,10 +23,9 @@ for (let retry = 0; retry < 60 && !page; retry += 1) {
 if (!page) throw new Error("The isolated app WebView was not open.");
 await page.evaluate(() => localStorage.setItem("gamedev:first-guide:v1", "{}"));
 await page.reload();
-const guest = page.getByRole("button", {
-  name: "Continue as guest",
-  exact: true,
-});
+const guest = page
+  .locator("dialog[open]")
+  .getByText("Continue as guest", { exact: true });
 await guest.waitFor({ timeout: 20000 }).catch(() => undefined);
 if (await guest.isVisible()) await guest.click();
 await expect(page.locator("dialog[open]")).toHaveCount(0, { timeout: 10000 });
