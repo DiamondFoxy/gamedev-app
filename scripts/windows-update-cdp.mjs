@@ -10,10 +10,16 @@ for (let retry = 0; retry < 90 && !browser; retry += 1) {
   if (!browser) await new Promise((resolve) => setTimeout(resolve, 500));
 }
 if (!browser) throw new Error("Could not connect to the isolated WebView.");
-const page = browser
-  .contexts()
-  .flatMap((context) => context.pages())
-  .find((candidate) => new URL(candidate.url()).hostname === "tauri.localhost");
+let page;
+for (let retry = 0; retry < 60 && !page; retry += 1) {
+  page = browser
+    .contexts()
+    .flatMap((context) => context.pages())
+    .find(
+      (candidate) => new URL(candidate.url()).hostname === "tauri.localhost",
+    );
+  if (!page) await new Promise((resolve) => setTimeout(resolve, 500));
+}
 if (!page) throw new Error("The isolated app WebView was not open.");
 await page.evaluate(() => localStorage.setItem("gamedev:first-guide:v1", "{}"));
 await page.reload();
