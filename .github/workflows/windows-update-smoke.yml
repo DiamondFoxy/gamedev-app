@@ -68,6 +68,24 @@ jobs:
       - name: Prove update detection, installation and restart
         shell: powershell
         run: ./scripts/windows-update-uia.ps1
+      - name: Check the Game Dev Learning to GameSprout migration
+        shell: pwsh
+        run: |
+          if ((Get-Item -LiteralPath $env:GDL_UPDATE_EXE).VersionInfo.ProductName -ne 'GameSprout') { 'Not a GameSprout update; skipped.'; return }
+          New-Item -ItemType Directory -Path update-proof -Force | Out-Null
+          $log = 'update-proof/rename.txt'
+          $menu = [Environment]::GetFolderPath('Programs')
+          $uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall'
+          $folder = (Get-ItemProperty -LiteralPath 'HKCU:\Software\gamedev\GameSprout' -ErrorAction SilentlyContinue).'(default)'
+          $checks = [ordered]@{
+            'Start menu has GameSprout' = Test-Path -LiteralPath (Join-Path $menu 'GameSprout.lnk')
+            'Start menu has no Game Dev Learning' = !(Test-Path -LiteralPath (Join-Path $menu 'Game Dev Learning.lnk'))
+            'Uninstall entry is GameSprout' = Test-Path -LiteralPath "$uninstall\GameSprout"
+            'Old uninstall entry removed' = !(Test-Path -LiteralPath "$uninstall\Game Dev Learning")
+            'Install folder kept' = $folder -eq (Split-Path -Parent $env:GDL_UPDATE_EXE)
+          }
+          $checks.GetEnumerator() | ForEach-Object { "$($_.Key): $($_.Value)" } | Tee-Object -FilePath $log
+          if ($checks.Values -contains $false) { throw 'The rename migration is incomplete.' }
       - name: Apply the signed installer over the baseline
         if: always()
         shell: pwsh
