@@ -2,7 +2,7 @@ import { Diagnostics, HelpLink } from "../help/screen";
 import { replayGuide } from "../help/first-guide";
 import { AppearanceControls } from "./appearance";
 import { useAppSettings, localSettings } from "../account/settings-data";
-import { auth } from "../account/provider";
+import { auth, localAvailable } from "../account/provider";
 import { ProgressFile } from "../account/progress-file";
 import { PasswordForm, Profile } from "../account/profile";
 import { ConnectionStatus } from "../account/connection";
@@ -340,61 +340,178 @@ function General() {
     </Card>
   );
 }
+const linkable = [
+  ["google", "Google"],
+  ["github", "GitHub"],
+] as const;
+function LinkedAccounts({ email }: { email: string }) {
+  const [providers, setProviders] = useState<string[]>();
+  const [status, setStatus] = useState("");
+  useEffect(() => {
+    let active = true;
+    void auth
+      .linkedAccounts()
+      .then((list) => active && setProviders(list))
+      .catch(() => active && setProviders([]));
+    return () => {
+      active = false;
+    };
+  }, []);
+  return (
+    <Card className="stack">
+      <h2>Linked accounts</h2>
+      <ul className="linked-accounts">
+        {linkable.map(([id, label]) => {
+          const linked = providers?.includes(id);
+          return (
+            <li key={id}>
+              <span>
+                <strong>{label}</strong>{" "}
+                <span className="muted small">
+                  {providers === undefined
+                    ? "Checking…"
+                    : linked
+                      ? "Linked"
+                      : "Not linked"}
+                </span>
+              </span>
+              {!linked && (
+                <Button
+                  disabled={!localAvailable || providers === undefined}
+                  onClick={() =>
+                    void import("../account/social-flow")
+                      .then(({ startSocial }) =>
+                        startSocial(id, {
+                          remember: true,
+                          admin: false,
+                          link: true,
+                          destination: "/settings?tab=Account",
+                        }),
+                      )
+                      .catch((error) => setStatus(error.message))
+                  }
+                >
+                  Link {label}
+                </Button>
+              )}
+            </li>
+          );
+        })}
+        <li>
+          <span>
+            <strong>Email</strong>{" "}
+            <span className="muted small">{email} · Linked</span>
+          </span>
+        </li>
+      </ul>
+      {!localAvailable && (
+        <p className="muted small">
+          Link Google or GitHub from the installed app.
+        </p>
+      )}
+      {status && <Status error>{status}</Status>}
+    </Card>
+  );
+}
 function Account() {
   const navigate = useNavigate();
   const page = useLocation();
   const route = page.pathname + page.search + page.hash;
   const user = useSession((state) => state.user);
   const [status, setStatus] = useState("");
-  return (
-    <div className="stack">
-      {user && (
-        <>
-          <Profile embedded />
-          <PasswordForm />
-        </>
-      )}
+  const [deleting, setDeleting] = useState(false);
+  const [current, setCurrent] = useState("");
+  const [confirm, setConfirm] = useState("");
+  if (!user)
+    return (
       <Card className="stack">
         <h2>Account</h2>
-        {user ? (
-          <>
+        <p>
+          Use a local account to keep your progress separate on this device.
+        </p>
+        <Link className="button primary" to={signInPath(route)}>
+          Sign in
+        </Link>
+      </Card>
+    );
+  return (
+    <div className="stack account-settings">
+      <Profile embedded />
+      <LinkedAccounts email={user.email} />
+      <PasswordForm />
+      <Card className="stack danger-zone">
+        <h2>Sign out and delete</h2>
+        <div className="actions">
+          <Button
+            onClick={() =>
+              void auth.signOut().catch((error) => setStatus(error.message))
+            }
+          >
+            Sign out
+          </Button>
+          <Button
+            onClick={() =>
+              void auth.signOutAll().catch((error) => setStatus(error.message))
+            }
+          >
+            Sign out of all devices
+          </Button>
+          <Button onClick={() => navigate(signInPath(route, true))}>
+            Switch account
+          </Button>
+          <Button
+            variant="quiet"
+            aria-expanded={deleting}
+            onClick={() => setDeleting((open) => !open)}
+          >
+            Delete account
+          </Button>
+        </div>
+        {deleting && (
+          <form
+            className="stack"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void auth
+                .deleteAccount(current, confirm)
+                .then(() => navigate("/"))
+                .catch((error) => setStatus(error.message));
+            }}
+          >
             <p>
-              {user.name} · {user.email} · {user.role}
+              This permanently removes {user.email} and its progress from this
+              device. It cannot be undone.
             </p>
-            <ProgressFile owner={user.id} />
-            <div className="actions">
-              <Button onClick={() => navigate(signInPath(route, true))}>
-                Switch account
-              </Button>
-              <Button
-                onClick={() =>
-                  void auth.signOut().catch((error) => setStatus(error.message))
-                }
-              >
-                Sign out
-              </Button>
-              <Button
-                onClick={() =>
-                  void auth
-                    .signOutAll()
-                    .catch((error) => setStatus(error.message))
-                }
-              >
-                Sign out of all sessions
-              </Button>
-            </div>
-          </>
-        ) : (
-          <>
-            <p>
-              Use a local account to keep your progress separate on this device.
-            </p>
-            <Link className="button primary" to={signInPath(route)}>
-              Sign in
-            </Link>
-          </>
+            <label className="field">
+              Current password
+              <input
+                type="password"
+                autoComplete="current-password"
+                value={current}
+                onChange={(event) => setCurrent(event.target.value)}
+              />
+            </label>
+            <label className="field">
+              Type your email to confirm
+              <input
+                required
+                value={confirm}
+                onChange={(event) => setConfirm(event.target.value)}
+              />
+            </label>
+            <Button
+              variant="primary"
+              disabled={confirm !== user.email}
+              className="danger"
+            >
+              Delete my account
+            </Button>
+          </form>
         )}
         {status && <Status error>{status}</Status>}
+      </Card>
+      <Card className="stack">
+        <ProgressFile owner={user.id} />
       </Card>
     </div>
   );

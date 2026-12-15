@@ -182,7 +182,7 @@ export function UpdateBanner({
                 () => {
                   setInstalled(true);
                   setMessage("Update installed. Restart the app.");
-                void invoke("restart_after_update").catch(() => undefined);
+                  void invoke("restart_after_update").catch(() => undefined);
                 },
                 (error) => {
                   setMessage(String(error));

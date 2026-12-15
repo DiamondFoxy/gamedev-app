@@ -570,6 +570,28 @@ fn authenticate(
     Ok(id)
 }
 
+/// Google and GitHub sign-ins linked to a device account, shown in Settings → Account.
+fn linked_providers(db: &Connection, id: &str) -> Result<Vec<String>, String> {
+    let saved: Option<String> = db
+        .query_row("SELECT value FROM local_meta WHERE key=?1", [format!("linked:{id}")], |row| row.get(0))
+        .optional()
+        .map_err(failure)?;
+    Ok(saved.and_then(|value| serde_json::from_str(&value).ok()).unwrap_or_default())
+}
+fn remember_providers(db: &Connection, id: &str, profile: &Value) -> Result<(), String> {
+    let mut known = linked_providers(db, id)?;
+    for provider in profile["providers"].as_array().into_iter().flatten().filter_map(Value::as_str) {
+        if matches!(provider, "google" | "github") && !known.iter().any(|item| item == provider) {
+            known.push(provider.to_string());
+        }
+    }
+    db.execute(
+        "INSERT OR REPLACE INTO local_meta(key,value) VALUES(?1,?2)",
+        params![format!("linked:{id}"), serde_json::to_string(&known).map_err(failure)?],
+    )
+    .map_err(failure)?;
+    Ok(())
+}
 fn remember_requested(app: &AppHandle, db: &Connection, id: &str, data: &Value) -> Option<&'static str> {
     if data["remember"].as_bool().unwrap_or(true) && local_sessions::remember(app, db, id).is_err() {
         Some("Signed in for now. Secure storage could not save this session.")
@@ -609,7 +631,14 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                 let linked: Option<String> = db.query_row("SELECT value FROM local_meta WHERE key=?1", [&key], |row| row.get(0))
                     .optional().map_err(failure)?;
                 let admin = data["admin"].as_bool().unwrap_or(false);
-                let id = if let Some(id) = linked.filter(|id| user(&db,id).is_ok()) {
+                let link_to = if data["link"].as_bool().unwrap_or(false) { Some(owner.clone().ok_or("Sign in first.")?) } else { None };
+                let id = if let Some(current) = link_to {
+                    if linked.as_ref().is_some_and(|other| other != &current && user(&db,other).is_ok()) {
+                        return Err("This sign-in is already linked to another account on this device.".into());
+                    }
+                    db.execute("INSERT OR REPLACE INTO local_meta(key,value) VALUES(?1,?2)",params![key,current]).map_err(failure)?;
+                    current
+                } else if let Some(id) = linked.filter(|id| user(&db,id).is_ok()) {
                     if locked_by_admin(&db,&id)? {return Err("This device account is locked.".into());}
                     id
                 } else {
@@ -625,6 +654,7 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                     db.execute("INSERT OR REPLACE INTO local_meta(key,value) VALUES(?1,?2)",params![key,account.id]).map_err(failure)?;
                     account.id
                 };
+                remember_providers(&db,&id,&profile)?;
                 let account = user(&db,&id)?;
                 if admin && account.role != "admin" {
                     let tx = db.transaction().map_err(failure)?;
@@ -774,6 +804,10 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                 if admin_login {audit(&db,&account.email,"Signed in as Admin",&account.email)?;}
                 Ok(json!({"user":identity(&db,&session),"warning":warning}))
             }
+            "linkedAccounts" => {
+                let id=owner.ok_or("Sign in first.")?;
+                Ok(json!({"providers": linked_providers(&db,&id)?}))
+            }
             "signout" | "signoutAll" => { set_admin_mode(&db,&mut session,false)?; local_sessions::revoke(&app,&db,session.owner.as_deref())?; session.owner=None; Ok(Value::Null) }
             "recover" => {
                 let secret=password(&data,"password")?;
@@ -864,7 +898,28 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                     tx.commit().map_err(failure)?;
                     return Ok(json!(identity(&db,&session)));
                 }
-                if action=="delete" {return Err("You cannot delete the account you’re signed in with.".into());}
+                if action=="delete" {
+                    let current=data["current"].as_str().unwrap_or("");
+                    if current.is_empty() {
+                        if linked_providers(&db,&id)?.is_empty() || data["confirm"].as_str()!=Some(account.email.as_str()) {
+                            return Err("Enter your password to delete this account.".into());
+                        }
+                    } else {
+                        authenticate(&db,&account.email,current,false)?;
+                    }
+                    let tx=db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(failure)?;
+                    protect_last_admin(&tx,&account)?;
+                    tx.execute("DELETE FROM local_meta WHERE key LIKE 'relay-owner:%' AND value=?1",[&id]).map_err(failure)?;
+                    tx.execute("DELETE FROM local_meta WHERE key=?1",[format!("linked:{id}")]).map_err(failure)?;
+                    tx.execute("DELETE FROM users WHERE id=?1",[&id]).map_err(failure)?;
+                    local_sessions::revoke_account(&tx,&id)?;
+                    audit(&tx,&account.email,"Deleted own account",&account.email)?;
+                    tx.commit().map_err(failure)?;
+                    set_admin_mode(&db,&mut session,false)?;
+                    local_sessions::revoke(&app,&db,Some(&id))?;
+                    session.owner=None;
+                    return Ok(Value::Null);
+                }
                 authenticate(&db,&account.email,field(&data,"current")?,false)?;
                 let code=random_code();
                 db.execute("UPDATE users SET password_hash=?1,recovery_hash=?2,must_change=0 WHERE id=?3",
@@ -966,6 +1021,17 @@ mod tests {
         db.execute("UPDATE local_meta SET value='on' WHERE key='admin-self-registration'", []).unwrap();
         let another=json!({"email":"another-admin","name":"Another","password":"another-password"});
         assert_eq!(add_user(&mut db,&another,Enrollment::SelfRegistration).unwrap().0.role,"admin");
+    }
+
+    #[test]
+    fn linked_sign_ins_are_remembered_once_per_provider() {
+        let db = Connection::open_in_memory().unwrap();
+        db.execute_batch(SCHEMA).unwrap();
+        assert!(linked_providers(&db, "owner").unwrap().is_empty());
+        remember_providers(&db, "owner", &json!({"providers":["github","unknown"]})).unwrap();
+        remember_providers(&db, "owner", &json!({"providers":["google","github"]})).unwrap();
+        assert_eq!(linked_providers(&db, "owner").unwrap(), ["github", "google"]);
+        assert!(linked_providers(&db, "someone-else").unwrap().is_empty());
     }
 
     #[test]

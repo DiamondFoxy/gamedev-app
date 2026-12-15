@@ -12,7 +12,13 @@ import {
 } from "./session";
 
 export type Provider = "google" | "github";
-type Options = { remember: boolean; admin: boolean; destination: string };
+type Options = {
+  remember: boolean;
+  admin: boolean;
+  destination: string;
+  /** Link the sign-in to the account that is already signed in. */
+  link?: boolean;
+};
 type Attempt = Options & { state: string; verifier: string; expires: number };
 type RemoteUser = Pick<LocalUser, "id" | "email" | "name" | "avatar"> & {
   providers: Provider[];
@@ -117,6 +123,7 @@ async function finish(pending: Attempt, code: string) {
       ...proof,
       remember: pending.remember,
       admin: pending.admin,
+      link: pending.link === true,
     });
     if (!result.user)
       throw Error("The device could not open the verified account.");

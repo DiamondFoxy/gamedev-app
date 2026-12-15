@@ -6,7 +6,9 @@ test("guest completes step checks and passes the final quiz", async ({
   await expect(
     page.getByRole("heading", { name: "Setting Up Your First 2D Scene" }),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Next step" })).toBeDisabled();
+  await expect(
+    page.getByRole("button", { name: /2\. Review your result/ }),
+  ).toBeDisabled();
   await page
     .getByRole("radio", { name: "Add a separate mechanic first" })
     .check();
@@ -14,8 +16,10 @@ test("guest completes step checks and passes the final quiz", async ({
   await expect(page.getByText(/Incorrect\./)).toBeVisible();
   await page.getByRole("radio", { name: /Create a 2D scene/ }).check();
   await page.getByRole("button", { name: "Retry answer", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Next step" })).toBeEnabled();
-  await page.getByRole("button", { name: "Next step" }).click();
+  await page.getByRole("link", { name: "Next task" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Review your result", exact: true }),
+  ).toBeVisible();
   await page.getByRole("radio", { name: "True", exact: true }).first().check();
   await page
     .getByRole("button", { name: "Check answer", exact: true })

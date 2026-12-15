@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
 const output = resolve(process.argv[2] ?? "github-content-export");
@@ -9,44 +9,9 @@ const { paths, lessons, glossary } = await source(
 );
 const exercises = await source("src/features/lab/device-exercises.json");
 const guide = await source("src/features/help/guide.strings.json");
-const glossaryQuestions = await source(
-  "src/features/learning/glossary-questions.json",
-);
-for (const term of glossary) {
-  if (glossaryQuestions[term.id]) term.questions = glossaryQuestions[term.id];
-}
-const collider = await source("src/features/learning/collider.engines.json");
-const brief = await source("src/features/learning/collider.brief.json");
-Object.assign(
-  glossary.find((term) => term.id === "sprite"),
-  await source("src/features/learning/sprite.instructions.json"),
-);
-Object.assign(
-  glossary.find((term) => term.id === "collider"),
-  {
-    engines: collider,
-    brief: brief.glossary,
-  },
-);
-Object.assign(
-  lessons.find((lesson) => lesson.id === "unity-2d-starter-path-1").steps[0],
-  {
-    engines: collider,
-    brief: brief.tutorial,
-  },
-);
 const files = new Map([
   ["content/ui/strings.json", { guide }],
   ["content/glossary.json", glossary],
-  [
-    "content/chapters/2d-4.json",
-    {
-      id: "2d-4",
-      brief: brief.chapter,
-      engines: collider,
-      questions: await source("src/features/chapters/collision-questions.json"),
-    },
-  ],
   [
     "content/settings.json",
     { pricing: { currency: "BHD", symbol: "BD", monthly: 7.5, yearly: 55.8 } },
@@ -62,6 +27,18 @@ for (const [folder, rows] of [
     files.set("content/" + folder + "/" + row.id + ".json", row);
   }
 }
+// ①–④ structured Tutorials, Chapters and Glossary terms (content/learning/<kind>/<id>.json).
+const learning = "content/learning";
+for (const kind of await readdir(learning)) {
+  if (kind.endsWith(".json")) continue;
+  for (const name of await readdir(join(learning, kind))) {
+    const row = await source(join(learning, kind, name));
+    if (!/^[a-z\d-]+$/i.test(row.id) || name !== row.id + ".json")
+      throw Error("Invalid learning content ID: " + name);
+    files.set(learning + "/" + kind + "/" + name, row);
+  }
+}
+files.set(learning + "/index.json", await source(join(learning, "index.json")));
 const hashes = {};
 for (const [path, value] of files) {
   const file = join(output, path);
@@ -72,6 +49,6 @@ for (const [path, value] of files) {
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 7, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 8, sha256: hashes }, null, 2) + "\n",
 );
 console.log("Exported " + files.size + " public content files to " + output);

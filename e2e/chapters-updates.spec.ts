@@ -13,18 +13,23 @@ test("chapter rewards are shown once and completion loads after refresh", async 
   await page
     .getByRole("link", { name: "Game idea and loop", exact: true })
     .click();
-  await expect(page.getByText("Easy · +20 XP · +10 gems")).toBeVisible();
+  const info = page.locator(".task-info");
+  await expect(info.getByText("Easy", { exact: true })).toBeVisible();
+  await expect(info.getByText("+20 XP · +10 gems")).toBeVisible();
   await page.getByRole("button", { name: "C#", exact: true }).click();
-  await expect(page.locator("pre")).toContainText("Console.WriteLine");
-  await page.getByRole("radio", { name: "Read input, update, draw" }).check();
-  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.locator(".chapter-code pre")).toContainText(
+    "Console.WriteLine",
+  );
+  await page.getByRole("button", { name: "I've done it" }).click();
+  await page.getByLabel("Read input, update, draw").check();
+  await page.getByLabel("Inspector ▸ Add Component ▸ your script").check();
+  await page.getByRole("button", { name: "Check answers" }).click();
   await expect(
     page.getByText(/Chapter complete! \+30 XP · \+15 gems/),
   ).toBeVisible();
   await page.reload();
-  await expect(
-    page.getByRole("button", { name: "Check answer" }),
-  ).toBeDisabled();
+  await expect(page.getByText("Complete ✓")).toBeVisible();
+  await expect(page.getByText(/Passed ✓/)).toBeVisible();
 });
 
 test("the Update panel and sign-in diagnostics are accessible from Settings", async ({

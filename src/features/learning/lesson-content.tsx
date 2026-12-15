@@ -1,18 +1,15 @@
-import { InstructionLines } from "../create/instructions";
 import { InlineText, useDraftValue } from "../admin/inline";
-import { EditorPhoto } from "../admin/editor-fields";
+import { CodeSnippet, TaskPage } from "./task-page";
 import {
-  colliderBrief,
-  colliderGuide,
-  EngineInstructions,
-  TaskBrief,
-} from "./engine-instructions";
+  tutorialItemId,
+  useLearningResults,
+  useStructuredItem,
+} from "./structured-content";
+import { awardTask } from "../rewards/service";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SignInLink } from "../account/signin";
 import { Link } from "react-router-dom";
-import { Check, Copy } from "lucide-react";
-import hljs from "highlight.js/lib/core";
-import csharp from "highlight.js/lib/languages/csharp";
+import { Check } from "lucide-react";
 import "highlight.js/styles/github-dark.css";
 import {
   Badge,
@@ -32,7 +29,6 @@ import { saveOffline } from "../pro/offline";
 import { useCatalog, useLesson } from "./catalog";
 import { activityKey, useProgress } from "./progress";
 import { canRead, type Role, type Term } from "./model";
-hljs.registerLanguage("csharp", csharp);
 
 export function LessonContent({
   id,
@@ -75,6 +71,10 @@ export function LessonContent({
     { scope: "lessons", item: id, field: "steps/" + step + "/text" },
     lesson.data?.steps[step]?.text ?? "",
   );
+  const { item } = useStructuredItem(
+    allowed && lesson.data ? tutorialItemId(id, step) : undefined,
+  );
+  const taskResults = useLearningResults((state) => state.items);
   const lessonTitle = useDraftValue(
     { scope: "lessons", item: id, field: "title" },
     lesson.data?.title ?? "",
@@ -113,16 +113,6 @@ export function LessonContent({
     );
   const content = lesson.data;
   const current = content.steps[step];
-  const brief =
-    current.brief ??
-    (id === "unity-2d-starter-path-1" && step === 0
-      ? colliderBrief.tutorial
-      : undefined);
-  const engineGuides =
-    current.engines ??
-    (id === "unity-2d-starter-path-1" && step === 0
-      ? colliderGuide("collider")
-      : undefined);
   function selectStep(index: number) {
     setStep({ lesson: id, step: index });
     resume(id, index);
@@ -133,6 +123,7 @@ export function LessonContent({
     );
   const isStepPassed = (i: number) =>
     Boolean(activities[activityKey({ lesson: id, kind: "step", index: i })]) ||
+    Boolean(taskResults[tutorialItemId(id, i)]?.passed) ||
     (stepChecks(i).length > 0 &&
       stepChecks(i).every((q) => assessments.stats[q.id]?.correct));
   const allSteps = content.steps.every((_, i) => isStepPassed(i));
@@ -235,233 +226,189 @@ export function LessonContent({
           )}
         </div>
       </Heading>
-      <div className="lesson-grid">
-        <Card>
-          <h2>Steps</h2>
-          <div className="stack">
-            {content.steps.map((item, i) => (
-              <Button
-                key={i}
-                aria-pressed={i === step}
-                disabled={
-                  i > 0 &&
-                  !content.steps.slice(0, i).every((_, n) => isStepPassed(n))
-                }
-                variant={i === step ? "primary" : "secondary"}
-                onClick={() => selectStep(i)}
-              >
-                {isStepPassed(i) && <Check size={16} />} {item.title}
-              </Button>
-            ))}
-          </div>
-        </Card>
-        <div className="stack">
-          {current && (
-            <Card className="lesson-step">
-              <InstructionLines
-                instruction={{
-                  what:
-                    "Follow the directions for “" +
-                    current.title +
-                    "”, then complete the step.",
-                  where:
-                    "Tutorials → this lesson → " +
-                    current.title +
-                    ". Follow the step directions below.",
-                  target: "lesson-step",
+      {item ? (
+        <TaskPage
+          key={item.id}
+          item={item}
+          heading={
+            <section className="card task-section" id="lesson-step">
+              <p className="muted small">
+                Step {step + 1} of {content.steps.length}
+              </p>
+              <h2>
+                <InlineText
+                  value={current.title}
+                  target={{
+                    scope: "lessons",
+                    item: id,
+                    field: "steps/" + step + "/title",
+                  }}
+                />
+              </h2>
+              <p className="lesson-text">
+                <LessonText
+                  text={stepText}
+                  part={(text) => renderGlossary(text, data.glossary)}
+                />
+              </p>
+              <InlineText
+                value={current.text}
+                buttonOnly
+                target={{
+                  scope: "lessons",
+                  item: id,
+                  field: "steps/" + step + "/text",
                 }}
               />
-              <div
-                id="lesson-step"
-                data-guide-target="lesson-step"
-                tabIndex={-1}
-              >
-                <h2>
-                  <InlineText
-                    value={current.title}
-                    target={{
-                      scope: "lessons",
-                      item: id,
-                      field: "steps/" + step + "/title",
-                    }}
-                  />
-                </h2>
-                <p className="lesson-text">
-                  <LessonText
-                    text={stepText}
-                    part={(text) => renderGlossary(text, data.glossary)}
-                  />
-                </p>
-                <InlineText
-                  value={current.text}
-                  buttonOnly
-                  target={{
-                    scope: "lessons",
-                    item: id,
-                    field: "steps/" + step + "/text",
+              {current.code && (
+                <CodeSnippet
+                  snippet={{
+                    lang: current.language === "csharp" ? "csharp" : "text",
+                    text: current.code,
                   }}
                 />
-                <EditorPhoto
-                  target={{
-                    scope: "lessons",
-                    item: id,
-                    field: "steps/" + step + "/image",
-                  }}
-                  name="lesson_image"
-                  size="960×540"
-                  src={current.image}
-                />
-                {brief && <TaskBrief brief={brief} />}
-                {engineGuides && (
-                  <EngineInstructions
-                    guides={engineGuides}
-                    task={`lesson:${id}:${step}`}
-                    target={{
-                      scope: "lessons",
-                      item: id,
-                      field: "steps/" + step + "/engines",
-                    }}
-                  />
-                )}
-                {current.code && (
-                  <>
-                    <div className="row actions">
-                      <span>{current.language}</span>
-                      <Button
-                        onClick={() =>
-                          void navigator.clipboard.writeText(current.code).then(
-                            () => setStatus("Code copied."),
-                            () => setStatus("Clipboard unavailable."),
-                          )
-                        }
-                      >
-                        <Copy size={14} /> Copy code
-                      </Button>
-                    </div>
-                    <pre>
-                      <code
-                        className="hljs"
-                        dangerouslySetInnerHTML={{
-                          __html: hljs.highlight(current.code, {
-                            language: hljs.getLanguage(current.language)
-                              ? current.language
-                              : "plaintext",
-                          }).value,
-                        }}
-                      />
-                    </pre>
-                  </>
-                )}
-                {content.video && <video controls src={content.video} />}
-              </div>
-              {assessments.loading ? (
-                <p role="status">Loading knowledge checks…</p>
-              ) : assessments.error ? (
-                <Status error>
-                  Could not load the knowledge checks. Reconnect and try again.
-                </Status>
-              ) : stepChecks(step).length > 0 ? (
-                <div className="lesson-question-group">
-                  <h3>Step knowledge check</h3>
-                  {stepChecks(step).map((question) => (
-                    <QuestionCard
-                      key={question.id}
-                      question={question}
-                      stats={assessments.stats[question.id]}
-                      submit={assessments.submit}
-                      review="#lesson-step"
-                      onAnswer={(correct) =>
-                        credit(question.id, correct, "step")
-                      }
-                    />
-                  ))}
-                </div>
-              ) : (
-                <Button
-                  disabled={busy || isStepPassed(step)}
-                  onClick={() => void legacy("step", step)}
-                >
-                  Mark step complete
-                </Button>
               )}
-              {step + 1 < content.steps.length && (
-                <div className="actions">
-                  <Button
-                    disabled={!isStepPassed(step)}
-                    onClick={() => selectStep(step + 1)}
-                  >
-                    Next step
-                  </Button>
-                </div>
-              )}
-            </Card>
-          )}
-          {structured ? (
-            <Card>
-              <h2>Final quiz</h2>
-              {!allSteps ? (
-                <p>
-                  Pass the knowledge checks in each step to unlock this quiz.
-                </p>
-              ) : finals.length > 0 ? (
-                <div className="lesson-question-group">
-                  <p>
-                    {answered} of {finals.length} correct · Pass with 70% or
-                    higher.
-                  </p>
-                  <Progress
-                    value={(100 * answered) / finals.length}
-                    label="Final quiz score"
-                  />
-                  {finals.map((question) => (
-                    <QuestionCard
-                      key={question.id}
-                      question={question}
-                      stats={assessments.stats[question.id]}
-                      submit={assessments.submit}
-                      review="#lesson-step"
-                      onAnswer={(correct) =>
-                        credit(question.id, correct, "final")
-                      }
-                    />
-                  ))}
-                </div>
-              ) : (
-                <p>This lesson has no final questions yet.</p>
-              )}
-            </Card>
-          ) : (
-            !assessments.loading &&
-            !assessments.error && (
-              <Card>
-                <h2>Knowledge check</h2>
-                <fieldset>
-                  <legend>{content.quiz.question}</legend>
-                  {content.quiz.choices.map((c, i) => (
-                    <label className="list-item bar" key={i}>
-                      <input
-                        type="radio"
-                        name="quiz"
-                        disabled={Boolean(quiz) || !allSteps}
-                        checked={(quiz?.choice ?? choice) === i}
-                        onChange={() => setChoice(i)}
-                      />
-                      {c}
-                    </label>
-                  ))}
-                </fieldset>
-                <Button
+              {content.video && <video controls src={content.video} />}
+            </section>
+          }
+          aside={
+            <div className="task-aside">
+              <h2>Lesson steps</h2>
+              {content.steps.map((entry, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  aria-current={i === step ? "step" : undefined}
                   disabled={
-                    busy || !allSteps || choice === undefined || Boolean(quiz)
+                    i > 0 &&
+                    !content.steps.slice(0, i).every((_, n) => isStepPassed(n))
                   }
-                  onClick={() => void legacy("quiz", 0)}
+                  onClick={() => selectStep(i)}
                 >
-                  {quiz ? "Quiz passed" : "Check answer"}
-                </Button>
-              </Card>
-            )
-          )}
-        </div>
+                  {isStepPassed(i) ? <Check size={14} /> : i + 1 + "."}{" "}
+                  {entry.title}
+                </button>
+              ))}
+            </div>
+          }
+          next={
+            step + 1 < content.steps.length
+              ? {
+                  to: "/lesson/" + id + "?step=" + (step + 2),
+                  label: "Next task",
+                }
+              : next
+                ? { to: "/lesson/" + next.id, label: "Next task" }
+                : undefined
+          }
+          reportTask={`${lessonTitle}, step ${step + 1}: ${item.title}`}
+          onPass={({ firstTry }) => {
+            if (!isStepPassed(step)) void legacy("step", step);
+            const earned = awardTask(
+              item.id,
+              item.what.reward.xp,
+              item.what.reward.gems,
+              firstTry,
+            );
+            return earned
+              ? "+" +
+                  earned.xp +
+                  " XP · +" +
+                  earned.gems +
+                  " gems. Step completed."
+              : "Step completed.";
+          }}
+        />
+      ) : (
+        <div className="skeleton" aria-label="Loading task" />
+      )}
+      <div className="stack lesson-checks">
+        {assessments.loading ? (
+          <p role="status">Loading knowledge checks…</p>
+        ) : assessments.error ? (
+          <Status error>
+            Could not load the knowledge checks. Reconnect and try again.
+          </Status>
+        ) : (
+          stepChecks(step).length > 0 && (
+            <Card className="lesson-question-group">
+              <h3>Step knowledge check</h3>
+              {stepChecks(step).map((question) => (
+                <QuestionCard
+                  key={question.id}
+                  question={question}
+                  stats={assessments.stats[question.id]}
+                  submit={assessments.submit}
+                  review="#lesson-step"
+                  onAnswer={(correct) => credit(question.id, correct, "step")}
+                />
+              ))}
+            </Card>
+          )
+        )}
+        {structured ? (
+          <Card>
+            <h2>Final quiz</h2>
+            {!allSteps ? (
+              <p>Pass the questions in each step to unlock this quiz.</p>
+            ) : finals.length > 0 ? (
+              <div className="lesson-question-group">
+                <p>
+                  {answered} of {finals.length} correct · Pass with 70% or
+                  higher.
+                </p>
+                <Progress
+                  value={(100 * answered) / finals.length}
+                  label="Final quiz score"
+                />
+                {finals.map((question) => (
+                  <QuestionCard
+                    key={question.id}
+                    question={question}
+                    stats={assessments.stats[question.id]}
+                    submit={assessments.submit}
+                    review="#lesson-step"
+                    onAnswer={(correct) =>
+                      credit(question.id, correct, "final")
+                    }
+                  />
+                ))}
+              </div>
+            ) : (
+              <p>This lesson has no final questions yet.</p>
+            )}
+          </Card>
+        ) : (
+          !assessments.loading &&
+          !assessments.error && (
+            <Card>
+              <h2>Lesson quiz</h2>
+              <fieldset>
+                <legend>{content.quiz.question}</legend>
+                {content.quiz.choices.map((c, i) => (
+                  <label className="list-item bar" key={i}>
+                    <input
+                      type="radio"
+                      name="quiz"
+                      disabled={Boolean(quiz) || !allSteps}
+                      checked={(quiz?.choice ?? choice) === i}
+                      onChange={() => setChoice(i)}
+                    />
+                    {c}
+                  </label>
+                ))}
+              </fieldset>
+              <Button
+                disabled={
+                  busy || !allSteps || choice === undefined || Boolean(quiz)
+                }
+                onClick={() => void legacy("quiz", 0)}
+              >
+                {quiz ? "Quiz passed" : "Check answer"}
+              </Button>
+            </Card>
+          )
+        )}
       </div>
       {status && <Status>{status}</Status>}
       <div className="actions">
@@ -490,15 +437,6 @@ export function LessonContent({
             Next lesson
           </Link>
         )}
-        <Link
-          className="button"
-          to={
-            "/help/bug?task=" +
-            encodeURIComponent(`${lessonTitle}, step ${step + 1}`)
-          }
-        >
-          Report a mistake in this task
-        </Link>
       </div>
     </>
   );

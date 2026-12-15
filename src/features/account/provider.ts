@@ -67,6 +67,10 @@ export interface AuthProvider {
     remember: boolean,
   ): Promise<Result>;
   update(name: string, avatar: string, username?: string): Promise<LocalUser>;
+  /** Google and GitHub sign-ins linked to this device account. */
+  linkedAccounts(): Promise<string[]>;
+  /** Deletes the signed-in account after the password (or email for social-only accounts). */
+  deleteAccount(current: string, confirm: string): Promise<void>;
 }
 export const localAvailable = isTauri();
 export function localAction<T>(
@@ -160,6 +164,16 @@ export const auth: AuthProvider = {
       password,
       remember,
     }),
+  linkedAccounts: async () =>
+    localAvailable
+      ? (await localAction<{ providers: string[] }>("linkedAccounts")).providers
+      : [],
+  deleteAccount: async (current, confirm) => {
+    if (!localAvailable)
+      throw Error("Delete your account from the installed app.");
+    await switchAction<void>("delete", { current, confirm });
+    authNotice("Account deleted.");
+  },
   update: async (name, avatar, username) => {
     const user = await localAction<LocalUser>("update", {
       name,

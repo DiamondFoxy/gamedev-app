@@ -460,89 +460,100 @@ function AppShell({
             android={settings.app.androidRelease}
           />
           {user ? (
-            <details className="account-menu">
-              <summary
-                className="button quiet"
-                aria-label={user.name + " account"}
+            <span className="account-entry">
+              <Link
+                className="button quiet account-avatar"
+                to="/settings?tab=Account"
+                aria-label="Open Settings → Account"
+                title="Settings → Account"
               >
                 {user.avatar ? (
                   <img className="local-avatar" src={user.avatar} alt="" />
                 ) : (
                   <UserRound size={16} />
                 )}
-                <span>{user.name}</span>
-              </summary>
-              <div
-                className="account-dropdown card stack"
-                onClick={(event) => {
-                  event.currentTarget
-                    .closest("details")
-                    ?.removeAttribute("open");
-                }}
-              >
-                <span className={role === "free" ? "badge free" : "badge pro"}>
-                  {role === "admin"
-                    ? "Admin"
-                    : role === "pro"
-                      ? "Creator Tier"
-                      : "Free"}
-                </span>
-                {preferences.badge && wallet.inventory.pixel > 0 && (
-                  <span className="tag">{preferences.badge}</span>
-                )}
-                <Link className="button" to="/settings?tab=Account">
-                  Settings
-                </Link>
-                <Link className="button" to="/settings?tab=Account">
-                  Profile
-                </Link>
-                <Link
-                  className="button"
-                  to={signInPath(
-                    location.pathname + location.search + location.hash,
-                    true,
+              </Link>
+              <details className="account-menu">
+                <summary
+                  className="button quiet"
+                  aria-label={user.name + " account"}
+                >
+                  <span>{user.name}</span>
+                </summary>
+                <div
+                  className="account-dropdown card stack"
+                  onClick={(event) => {
+                    event.currentTarget
+                      .closest("details")
+                      ?.removeAttribute("open");
+                  }}
+                >
+                  <span
+                    className={role === "free" ? "badge free" : "badge pro"}
+                  >
+                    {role === "admin"
+                      ? "Admin"
+                      : role === "pro"
+                        ? "Creator Tier"
+                        : "Free"}
+                  </span>
+                  {preferences.badge && wallet.inventory.pixel > 0 && (
+                    <span className="tag">{preferences.badge}</span>
                   )}
-                >
-                  Switch account
-                </Link>
-                {user.role === "admin" &&
-                  (user.admin_mode ? (
-                    <Button
-                      onClick={() =>
-                        void auth
-                          .userMode()
-                          .catch((error) => authNotice(error.message))
-                      }
-                    >
-                      Switch to User mode
-                    </Button>
-                  ) : (
-                    <Link
-                      className="button"
-                      to={
-                        signInPath(
-                          location.pathname === "/"
-                            ? "/admin"
-                            : location.pathname +
-                                location.search +
-                                location.hash,
-                        ) + "&adminMode=1"
-                      }
-                    >
-                      Switch to Admin mode
-                    </Link>
-                  ))}
-                <Button
-                  onClick={() =>
-                    void auth
-                      .signOut()
-                      .catch((error) => authNotice(error.message))
-                  }
-                >
-                  Sign out
-                </Button>
-              </div>
-            </details>
+                  <Link className="button" to="/settings?tab=Account">
+                    Settings
+                  </Link>
+                  <Link className="button" to="/settings?tab=Account">
+                    Profile
+                  </Link>
+                  <Link
+                    className="button"
+                    to={signInPath(
+                      location.pathname + location.search + location.hash,
+                      true,
+                    )}
+                  >
+                    Switch account
+                  </Link>
+                  {user.role === "admin" &&
+                    (user.admin_mode ? (
+                      <Button
+                        onClick={() =>
+                          void auth
+                            .userMode()
+                            .catch((error) => authNotice(error.message))
+                        }
+                      >
+                        Switch to User mode
+                      </Button>
+                    ) : (
+                      <Link
+                        className="button"
+                        to={
+                          signInPath(
+                            location.pathname === "/"
+                              ? "/admin"
+                              : location.pathname +
+                                  location.search +
+                                  location.hash,
+                          ) + "&adminMode=1"
+                        }
+                      >
+                        Switch to Admin mode
+                      </Link>
+                    ))}
+                  <Button
+                    onClick={() =>
+                      void auth
+                        .signOut()
+                        .catch((error) => authNotice(error.message))
+                    }
+                  >
+                    Sign out
+                  </Button>
+                </div>
+              </details>
+            </span>
           ) : (
             <Link
               className="button quiet guest-entry"
@@ -785,7 +796,7 @@ function AppShell({
                     path="/lesson/:id"
                     element={<LessonPage role={visualRole} />}
                   />
-                  <Route path="/glossary" element={<Glossary />} />
+                  <Route path="/glossary/:id?" element={<Glossary />} />
                   <Route
                     path="/chapters/:course?/:chapter?"
                     element={<Chapters />}

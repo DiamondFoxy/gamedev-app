@@ -179,3 +179,74 @@ h3,
     transform: rotate(360deg);
   }
 }
+/* Settings → Account: profile card first (400×400 round photo). */
+.profile-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.profile-photo {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.profile-avatar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  font-size: 2.6rem;
+}
+.profile-details {
+  flex: 1;
+  min-width: 200px;
+  align-items: flex-start;
+}
+.profile-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.profile-edit {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.linked-accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.linked-accounts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.danger-zone {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+}
+@media (max-width: 767px) {
+  .profile-hero {
+    justify-content: center;
+    text-align: center;
+  }
+  .profile-details {
+    align-items: center;
+  }
+}
+.account-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.account-avatar {
+  padding: 4px;
+  border-radius: 50%;
+}

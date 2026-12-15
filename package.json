@@ -30,6 +30,7 @@
     "android:keystore": "node scripts/android-keystore.mjs",
     "check:bundle-secrets": "node scripts/check-bundle-secrets.mjs",
     "export:github-content": "node scripts/export-github-content.mjs",
+    "content:build": "node scripts/learning-content/build.mjs && prettier --write --log-level warn content/learning",
     "content:check": "node scripts/check-instruction-coverage.mjs",
     "release": "node scripts/release.mjs",
     "build:deb:wsl": "node scripts/build-linux-wsl.mjs --wsl",

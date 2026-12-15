@@ -7,13 +7,11 @@ import {
   useRewardWallet,
 } from "../rewards/service";
 import { chapterRewards, courses } from "./catalog";
-import { CollisionQuestions } from "./chapter-questions";
+import { TaskPage } from "../learning/task-page";
 import {
-  colliderGuide,
-  colliderBrief,
-  EngineInstructions,
-  TaskBrief,
-} from "../learning/engine-instructions";
+  chapterItemId,
+  useStructuredItem,
+} from "../learning/structured-content";
 
 const languages = ["Python", "C++", "C#"] as const;
 
@@ -71,106 +69,60 @@ function Chapter({
   course: (typeof courses)[number];
   index: number;
 }) {
-  const [
-    title,
-    concept,
-    practice,
-    correct,
-    distractor,
-    difficulty,
-    ...examples
-  ] = course.topics[index];
+  const [title, concept, practice, , , difficulty, ...examples] =
+    course.topics[index];
   const [language, setLanguage] = useState(0);
-  const [choice, setChoice] = useState("");
-  const [message, setMessage] = useState("");
   const id = course.id + ":" + index;
-  const completed = useRewardWallet().claims.includes("chapter:" + id);
   const [xp, gems] = chapterRewards[difficulty];
-  const collisionGuides =
-    course.id === "2d" && title === "Collisions"
-      ? colliderGuide("collider")
-      : undefined;
-  function answer(passed: boolean) {
-    if (!passed) {
-      recordChapterAttempt(id);
-      setMessage("Try again. Review the explanation above.");
-      return;
-    }
-    const earned = awardChapter(id, xp, gems);
-    if (earned)
-      setMessage(
-        "Chapter complete! +" + earned.xp + " XP · +" + earned.gems + " gems",
-      );
-  }
+  const { item, isPending } = useStructuredItem(
+    chapterItemId(course.id, index),
+  );
+  const heading = (
+    <section className="card task-section">
+      <Link to="/chapters" className="muted small">
+        ← All chapters
+      </Link>
+      <Heading
+        title={title}
+        subtitle={course.title + " · Chapter " + (index + 1)}
+      />
+      <p>{concept}</p>
+      <p className="muted small">{practice}</p>
+    </section>
+  );
+  if (!item)
+    return isPending ? (
+      <div className="skeleton" aria-label="Loading chapter" />
+    ) : (
+      <Status error>This chapter step could not be loaded.</Status>
+    );
   return (
-    <div className={collisionGuides ? "instruction-layout" : "stack"}>
-      {collisionGuides && (
-        <nav
-          className="card stack instruction-index"
-          aria-label="Task sections"
-        >
-          {["What", "Where", "How", "Questions"].map((label) => (
-            <Button
-              variant="quiet"
-              key={label}
-              onClick={() => {
-                const heading = document.getElementById(
-                  "collision-task-" + label.toLowerCase(),
-                );
-                const details = heading?.closest("details");
-                if (details) details.open = true;
-                heading?.focus({ preventScroll: true });
-                heading?.scrollIntoView({ block: "start" });
-              }}
-            >
-              {label}
-            </Button>
-          ))}
-          <small>
-            {completed ? "Chapter complete" : "Chapter in progress"}
-          </small>
-        </nav>
-      )}
-      <div className="stack">
-        <Link to="/chapters">All chapters</Link>
-        <Heading
-          title={title}
-          subtitle={course.title + " · Chapter " + (index + 1)}
-        />
-        <Card className="stack">
-          <h2>Concept</h2>
-          <p>{concept}</p>
-          <p>
-            {difficulty} · +{xp} XP · +{gems} gems
-          </p>
-        </Card>
-        <Card className="stack">
-          <h2>Visual practice</h2>
-          <p>{practice}</p>
-          {collisionGuides && (
-            <>
-              <TaskBrief
-                brief={colliderBrief.chapter}
-                id="collision-task-what"
-              />
-              <EngineInstructions
-                guides={collisionGuides}
-                task={`chapter:${id}`}
-                anchorPrefix="collision-task"
-              />
-            </>
-          )}
-          {course.id === "2d" ? (
-            <Link className="button" to="/create">
-              Open Create
-            </Link>
-          ) : (
-            <p>
-              Plan the scene on paper or practise in a 3D engine with{" "}
-              <Link to="/engine">Engine Connect</Link>.
-            </p>
-          )}
-          <h2>Code example</h2>
+    <TaskPage
+      item={item}
+      heading={heading}
+      next={
+        index + 1 < course.topics.length
+          ? {
+              to: "/chapters/" + course.id + "/" + (index + 2),
+              label: "Next task",
+            }
+          : undefined
+      }
+      reportTask={`${course.title}, chapter ${index + 1}: ${title}`}
+      onFail={() => recordChapterAttempt(id)}
+      onPass={() => {
+        const earned = awardChapter(id, xp, gems);
+        return earned
+          ? "Chapter complete! +" +
+              earned.xp +
+              " XP · +" +
+              earned.gems +
+              " gems"
+          : "Chapter complete.";
+      }}
+      footer={
+        <section className="card task-section chapter-code">
+          <h3>Code example</h3>
           <div className="bar">
             {languages.map((name, i) => (
               <Button
@@ -185,63 +137,8 @@ function Chapter({
           <pre>
             <code>{examples[language]}</code>
           </pre>
-        </Card>
-        <Card className="stack">
-          {collisionGuides ? (
-            <CollisionQuestions
-              task={`chapter:${id}`}
-              guides={collisionGuides}
-              completed={completed}
-              onResult={answer}
-            />
-          ) : (
-            <>
-              <h2>Knowledge check</h2>
-              <fieldset className="stack" disabled={completed}>
-                <legend>Which choice matches this concept?</legend>
-                {(index % 2
-                  ? [correct, distractor]
-                  : [distractor, correct]
-                ).map((item) => (
-                  <label key={item} className="bar">
-                    <input
-                      type="radio"
-                      name={"chapter-" + id}
-                      checked={choice === item}
-                      onChange={() => setChoice(item)}
-                    />
-                    {item}
-                  </label>
-                ))}
-              </fieldset>
-              <Button
-                disabled={completed || !choice}
-                onClick={() => answer(choice === correct)}
-              >
-                Check answer
-              </Button>
-            </>
-          )}
-          {(message || completed) && (
-            <Status>{message || "Chapter complete."}</Status>
-          )}
-          {index + 1 < course.topics.length && (
-            <Link to={"/chapters/" + course.id + "/" + (index + 2)}>
-              Next chapter
-            </Link>
-          )}
-          <Link
-            to={
-              "/help/bug?task=" +
-              encodeURIComponent(
-                `${course.title}, chapter ${index + 1}: ${title}`,
-              )
-            }
-          >
-            Report a mistake in this task
-          </Link>
-        </Card>
-      </div>
-    </div>
+        </section>
+      }
+    />
   );
 }

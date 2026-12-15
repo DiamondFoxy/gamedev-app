@@ -73,6 +73,18 @@ export async function applyPublicContent() {
     )
       (pack[entry[1] === "codelab" ? "exercises" : entry[1]] ??= {})[entry[2]] =
         row;
+    const learning =
+      /^content\/learning\/(?:tutorials|chapters|glossary)\/([\w-]+)\.json$/.exec(
+        path,
+      );
+    if (
+      learning &&
+      row &&
+      typeof row === "object" &&
+      "id" in row &&
+      row.id === learning[1]
+    )
+      (pack.learning ??= {})[learning[1]] = { item: row };
     if (path === "content/glossary.json" && Array.isArray(row))
       pack.glossary = Object.fromEntries(
         row

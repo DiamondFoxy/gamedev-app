@@ -3,14 +3,14 @@ import { useSession } from "../account/session";
 import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
 import { LessonContent } from "./lesson-content";
-import { GlossaryQuestions, glossaryQuestions } from "./glossary-questions";
+import { TaskPage } from "./task-page";
 import {
-  termInstructions,
-  EngineInstructions,
-  TaskBrief,
-  engineSearch,
+  indexEntry,
   usePreferredEngine,
-} from "./engine-instructions";
+  useStructuredItem,
+} from "./structured-content";
+import { engineNames, type EngineId } from "./structured";
+import { awardGlossary, useRewardWallet } from "../rewards/service";
 import { certificate } from "../pro/downloads";
 import { useId, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -351,32 +351,14 @@ export function GlossaryText({ text, terms }: { text: string; terms: Term[] }) {
       {text.split(pattern).map((part, index) => {
         const term =
           index % 2 === 1 ? words.get(part.toLowerCase()) : undefined;
-        const guide =
-          term &&
-          (term.engines ?? termInstructions(term.id)?.engines)?.find(
-            (entry) => entry.engine === preferred,
-          );
         return term ? (
-          <span className="term" key={index}>
-            <button type="button" aria-describedby={prefix + index}>
-              {part}
-            </button>
-            <span className="term-tooltip" id={prefix + index} role="tooltip">
-              <strong>{term.term}</strong>
-              <span>{term.definition}</span>
-              {guide && (
-                <span>
-                  <strong>Where to find it</strong> ({guide.version}) ·{" "}
-                  {guide.where.join(" ▸ ")}
-                  {!guide.verified && " · ⚠ Check in your version"}
-                </span>
-              )}
-              <Slot name="tooltip_image" size="320×180" src={term.image} />
-              <Link to={"/glossary?term=" + encodeURIComponent(term.term)}>
-                Learn more
-              </Link>
-            </span>
-          </span>
+          <TermTip
+            key={index}
+            term={term}
+            label={part}
+            tipId={prefix + index}
+            engine={preferred}
+          />
         ) : (
           part
         );
@@ -402,25 +384,110 @@ export function LessonPage({ role }: { role: Role }) {
     />
   );
 }
+function TermTip({
+  term,
+  label,
+  tipId,
+  engine,
+}: {
+  term: Term;
+  label: string;
+  tipId: string;
+  engine: EngineId;
+}) {
+  const { item } = useStructuredItem(term.id);
+  const where = item?.where[engine];
+  return (
+    <span className="term">
+      <button type="button" aria-describedby={tipId}>
+        {label}
+      </button>
+      <span className="term-tooltip" id={tipId} role="tooltip">
+        <strong>{term.term}</strong>
+        <span>{term.definition}</span>
+        <Slot
+          name="tooltip_image"
+          size="320×180"
+          src={item?.what.image || term.image}
+        />
+        {where && (
+          <span>
+            <strong>Where to find it</strong> ({engineNames[engine]}) ·{" "}
+            {where.name} · {where.breadcrumb[0].join(" ▸ ")}
+            {!where.verified && " · ⚠ Check in your version"}
+          </span>
+        )}
+        <Link to={"/glossary/" + term.id}>Learn more</Link>
+      </span>
+    </span>
+  );
+}
 export function Glossary() {
+  const { id } = useParams();
+  if (id) return <GlossaryTerm key={id} id={id} />;
+  return <GlossaryList />;
+}
+function GlossaryTerm({ id }: { id: string }) {
+  const { data } = useCatalog();
+  const { item, isPending } = useStructuredItem(id);
+  const learned = useRewardWallet().claims.includes("glossary:" + id);
+  const terms = data?.glossary ?? [];
+  const term = terms.find((entry) => entry.id === id);
+  const position = terms.findIndex((entry) => entry.id === id);
+  const next = position >= 0 ? terms[position + 1] : undefined;
+  if (!item)
+    return isPending ? (
+      <div className="skeleton" aria-label="Loading term" />
+    ) : (
+      <Status error>This glossary term could not be found.</Status>
+    );
+  return (
+    <TaskPage
+      item={item}
+      heading={
+        <section className="card task-section">
+          <Link to="/glossary" className="muted small">
+            ← Game Dev Glossary
+          </Link>
+          <Heading title={term?.term ?? item.title} subtitle={term?.category}>
+            {learned && <span className="term-learned">Learned ✓</span>}
+          </Heading>
+          {term && (
+            <InlineText
+              target={{ scope: "glossary", item: id, field: "definition" }}
+              value={term.definition}
+              buttonOnly
+            />
+          )}
+        </section>
+      }
+      next={next && { to: "/glossary/" + next.id, label: "Next term" }}
+      reportTask={"Glossary: " + (term?.term ?? item.title)}
+      onPass={() => {
+        const already = learned;
+        awardGlossary(id);
+        return already ? "Learned ✓" : "Learned ✓ +5 XP · +1 gem";
+      }}
+    />
+  );
+}
+function GlossaryList() {
   const [params, setParams] = useSearchParams();
   const search = params.get("term") ?? "";
   const [category, setCategory] = useState("All");
   const { data, isPending, isError } = useCatalog();
+  const claims = useRewardWallet().claims;
   const terms = data?.glossary ?? [];
   const groups = ["All", ...new Set(terms.map((t) => t.category))];
   const filtered = terms.filter(
     (t) =>
       (category === "All" || t.category === category) &&
-      [
-        t.term,
-        t.definition,
-        engineSearch(t.engines ?? termInstructions(t.id)?.engines),
-      ]
+      [t.term, t.definition, indexEntry(t.id)?.search ?? ""]
         .join(" ")
         .toLowerCase()
         .includes(search.toLowerCase()),
   );
+  const learned = terms.filter((t) => claims.includes("glossary:" + t.id));
   return (
     <>
       <Heading
@@ -428,6 +495,9 @@ export function Glossary() {
         subtitle="Search beginner-friendly definitions for the terms you meet in lessons."
       >
         <span className="tag">{filtered.length} Terms</span>
+        <span className="tag">
+          {learned.length} of {terms.length} learned
+        </span>
       </Heading>
       <div className="glossary-search">
         <SearchBox
@@ -457,14 +527,7 @@ export function Glossary() {
       ) : filtered.length ? (
         <div className="split glossary-grid">
           {filtered.map((t) => (
-            <Card
-              key={t.id}
-              className={
-                (t.engines ?? termInstructions(t.id)?.engines)
-                  ? ""
-                  : "offscreen-card"
-              }
-            >
+            <Card key={t.id} className="stack">
               <div className="row">
                 <h3>{t.term}</h3>
                 <span className="tag">{t.category}</span>
@@ -485,46 +548,20 @@ export function Glossary() {
                 size="320×180"
                 src={t.image}
               />
-              {(t.brief || termInstructions(t.id)?.brief) && (
-                <TaskBrief
-                  brief={t.brief ?? termInstructions(t.id).brief}
-                  glossary
-                />
-              )}
-              {(t.engines ?? termInstructions(t.id)?.engines) && (
-                <EngineInstructions
-                  guides={t.engines ?? termInstructions(t.id).engines}
-                  target={{ scope: "glossary", item: t.id, field: "engines" }}
-                  title="In each engine"
-                  glossary
-                />
-              )}
-              {t.id === "collider" && (
-                <div className="engine-guide-options">
-                  <Link to="/glossary?term=Trigger">Related term: Trigger</Link>
-                  <Link to="/lesson/unity-2d-starter-path-1">
-                    Starter tutorial
-                  </Link>
-                  <Link to="/chapters/2d/4">Collisions chapter</Link>
-                </div>
-              )}
-              {t.id === "sprite" && (
-                <div className="engine-guide-options">
-                  <Link to="/glossary?term=Texture">
-                    Related terms: textures
-                  </Link>
-                  <Link to="/lesson/unity-2d-starter-path-1">
-                    Starter tutorial
-                  </Link>
-                  <Link to="/chapters/2d/2">Window and drawing chapter</Link>
-                </div>
-              )}
-              {(t.questions ?? glossaryQuestions(t.id)) && (
-                <GlossaryQuestions
-                  id={t.id}
-                  questions={t.questions ?? glossaryQuestions(t.id) ?? []}
-                />
-              )}
+              <div className="row">
+                {claims.includes("glossary:" + t.id) ? (
+                  <span className="term-learned">Learned ✓</span>
+                ) : (
+                  <span className="muted small">2 questions · +5 XP</span>
+                )}
+                <Link
+                  className="button"
+                  to={"/glossary/" + t.id}
+                  aria-label={"Open " + t.term}
+                >
+                  Open term <ChevronRight size={15} aria-hidden />
+                </Link>
+              </div>
             </Card>
           ))}
         </div>

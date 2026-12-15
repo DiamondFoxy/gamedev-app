@@ -153,6 +153,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
   const [availability, setAvailability] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
+  const [editing, setEditing] = useState(false);
   useEffect(() => {
     if (!localAvailable || !username || username === user?.username) return;
     let active = true;
@@ -175,6 +176,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
   }, [username, user?.username]);
   if (!user) return <Navigate replace to="/signin" />;
   const avatar = photo ?? user.avatar;
+  const level = 1 + Math.floor(rewards.xp / (config.rules.level_xp || 100));
   async function run(task: () => Promise<void>) {
     setError(false);
     try {
@@ -184,6 +186,13 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
       setMessage(error instanceof Error ? error.message : String(error));
     }
   }
+  const save = (image = avatar) =>
+    run(async () => {
+      await auth.update(name ?? user.name, image, username || undefined);
+      setPhoto(undefined);
+      setFile(undefined);
+      setMessage("Profile saved.");
+    });
   return (
     <>
       {!embedded && (
@@ -194,152 +203,165 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
         </Heading>
       )}
       <div className={embedded ? "stack" : "settings-panel stack"}>
-        <Card className="stack">
-          <h2>Your profile</h2>
-          <div className="row">
-            {avatar ? (
-              <img
-                className="local-avatar large"
-                src={avatar}
-                alt="Account avatar"
-              />
-            ) : (
-              <span className="local-avatar large profile-initials" aria-hidden>
-                {user.name
-                  .trim()
-                  .split(/\s+/)
-                  .slice(0, 2)
-                  .map((part) => Array.from(part)[0])
-                  .join("")
-                  .toLocaleUpperCase()}
-              </span>
-            )}
-            <div className="stack">
-              <span>{user.email}</span>
-              <span>
-                Level{" "}
-                {1 + Math.floor(rewards.xp / (config.rules.level_xp || 100))} ·{" "}
-                {rewards.gems} gems
-              </span>
-              <div className="actions">
-                <span className="tag">
-                  {user.role === "admin" ? "Admin" : "User"}
+        <Card className="stack profile-card">
+          <h2>Profile</h2>
+          <div className="profile-hero">
+            <div className="profile-photo">
+              {avatar ? (
+                <img
+                  className="profile-avatar"
+                  src={avatar}
+                  width={400}
+                  height={400}
+                  alt="Profile photo"
+                />
+              ) : (
+                <span className="profile-avatar profile-initials" aria-hidden>
+                  {user.name
+                    .trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((part) => Array.from(part)[0])
+                    .join("")
+                    .toLocaleUpperCase()}
                 </span>
-                {user.role === "pro" && <span className="tag">PRO</span>}
+              )}
+              <div className="actions">
+                <label className="button">
+                  Change photo
+                  <input
+                    type="file"
+                    hidden
+                    aria-label="Change photo"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(event) => {
+                      const image = event.target.files?.[0];
+                      event.target.value = "";
+                      if (image)
+                        void run(async () => {
+                          setPhoto(await cropAvatar(image, 1));
+                          setFile(image);
+                          setZoom(1);
+                          setEditing(true);
+                        });
+                    }}
+                  />
+                </label>
+                <Button
+                  variant="quiet"
+                  disabled={!avatar}
+                  onClick={() => {
+                    setFile(undefined);
+                    setPhoto("");
+                    void save("");
+                  }}
+                >
+                  Remove
+                </Button>
               </div>
             </div>
-          </div>
-          <label className="field">
-            Change photo
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              onChange={(event) => {
-                const image = event.target.files?.[0];
-                if (image)
-                  void run(async () => {
-                    setPhoto(await cropAvatar(image, 1));
-                    setFile(image);
-                    setZoom(1);
-                  });
-              }}
-            />
-          </label>
-          {file && (
-            <label>
-              Zoom{" "}
-              <input
-                type="range"
-                min="1"
-                max="3"
-                step=".1"
-                value={zoom}
-                onChange={(event) => {
-                  const value = Number(event.target.value);
-                  setZoom(value);
-                  void run(async () => setPhoto(await cropAvatar(file, value)));
-                }}
-              />
-            </label>
-          )}
-          <div className="bar" aria-label="Built-in avatars">
-            {avatarIcons.map((icon, index) => (
+            <div className="stack profile-details">
+              <span className="profile-name">{user.name}</span>
+              <span className="muted">
+                {user.username ? "@" + user.username : user.email}
+              </span>
+              <div className="actions" aria-label="Roles">
+                <span
+                  className={user.role === "admin" ? "badge pro" : "badge free"}
+                >
+                  {user.role === "admin" ? "Admin" : "User"}
+                </span>
+                {user.role === "pro" && <span className="badge pro">PRO</span>}
+              </div>
+              <span>
+                Level {level} · {rewards.gems} gems
+              </span>
               <Button
-                key={icon}
-                aria-label={"Avatar " + (index + 1) + " " + icon}
-                onClick={() => {
-                  const { canvas, drawing } = avatarCanvas();
-                  drawing.fillStyle = "#2c2650";
-                  drawing.fillRect(0, 0, avatarSize, avatarSize);
-                  drawing.font = "185px Segoe UI Emoji";
-                  drawing.textAlign = "center";
-                  drawing.textBaseline = "middle";
-                  drawing.fillText(icon, avatarSize / 2, avatarSize / 2 + 10);
-                  setFile(undefined);
-                  setPhoto(canvas.toDataURL("image/png"));
-                }}
+                aria-expanded={editing}
+                onClick={() => setEditing((open) => !open)}
               >
-                {icon}
+                Edit profile
               </Button>
-            ))}
+            </div>
           </div>
-          <Button
-            onClick={() => {
-              setFile(undefined);
-              setPhoto("");
-            }}
-          >
-            Remove picture
-          </Button>
-          {localAvailable && (
-            <label className="field">
-              Username
-              <input
-                value={username ?? user.username ?? ""}
-                minLength={3}
-                maxLength={20}
-                pattern="[A-Za-z0-9_]{3,20}"
-                onChange={(event) => {
-                  setAvailability("");
-                  setUsername(event.target.value);
-                }}
-              />
-              <span role="status">{availability}</span>
-            </label>
+          {editing && (
+            <div className="stack profile-edit">
+              {file && (
+                <label>
+                  Zoom{" "}
+                  <input
+                    type="range"
+                    min="1"
+                    max="3"
+                    step=".1"
+                    value={zoom}
+                    onChange={(event) => {
+                      const value = Number(event.target.value);
+                      setZoom(value);
+                      void run(async () =>
+                        setPhoto(await cropAvatar(file, value)),
+                      );
+                    }}
+                  />
+                </label>
+              )}
+              <div className="bar" aria-label="Built-in avatars">
+                {avatarIcons.map((icon, index) => (
+                  <Button
+                    key={icon}
+                    aria-label={"Avatar " + (index + 1) + " " + icon}
+                    onClick={() => {
+                      const { canvas, drawing } = avatarCanvas();
+                      drawing.fillStyle = "#2c2650";
+                      drawing.fillRect(0, 0, avatarSize, avatarSize);
+                      drawing.font = "185px Segoe UI Emoji";
+                      drawing.textAlign = "center";
+                      drawing.textBaseline = "middle";
+                      drawing.fillText(
+                        icon,
+                        avatarSize / 2,
+                        avatarSize / 2 + 10,
+                      );
+                      setFile(undefined);
+                      setPhoto(canvas.toDataURL("image/png"));
+                    }}
+                  >
+                    {icon}
+                  </Button>
+                ))}
+              </div>
+              {localAvailable && (
+                <label className="field">
+                  Username
+                  <input
+                    value={username ?? user.username ?? ""}
+                    minLength={3}
+                    maxLength={20}
+                    pattern="[A-Za-z0-9_]{3,20}"
+                    onChange={(event) => {
+                      setAvailability("");
+                      setUsername(event.target.value);
+                    }}
+                  />
+                  <span role="status">{availability}</span>
+                </label>
+              )}
+              <label className="field">
+                Display name
+                <input
+                  value={name ?? user.name}
+                  onChange={(event) => setName(event.target.value)}
+                  maxLength={30}
+                />
+              </label>
+              <Button variant="primary" onClick={() => void save()}>
+                Save profile
+              </Button>
+            </div>
           )}
-          <label className="field">
-            Nickname
-            <input
-              value={name ?? user.name}
-              onChange={(event) => setName(event.target.value)}
-              maxLength={30}
-            />
-          </label>
-          <Button
-            onClick={() =>
-              void run(async () => {
-                await auth.update(
-                  name ?? user.name,
-                  avatar,
-                  username || undefined,
-                );
-                setMessage("Profile saved.");
-              })
-            }
-          >
-            Save profile
-          </Button>
+          {message && <Status error={error}>{message}</Status>}
         </Card>
         {!embedded && <PasswordForm />}
-        {!embedded && (
-          <Card className="stack">
-            <h2>Account removal</h2>
-            <p>
-              Another administrator can remove this account from Admin → Users.
-            </p>
-          </Card>
-        )}
-        {message && <Status error={error}>{message}</Status>}
       </div>
     </>
   );

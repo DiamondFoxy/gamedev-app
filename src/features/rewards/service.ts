@@ -69,6 +69,29 @@ export function awardChapter(id: string, xp: number, gems: number) {
   });
   return { xp, gems };
 }
+/** Tutorial task rewards: claimed once, ×1.5 when the questions pass on the first try. */
+export function awardTask(
+  id: string,
+  xp: number,
+  gems: number,
+  firstTry: boolean,
+) {
+  const current = useGuestRewards.getState();
+  const key = "task:" + id;
+  if (current.state.claims.includes(key)) return false;
+  const bonus = firstTry ? 1.5 : 1;
+  xp = Math.floor(xp * bonus);
+  gems = Math.floor(gems * bonus);
+  current.set({
+    ...current.state,
+    xp: current.state.xp + xp,
+    gems: current.state.gems + gems,
+    earned_gems: (current.state.earned_gems ?? current.state.gems) + gems,
+    claimed_at: { ...current.state.claimed_at, [key]: dateKey(new Date()) },
+    claims: [...current.state.claims, key],
+  });
+  return { xp, gems };
+}
 export function recordChapterAttempt(id: string) {
   const current = useGuestRewards.getState();
   const attempts = current.state.chapter_attempts ?? {};

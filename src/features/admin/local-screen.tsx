@@ -16,6 +16,7 @@ import { useCatalog } from "../learning/catalog";
 import type { Role } from "../learning/model";
 import { defaultRewards } from "../rewards/service";
 import { FeatureSettings } from "./feature-settings";
+import { LearningEditor } from "./learning-editor";
 import { InlinePhoto, useInlineEditor, type Target } from "./inline";
 import { resizePhoto, saveExport, useContent, type Pack } from "./local-data";
 import version from "../../../package.json";
@@ -224,6 +225,8 @@ function WorkspaceTab({
       ) : (
         <DraftEditor sections={options[tab] ?? []} collections={collections} />
       )}
+      {tab === "Content" && <LearningEditor kinds={["tutorial", "chapter"]} />}
+      {tab === "Glossary" && <LearningEditor kinds={["glossary"]} />}
       {tab === "App Settings" && (
         <>
           <AdminSelfRegistration />
