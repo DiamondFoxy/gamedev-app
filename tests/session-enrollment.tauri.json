@@ -1,6 +1,6 @@
 {
   "identifier": "com.gamedev.learning.session-smoke-071",
-  "productName": "Game Dev Learning Enrollment Verification",
+  "productName": "GameSprout Enrollment Verification",
   "build": {
     "beforeBuildCommand": null
   }

@@ -1,5 +1,5 @@
 {
   "identifier": "com.gamedev.learning.session-smoke",
-  "productName": "Game Dev Learning Session Smoke",
+  "productName": "GameSprout Session Smoke",
   "build": { "beforeBuildCommand": null }
 }

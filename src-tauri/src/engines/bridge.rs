@@ -64,7 +64,7 @@ fn write_connection(port: u16, token: &str) -> std::io::Result<()> {
     };
     let folder = file.parent().expect("connection file has a folder");
     std::fs::create_dir_all(folder)?;
-    let body = json!({ "port": port, "token": token, "app": "Game Dev Learning" }).to_string();
+    let body = json!({ "port": port, "token": token, "app": "GameSprout" }).to_string();
     let temporary = folder.join("engine-bridge.json.tmp");
     std::fs::write(&temporary, body)?;
     #[cfg(unix)]

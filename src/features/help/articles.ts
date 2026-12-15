@@ -141,7 +141,7 @@ export const articles: Article[] = [
     id: "debian-install",
     category: "Installing on Debian/Android",
     title: "Install the Debian package",
-    body: "Download the package for your architecture. Open a terminal in the download folder and run sudo apt install ./app_VERSION_amd64.deb or choose the arm64 file. Search for Game Dev Learning in your applications menu.",
+    body: "Download the package for your architecture. Open a terminal in the download folder and run sudo apt install ./app_VERSION_amd64.deb or choose the arm64 file. Search for GameSprout in your applications menu.",
   },
   {
     id: "android-install",

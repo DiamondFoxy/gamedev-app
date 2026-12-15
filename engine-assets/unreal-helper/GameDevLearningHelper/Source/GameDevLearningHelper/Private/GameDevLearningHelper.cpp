@@ -1,7 +1,7 @@
-// Game Dev Learning for Unreal Engine 5.4+.
-// Window -> Game Dev Learning shows the learner's progress and the current task's
+// GameSprout for Unreal Engine 5.4+.
+// Window -> GameSprout shows the learner's progress and the current task's
 // steps. The plugin reads ~/.gamedevlearning/engine-bridge.json, written by the
-// Game Dev Learning desktop app, and talks to it over 127.0.0.1 only.
+// GameSprout desktop app, and talks to it over 127.0.0.1 only.
 
 #include "Modules/ModuleManager.h"
 #include "Containers/Ticker.h"
@@ -91,7 +91,7 @@ public:
             ECVF_Default);
 
         FGlobalTabmanager::Get()->RegisterNomadTabSpawner(TabName, FOnSpawnTab::CreateRaw(this, &FGameDevLearningHelper::SpawnTab))
-            .SetDisplayName(LOCTEXT("TabTitle", "Game Dev Learning"))
+            .SetDisplayName(LOCTEXT("TabTitle", "GameSprout"))
             .SetMenuType(ETabSpawnerMenuType::Hidden);
 
         UToolMenus::RegisterStartupCallback(FSimpleMulticastDelegate::FDelegate::CreateRaw(this, &FGameDevLearningHelper::RegisterMenus));
@@ -127,8 +127,8 @@ private:
         FToolMenuSection& Section = Menu->FindOrAddSection(TEXT("GameDevLearning"));
         Section.AddMenuEntry(
             TEXT("OpenGameDevLearning"),
-            LOCTEXT("MenuLabel", "Game Dev Learning"),
-            LOCTEXT("MenuTip", "Your Game Dev Learning progress and the current task's steps."),
+            LOCTEXT("MenuLabel", "GameSprout"),
+            LOCTEXT("MenuTip", "Your GameSprout progress and the current task's steps."),
             FSlateIcon(),
             FUIAction(FExecuteAction::CreateLambda([] { FGlobalTabmanager::Get()->TryInvokeTab(TabName); })));
     }
@@ -178,7 +178,7 @@ private:
         if (Pending.IsValid()) { return true; }
         if (!LoadConnection())
         {
-            SetStatus(false, TEXT("Open the Game Dev Learning app on this computer."));
+            SetStatus(false, TEXT("Open the GameSprout app on this computer."));
             return true;
         }
         TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Request = FHttpModule::Get().CreateRequest();
@@ -197,7 +197,7 @@ private:
         Pending.Reset();
         if (!bConnected || !Response.IsValid())
         {
-            SetStatus(false, TEXT("Open the Game Dev Learning app on this computer."));
+            SetStatus(false, TEXT("Open the GameSprout app on this computer."));
             return;
         }
         const int32 Code = Response->GetResponseCode();
@@ -210,14 +210,14 @@ private:
         const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
         if (Code != 200 || !FJsonSerializer::Deserialize(Reader, Json) || !Json.IsValid())
         {
-            SetStatus(false, TEXT("Unexpected reply from the Game Dev Learning app."));
+            SetStatus(false, TEXT("Unexpected reply from the GameSprout app."));
             return;
         }
         const FString Body = Response->GetContentAsString();
         const bool bChanged = !bConnectedToApp || Body != LastBody;
         LastBody = Body;
         Snapshot = Json;
-        if (bChanged) { SetStatus(true, TEXT("Connected to Game Dev Learning")); }
+        if (bChanged) { SetStatus(true, TEXT("Connected to GameSprout")); }
         bool bShown = false;
         GConfig->GetBool(TEXT("GameDevLearning"), TEXT("WindowShown"), bShown, GEditorPerProjectIni);
         if (!bShown)
@@ -406,7 +406,7 @@ private:
         AddSection(Root, TEXT("\u2463 Questions"));
         AddText(Root, Bool(Task, TEXT("passed"))
             ? TEXT("Passed. Open the next task in the app.")
-            : TEXT("Answer the questions in the Game Dev Learning app when your steps are done."));
+            : TEXT("Answer the questions in the GameSprout app when your steps are done."));
     }
 
     void CheckLevel()
@@ -429,7 +429,7 @@ private:
     TSharedPtr<FJsonObject> Snapshot;
     FString Token;
     FString LastBody;
-    FString Status = TEXT("Looking for Game Dev Learning\u2026");
+    FString Status = TEXT("Looking for GameSprout\u2026");
     int32 Port = 0;
     bool bConnectedToApp = false;
 };

@@ -54,7 +54,7 @@ export function Slot({
       src={src}
       alt={
         {
-          logo: "Game Dev Learning logo",
+          logo: "GameSprout logo",
           hero_banner: "A teal game character on platforms with gold coins",
           user_avatar: "Learner avatar",
         }[name] ?? name.replaceAll("_", " ")

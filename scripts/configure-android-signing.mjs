@@ -13,7 +13,7 @@ for (const key of required)
 if (!existsSync(process.env.ANDROID_KEYSTORE_PATH))
   throw new Error("The specified Android keystore does not exist.");
 const original = readFileSync(gradle, "utf8");
-if (!original.includes("// Game Dev Learning release signing")) {
+if (!original.includes("// GameSprout release signing")) {
   const marker = /^([ \t]*)buildTypes\s*\{/m;
   const release = /^([ \t]*)(?:(?:getByName|named)\("release"\)|release)\s*\{/m;
   if (!marker.test(original) || !release.test(original))
@@ -23,7 +23,7 @@ if (!original.includes("// Game Dev Learning release signing")) {
   const updated = original
     .replace(marker, (_match, indent) =>
       [
-        indent + "// Game Dev Learning release signing",
+        indent + "// GameSprout release signing",
         indent +
           'val gameDevReleaseKey = System.getenv("ANDROID_KEYSTORE_PATH")',
         indent + "signingConfigs {",

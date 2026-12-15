@@ -3,7 +3,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Game Dev Learning",
+        "title": "GameSprout",
         "width": 1280,
         "height": 850,
         "minWidth": 420,
@@ -19,7 +19,9 @@
       "deb": {
         "depends": ["libwebkit2gtk-4.1-0", "libgtk-3-0", "librsvg2-2"],
         "recommends": ["libayatana-appindicator3-1", "gnome-keyring"],
-        "desktopTemplate": "learning.desktop"
+        "desktopTemplate": "learning.desktop",
+        "conflicts": ["game-dev-learning"],
+        "replaces": ["game-dev-learning"]
       }
     }
   }

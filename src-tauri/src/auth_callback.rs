@@ -36,7 +36,7 @@ pub fn start_auth_callback(app: AppHandle, state: State<'_, Listener>) -> Result
                     .and_then(|target| target.strip_prefix("/auth/callback?"));
                 let (status, body) = if let Some(query) = target {
                     let _ = event_app.emit("desktop-auth-callback", format!("{BASE}?{query}"));
-                    ("200 OK", "Return to Game Dev Learning to finish signing in.")
+                    ("200 OK", "Return to GameSprout to finish signing in.")
                 } else {
                     ("404 Not Found", "This is a local sign-in callback.")
                 };

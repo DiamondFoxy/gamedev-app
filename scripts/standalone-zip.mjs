@@ -21,7 +21,7 @@ if (!/^\d+\.\d+\.\d+$/.test(version))
   throw Error("Supply a numeric release version.");
 const directory = resolve("release", version);
 const proof = join(directory, "proof");
-const name = "Game-Dev-Learning";
+const name = "GameSprout";
 const platforms = {
   ["Windows/" + name + "-Setup-x64.exe"]: `app_${version}_x64-setup.exe`,
   ["Windows/" + name + "-Portable-x64.exe"]:
@@ -67,7 +67,7 @@ const guide = [
     [
       "Run uname -m to check your CPU. Use amd64 for x86_64 or arm64 for aarch64.",
       `Open a terminal in Linux-Debian and run sudo apt install ./app_${version}_amd64.deb (replace amd64 with arm64 on ARM).`,
-      "Open Game Dev Learning from the applications menu. If installation reports missing dependencies, connect to the distribution package repository and rerun apt.",
+      "Open GameSprout from the applications menu. If installation reports missing dependencies, connect to the distribution package repository and rerun apt.",
     ],
     "lesson.png",
   ],
@@ -83,7 +83,7 @@ const guide = [
     "Android",
     [
       "Copy the universal APK to the device. Open it using a file manager. If prompted, use Settings, Install unknown apps, and temporarily allow installation for that file manager.",
-      "Complete installation and open Game Dev Learning. Disable the file manager's installation permission afterward.",
+      "Complete installation and open GameSprout. Disable the file manager's installation permission afterward.",
       "Android requires matching release signatures for an in-place update. A prior debug build may need separate backup and removal before a signed build can be installed.",
     ],
     "android-api34.png",
@@ -115,7 +115,7 @@ try {
     const skip = page.getByRole("button", { name: "Skip guide" });
     if (await skip.isVisible()) await skip.click();
     await expect(
-      page.getByRole("heading", { name: "Welcome to Game Dev Learning" }),
+      page.getByRole("heading", { name: "Welcome to GameSprout" }),
     ).toBeVisible();
     const screenshot = await page.screenshot();
     files["Screenshots/web-offline.png"] = screenshot;
@@ -148,7 +148,7 @@ try {
       files["Screenshots/" + picture] = readFileSync(join(proof, picture));
   }
   const manual = [
-    "# Game Dev Learning installation guide",
+    "# GameSprout installation guide",
     "",
     `Release ${version}`,
     "",
@@ -165,7 +165,7 @@ try {
       "",
     );
     const page = pdf.addPage([595, 842]);
-    page.drawText("Game Dev Learning " + version, {
+    page.drawText("GameSprout " + version, {
       x: 48,
       y: 790,
       size: 12,
@@ -194,7 +194,7 @@ try {
   files["INSTALL_GUIDE.pdf"] = await pdf.save();
   files["INSTALL_GUIDE.md"] = Buffer.from(manual.join("\n"));
   files["README.txt"] = Buffer.from(
-    `Game Dev Learning ${version}\n\nWindows: x64 installer or portable EXE.\nLinux-Debian: choose the package for your device architecture.\nLinux-Other: x86_64 AppImage.\nAndroid: signed universal APK.\nWeb-Offline: open index.html directly in a browser.\n\nSee INSTALL_GUIDE.pdf or INSTALL_GUIDE.md. Public builds open in guest mode or allow you to create an account. Seeded test accounts are disabled. Use the demo mode for testing.\n\nDownloads and updates: https://github.com/DiamondFoxy/gamedev-releases/releases\n`,
+    `GameSprout ${version}\n\nWindows: x64 installer or portable EXE.\nLinux-Debian: choose the package for your device architecture.\nLinux-Other: x86_64 AppImage.\nAndroid: signed universal APK.\nWeb-Offline: open index.html directly in a browser.\n\nSee INSTALL_GUIDE.pdf or INSTALL_GUIDE.md. Public builds open in guest mode or allow you to create an account. Seeded test accounts are disabled. Use the demo mode for testing.\n\nDownloads and updates: https://github.com/DiamondFoxy/gamesprout-releases/releases\n`,
   );
   files["SHA256SUMS.txt"] = Buffer.from(
     Object.keys(files)

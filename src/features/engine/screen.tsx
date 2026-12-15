@@ -32,12 +32,12 @@ const pluginInfo: Record<
   unity: {
     folder: "Assets/GameDevLearningHelper",
     pick: "Choose your Unity project folder (the one with Assets and ProjectSettings)",
-    open: "Open the project in Unity. The Game Dev Learning window opens by itself; you can also use Window → Game Dev Learning.",
+    open: "Open the project in Unity. The GameSprout window opens by itself; you can also use Window → GameSprout.",
   },
   unreal: {
     folder: "Plugins/GameDevLearningHelper",
     pick: "Choose your Unreal project folder (the one with the .uproject file)",
-    open: "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → Game Dev Learning.",
+    open: "Open the project in Unreal and choose Yes when it asks to build the plugin. Then use Window → GameSprout.",
     note: "Unreal builds the plugin the first time you open the project. This needs Visual Studio 2022 with the “Game development with C++” workload.",
   },
 };

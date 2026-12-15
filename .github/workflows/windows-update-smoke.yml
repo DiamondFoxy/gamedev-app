@@ -47,7 +47,7 @@ jobs:
           GDL_BASE_VERSION: ${{ inputs.base_version }}
           GDL_LATEST_VERSION: ${{ inputs.latest_version }}
         run: |
-          $base = "https://github.com/${{ github.repository_owner }}/gamedev-releases/releases"
+          $base = "https://github.com/${{ github.repository_owner }}/gamesprout-releases/releases"
           $latest = Invoke-RestMethod "$base/latest/download/latest.json"
           if ($env:GDL_BASE_VERSION -notmatch '^\d+\.\d+\.\d+$' -or $env:GDL_LATEST_VERSION -notmatch '^\d+\.\d+\.\d+$') { throw "Expected numeric versions." }
           if ($latest.version -ne $env:GDL_LATEST_VERSION) { throw "Public latest feed differs from target." }
@@ -72,7 +72,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          $base = "https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/download/v$env:GDL_LATEST_VERSION"
+          $base = "https://github.com/${{ github.repository_owner }}/gamesprout-releases/releases/download/v$env:GDL_LATEST_VERSION"
           $file = "app_${env:GDL_LATEST_VERSION}_x64-setup.exe"
           $installer = Join-Path $env:RUNNER_TEMP $file
           New-Item -ItemType Directory -Path update-proof -Force | Out-Null
@@ -113,7 +113,7 @@ jobs:
     steps:
       - name: Launch the published AppImage
         env:
-          RELEASE_ROOT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/download/v${{ inputs.latest_version }}
+          RELEASE_ROOT: https://github.com/${{ github.repository_owner }}/gamesprout-releases/releases/download/v${{ inputs.latest_version }}
           VERSION: ${{ inputs.latest_version }}
         run: |
           sudo apt-get update -qq
@@ -127,7 +127,7 @@ jobs:
             APPIMAGE_EXTRACT_AND_RUN=1 "./app_${VERSION}.AppImage" &
             pid=$!
             trap "kill $pid 2>/dev/null || true" EXIT
-            timeout 60 xdotool search --sync --onlyvisible --name "Game Dev Learning"
+            timeout 60 xdotool search --sync --onlyvisible --name "GameSprout"
             sleep 5
             import -window root proof/appimage.png
           '

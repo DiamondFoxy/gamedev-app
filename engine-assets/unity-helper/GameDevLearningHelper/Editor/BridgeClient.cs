@@ -10,7 +10,7 @@ namespace GameDevLearning
     public enum BridgeState { Starting, Connected, AppClosed, Reinstall, Error }
 
     /// <summary>
-    /// Connects to the Game Dev Learning desktop app on this computer. The app
+    /// Connects to the GameSprout desktop app on this computer. The app
     /// writes its port and a private token to ~/.gamedevlearning/engine-bridge.json.
     /// </summary>
     [InitializeOnLoad]
@@ -24,7 +24,7 @@ namespace GameDevLearning
 
         public static Snapshot Latest { get; private set; }
         public static BridgeState State { get; private set; } = BridgeState.Starting;
-        public static string Message { get; private set; } = "Looking for Game Dev Learning…";
+        public static string Message { get; private set; } = "Looking for GameSprout…";
         public static event Action Changed;
 
         static string OpenedKey => "GameDevLearning.WindowShown." + ProjectName;
@@ -76,7 +76,7 @@ namespace GameDevLearning
             next = EditorApplication.timeSinceStartup + Interval;
             if (!LoadConnection())
             {
-                Set(BridgeState.AppClosed, "Open the Game Dev Learning app on this computer.");
+                Set(BridgeState.AppClosed, "Open the GameSprout app on this computer.");
                 return;
             }
             pending = UnityWebRequest.Get(Url("/v1/snapshot"));
@@ -90,7 +90,7 @@ namespace GameDevLearning
             if (request.result == UnityWebRequest.Result.ConnectionError)
             {
                 connection = null;
-                Set(BridgeState.AppClosed, "Open the Game Dev Learning app on this computer.");
+                Set(BridgeState.AppClosed, "Open the GameSprout app on this computer.");
                 return;
             }
             if (request.responseCode == 401 || request.responseCode == 403)
@@ -113,7 +113,7 @@ namespace GameDevLearning
                 Set(BridgeState.Error, "Unexpected reply from the app: " + error.Message);
                 return;
             }
-            Set(BridgeState.Connected, "Connected to Game Dev Learning");
+            Set(BridgeState.Connected, "Connected to GameSprout");
             if (!EditorPrefs.GetBool(OpenedKey, false))
             {
                 EditorPrefs.SetBool(OpenedKey, true);

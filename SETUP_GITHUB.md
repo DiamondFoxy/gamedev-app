@@ -36,7 +36,7 @@ Do not deploy the mock as the production relay. The production implementation st
 
 ### Desktop updates from GitHub Releases
 
-The public update feed is `https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/latest.json`. GitHub Actions builds signed Windows and AppImage updates and a signed Android release when Android keys are configured. The release job uploads the installers, signatures, update manifest, and SHA-256 checksums as an Actions artifact. Set `RELEASE_REPO_TOKEN` with Contents write permission on the public release repository for automatic publication.
+The public update feed is `https://github.com/DiamondFoxy/gamesprout-releases/releases/latest/download/latest.json`. GitHub Actions builds signed Windows and AppImage updates and a signed Android release when Android keys are configured. The release job uploads the installers, signatures, update manifest, and SHA-256 checksums as an Actions artifact. Set `RELEASE_REPO_TOKEN` with Contents write permission on the public release repository for automatic publication.
 
 Install the first updater-enabled installer from GitHub Releases once, then use **Settings → General → Check for updates** after a higher version is published. A build made without the updater configuration cannot bootstrap itself. Debian and Android users can download a platform package from the release page. Keep the same desktop signing key for subsequent releases.
 
@@ -54,6 +54,6 @@ The callback creates the gitignored `.env.github-app` file with the app ID and t
 
 Run `node scripts/setup-github-app.mjs --pages` and open http://127.0.0.1:8800. Create the private publisher GitHub App and install it on **gamedev-content** only. It requests **Contents: Read and write** with webhooks disabled. The callback sets the source repository’s `MVP_PUBLISH_APP_ID` variable and `MVP_PUBLISH_APP_PRIVATE_KEY` secret and saves a local backup in the ignored `.env.github-pages-app` file.
 
-Run **Publish public MVP through GitHub App** from the Actions tab in `gamedev-app`. It pushes the built site to the public content repository’s `gh-pages` branch. After the first push, open **gamedev-content → Settings → Pages**, choose **Deploy from a branch**, select `gh-pages` and `/` (root), and save. Verify the deployed site before sharing it with testers.
+Run **Publish public MVP through GitHub App** from the Actions tab in `gamesprout`. It pushes the built site to the public content repository’s `gh-pages` branch. After the first push, open **gamedev-content → Settings → Pages**, choose **Deploy from a branch**, select `gh-pages` and `/` (root), and save. Verify the deployed site before sharing it with testers.
 
-For the separate admin device authorization app, open **Settings → Developer settings → OAuth Apps → New OAuth App**. Set the application name to **GameDev Admin**, homepage to `https://github.com/DiamondFoxy/gamedev-app`, callback to `http://127.0.0.1:8799/oauth`, and enable **Device Flow**. The app client for this flow is still pending.
+For the separate admin device authorization app, open **Settings → Developer settings → OAuth Apps → New OAuth App**. Set the application name to **GameSprout Admin**, homepage to `https://github.com/DiamondFoxy/gamesprout`, callback to `http://127.0.0.1:8799/oauth`, and enable **Device Flow**. The app client for this flow is still pending.

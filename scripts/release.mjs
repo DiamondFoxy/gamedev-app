@@ -92,7 +92,7 @@ execFileSync(
 );
 if (git("diff", "--cached", "--name-only"))
   git("commit", "-m", "Release " + tag);
-git("tag", "-a", tag, "-m", "Game Dev Learning " + tag);
+git("tag", "-a", tag, "-m", "GameSprout " + tag);
 git(
   "push",
   "--atomic",

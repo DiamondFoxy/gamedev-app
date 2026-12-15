@@ -25,7 +25,7 @@ import { applyWindow, currentSize, desktop, type Mode } from "./window";
 import { SignInDiagnostics } from "./sign-in-diagnostics";
 import { NotificationSettings } from "../rewards/notifications";
 const githubReleases =
-  "https://github.com/DiamondFoxy/gamedev-releases/releases/latest";
+  "https://github.com/DiamondFoxy/gamesprout-releases/releases/latest";
 const tabs = [
   "Display",
   "Appearance",

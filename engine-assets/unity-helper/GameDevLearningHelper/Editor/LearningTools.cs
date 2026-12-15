@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public static class LearningTools
 {
-    [MenuItem("Tools/Game Dev Learning/Check Current Scene")]
+    [MenuItem("Tools/GameSprout/Check Current Scene")]
     private static void CheckCurrentScene()
     {
         Scene scene = SceneManager.GetActiveScene();

@@ -4,20 +4,20 @@ test("public Home loads the shipped brand and Creator Tier pricing", async ({
   page,
 }) => {
   await page.goto("/#/");
-  await expect(page).toHaveTitle(/Game Dev Learning/);
+  await expect(page).toHaveTitle(/GameSprout/);
   await expect(
-    page.getByRole("heading", { name: "Welcome to Game Dev Learning" }),
+    page.getByRole("heading", { name: "Welcome to GameSprout" }),
   ).toBeVisible();
   await expect(page.locator("body")).not.toContainText(
     /\[App Name\]|logo\s*·\s*240|hero_banner|user_avatar/,
   );
   for (const image of [
-    "Game Dev Learning logo",
+    "GameSprout logo",
     "A teal game character on platforms with gold coins",
     "Learner avatar",
   ]) {
     const visual = page.getByAltText(image, { exact: true }).first();
-    if (image === "Game Dev Learning logo" && !(await visual.count())) continue;
+    if (image === "GameSprout logo" && !(await visual.count())) continue;
     await expect(visual).toHaveJSProperty("complete", true);
     await expect
       .poll(() =>
@@ -33,7 +33,7 @@ test("public Home loads the shipped brand and Creator Tier pricing", async ({
   ).toBeVisible();
 });
 const screens = [
-  ["", "Welcome to Game Dev Learning"],
+  ["", "Welcome to GameSprout"],
   ["paths", "Tutorials"],
   ["glossary", "Game Dev Glossary"],
   ["engine", "Engine Connect"],

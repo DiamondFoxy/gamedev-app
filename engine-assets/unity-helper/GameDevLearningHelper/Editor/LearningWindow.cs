@@ -3,17 +3,17 @@ using UnityEngine;
 
 namespace GameDevLearning
 {
-    /// <summary>Window → Game Dev Learning: progress and the current task's steps.</summary>
+    /// <summary>Window → GameSprout: progress and the current task's steps.</summary>
     public class LearningWindow : EditorWindow
     {
         Vector2 scroll;
         GUIStyle wrap;
         GUIStyle heading;
 
-        [MenuItem("Window/Game Dev Learning")]
+        [MenuItem("Window/GameSprout")]
         public static void Open()
         {
-            var window = GetWindow<LearningWindow>("Game Dev Learning");
+            var window = GetWindow<LearningWindow>("GameSprout");
             window.minSize = new Vector2(300, 320);
             window.Show();
         }
@@ -113,7 +113,7 @@ namespace GameDevLearning
             }
 
             Section("④ Questions");
-            GUILayout.Label(task.passed ? "Passed. Open the next task in the app." : "Answer the questions in the Game Dev Learning app when your steps are done.", wrap);
+            GUILayout.Label(task.passed ? "Passed. Open the next task in the app." : "Answer the questions in the GameSprout app when your steps are done.", wrap);
         }
 
         void StepView(LearningTask task, Step step)

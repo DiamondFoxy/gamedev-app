@@ -1,21 +1,21 @@
-# Game Dev Learning · Offline edition
+# GameSprout · Offline edition
 
 The installed app stores accounts, progress, preferences, Code Lab snippets, and published admin edits on the device. You can open it without a Supabase project or internet connection. The web build supports the guest learning experience using IndexedDB.
 
 ## Windows downloads
 
-Download the Windows x64 setup EXE or MSI from the [latest public release](https://github.com/DiamondFoxy/gamedev-releases/releases/latest). Install one package. The Standalone Setup archive also contains a portable executable. Use **Settings → General → Check for updates** on v0.9.1 or later.
+Download the Windows x64 setup EXE or MSI from the [latest public release](https://github.com/DiamondFoxy/gamesprout-releases/releases/latest). Install one package. The Standalone Setup archive also contains a portable executable. Use **Settings → General → Check for updates** on v0.9.1 or later.
 
 ## Linux and Android installation
 
-The Linux packages and signed Android APK are on the [latest public release](https://github.com/DiamondFoxy/gamedev-releases/releases/latest). Replace the example filenames below with the package you downloaded.
+The Linux packages and signed Android APK are on the [latest public release](https://github.com/DiamondFoxy/gamesprout-releases/releases/latest). Replace the example filenames below with the package you downloaded.
 
 ### Debian and Linux
 
 1. Open a terminal in the folder containing the download.
 2. Run `sudo apt install ./app_0.5.0_amd64.deb`. On an ARM64 installation use `app_0.5.0_arm64.deb`.
-3. Open **Game Dev Learning** from the applications menu or run `game-dev-learning` in a terminal.
-4. To uninstall the app, run `sudo apt remove game-dev-learning`. Keep the data folder if you want to use your accounts and progress again.
+3. Open **GameSprout** from the applications menu or run `game-dev-learning` in a terminal.
+4. To uninstall the app, run `sudo apt remove game-sprout` (the package was called `game-dev-learning` before 0.9.8; installing 0.9.8 replaces it). Keep the data folder if you want to use your accounts and progress again.
 
 For an AppImage, run `chmod +x ./app_0.5.0.AppImage` and open it. If the Debian installation reports a missing WebKitGTK package, run `sudo apt update` and install `libwebkit2gtk-4.1-0 libgtk-3-0 librsvg2-2` from the distribution repositories before retrying.
 
@@ -102,7 +102,7 @@ sudo apt install ./src-tauri/target/release/bundle/deb/YOUR_BUNDLE.deb
 game-dev-learning
 ```
 
-Open **Game Dev Learning** from the application menu. To use the AppImage, make it executable with `chmod +x` and open it. Use the arm64 artifacts on an ARM64 Linux device. Removing the package leaves your data folder in place. The tag workflow uses Debian 12 containers and has an X11 smoke test. Run the desktop checks on your target operating system, including file pickers, display controls, and keyring access under GNOME or KDE.
+Open **GameSprout** from the application menu. To use the AppImage, make it executable with `chmod +x` and open it. Use the arm64 artifacts on an ARM64 Linux device. Removing the package leaves your data folder in place. The tag workflow uses Debian 12 containers and has an X11 smoke test. Run the desktop checks on your target operating system, including file pickers, display controls, and keyring access under GNOME or KDE.
 
 ### Android arm64
 
@@ -145,8 +145,8 @@ The local Admin self-registration switch remains under Admin → App Settings. S
 
 ## Installer-only public repository
 
-Download installers and checksums from [Game Dev Learning Releases](https://github.com/DiamondFoxy/gamedev-releases/releases). Builds older than 0.9.1 use the former feed and require a one-time reinstall from the new repository. Windows and AppImage updates use the Tauri signature and the configured public key. Debian and Android downloads verify the published SHA-256 checksum before offering the saved installer.
+Download installers and checksums from [GameSprout Releases](https://github.com/DiamondFoxy/gamesprout-releases/releases). Builds older than 0.9.1 use the former feed and require a one-time reinstall from the new repository. Windows and AppImage updates use the Tauri signature and the configured public key. Debian and Android downloads verify the published SHA-256 checksum before offering the saved installer.
 
-The release workflow builds signed artifacts on version tags. For automatic cross-repository publishing, set the source repository Actions secret `RELEASE_REPO_TOKEN` to a fine-grained token with Contents write permission on `gamedev-releases`. Otherwise download the `signed-public-release` workflow artifact and publish its files to that repository with the authenticated GitHub CLI. The public repository only contains releases. Keep content updates on `gamedev-content`.
+The release workflow builds signed artifacts on version tags. For automatic cross-repository publishing, set the source repository Actions secret `RELEASE_REPO_TOKEN` to a fine-grained token with Contents write permission on `gamesprout-releases`. Otherwise download the `signed-public-release` workflow artifact and publish its files to that repository with the authenticated GitHub CLI. The public repository only contains releases. Keep content updates on `gamedev-content`.
 
 Run `pnpm standalone:web` to build the double-click offline guest file. With the published assets and SHA256SUMS.txt under `release/<version>/`, run `pnpm standalone:zip`. Use `pnpm standalone:zip <version>` when assembling an older release with its corresponding web build.

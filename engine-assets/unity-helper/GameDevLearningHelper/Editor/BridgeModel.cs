@@ -3,7 +3,7 @@ using System;
 
 namespace GameDevLearning
 {
-    // Mirrors the JSON the Game Dev Learning app serves at /v1/snapshot.
+    // Mirrors the JSON the GameSprout app serves at /v1/snapshot.
     [Serializable] public class Snapshot
     {
         public bool connected;

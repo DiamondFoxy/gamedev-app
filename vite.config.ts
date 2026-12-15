@@ -116,8 +116,8 @@ export default defineConfig(({ mode }) => ({
       registerType: "autoUpdate",
       injectRegister: null,
       manifest: {
-        name: "Game Dev Learning",
-        short_name: "Game Dev Learning",
+        name: "GameSprout",
+        short_name: "GameSprout",
         theme_color: "#181825",
         background_color: "#1e1e2e",
         display: "standalone",

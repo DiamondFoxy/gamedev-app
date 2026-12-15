@@ -73,7 +73,7 @@ export function bridgeSnapshot(input: {
     ).length;
   const result = input.item ? input.results[input.item.id] : undefined;
   return {
-    app: { name: "Game Dev Learning", version: appConfig.version },
+    app: { name: "GameSprout", version: appConfig.version },
     learner: {
       name: input.name,
       plan: input.plan,

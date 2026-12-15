@@ -25,7 +25,7 @@ const repositories = pages
   : "gamedev-data and gamedev-support";
 const manifest = {
   name: owner + " " + appName,
-  url: "https://github.com/" + owner + "/gamedev-app",
+  url: "https://github.com/" + owner + "/gamesprout",
   redirect_url: origin + "/callback",
   public: false,
   hook_attributes: { active: false },
@@ -101,7 +101,7 @@ const server = createServer(async (request, response) => {
       { flag: "wx", mode: 0o600 },
     );
     if (pages) {
-      const repository = owner + "/gamedev-app";
+      const repository = owner + "/gamesprout";
       await run(gh, [
         "variable",
         "set",

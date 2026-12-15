@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Rename Game Dev Learning to GameSprout: the window, installers, Start menu, help, and the Unity, Unreal and Godot plugin menus. Your progress, accounts and plugins carry over. On Windows the update keeps your install folder and renames its shortcuts. On Debian the new `game-sprout` package replaces `game-dev-learning`.
+- Move downloads and updates to github.com/DiamondFoxy/gamesprout-releases. Links to the old address redirect there.
+
 ## 0.9.7
 
 - Add 5 gem courses that unlock only with reward gems, on every plan: Puzzle Game Design, Roguelike Dungeons, Boss Battle Design, Inventory & Crafting, and Tilemaps & World Building. They have 15 lessons and 30 tasks, each with ① What to do, ② Where to find it, ③ How to do it and ④ Questions for our editor, Unity, Unreal and Godot. Unlock them from the course page, the lesson page or Rewards → Gem courses.

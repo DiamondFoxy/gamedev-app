@@ -4,7 +4,7 @@ import { androidRelease, releaseMetadata } from "./android-release";
 it("requires the versioned official APK URL and a SHA-256 digest", () => {
   const version = "0.9.6";
   const url =
-    "https://github.com/DiamondFoxy/gamedev-releases/releases/download/v0.9.6/app_0.9.6.apk";
+    "https://github.com/DiamondFoxy/gamesprout-releases/releases/download/v0.9.6/app_0.9.6.apk";
   const feed = {
     version,
     notes: "Test release",
@@ -20,7 +20,7 @@ it("requires the versioned official APK URL and a SHA-256 digest", () => {
 
 it("links only to the signed universal APK name on the stable GitHub release", () => {
   const url =
-    "https://github.com/DiamondFoxy/gamedev-releases/releases/download/v0.9.0/app_0.9.0.apk";
+    "https://github.com/DiamondFoxy/gamesprout-releases/releases/download/v0.9.0/app_0.9.0.apk";
   const base = { draft: false, prerelease: false, tag_name: "v0.9.0" };
   const asset = { name: "app_0.9.0.apk", browser_download_url: url };
   expect(androidRelease({ ...base, assets: [asset] })).toEqual({

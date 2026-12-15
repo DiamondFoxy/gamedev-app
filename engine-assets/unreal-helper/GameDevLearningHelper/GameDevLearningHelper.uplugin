@@ -2,10 +2,10 @@
   "FileVersion": 3,
   "Version": 2,
   "VersionName": "1.0.0",
-  "FriendlyName": "Game Dev Learning",
-  "Description": "Shows your Game Dev Learning progress and the current task's steps inside the Unreal Editor. Connects only to the Game Dev Learning app on this computer.",
+  "FriendlyName": "GameSprout",
+  "Description": "Shows your GameSprout progress and the current task's steps inside the Unreal Editor. Connects only to the GameSprout app on this computer.",
   "Category": "Editor",
-  "CreatedBy": "Game Dev Learning",
+  "CreatedBy": "GameSprout",
   "EnabledByDefault": true,
   "CanContainContent": false,
   "Modules": [

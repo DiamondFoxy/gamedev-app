@@ -79,7 +79,7 @@ pub fn install(engine: Engine, project: &Path, archive: Vec<u8>) -> Result<(), S
         std::io::Write::write_all(&mut file, &data).map_err(|error| error.to_string())?;
     }
     if existing {
-        // Replace an earlier Game Dev Learning helper, keeping it until the new one is in place.
+        // Replace an earlier helper (including one installed by Game Dev Learning), keeping it until the new one is in place.
         let previous = tempfile::Builder::new().prefix(".helper-old-").tempdir_in(&parent).map_err(|error| error.to_string())?;
         let backup = previous.path().join("GameDevLearningHelper");
         fs::rename(&target, &backup).map_err(|error| error.to_string())?;

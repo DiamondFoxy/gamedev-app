@@ -6,7 +6,7 @@ use std::{
 };
 use tauri::Manager;
 
-const RELEASES: &str = "https://github.com/DiamondFoxy/gamedev-releases/releases/download/";
+const RELEASES: &str = "https://github.com/DiamondFoxy/gamesprout-releases/releases/download/";
 
 #[tauri::command]
 pub async fn fetch_release_metadata() -> Result<Option<serde_json::Value>, String> {
@@ -14,7 +14,7 @@ pub async fn fetch_release_metadata() -> Result<Option<serde_json::Value>, Strin
         .timeout(Duration::from_secs(4))
         .build().map_err(|_| "Could not initialize the update check.")?;
     let mut response = client
-        .get("https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/update.json")
+        .get("https://github.com/DiamondFoxy/gamesprout-releases/releases/latest/download/update.json")
         .send().await.map_err(|_| "The update metadata is unavailable.")?;
     if response.status() == reqwest::StatusCode::NOT_FOUND {
         return Ok(None);

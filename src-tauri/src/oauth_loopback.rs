@@ -38,7 +38,7 @@ pub fn oauth_loopback(app: tauri::AppHandle, state: String) -> Result<String, St
                 let _ = stream.write_all(b"HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n");
                 continue;
             }
-            let message = "Return to Game Dev Learning to finish signing in.";
+            let message = "Return to GameSprout to finish signing in.";
             let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{message}", message.len());
             let _ = app.emit("oauth-loopback", format!("{base}?{query}"));
             break;

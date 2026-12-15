@@ -206,7 +206,7 @@ async function checkPages(root) {
       "http://127.0.0.1:" + server.address().port + "/index.html",
     );
     await expect(
-      page.getByRole("heading", { name: "Welcome to Game Dev Learning" }),
+      page.getByRole("heading", { name: "Welcome to GameSprout" }),
     ).toBeVisible();
     await page.goto(
       pathToFileURL(join(root, "stage6", "web", "sample-export", "index.html"))

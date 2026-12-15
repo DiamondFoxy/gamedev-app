@@ -3,7 +3,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Game Dev Learning",
+        "title": "GameSprout",
         "width": 1280,
         "height": 850,
         "minWidth": 420,
@@ -12,5 +12,15 @@
       }
     ]
   },
-  "bundle": { "targets": ["nsis", "msi"] }
+  "bundle": {
+    "targets": ["nsis", "msi"],
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      },
+      "wix": {
+        "upgradeCode": "B7E35DE3-F146-5467-B3AA-867A2D4DA351"
+      }
+    }
+  }
 }

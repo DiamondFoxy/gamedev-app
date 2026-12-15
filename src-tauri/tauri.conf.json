@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Game Dev Learning",
+  "productName": "GameSprout",
   "version": "../package.json",
   "identifier": "com.gamedev.learning",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Game Dev Learning",
+        "title": "GameSprout",
         "width": 1280,
         "height": 850,
         "minWidth": 420,
@@ -51,7 +51,7 @@
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEM2Mzk5MzIyMzA2RjM1MkMKUldRc05XOHdJcE01eGxieE0rbXAvelBVTi9TSDNrWjd2Z3c4Nml4c2NKRDRjRThOSzJxUFhmd1gK",
       "endpoints": [
-        "https://github.com/DiamondFoxy/gamedev-releases/releases/latest/download/latest.json"
+        "https://github.com/DiamondFoxy/gamesprout-releases/releases/latest/download/latest.json"
       ]
     }
   }

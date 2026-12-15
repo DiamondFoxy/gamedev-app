@@ -181,9 +181,7 @@ try {
         .getByRole("button", { name: "Edit name", exact: true })
         .first()
         .press("Enter");
-      await page
-        .getByLabel("Draft name")
-        .fill("Game Dev Learning · local draft");
+      await page.getByLabel("Draft name").fill("GameSprout · local draft");
       await screen("admin-edit-text");
       await page
         .getByRole("button", { name: "Save draft", exact: true })

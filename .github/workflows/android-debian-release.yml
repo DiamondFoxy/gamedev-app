@@ -78,7 +78,7 @@ jobs:
             cd "$HOME"
             export WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1
             gtk-launch "$1"
-            window="$(timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning" | head -1)"
+            window="$(timeout 25 xdotool search --sync --onlyvisible --name "GameSprout" | head -1)"
             xdotool windowfocus --sync "$window"
             xdotool key ctrl+k
             sleep 1
@@ -90,7 +90,7 @@ jobs:
             import -window root "$2/lesson.png"
             pkill -f "^/usr/bin/game-dev-learning" || true
             game-dev-learning &
-            timeout 25 xdotool search --sync --onlyvisible --name "Game Dev Learning"
+            timeout 25 xdotool search --sync --onlyvisible --name "GameSprout"
           ' smoke "$desktop" "$proof"
           mkdir -p proof
           cp "$proof/"*.png proof/
@@ -102,7 +102,7 @@ jobs:
       - name: Build AppImage on the same Debian base
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
-          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/latest/download/latest.json
+          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamesprout-releases/releases/latest/download/latest.json
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
           APPIMAGE_EXTRACT_AND_RUN: "1"
@@ -131,7 +131,7 @@ jobs:
       - name: Build Windows installers
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY }}
-          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamedev-releases/releases/latest/download/latest.json
+          TAURI_UPDATER_ENDPOINT: https://github.com/${{ github.repository_owner }}/gamesprout-releases/releases/latest/download/latest.json
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: pnpm build:win
@@ -224,7 +224,7 @@ jobs:
           path: bundles
       - name: Assemble signed release
         env:
-          RELEASE_REPOSITORY: ${{ github.repository_owner }}/gamedev-releases
+          RELEASE_REPOSITORY: ${{ github.repository_owner }}/gamesprout-releases
         run: |
           if [[ "$GITHUB_REF" != refs/tags/* ]]; then
             export GITHUB_REF_NAME="v$(node -p 'require("./package.json").version')"
@@ -259,7 +259,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.RELEASE_REPO_TOKEN }}
-          GH_REPO: ${{ github.repository_owner }}/gamedev-releases
+          GH_REPO: ${{ github.repository_owner }}/gamesprout-releases
           TAG: ${{ github.ref_name }}
         run: |
           TAG="${TAG%%-rebuild.*}"

@@ -1,10 +1,10 @@
-# Game Dev Learning MVP
+# GameSprout MVP
 
-Game Dev Learning helps beginners build a game without writing code. Start on Home with the playable jump demo, then open **Create** to edit a template, test the node graph, and export a playable Web game.
+GameSprout helps beginners build a game without writing code. Start on Home with the playable jump demo, then open **Create** to edit a template, test the node graph, and export a playable Web game.
 
 ## Public test link
 
-The public site is configured at [Game Dev Learning MVP](https://diamondfoxy.github.io/gamedev-content/). Testers can start the consent form and six-task journey at [MVP user testing](https://diamondfoxy.github.io/gamedev-content/?test=1). Share the testing link after the Publish guest MVP workflow verifies the deployment.
+The public site is configured at [GameSprout MVP](https://diamondfoxy.github.io/gamedev-content/). Testers can start the consent form and six-task journey at [MVP user testing](https://diamondfoxy.github.io/gamedev-content/?test=1). Share the testing link after the Publish guest MVP workflow verifies the deployment.
 
 ## Local testing
 

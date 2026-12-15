@@ -1,6 +1,6 @@
 import { version } from "../package.json";
 export const appConfig = {
-  name: "Game Dev Learning",
+  name: "GameSprout",
   tagline: "Learn to make games, one lesson at a time.",
   version,
   logo: import.meta.env.BASE_URL + "gdl-logo.svg",
