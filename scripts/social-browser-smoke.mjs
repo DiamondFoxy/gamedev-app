@@ -79,20 +79,17 @@ try {
     await page
       .getByRole("button", { name: "Continue with " + provider })
       .click();
-    await expect(
-      page.getByText(/Mock OAuth Learner · learner@example.test/),
-    ).toBeVisible();
+    const profile = page.locator(".profile-card");
+    await expect(profile).toContainText("Mock OAuth Learner");
+    await expect(profile).toContainText("learner@example.test");
     await page.reload();
-    await expect(
-      page.getByText(/Mock OAuth Learner · learner@example.test/),
-    ).toBeVisible();
+    await expect(profile).toContainText("Mock OAuth Learner");
+    await expect(profile).toContainText("learner@example.test");
     await page
       .locator("main")
       .getByRole("button", { name: "Sign out", exact: true })
       .click();
-    await expect(
-      page.getByText(/Mock OAuth Learner · learner@example.test/),
-    ).toHaveCount(0);
+    await expect(profile).toHaveCount(0);
   }
   expect([...links]).toEqual(["google", "github"]);
   console.log(
