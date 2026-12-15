@@ -13,3 +13,5 @@ database_id = "87e7ed90-5c58-497a-afb4-aefd7455ca3f"
 
 [env.production.vars]
 RELAY_PUBLIC_URL = "https://game-dev-learning-relay.game-dev-learning.workers.dev"
+GITHUB_CLIENT_ID = "Ov23lihW5JsWRz73qXlW"
+GOOGLE_CLIENT_ID = "422920712903-0alj9a2osb3qg5al2votldsps3pj6bvd.apps.googleusercontent.com"
