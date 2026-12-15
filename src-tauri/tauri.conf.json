@@ -36,7 +36,7 @@
     ],
     "category": "Education",
     "android": {
-      "versionCode": 9005
+      "versionCode": 9006
     },
     "linux": {
       "deb": {
