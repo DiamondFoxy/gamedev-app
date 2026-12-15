@@ -44,7 +44,8 @@ Deno.serve(async (request) => {
     if (
       action === "checkout" &&
       interval !== "monthly" &&
-      interval !== "yearly"
+      interval !== "yearly" &&
+      interval !== "weekly"
     )
       return reply({ error: "Choose a billing interval" }, 400);
     if (!customer) {
@@ -82,7 +83,11 @@ Deno.serve(async (request) => {
     )
       return reply({ error: "Manage your existing subscription first" }, 409);
     const price = env(
-      interval === "yearly" ? "STRIPE_PRICE_YEARLY" : "STRIPE_PRICE_MONTHLY",
+      interval === "weekly"
+        ? "STRIPE_PRICE_WEEKLY"
+        : interval === "yearly"
+          ? "STRIPE_PRICE_YEARLY"
+          : "STRIPE_PRICE_MONTHLY",
     );
     const checkout = await stripe.checkout.sessions.create(
       {

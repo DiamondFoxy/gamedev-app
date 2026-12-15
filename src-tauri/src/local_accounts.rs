@@ -70,7 +70,7 @@ const SCHEMA: &str = "
     CREATE TABLE IF NOT EXISTS users(
         id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE COLLATE NOCASE,
         password_hash TEXT NOT NULL, recovery_hash TEXT,
-        role TEXT NOT NULL CHECK(role IN ('free','pro','admin')), avatar TEXT NOT NULL DEFAULT '',
+        role TEXT NOT NULL CHECK(role IN ('free','plus','pro','admin')), avatar TEXT NOT NULL DEFAULT '',
         created_at INTEGER NOT NULL, last_login INTEGER, failed_attempts INTEGER NOT NULL DEFAULT 0,
         locked_until INTEGER NOT NULL DEFAULT 0, must_change INTEGER NOT NULL DEFAULT 0
     );
@@ -129,6 +129,7 @@ pub fn database(app: &AppHandle) -> Result<Connection, String> {
     let mut initialized = INITIALIZED.lock().map_err(failure)?;
     if !*initialized {
         db.execute_batch(SCHEMA).map_err(failure)?;
+        allow_plus_role(&mut db)?;
         local_sessions::init(&db).map_err(failure)?;
         remove_legacy_admin_setup(&db)?;
         seed(&mut db)?;
@@ -145,6 +146,40 @@ pub fn database(app: &AppHandle) -> Result<Connection, String> {
         });
     });
     Ok(db)
+}
+/// Databases created before Learner Plus only accept free, pro and admin.
+/// Rebuild the users table with the wider role check, keeping every row.
+fn allow_plus_role(db: &mut Connection) -> Result<(), String> {
+    let definition: String = db
+        .query_row("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'", [], |row| row.get(0))
+        .map_err(failure)?;
+    if definition.contains("'plus'") {
+        return Ok(());
+    }
+    let rebuilt = definition
+        .replacen("CREATE TABLE users", "CREATE TABLE users_plus", 1)
+        .replacen("CHECK(role IN ('free','pro','admin'))", "CHECK(role IN ('free','plus','pro','admin'))", 1);
+    if !rebuilt.contains("'plus'") || !rebuilt.contains("users_plus") {
+        return Err("Could not upgrade the local accounts table.".into());
+    }
+    db.execute_batch("PRAGMA foreign_keys=OFF;").map_err(failure)?;
+    let result = (|| {
+        let tx = db.transaction().map_err(failure)?;
+        tx.execute_batch(&rebuilt).map_err(failure)?;
+        tx.execute_batch(
+            "INSERT INTO users_plus SELECT * FROM users; DROP TABLE users; ALTER TABLE users_plus RENAME TO users;",
+        )
+        .map_err(failure)?;
+        let broken: i64 = tx
+            .query_row("SELECT count(*) FROM pragma_foreign_key_check", [], |row| row.get(0))
+            .map_err(failure)?;
+        if broken > 0 {
+            return Err("The local accounts upgrade found broken links.".into());
+        }
+        tx.commit().map_err(failure)
+    })();
+    db.execute_batch("PRAGMA foreign_keys=ON;").map_err(failure)?;
+    result
 }
 fn daily_backup(app: &AppHandle) -> Result<(), String> {
     let dir = app.path().app_data_dir().map_err(failure)?;
@@ -414,10 +449,10 @@ fn add_user(db: &mut Connection, data: &Value, enrollment: Enrollment<'_>) -> Re
         Enrollment::FirstAdmin if !needs_first_admin(&tx)? =>
             return Err("This device already has an admin.".into()),
         Enrollment::FirstAdmin => ("admin", Some((email.clone(), "Created first admin"))),
-        Enrollment::ByAdmin { actor, role } if ["free", "pro", "admin"].contains(&role) =>
+        Enrollment::ByAdmin { actor, role } if ["free", "plus", "pro", "admin"].contains(&role) =>
             (role, Some((actor.to_owned(), if role=="admin" {"Created admin"} else {"Created user"}))),
         Enrollment::ByAdmin { .. } => {
-            return Err("Choose Free, Creator Tier, or Admin.".into())
+            return Err("Choose Free, Learner Plus, Creator Tier, or Admin.".into())
         }
         Enrollment::SelfRegistration => {
             if needs_first_admin(&tx)? { return Err("Use first-admin setup for this device.".into()); }
@@ -851,7 +886,7 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
                     }
                     if action=="adminRole" {
                         let role=field(&data,"role")?;
-                        if !["free","pro","admin"].contains(&role) {return Err("Choose a valid role.".into());}
+                        if !["free","plus","pro","admin"].contains(&role) {return Err("Choose a valid role.".into());}
                         let tx=db.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).map_err(failure)?;
                         let target_user=user(&tx,target)?;
                         if role!="admin" {protect_last_admin(&tx,&target_user)?;}
@@ -941,6 +976,27 @@ pub async fn local_account(app: AppHandle, action: String, data: Value) -> Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn older_databases_accept_the_plus_role_after_upgrade() {
+        let mut db = Connection::open_in_memory().unwrap();
+        db.execute_batch("PRAGMA foreign_keys=ON;").unwrap();
+        db.execute_batch(&SCHEMA.replacen("'free','plus','pro','admin'", "'free','pro','admin'", 1)).unwrap();
+        db.execute(
+            "INSERT INTO users(id,name,email,password_hash,role,created_at) VALUES('u1','Learner','learner@example.test','hash','free',1)",
+            [],
+        )
+        .unwrap();
+        db.execute("INSERT INTO learner_state(user_id,name,value) VALUES('u1','progress','{}')", []).unwrap();
+        assert!(db.execute("UPDATE users SET role='plus' WHERE id='u1'", []).is_err());
+        allow_plus_role(&mut db).unwrap();
+        db.execute("UPDATE users SET role='plus' WHERE id='u1'", []).unwrap();
+        let kept: i64 = db.query_row("SELECT count(*) FROM learner_state WHERE user_id='u1'", [], |row| row.get(0)).unwrap();
+        assert_eq!(kept, 1);
+        db.execute("DELETE FROM users WHERE id='u1'", []).unwrap();
+        let cascaded: i64 = db.query_row("SELECT count(*) FROM learner_state", [], |row| row.get(0)).unwrap();
+        assert_eq!(cascaded, 0, "foreign keys still point at the rebuilt users table");
+        allow_plus_role(&mut db).unwrap();
+    }
     #[cfg(desktop)]
     #[test]
     fn new_profile_claims_guest_progress_in_the_same_sqlite_transaction() {

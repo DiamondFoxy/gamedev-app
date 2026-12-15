@@ -24,7 +24,18 @@ export async function syncRevenueCat(
   );
   if (!response.ok) throw new Error("RevenueCat subscriber request failed");
   const { subscriber } = (await response.json()) as { subscriber: Subscriber };
-  const entitlement = subscriber.entitlements[env("REVENUECAT_ENTITLEMENT")];
+  const active = (value?: Entitlement) =>
+    Boolean(
+      value &&
+      (!value.expires_date || Date.parse(value.expires_date) > Date.now()),
+    );
+  const creator = subscriber.entitlements[env("REVENUECAT_ENTITLEMENT")];
+  const plus =
+    subscriber.entitlements[
+      Deno.env.get("REVENUECAT_PLUS_ENTITLEMENT") || "plus"
+    ];
+  const plan = active(creator) || !active(plus) ? "pro" : "plus";
+  const entitlement = plan === "pro" ? creator : plus;
   const expiry = entitlement?.expires_date ?? null;
   const grace = entitlement?.grace_period_expires_date;
   const activeUntil =
@@ -46,6 +57,7 @@ export async function syncRevenueCat(
       subscription: userId,
       expiration: activeUntil,
       enabled,
+      plan,
     }),
   );
 }

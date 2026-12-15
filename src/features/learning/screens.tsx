@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { hasFeature } from "../pro/plans";
 import { useSession } from "../account/session";
 import { InlineText } from "../admin/inline";
 import { EditorPhoto } from "../admin/editor-fields";
@@ -98,7 +99,7 @@ export const PathCard = memo(function PathCard({
                 Open Path <ChevronRight size={14} />
               </>
             ) : (
-              <Locked>Creator Tier Required</Locked>
+              <Locked>Learner Plus or Creator Tier</Locked>
             )}
           </Link>
         </div>
@@ -275,7 +276,7 @@ export function PathDetail({ role }: { role: Role }) {
       <Card>
         <div className="row">
           <h2>Lessons</h2>
-          {canRead(role, true) &&
+          {hasFeature(role, "certificates") &&
             count === path.lessons.length &&
             count > 0 && (
               <Button
@@ -320,7 +321,7 @@ export function PathDetail({ role }: { role: Role }) {
                 {allowed ? (
                   "Open lesson"
                 ) : (
-                  <Locked>Creator Tier Required</Locked>
+                  <Locked>Learner Plus or Creator Tier</Locked>
                 )}
               </Link>
             </div>

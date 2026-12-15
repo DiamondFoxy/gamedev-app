@@ -272,6 +272,9 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                   {user.role === "admin" ? "Admin" : "User"}
                 </span>
                 {user.role === "pro" && <span className="badge pro">PRO</span>}
+                {user.role === "plus" && (
+                  <span className="badge free">PLUS</span>
+                )}
               </div>
               <span>
                 Level {level} · {rewards.gems} gems

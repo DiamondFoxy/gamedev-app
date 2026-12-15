@@ -79,6 +79,7 @@ export function Users() {
                 }
               >
                 <option value="free">Free</option>
+                <option value="plus">Learner Plus</option>
                 <option value="pro">Creator Tier</option>
                 <option value="admin">Admin</option>
               </select>

@@ -111,10 +111,15 @@ class MobileBillingPlugin(private val activity: Activity): Plugin(activity) {
                             val offering = purchases.awaitOfferings().current ?: error("No store offering is configured.")
                             offering.monthly?.let { result.put("monthly", it.product.price.formatted) }
                             offering.annual?.let { result.put("yearly", it.product.price.formatted) }
+                            offering.weekly?.let { result.put("weekly", it.product.price.formatted) }
                         }
                         "purchase" -> {
                             val offering = purchases.awaitOfferings().current ?: error("No store offering is configured.")
-                            val selected = (if (request.interval == "yearly") offering.annual else offering.monthly)
+                            val selected = (when (request.interval) {
+                                "yearly" -> offering.annual
+                                "weekly" -> offering.weekly
+                                else -> offering.monthly
+                            })
                                 ?: error("This subscription is unavailable in the store.")
                             purchases.awaitPurchase(PurchaseParams.Builder(activity, selected).build())
                         }

@@ -1,6 +1,6 @@
 import { usePreferences } from "../../lib/preferences";
+import { hasFeature } from "../pro/plans";
 import { useEntitlementRole } from "../pro/entitlement";
-import { canRead } from "../learning/model";
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor/esm/vs/editor/editor.api.js";
 import EditorWorker from "monaco-editor/esm/vs/editor/editor.worker.js?worker";
@@ -119,7 +119,7 @@ export default function LabEditor({
   checks: Result[];
 }) {
   const preferences = usePreferences((state) => state.preferences.appearance);
-  const pro = canRead(useEntitlementRole(), true);
+  const pro = hasFeature(useEntitlementRole(), "appearance");
   const element = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
   const handler = useRef(change);

@@ -5,7 +5,8 @@ import type { Role } from "../learning/model";
 
 const prefix = "gamedev:creator-demo:";
 const changes = "gamedev:creator-demo";
-const ephemeral = new Set<string>();
+const ephemeral = new Map<string, DemoPlan>();
+type DemoPlan = "plus" | "pro";
 
 function subscribe(listener: () => void) {
   window.addEventListener(changes, listener);
@@ -16,15 +17,29 @@ function subscribe(listener: () => void) {
   };
 }
 
-export function activateDemoPro(owner?: string) {
+/** Demo upgrade used until store billing is live. `true` is the legacy pro value. */
+export function activateDemoPlan(plan: DemoPlan, owner?: string) {
   const key = prefix + (owner ?? "guest");
-  ephemeral.add(key);
+  ephemeral.set(key, plan);
   try {
-    localStorage.setItem(key, "true");
+    localStorage.setItem(key, plan === "pro" ? "true" : plan);
   } catch {
     /* Keep the current-session entitlement. */
   }
   window.dispatchEvent(new Event(changes));
+}
+export const activateDemoPro = (owner?: string) =>
+  activateDemoPlan("pro", owner);
+
+function storedPlan(key: string): DemoPlan | null {
+  const current = ephemeral.get(key);
+  if (current) return current;
+  try {
+    const value = localStorage.getItem(key);
+    return value === "true" ? "pro" : value === "plus" ? "plus" : null;
+  } catch {
+    return null;
+  }
 }
 
 export function useEntitlementRole(override?: Role): Role {
@@ -34,17 +49,14 @@ export function useEntitlementRole(override?: Role): Role {
   const key = prefix + (owner ?? "guest");
   const demo = useSyncExternalStore(
     subscribe,
-    () => {
-      if (ephemeral.has(key)) return true;
-      try {
-        return localStorage.getItem(key) === "true";
-      } catch {
-        return false;
-      }
-    },
-    () => false,
+    () => storedPlan(key),
+    () => null,
   );
   const role = override ?? signedRole;
   if (role === "admin" || role === "pro") return role;
-  return testing || (override === undefined && demo) ? "pro" : role;
+  if (testing) return "pro";
+  if (override !== undefined) return role;
+  if (demo === "pro") return "pro";
+  if (role === "plus" || demo === "plus") return "plus";
+  return role;
 }

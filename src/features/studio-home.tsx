@@ -1,4 +1,5 @@
 import { SignInLink } from "./account/signin";
+import { planName } from "./pro/plans";
 import { EditorPhoto } from "./admin/editor-fields";
 import { lazy, Suspense, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
@@ -30,7 +31,6 @@ export function StudioHome({
   const { activities, last } = useProgress();
   const { data, isPending, isError } = useCatalog();
   const { state, quests } = useRewards();
-  const paid = canRead(role, true);
   const paths = data?.paths ?? [];
   const accessible = paths.flatMap((path) =>
     path.lessons.filter((lesson) => canRead(role, path.pro || lesson.pro)),
@@ -91,11 +91,7 @@ export function StudioHome({
             to={learner ? "/settings?tab=Account" : "/signin"}
             className="studio-plan"
           >
-            {role === "admin"
-              ? "Admin"
-              : paid
-                ? "Creator Tier Plan"
-                : "Free Plan"}
+            {role === "admin" ? "Admin" : planName(role) + " Plan"}
           </Link>
         </div>
       </div>

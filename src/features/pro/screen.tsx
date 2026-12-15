@@ -1,4 +1,5 @@
-import { activateDemoPro } from "./entitlement";
+import { activateDemoPlan, activateDemoPro } from "./entitlement";
+import { hasFeature } from "./plans";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Badge, Button, Card, Heading } from "../../components/ui";
@@ -26,12 +27,21 @@ const proFeatures = [
   "Advanced Code Lab exercises and appearance settings",
   "Gold Creator Tier badge",
 ];
-const features: [string, boolean][] = [
-  ["Beginner Paths, Hover Tooltips & Glossary", true],
-  ["Advanced Paths (Unreal Engine 5, Publishing)", false],
-  ["Downloadable Starter Projects", false],
-  ["Unity & Unreal In-Editor Helper Plugin", false],
-  ["Advanced Code Lab & Creator Tier Badge", false],
+const plusFeatures = [
+  "Everything in Free",
+  "Advanced paths (Unreal Engine 5, Publishing)",
+  "Advanced Code Lab exercises",
+  "Unity & Unreal plugin: your progress and steps inside the editor",
+  "Pay weekly, cancel any week",
+];
+const features: [string, boolean, boolean][] = [
+  ["Beginner Paths, Hover Tooltips & Glossary", true, true],
+  ["Advanced Paths (Unreal Engine 5, Publishing)", false, true],
+  ["Advanced Code Lab", false, true],
+  ["Unity & Unreal In-Editor Plugin", false, true],
+  ["Downloadable Starter Projects", false, false],
+  ["Unlimited Projects & Appearance Settings", false, false],
+  ["Certificates & Creator Tier Badge", false, false],
 ];
 function featureList(value: unknown, fallback: string[]) {
   return Array.isArray(value) && value.every((item) => typeof item === "string")
@@ -59,8 +69,15 @@ export function Pricing({ role }: { role: Role }) {
   const plans = pricing as typeof pricing & {
     freeFeatures?: unknown;
     proFeatures?: unknown;
+    plusFeatures?: unknown;
+    weekly?: number;
   };
-  const pro = canRead(role, true);
+  const weeklyPrice = useDraftValue(
+    { scope: "pricing", item: "pricing", field: "weekly" },
+    plans.weekly ?? 1,
+  );
+  const pro = hasFeature(role, "starterProjects");
+  const plus = canRead(role, true);
   const amount = formatPrice(price, pricing.currency);
   const savings = Math.round(
     100 * (1 - pricing.yearly / (pricing.monthly * 12)),
@@ -69,7 +86,7 @@ export function Pricing({ role }: { role: Role }) {
     <div className="pricing stack">
       <Heading
         title="Simple, Friendly Pricing"
-        subtitle="Start building your first game completely free. Upgrade to Creator Tier when you’re ready for advanced engine paths, starter projects, and in-editor helpers."
+        subtitle="Start building your first game completely free. Learner Plus opens advanced paths and the engine plugin for a small weekly price. Creator Tier adds starter projects, unlimited projects and certificates."
       />
       <div className="bar pricing-toggle">
         <Button
@@ -86,7 +103,7 @@ export function Pricing({ role }: { role: Role }) {
           Yearly{savings > 0 ? " (Save " + savings + "%)" : ""}
         </Button>
       </div>
-      <div className="split">
+      <div className="plans">
         <Card className="plan">
           <Badge pro={false} />
           <h3>Starter Learner</h3>
@@ -96,12 +113,39 @@ export function Pricing({ role }: { role: Role }) {
               <li key={feature}>{feature}</li>
             ))}
           </ul>
-          {pro ? (
+          {plus ? (
             <Link className="button" to="/paths">
               Browse learning paths
             </Link>
           ) : (
             <Button disabled>Current Free Plan</Button>
+          )}
+        </Card>
+        <Card className="plan plus-plan">
+          <span className="badge free">New · Cheapest way in</span>
+          <h3>
+            Learner Plus{" "}
+            <InlineText
+              buttonOnly
+              numeric
+              target={{ scope: "pricing", item: "pricing", field: "weekly" }}
+              value={String(weeklyPrice)}
+            />
+          </h3>
+          <h2>{formatPrice(weeklyPrice, pricing.currency)} / week</h2>
+          <ul>
+            {featureList(plans.plusFeatures, plusFeatures).map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          {pro ? (
+            <Button disabled>Included in your plan</Button>
+          ) : plus ? (
+            <Button disabled>Current Learner Plus Plan</Button>
+          ) : (
+            <Button onClick={() => activateDemoPlan("plus", session?.id)}>
+              Get Learner Plus · Demo
+            </Button>
           )}
         </Card>
         <Card className="plan pro-plan">
@@ -140,24 +184,28 @@ export function Pricing({ role }: { role: Role }) {
           )}
         </Card>
       </div>
-      <h2>Free vs Creator Tier Comparison</h2>
+      <h2>Compare plans</h2>
       <Card className="admin-scroll">
         <table className="plan-comparison">
           <thead>
             <tr>
               <th scope="col">Feature</th>
               <th scope="col">Free</th>
+              <th scope="col">Learner Plus</th>
               <th scope="col" className="gold">
                 Creator Tier
               </th>
             </tr>
           </thead>
           <tbody>
-            {features.map(([name, free]) => (
+            {features.map(([name, free, weekly]) => (
               <tr key={name}>
                 <th scope="row">{name}</th>
                 <td className={free ? "teal" : "muted"}>
                   {free ? "Included" : "—"}
+                </td>
+                <td className={weekly ? "teal" : "muted"}>
+                  {weekly ? "Included" : "—"}
                 </td>
                 <td className="teal">Included</td>
               </tr>

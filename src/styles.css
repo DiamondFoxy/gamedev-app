@@ -822,13 +822,13 @@ video {
   justify-content: center;
   margin-bottom: 21px;
 }
-.pricing .split .card {
+.pricing .plans .card {
   padding: 23px;
 }
 .pricing h3 {
   margin: 14px 0 9px;
 }
-.pricing .split h2 {
+.pricing .plans h2 {
   font-size: 1.75rem;
 }
 .pricing ul {
@@ -837,12 +837,25 @@ video {
   color: var(--muted);
   font-size: 0.86rem;
 }
-.pricing .split .button {
+.pricing .plans .button {
   width: 100%;
   margin-top: 5px;
 }
 .pro-plan {
   border-color: var(--accent);
+}
+.pricing .plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.plus-plan {
+  border-color: var(--primary, #6c5ce7);
+}
+@media (max-width: 960px) {
+  .pricing .plans {
+    grid-template-columns: 1fr;
+  }
 }
 .comparison-title {
   text-align: center;

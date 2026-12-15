@@ -1,0 +1,10 @@
+{
+  "name": "GameDevLearning.Editor",
+  "rootNamespace": "GameDevLearning",
+  "references": [],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": false,
+  "noEngineReferences": false
+}

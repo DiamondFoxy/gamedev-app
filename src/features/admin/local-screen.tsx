@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { planName } from "../pro/plans";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button, Card, Heading, Slot, Status } from "../../components/ui";
@@ -529,7 +530,7 @@ function DraftEditor({
                   onChange={(event) => onChange(event.target.checked)}
                 />{" "}
                 {key === "pro"
-                  ? "Creator Tier only"
+                  ? "Paid only (Learner Plus and Creator Tier)"
                   : key === "unlockProForEveryone"
                     ? "Unlock Creator Tier for everyone (testing)"
                     : fieldName}
@@ -817,6 +818,7 @@ function Users() {
         >
           <option value="">All roles</option>
           <option value="free">Free</option>
+          <option value="plus">Learner Plus</option>
           <option value="pro">Creator Tier</option>
           <option value="admin">Admin</option>
         </select>
@@ -870,6 +872,7 @@ function Users() {
               Role
               <select name="role">
                 <option value="free">Free</option>
+                <option value="plus">Learner Plus</option>
                 <option value="pro">Creator Tier</option>
                 <option value="admin">Admin</option>
               </select>
@@ -946,11 +949,12 @@ function Users() {
                     }
                   >
                     <option value="free">Free</option>
+                    <option value="plus">Learner Plus</option>
                     <option value="pro">Creator Tier</option>
                     <option value="admin">Admin</option>
                   </select>
                 </td>
-                <td>{user.role === "free" ? "Free" : "Creator Tier"}</td>
+                <td>{planName(user.role)}</td>
                 <td>
                   {user.last_login
                     ? new Date(user.last_login * 1000).toLocaleString()

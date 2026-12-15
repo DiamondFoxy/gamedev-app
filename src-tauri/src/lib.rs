@@ -58,7 +58,9 @@ pub fn run() {
 
     #[cfg(desktop)]
     let app = {
-        let app = app.plugin(tauri_plugin_autostart::Builder::new().build());
+        let app = app
+            .plugin(tauri_plugin_autostart::Builder::new().build())
+            .manage(engines::bridge::Bridge::start());
         let app = if has_updater_config(context.config()) {
             app.plugin(tauri_plugin_updater::Builder::new().build())
         } else {
@@ -70,6 +72,8 @@ pub fn run() {
             engines::launch_project,
             engines::install_helper,
             engines::lab::send_lab_script,
+            engines::bridge::engine_bridge_publish,
+            engines::bridge::engine_bridge_status,
             updater_configured,
             restart_after_update,
             update_download::release_download_kind,

@@ -126,9 +126,7 @@ try {
     await route("/lesson/unreal-engine-5-blueprints-1");
     if (role === "Free") {
       if (
-        await page
-          .getByRole("heading", { name: "Creator Tier lesson" })
-          .isVisible()
+        await page.getByRole("heading", { name: "Advanced lesson" }).isVisible()
       )
         await screen("free-pro-lock");
     }

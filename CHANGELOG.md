@@ -2,6 +2,10 @@
 
 ## 0.9.6
 
+- Add Learner Plus, a weekly plan at 1.000 BHD a week. It opens the advanced paths, the Code Lab and the Unity and Unreal plugins. Creator Tier keeps starter projects, unlimited projects, appearance and certificates. Pricing compares Free, Learner Plus and Creator Tier side by side.
+- Add Game Dev Learning plugins for Unity 6 and Unreal Engine 5.4+. Engine Connect → Editor plugins explains what a plugin adds and where before anything is installed. You then choose the project, or download the ZIP instead.
+- Show your level, gems, progress and the open task's ① to ④ sections in Window → Game Dev Learning inside the editor. Ticking a step there ticks it in the app. The plugin connects only to the app on the same computer, using a private key the app writes to your user folder.
+- Show in Engine Connect whether each plugin is installed and connected, and to which project. Reinstalling updates an earlier Game Dev Learning plugin in place, and never replaces another folder with the same name.
 - Fix Install in the Updates panel failing with "The resource id … is invalid" when pressed while a fresh update check was still running. The panel now keeps the current update until a newer one is ready, and keeps it fixed while installing.
 
 ## 0.9.5

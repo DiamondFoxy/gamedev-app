@@ -679,6 +679,11 @@ function PricingAdmin({ initial }: { initial: ConfigData["pricing"] }) {
         Native builds display prices from the app store.
       </p>
       <NumberField
+        label="Weekly display price (Learner Plus)"
+        value={row.weekly ?? 1}
+        set={(weekly) => set({ ...row, weekly })}
+      />
+      <NumberField
         label="Monthly display price"
         value={row.monthly}
         set={(monthly) => set({ ...row, monthly })}

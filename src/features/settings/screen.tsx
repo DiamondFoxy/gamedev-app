@@ -1,4 +1,5 @@
 import { Diagnostics, HelpLink } from "../help/screen";
+import { hasFeature } from "../pro/plans";
 import { replayGuide } from "../help/first-guide";
 import { AppearanceControls } from "./appearance";
 import { useAppSettings, localSettings } from "../account/settings-data";
@@ -18,7 +19,7 @@ import { Button, Card, Heading, Status } from "../../components/ui";
 import { usePreferences } from "../../lib/preferences";
 import { appConfig } from "../../app.config";
 import { signInPath, useSession } from "../account/session";
-import { canRead, type Role } from "../learning/model";
+import type { Role } from "../learning/model";
 import { openExternal, platform } from "../pro/platform";
 import { applyWindow, currentSize, desktop, type Mode } from "./window";
 import { SignInDiagnostics } from "./sign-in-diagnostics";
@@ -222,7 +223,12 @@ function Display() {
 function Appearance({ role }: { role: Role }) {
   const theme =
     useAppSettings().data.app.defaultTheme ?? localSettings.app.defaultTheme;
-  return <AppearanceControls pro={canRead(role, true)} defaultTheme={theme} />;
+  return (
+    <AppearanceControls
+      pro={hasFeature(role, "appearance")}
+      defaultTheme={theme}
+    />
+  );
 }
 function General() {
   const { preferences, set } = usePreferences();

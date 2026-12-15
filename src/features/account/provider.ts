@@ -14,7 +14,7 @@ export type LocalUser = {
   id: string;
   name: string;
   email: string;
-  role: "free" | "pro" | "admin";
+  role: "free" | "plus" | "pro" | "admin";
   avatar: string;
   username?: string | null;
   must_change: boolean;

@@ -1,3 +1,15 @@
 name = "game-dev-learning-relay"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
+
+# Live relay: pnpm exec wrangler deploy --config relay/wrangler.toml --env production
+[env.production]
+name = "game-dev-learning-relay"
+
+[[env.production.d1_databases]]
+binding = "OAUTH_DB"
+database_name = "gamedev-oauth"
+database_id = "87e7ed90-5c58-497a-afb4-aefd7455ca3f"
+
+[env.production.vars]
+RELAY_PUBLIC_URL = "https://game-dev-learning-relay.game-dev-learning.workers.dev"

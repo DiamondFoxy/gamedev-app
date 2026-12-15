@@ -1,4 +1,5 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { rememberBridgeItem } from "../engine/bridge";
 import { Link } from "react-router-dom";
 import {
   ArrowDown,
@@ -327,6 +328,9 @@ export function TaskPage({
 }) {
   const glossary = item.kind === "glossary";
   const engine = usePreferredEngine();
+  useEffect(() => {
+    rememberBridgeItem(item.id);
+  }, [item.id]);
   const result = useItemResult(item.id);
   const editor = useInlineEditor();
   const editing = Boolean(editor && !editor.preview);

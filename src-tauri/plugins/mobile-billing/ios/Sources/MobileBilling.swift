@@ -39,10 +39,11 @@ final class MobileBillingPlugin: Plugin {
                     var prices: [String: String] = [:]
                     prices["monthly"] = offering.monthly?.localizedPriceString
                     prices["yearly"] = offering.annual?.localizedPriceString
+                    prices["weekly"] = offering.weekly?.localizedPriceString
                     invoke.resolve(prices)
                 case "purchase":
                     let offering = try await purchases.offerings().current
-                    guard let selected = request.interval == "yearly" ? offering?.annual : offering?.monthly else {
+                    guard let selected = request.interval == "yearly" ? offering?.annual : request.interval == "weekly" ? offering?.weekly : offering?.monthly else {
                         invoke.reject("This subscription is unavailable in the store.")
                         return
                     }

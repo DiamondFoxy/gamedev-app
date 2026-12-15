@@ -72,13 +72,18 @@ Deno.serve(async (request) => {
           .maybeSingle(),
       );
       if (mapping) {
-        const prices = [
-          env("STRIPE_PRICE_MONTHLY"),
-          env("STRIPE_PRICE_YEARLY"),
-        ];
-        const items = subscription.items.data.filter((item) =>
-          prices.includes(item.price.id),
+        const plans: Record<string, "plus" | "pro"> = {
+          [env("STRIPE_PRICE_MONTHLY")]: "pro",
+          [env("STRIPE_PRICE_YEARLY")]: "pro",
+        };
+        const weekly = Deno.env.get("STRIPE_PRICE_WEEKLY");
+        if (weekly) plans[weekly] = "plus";
+        const items = subscription.items.data.filter(
+          (item) => item.price.id in plans,
         );
+        const plan = items.some((item) => plans[item.price.id] === "pro")
+          ? "pro"
+          : "plus";
         const expiry = Math.max(
           0,
           ...items.map((item) => item.current_period_end),
@@ -94,6 +99,7 @@ Deno.serve(async (request) => {
             enabled:
               expiry > 0 &&
               ["active", "trialing"].includes(subscription.status),
+            plan,
           }),
         );
       }

@@ -18,7 +18,12 @@ export type ConfigData = {
     minimumVersion?: string;
     androidRelease?: { version: string; url: string };
   };
-  pricing: { monthly: number; yearly: number; currency: string };
+  pricing: {
+    weekly?: number;
+    monthly: number;
+    yearly: number;
+    currency: string;
+  };
   rewards: RewardConfig;
   assets: {
     unity_starter: string;
@@ -33,7 +38,7 @@ export type User = {
   id: string;
   email: string;
   display_name: string;
-  role: "free" | "pro" | "admin";
+  role: "free" | "plus" | "pro" | "admin";
 };
 export type Summary = {
   users: number;

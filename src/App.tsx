@@ -1,4 +1,6 @@
 import { InstructionHighlight } from "./features/create/instructions";
+import { useEngineBridge } from "./features/engine/bridge";
+import { hasFeature, planName } from "./features/pro/plans";
 import { useEntitlementRole } from "./features/pro/entitlement";
 import { GlobalSearch } from "./features/global-search";
 import { LifeBuoy } from "lucide-react";
@@ -31,7 +33,6 @@ import { Maximize, Minus, X } from "lucide-react";
 import { EngineConnect } from "./features/engine/screen";
 
 import { desktop } from "./features/settings/window";
-import { canRead } from "./features/learning/model";
 import { useCatalog } from "./features/learning/catalog";
 
 import { Pricing } from "./features/pro/screen";
@@ -193,6 +194,7 @@ function AppShell({
   const recovery = Boolean(user?.must_change);
   const owner = user?.id;
   const role = useRole();
+  useEngineBridge();
 
   const settings = useAppSettings().data ?? localSettings;
   const name = useDraftValue(
@@ -287,7 +289,7 @@ function AppShell({
   const visualRole = useEntitlementRole(
     canPreview ? (preview ?? "admin") : undefined,
   );
-  const paid = canRead(visualRole, true);
+  const paid = hasFeature(visualRole, "appearance");
   const signInOpen = location.pathname === "/signin";
   const backgroundRoute = safeRoute(
     new URLSearchParams(location.search).get("returnTo"),
@@ -430,17 +432,13 @@ function AppShell({
         {canPreview && (
           <div className="view-as bar small" aria-label="Preview role">
             <span className="muted">View as:</span>
-            {(["free", "pro", "admin"] as const).map((value) => (
+            {(["free", "plus", "pro", "admin"] as const).map((value) => (
               <Button
                 key={value}
                 aria-pressed={visualRole === value}
                 onClick={() => setPreview(value)}
               >
-                {value === "pro"
-                  ? "Creator Tier"
-                  : value === "free"
-                    ? "Free"
-                    : "Admin"}
+                {planName(value)}
               </Button>
             ))}
           </div>
@@ -491,11 +489,7 @@ function AppShell({
                   <span
                     className={role === "free" ? "badge free" : "badge pro"}
                   >
-                    {role === "admin"
-                      ? "Admin"
-                      : role === "pro"
-                        ? "Creator Tier"
-                        : "Free"}
+                    {planName(role)}
                   </span>
                   {preferences.badge && wallet.inventory.pixel > 0 && (
                     <span className="tag">{preferences.badge}</span>
@@ -773,7 +767,11 @@ function AppShell({
                   />
                   <Route
                     path="/create"
-                    element={<CreateScreen paid={canRead(visualRole, true)} />}
+                    element={
+                      <CreateScreen
+                        paid={hasFeature(visualRole, "unlimitedProjects")}
+                      />
+                    }
                   />
                   <Route path="/create/store" element={<CommunityStore />} />
                   <Route

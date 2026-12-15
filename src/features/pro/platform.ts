@@ -27,6 +27,7 @@ export function mobileBilling(
       : import.meta.env.VITE_REVENUECAT_ANDROID_KEY;
   if (!key) throw new Error("Store billing is unavailable.");
   return invoke<{
+    weekly?: string;
     monthly?: string;
     yearly?: string;
     url?: string;

@@ -72,7 +72,7 @@ test("a free account signs in, syncs guest progress, and cannot access admin or 
     await expect(page.getByText(email)).toBeVisible();
     await page.goto("/#/lesson/unreal-engine-5-blueprints-1");
     await expect(
-      page.getByRole("heading", { name: "Creator Tier lesson" }),
+      page.getByRole("heading", { name: "Advanced lesson" }),
     ).toBeVisible();
     await page.goto("/#/admin");
     await expect(

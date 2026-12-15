@@ -6,6 +6,7 @@ const ids = {
   free: "11111111-1111-1111-1111-111111111111",
   pro: "22222222-2222-2222-2222-222222222222",
   admin: "33333333-3333-3333-3333-333333333333",
+  plus: "44444444-4444-4444-4444-444444444444",
 };
 const unity = "unity-2d-starter-path-1";
 const unreal = "unreal-engine-5-blueprints-1";
@@ -87,6 +88,25 @@ describe("database authorization", () => {
         { id: 1 },
       ]);
     }));
+  it("lets Learner Plus read advanced lessons and the editor plugins but not starter projects", async () => {
+    await db.transaction(async (tx) => {
+      await as(tx, "authenticated", ids.plus);
+      const {
+        rows: [result],
+      } = await tx.query(
+        "select current_role_name() as role,lesson_content($1) as paid,engine_asset('unity_helper') as helper",
+        [unreal],
+      );
+      expect(result.role).toBe("plus");
+      expect(result.paid.steps).toHaveLength(2);
+    });
+    await expect(
+      db.transaction(async (tx) => {
+        await as(tx, "authenticated", ids.plus);
+        await tx.query("select engine_asset('unreal_starter')");
+      }),
+    ).rejects.toThrow(/Creator Tier required/);
+  });
   it("restricts raw lesson records and answers while allowing a Pro account through the RPC", () =>
     db.transaction(async (tx) => {
       await as(tx, "authenticated", ids.pro);
@@ -121,7 +141,7 @@ describe("database authorization", () => {
         await as(tx, "authenticated", ids.free);
         await tx.query("select record_activity($1,'step',0)", [unreal]);
       }),
-    ).rejects.toThrow(/Pro access/);
+    ).rejects.toThrow(/Learner Plus or Creator Tier/);
     await expect(
       db.transaction(async (tx) => {
         await as(tx, "authenticated", ids.free);

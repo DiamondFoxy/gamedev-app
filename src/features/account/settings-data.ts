@@ -39,6 +39,7 @@ export const localSettings = {
     defaultTheme: "midnight-purple",
   },
   pricing: {
+    weekly: 1,
     monthly,
     yearly: Math.round(monthly * 12 * 0.62 * 1000) / 1000,
     currency: "BHD",

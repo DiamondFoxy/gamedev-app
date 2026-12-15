@@ -92,8 +92,8 @@ export function LessonContent({
     return (
       <>
         <Heading
-          title="Creator Tier lesson"
-          subtitle="Sign in with Creator Tier access to open this lesson."
+          title="Advanced lesson"
+          subtitle="Learner Plus (weekly) or Creator Tier opens this lesson."
         />
         {role === "guest" && (
           <SignInLink className="button">
