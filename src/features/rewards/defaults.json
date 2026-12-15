@@ -114,6 +114,405 @@
       "content": ""
     },
     {
+      "id": "lava-forge",
+      "title": "Lava Forge",
+      "kind": "theme",
+      "price": 160,
+      "description": "Molten oranges on charcoal.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 3
+      }
+    },
+    {
+      "id": "arcade-pink",
+      "title": "Arcade Pink",
+      "kind": "theme",
+      "price": 140,
+      "description": "Bright arcade pinks and teals.",
+      "image": ""
+    },
+    {
+      "id": "deep-space",
+      "title": "Deep Space",
+      "kind": "theme",
+      "price": 0,
+      "description": "Indigo night sky with starlight accents.",
+      "image": "",
+      "earn": {
+        "by": "courses",
+        "at": 1
+      }
+    },
+    {
+      "id": "mint-pixel",
+      "title": "Mint Pixel",
+      "kind": "theme",
+      "price": 0,
+      "description": "Fresh mint greens for focused sessions.",
+      "image": "",
+      "earn": {
+        "by": "streak",
+        "at": 7
+      }
+    },
+    {
+      "id": "royal-gold",
+      "title": "Royal Gold",
+      "kind": "theme",
+      "price": 0,
+      "description": "Gold trim on deep purple.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 10
+      }
+    },
+    {
+      "id": "synthwave",
+      "title": "Synthwave",
+      "kind": "theme",
+      "price": 220,
+      "description": "Neon sunset magenta and cyan.",
+      "image": "",
+      "earn": {
+        "by": "tasks",
+        "at": 50
+      }
+    },
+    {
+      "id": "icon-controller",
+      "title": "Starter Controller",
+      "kind": "icon",
+      "price": 0,
+      "description": "Your first profile icon.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 1
+      },
+      "icon": "Gamepad2",
+      "colors": ["#6c5ce7", "#00cec9"]
+    },
+    {
+      "id": "icon-heart",
+      "title": "Pixel Heart",
+      "kind": "icon",
+      "price": 40,
+      "description": "A heart for every extra life.",
+      "image": "",
+      "icon": "Heart",
+      "colors": ["#ff7675", "#fd79a8"]
+    },
+    {
+      "id": "icon-rocket",
+      "title": "Rocket",
+      "kind": "icon",
+      "price": 0,
+      "description": "Lift-off after your first tasks.",
+      "image": "",
+      "earn": {
+        "by": "tasks",
+        "at": 5
+      },
+      "icon": "Rocket",
+      "colors": ["#0984e3", "#74b9ff"]
+    },
+    {
+      "id": "icon-sword",
+      "title": "Hero Sword",
+      "kind": "icon",
+      "price": 60,
+      "description": "For players who charge in first.",
+      "image": "",
+      "icon": "Sword",
+      "colors": ["#636e72", "#dfe6e9"]
+    },
+    {
+      "id": "icon-ghost",
+      "title": "Friendly Ghost",
+      "kind": "icon",
+      "price": 60,
+      "description": "A spooky but friendly icon.",
+      "image": "",
+      "icon": "Ghost",
+      "colors": ["#a29bfe", "#dfe6e9"]
+    },
+    {
+      "id": "icon-bot",
+      "title": "Helper Bot",
+      "kind": "icon",
+      "price": 0,
+      "description": "Earned by learning game dev words.",
+      "image": "",
+      "earn": {
+        "by": "terms",
+        "at": 10
+      },
+      "icon": "Bot",
+      "colors": ["#00b894", "#55efc4"]
+    },
+    {
+      "id": "icon-wand",
+      "title": "Code Wizard",
+      "kind": "icon",
+      "price": 90,
+      "description": "Magic, or just good scripting.",
+      "image": "",
+      "icon": "WandSparkles",
+      "colors": ["#e056fd", "#6c5ce7"]
+    },
+    {
+      "id": "icon-crown",
+      "title": "Crown",
+      "kind": "icon",
+      "price": 0,
+      "description": "Only for level 8 creators.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 8
+      },
+      "icon": "Crown",
+      "colors": ["#fdcb6e", "#e17055"]
+    },
+    {
+      "id": "icon-flame",
+      "title": "On Fire",
+      "kind": "icon",
+      "price": 0,
+      "description": "Two weeks of daily check-ins.",
+      "image": "",
+      "earn": {
+        "by": "streak",
+        "at": 14
+      },
+      "icon": "Flame",
+      "colors": ["#d63031", "#fdcb6e"]
+    },
+    {
+      "id": "icon-trophy",
+      "title": "Champion",
+      "kind": "icon",
+      "price": 0,
+      "description": "Finish three courses.",
+      "image": "",
+      "earn": {
+        "by": "courses",
+        "at": 3
+      },
+      "icon": "Trophy",
+      "colors": ["#f39c12", "#ffeaa7"]
+    },
+    {
+      "id": "frame-pixel",
+      "title": "Pixel Frame",
+      "kind": "frame",
+      "price": 120,
+      "description": "A chunky pixel-art border.",
+      "image": ""
+    },
+    {
+      "id": "frame-flame",
+      "title": "Flame Frame",
+      "kind": "frame",
+      "price": 0,
+      "description": "A glowing border for a 10-day streak.",
+      "image": "",
+      "earn": {
+        "by": "streak",
+        "at": 10
+      }
+    },
+    {
+      "id": "frame-rainbow",
+      "title": "Rainbow Frame",
+      "kind": "frame",
+      "price": 0,
+      "description": "An animated rainbow for finishing two courses.",
+      "image": "",
+      "earn": {
+        "by": "courses",
+        "at": 2
+      }
+    },
+    {
+      "id": "banner-sunrise",
+      "title": "Sunrise",
+      "kind": "banner",
+      "price": 80,
+      "description": "Warm morning colours behind your profile.",
+      "image": "",
+      "colors": ["#fd79a8", "#fdcb6e", "#e17055"]
+    },
+    {
+      "id": "banner-forest",
+      "title": "Forest",
+      "kind": "banner",
+      "price": 100,
+      "description": "Calm greens behind your profile.",
+      "image": "",
+      "colors": ["#00b894", "#55efc4", "#2d3436"]
+    },
+    {
+      "id": "banner-ocean",
+      "title": "Ocean",
+      "kind": "banner",
+      "price": 0,
+      "description": "Earned after 20 tutorial tasks.",
+      "image": "",
+      "earn": {
+        "by": "tasks",
+        "at": 20
+      },
+      "colors": ["#0984e3", "#00cec9", "#74b9ff"]
+    },
+    {
+      "id": "banner-galaxy",
+      "title": "Galaxy",
+      "kind": "banner",
+      "price": 0,
+      "description": "Earned at level 6.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 6
+      },
+      "colors": ["#2d3436", "#6c5ce7", "#e056fd"]
+    },
+    {
+      "id": "banner-candy",
+      "title": "Candy",
+      "kind": "banner",
+      "price": 0,
+      "description": "Earned by learning 30 glossary terms.",
+      "image": "",
+      "earn": {
+        "by": "terms",
+        "at": 30
+      },
+      "colors": ["#fd79a8", "#a29bfe", "#81ecec"]
+    },
+    {
+      "id": "pack-crystal",
+      "title": "Crystal Pack",
+      "kind": "asset",
+      "price": 0,
+      "description": "Ruby, topaz and emerald gems for the Create studio.",
+      "image": "",
+      "earn": {
+        "by": "tasks",
+        "at": 10
+      },
+      "assets": [
+        {
+          "kind": "Gem",
+          "name": "Ruby gem",
+          "color": "#e84393"
+        },
+        {
+          "kind": "Gem",
+          "name": "Topaz gem",
+          "color": "#f39c12"
+        },
+        {
+          "kind": "Gem",
+          "name": "Emerald gem",
+          "color": "#2ecc71"
+        }
+      ]
+    },
+    {
+      "id": "pack-lava",
+      "title": "Lava Tiles",
+      "kind": "asset",
+      "price": 120,
+      "description": "Magma, ember and obsidian tiles for the Create studio.",
+      "image": "",
+      "assets": [
+        {
+          "kind": "Tile",
+          "name": "Magma tile",
+          "color": "#d63031"
+        },
+        {
+          "kind": "Tile",
+          "name": "Ember tile",
+          "color": "#e17055"
+        },
+        {
+          "kind": "Tile",
+          "name": "Obsidian tile",
+          "color": "#2d3436"
+        }
+      ]
+    },
+    {
+      "id": "pack-royal",
+      "title": "Royal Coins",
+      "kind": "asset",
+      "price": 0,
+      "description": "Platinum, bronze and rose gold coins for the Create studio.",
+      "image": "",
+      "earn": {
+        "by": "level",
+        "at": 4
+      },
+      "assets": [
+        {
+          "kind": "Coin",
+          "name": "Platinum coin",
+          "color": "#e5e4e2"
+        },
+        {
+          "kind": "Coin",
+          "name": "Bronze coin",
+          "color": "#cd7f32"
+        },
+        {
+          "kind": "Coin",
+          "name": "Rose gold coin",
+          "color": "#b76e79"
+        }
+      ]
+    },
+    {
+      "id": "lesson-camera",
+      "title": "Bonus: Smooth camera follow",
+      "kind": "lesson",
+      "price": 0,
+      "description": "A short lesson on cameras that follow the player smoothly.",
+      "image": "",
+      "earn": {
+        "by": "tasks",
+        "at": 15
+      },
+      "content": "A camera that snaps to the player feels jumpy. Instead, move the camera a fraction of the way toward the player every frame: camera = camera + (player - camera) × 0.1. A smaller number gives a softer, slower follow. Add a dead zone, a small box in the middle of the screen where the player can move without the camera moving, so small steps do not shake the view. Finally, clamp the camera to the level edges so the player never sees outside the world. Try it in Create: make a wide level, then compare a snapping camera with a smoothed one."
+    },
+    {
+      "id": "lesson-particles",
+      "title": "Bonus: Particle bursts",
+      "kind": "lesson",
+      "price": 180,
+      "description": "Make hits, pickups and jumps feel alive with particles.",
+      "image": "",
+      "content": "Particles are many tiny short-lived sprites. For a pickup burst, spawn 12 particles at the coin, give each a random direction and speed, and shrink and fade them over half a second. Use the coin's colour so the burst matches. For a landing puff, spawn 6 grey particles at the player's feet that move sideways and fade fast. Keep bursts short: under one second. Too many particles hide the game and slow it down."
+    },
+    {
+      "id": "lesson-save",
+      "title": "Bonus: Save and load",
+      "kind": "lesson",
+      "price": 0,
+      "description": "Keep a player's progress between sessions.",
+      "image": "",
+      "earn": {
+        "by": "courses",
+        "at": 1
+      },
+      "content": "Saving means turning the parts of your game that change into data, and loading turns that data back into the game. Save only what you need: level, position, score, and collected items. Store it as JSON in a file (desktop) or local storage (web). Give the save a version number so an update can read older saves. Load the save before the first scene starts, and always handle a missing or broken file by starting a new game."
+    },
+    {
       "id": "trial",
       "title": "3-Day Creator Tier Trial Pass",
       "kind": "trial",
@@ -141,6 +540,18 @@
       "title": "Game Builder",
       "kind": "complete",
       "target": 10
+    },
+    {
+      "id": "quiz-master",
+      "title": "Quiz Master",
+      "kind": "quiz",
+      "target": 25
+    },
+    {
+      "id": "step-hundred",
+      "title": "100 Steps",
+      "kind": "step",
+      "target": 100
     }
   ]
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Rebuild the Rewards shop into a collection with sections for themes, profile icons, avatar frames, profile banners, Create studio packs, bonus lessons and course badges. Each item shows a preview, and earned items are marked New for a week.
+- Earn rewards by learning, as well as with gems. Items unlock when you reach a level, keep a check-in streak, pass tutorial tasks, learn glossary terms or finish courses, and each card shows your progress toward its goal. Items marked Earn only can't be bought.
+- Add 6 new colour themes (Lava Forge, Arcade Pink, Deep Space, Mint Pixel, Royal Gold and Synthwave), 9 profile icons, 3 avatar frames, 5 profile banners, 3 Create studio packs and 3 bonus lessons.
+- Earn a course badge for finishing every lesson in a course. Badges show on the course card, the course page and your profile. Your chosen profile icon and banner also show on your profile.
+- Add reward packs you own to the Create studio asset library, marked Reward.
+- Let Creator Tier and Admin mix themes. Mix themes takes the surfaces, accents, text and status colours each from any theme, and any single colour can still be set by hand. Admins can publish a mix as a theme for every learner.
+
 ## 0.9.6
 
 - Add Learner Plus, a weekly plan at 1.000 BHD a week. It opens the advanced paths, the Code Lab and the Unity and Unreal plugins. Creator Tier keeps starter projects, unlimited projects, appearance and certificates. Pricing compares Free, Learner Plus and Creator Tier side by side.

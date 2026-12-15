@@ -18,14 +18,17 @@ import { usePreferences } from "../../lib/preferences";
 import { useSession } from "../account/session";
 import { bonusLesson, useRewards } from "./service";
 import { boundaries, countdown, dateKey, type ShopItem } from "./model";
-const kinds = {
-  theme: "Theme",
-  badge: "Badge",
-  frame: "Avatar Frame",
-  lesson: "Bonus Lesson",
-  freeze: "Streak Freeze",
-  trial: "Creator Tier Trial",
-};
+import {
+  earnLabel,
+  earnProgress,
+  isBuyable,
+  kindLabels as kinds,
+  shopSections,
+} from "./collection";
+import { useOwnedRewards } from "./earned";
+import { CourseBadgeIcon, RewardPreview } from "./visuals";
+import { appearanceDefaults, presets } from "../settings/themes";
+const equippable = ["theme", "icon", "frame", "banner", "badge", "lesson"];
 export function Rewards() {
   const { hash } = useLocation();
   const flags = useAppSettings().data?.app.navigation;
@@ -48,7 +51,8 @@ export function Rewards() {
   const { state, config, quests, events, action, error, loading } =
     useRewards();
   const id = useSession((s) => s.user?.id);
-  const set = usePreferences((s) => s.set);
+  const { preferences, set } = usePreferences();
+  const { owned, stats, badges } = useOwnedRewards();
   const [time, setTime] = useState(() => new Date());
   const [message, setMessage] = useState("");
   const [failed, setFailed] = useState(false);
@@ -89,11 +93,23 @@ export function Rewards() {
     }
   };
   async function equip(item: ShopItem) {
-    if (item.kind === "theme")
+    const preset = presets.find((theme) => theme.reward === item.id);
+    if (item.kind === "theme" && preset)
+      set({
+        appearance: {
+          ...appearanceDefaults,
+          ...preferences.appearance,
+          selected: preset.id,
+          scheme: "preset",
+        },
+      });
+    else if (item.kind === "theme")
       set({
         theme: "midnight",
         accent: item.id === "retro" ? "#fdcb6e" : "#00cec9",
       });
+    if (item.kind === "icon") set({ profileIcon: item.id });
+    if (item.kind === "banner") set({ banner: item.id });
     if (item.kind === "frame") set({ frame: item.id });
     if (item.kind === "badge") set({ badge: item.title });
     if (item.kind === "lesson")
@@ -214,61 +230,154 @@ export function Rewards() {
           <div className="section-title">
             <h2 id="shop">Rewards Shop</h2>
           </div>
-          <div className="grid">
-            {config.shop.map((item) => {
-              const owned = state.inventory[item.id] ?? 0;
-              const canEquip = ["theme", "frame", "badge", "lesson"].includes(
-                item.kind,
-              );
-              return (
-                <Card key={item.id} className="reward-card lift">
-                  <Slot
-                    name={"shop_" + item.kind + "_" + item.id}
-                    size="320×180"
-                    src={item.image}
-                  />
-                  <div className="row path-meta">
-                    <span className="tag">{kinds[item.kind]}</span>
-                    <span className="badge pro">{item.price} Gems</span>
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p className="small">{item.description}</p>
-                  {item.kind === "trial" && !id ? (
-                    <SignInLink className="button">
-                      Sign in for a trial
-                    </SignInLink>
-                  ) : (
-                    <Button
-                      disabled={
-                        busy ||
-                        loading ||
-                        ((!owned || !canEquip) && state.gems < item.price)
-                      }
-                      onClick={() =>
-                        void run(
-                          () =>
-                            owned && canEquip
-                              ? equip(item)
-                              : action("buy", item.id),
-                          owned && canEquip
-                            ? "Reward opened."
-                            : "Reward unlocked.",
-                        )
-                      }
-                    >
-                      {owned && canEquip
-                        ? item.kind === "lesson"
-                          ? "Open workshop"
-                          : "Unlocked ✓ · Equip"
-                        : item.kind === "freeze"
-                          ? "Buy freeze · " + owned + " owned"
-                          : "Unlock with " + item.price + " Gems"}
-                    </Button>
-                  )}
-                </Card>
-              );
-            })}
-          </div>
+          <p className="muted">
+            Earn rewards by learning, or unlock them with gems. Items marked
+            Earn only can't be bought.
+          </p>
+          {shopSections.map(([kind, heading]) => {
+            const items = config.shop.filter((item) => item.kind === kind);
+            if (!items.length) return null;
+            return (
+              <section key={kind} className="stack" aria-label={heading}>
+                <h3 className="shop-heading">{heading}</h3>
+                <div className="grid">
+                  {items.map((item) => {
+                    const have = owned[item.id] ?? 0;
+                    const canEquip = equippable.includes(item.kind);
+                    const goal = earnProgress(item, stats);
+                    const fresh =
+                      state.claimed_at?.["earned:" + item.id] &&
+                      Date.now() -
+                        Date.parse(state.claimed_at["earned:" + item.id]) <
+                        7 * 86400000;
+                    const equipped =
+                      (item.kind === "icon" &&
+                        preferences.profileIcon === item.id) ||
+                      (item.kind === "banner" &&
+                        preferences.banner === item.id) ||
+                      (item.kind === "frame" && preferences.frame === item.id);
+                    return (
+                      <Card
+                        key={item.id}
+                        className={
+                          "reward-card lift" + (have ? " owned" : " locked")
+                        }
+                      >
+                        {item.image ? (
+                          <Slot
+                            name={"shop_" + item.kind + "_" + item.id}
+                            size="320×180"
+                            src={item.image}
+                          />
+                        ) : (
+                          (RewardPreview({ item }) ?? (
+                            <Slot
+                              name={"shop_" + item.kind + "_" + item.id}
+                              size="320×180"
+                              src=""
+                            />
+                          ))
+                        )}
+                        <div className="row path-meta">
+                          <span className="tag">{kinds[item.kind]}</span>
+                          {fresh ? (
+                            <span className="badge free">New</span>
+                          ) : isBuyable(item) ? (
+                            <span className="badge pro">{item.price} Gems</span>
+                          ) : (
+                            <span className="badge">Earn only</span>
+                          )}
+                        </div>
+                        <h3>{item.title}</h3>
+                        <p className="small">{item.description}</p>
+                        {item.earn && !have && goal && (
+                          <>
+                            <p className="small">
+                              {earnLabel(item.earn)} · {goal.value} /{" "}
+                              {goal.target}
+                            </p>
+                            <Progress
+                              value={goal.percent}
+                              label={item.title + " progress"}
+                            />
+                          </>
+                        )}
+                        {item.kind === "trial" && !id ? (
+                          <SignInLink className="button">
+                            Sign in for a trial
+                          </SignInLink>
+                        ) : have && item.kind === "asset" ? (
+                          <span className="small">
+                            In your Create studio library ✓
+                          </span>
+                        ) : (
+                          <Button
+                            disabled={
+                              busy ||
+                              loading ||
+                              equipped ||
+                              (!(have && canEquip) &&
+                                (!isBuyable(item) || state.gems < item.price))
+                            }
+                            onClick={() =>
+                              void run(
+                                () =>
+                                  have && canEquip
+                                    ? equip(item)
+                                    : action("buy", item.id),
+                                have && canEquip
+                                  ? item.kind === "lesson"
+                                    ? "Bonus lesson opened."
+                                    : item.title + " equipped."
+                                  : "Reward unlocked.",
+                              )
+                            }
+                          >
+                            {equipped
+                              ? "Equipped ✓"
+                              : have && canEquip
+                                ? item.kind === "lesson"
+                                  ? "Open lesson"
+                                  : "Equip"
+                                : item.kind === "freeze"
+                                  ? "Buy freeze · " + have + " owned"
+                                  : isBuyable(item)
+                                    ? "Unlock with " + item.price + " Gems"
+                                    : "Locked · " + earnLabel(item.earn!)}
+                          </Button>
+                        )}
+                      </Card>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+          <section className="stack" aria-label="Course badges">
+            <h3 className="shop-heading" id="course-badges">
+              Course badges
+            </h3>
+            <p className="muted small">
+              Finish every lesson in a course to earn its badge. Badges show on
+              your profile and on the course card.
+            </p>
+            <div className="badge-shelf">
+              {badges.map((badge) => (
+                <div
+                  key={badge.id}
+                  className={"badge-tile" + (badge.done ? "" : " locked")}
+                >
+                  <CourseBadgeIcon badge={badge} />
+                  <span className="small">{badge.title}</span>
+                  <span className="muted small">
+                    {badge.done
+                      ? "Earned"
+                      : badge.finished + " / " + badge.total}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
         </>
       )}
       <Card className="dashboard-stats">

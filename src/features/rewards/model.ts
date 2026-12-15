@@ -1,7 +1,21 @@
 export type Kind = "step" | "quiz" | "complete";
 export type Period = "daily" | "weekly" | "monthly";
+import type { Earn } from "./collection";
 export type ShopKind =
-  "theme" | "badge" | "frame" | "lesson" | "freeze" | "trial";
+  | "theme"
+  | "icon"
+  | "badge"
+  | "frame"
+  | "banner"
+  | "asset"
+  | "lesson"
+  | "freeze"
+  | "trial";
+export type StudioAsset = {
+  kind: "Coin" | "Gem" | "Tile";
+  name: string;
+  color: string;
+};
 export interface Quest {
   id: string;
   title: string;
@@ -18,6 +32,14 @@ export interface ShopItem {
   price: number;
   image: string;
   content?: string;
+  /** Earned automatically when the learner reaches this goal. */
+  earn?: Earn;
+  /** Profile icon: a lucide icon name. */
+  icon?: string;
+  /** Profile icon or banner colours. */
+  colors?: string[];
+  /** Create studio pack contents. */
+  assets?: StudioAsset[];
 }
 export interface RewardRules {
   id: string;

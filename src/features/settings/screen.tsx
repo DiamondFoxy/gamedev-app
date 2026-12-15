@@ -226,6 +226,7 @@ function Appearance({ role }: { role: Role }) {
   return (
     <AppearanceControls
       pro={hasFeature(role, "appearance")}
+      admin={role === "admin"}
       defaultTheme={theme}
     />
   );

@@ -5,6 +5,9 @@ import { auth, localAction, localAvailable } from "./provider";
 import { PasswordStrength, RecoveryCode } from "./signin";
 import { acceptIdentity, useSession } from "./session";
 import { useRewards } from "../rewards/service";
+import { useOwnedRewards } from "../rewards/earned";
+import { usePreferences } from "../../lib/preferences";
+import { bannerStyle, CourseBadgeIcon, ProfileIcon } from "../rewards/visuals";
 
 const avatarIcons = [
   "🎮",
@@ -145,6 +148,15 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
 export function Profile({ embedded = false }: { embedded?: boolean }) {
   const user = useSession((state) => state.user);
   const { state: rewards, config } = useRewards();
+  const { owned, badges } = useOwnedRewards();
+  const { preferences } = usePreferences();
+  const shopItem = (id: string, kind: string) =>
+    owned[id] > 0
+      ? config.shop.find((item) => item.id === id && item.kind === kind)
+      : undefined;
+  const icon = shopItem(preferences.profileIcon, "icon");
+  const banner = shopItem(preferences.banner, "banner");
+  const earnedBadges = badges.filter((badge) => badge.done);
   const [name, setName] = useState<string>();
   const [photo, setPhoto] = useState<string>();
   const [file, setFile] = useState<File>();
@@ -205,7 +217,10 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
       <div className={embedded ? "stack" : "settings-panel stack"}>
         <Card className="stack profile-card">
           <h2>Profile</h2>
-          <div className="profile-hero">
+          <div
+            className={"profile-hero" + (banner ? " with-banner" : "")}
+            style={bannerStyle(banner)}
+          >
             <div className="profile-photo">
               {avatar ? (
                 <img
@@ -279,6 +294,22 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
               <span>
                 Level {level} · {rewards.gems} gems
               </span>
+              {icon && (
+                <span className="row profile-reward-icon">
+                  <ProfileIcon item={icon} size={32} label={icon.title} />
+                  <span className="small">{icon.title}</span>
+                </span>
+              )}
+              {earnedBadges.length > 0 && (
+                <div className="badge-shelf compact" aria-label="Course badges">
+                  {earnedBadges.map((badge) => (
+                    <CourseBadgeIcon key={badge.id} badge={badge} size={32} />
+                  ))}
+                </div>
+              )}
+              <Link className="small" to="/rewards#shop">
+                Change icon, frame or banner
+              </Link>
               <Button
                 aria-expanded={editing}
                 onClick={() => setEditing((open) => !open)}

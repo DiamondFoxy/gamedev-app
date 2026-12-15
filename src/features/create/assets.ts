@@ -1,3 +1,4 @@
+import type { ShopItem } from "../rewards/model";
 const palettes = [
   ["Amber", "#fdcb6e"],
   ["Mint", "#00cec9"],
@@ -62,3 +63,21 @@ export const studioSounds = [
   ["Arcade phrase", "Music", [262, 329, 392, 329, 294, 349, 440, 349]],
   ["Forest phrase", "Music", [330, 392, 523, 392, 294, 349, 440, 349]],
 ] as const;
+
+/** Assets from Rewards studio packs the learner owns. */
+export function rewardPackAssets(
+  shop: ShopItem[],
+  owned: Record<string, number>,
+) {
+  return shop.flatMap((item) =>
+    item.kind === "asset" && owned[item.id] > 0
+      ? (item.assets ?? []).map((asset, index) => ({
+          id: "reward-" + item.id + "-" + index,
+          name: asset.name,
+          kind: asset.kind,
+          color: asset.color,
+          reward: item.title,
+        }))
+      : [],
+  );
+}

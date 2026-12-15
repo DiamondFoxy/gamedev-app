@@ -21,6 +21,8 @@ import { diagnose, generateSprite, nodeHelp } from "./companion";
 import { recordStudyAction } from "./study-model";
 import { formatPrice } from "../account/settings-data";
 import { useEarnedUnlocks } from "../rewards/unlocks";
+import { useOwnedRewards } from "../rewards/earned";
+import { rewardPackAssets } from "./assets";
 import "./studio.css";
 
 function download(name: string, file: Blob) {
@@ -190,6 +192,8 @@ function ProjectStudio({
   const game = projects.find((project) => project.id === active);
   const selected = game?.nodes.find((node) => node.id === selection);
   const unlocks = useEarnedUnlocks();
+  const { owned, config: rewardConfig } = useOwnedRewards();
+  const rewardAssets = rewardPackAssets(rewardConfig.shop, owned);
   const atLimit = !paid && projects.length >= (unlocks.extraProject ? 3 : 2);
 
   useEffect(() => {
@@ -306,7 +310,10 @@ function ProjectStudio({
       </div>
     );
 
-  const library = paid ? studioAssets : studioAssets.slice(0, 10);
+  const library = [
+    ...(paid ? studioAssets : studioAssets.slice(0, 10)),
+    ...rewardAssets,
+  ];
   const scene = currentScene(game);
   const sceneOptions = [scene, ...(game.scenes ?? [])];
   const switchTo = (id: string) => {
@@ -370,7 +377,7 @@ function ProjectStudio({
     setMessage(sound[0] + " assigned to Play Sound.");
   };
   const placeAsset = (
-    asset: (typeof studioAssets)[number],
+    asset: { kind: "Coin" | "Gem" | "Tile"; color: string },
     x: number,
     y: number,
   ) => {
@@ -651,6 +658,11 @@ function ProjectStudio({
                     ◆{" "}
                   </span>
                   Add {asset.name.toLowerCase()}
+                  {"reward" in asset && (
+                    <span className="badge free" title={asset.reward}>
+                      Reward
+                    </span>
+                  )}
                 </button>
               ))}
             </div>

@@ -18,7 +18,7 @@ test("Free theme presets apply instantly and survive a reload", async ({
 }) => {
   await page.goto("/#/settings?tab=Appearance");
   await expect(
-    page.getByRole("button", { name: "Cyber Neon · Creator Tier" }),
+    page.getByRole("button", { name: "Cyber Neon · Rewards" }),
   ).toBeDisabled();
   await page.getByRole("button", { name: "Ocean Blue", exact: true }).click();
   await expect(page.locator("html")).toHaveCSS(

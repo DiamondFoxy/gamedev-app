@@ -38,6 +38,7 @@ import { useCatalog } from "./features/learning/catalog";
 import { Pricing } from "./features/pro/screen";
 import { Rewards } from "./features/rewards/screen";
 import { useRewardWallet } from "./features/rewards/service";
+import { useGrantEarned, useOwnedRewards } from "./features/rewards/earned";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import {
   Link,
@@ -211,6 +212,8 @@ function AppShell({
       settings.app.navigation,
     ) ?? [];
   const wallet = useRewardWallet();
+  const { owned } = useOwnedRewards();
+  useGrantEarned();
   const [preview, setPreview] = useState<Role | null>(null);
   const [online, setOnline] = useState(navigator.onLine);
   const location = useLocation();
@@ -296,8 +299,8 @@ function AppShell({
   );
   const studio =
     preferences.theme === "studio" && !preferences.appearance?.selected;
-  const rewardsStyle = Object.keys(wallet.inventory).some(
-    (key) => ["retro", "neon"].includes(key) && wallet.inventory[key] > 0,
+  const rewardsStyle = Object.keys(owned).some(
+    (key) => ["retro", "neon"].includes(key) && owned[key] > 0,
   );
   const accent =
     (paid || rewardsStyle) && preferences.accent !== defaults.accent
@@ -353,16 +356,14 @@ function AppShell({
       root.style.setProperty("--card", preferences.surface);
     else root.style.removeProperty("--card");
     root.dataset.frame =
-      paid || wallet.inventory[preferences.frame] > 0
-        ? preferences.frame
-        : "none";
+      paid || owned[preferences.frame] > 0 ? preferences.frame : "none";
     root.style.setProperty("--scale-factor", String(preferences.scale / 100));
     root.style.fontSize = preferences.scale + "%";
-  }, [preferences, paid, rewardsStyle, wallet.inventory, accent]);
+  }, [preferences, paid, rewardsStyle, owned, accent]);
   const appearance = useThemeRuntime(
     preferences,
     paid,
-    wallet.inventory,
+    owned,
     settings.app.defaultTheme,
   );
   useEffect(() => {
@@ -491,7 +492,7 @@ function AppShell({
                   >
                     {planName(role)}
                   </span>
-                  {preferences.badge && wallet.inventory.pixel > 0 && (
+                  {preferences.badge && owned.pixel > 0 && (
                     <span className="tag">{preferences.badge}</span>
                   )}
                   <Link className="button" to="/settings?tab=Account">

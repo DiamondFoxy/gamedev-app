@@ -10,6 +10,7 @@ import {
   dateKey,
   questProgress,
   type RewardConfig,
+  type ShopItem,
   type RewardState,
 } from "./model";
 export const defaultRewards = data as RewardConfig;
@@ -92,6 +93,24 @@ export function awardTask(
   });
   return { xp, gems };
 }
+/** Adds earned reward items to the inventory so they stay unlocked. */
+export function grantEarned(ids: string[]) {
+  const current = useGuestRewards.getState();
+  const fresh = ids.filter((id) => !(current.state.inventory[id] > 0));
+  if (!fresh.length) return;
+  const today = dateKey(new Date());
+  current.set({
+    ...current.state,
+    inventory: {
+      ...current.state.inventory,
+      ...Object.fromEntries(fresh.map((id) => [id, 1])),
+    },
+    claimed_at: {
+      ...current.state.claimed_at,
+      ...Object.fromEntries(fresh.map((id) => ["earned:" + id, today])),
+    },
+  });
+}
 export function recordChapterAttempt(id: string) {
   const current = useGuestRewards.getState();
   const attempts = current.state.chapter_attempts ?? {};
@@ -99,6 +118,13 @@ export function recordChapterAttempt(id: string) {
     ...current.state,
     chapter_attempts: { ...attempts, [id]: (attempts[id] ?? 0) + 1 },
   });
+}
+/** A published shop keeps its own items, and gains items added in app updates. */
+export function withDefaultItems(shop: unknown): ShopItem[] {
+  if (!Array.isArray(shop)) return defaultRewards.shop;
+  const rows = shop as ShopItem[];
+  const ids = new Set(rows.map((item) => item.id));
+  return [...rows, ...defaultRewards.shop.filter((item) => !ids.has(item.id))];
 }
 export function useRewards() {
   const { activities } = useProgress();
@@ -111,6 +137,7 @@ export function useRewards() {
       ...defaultRewards.rules,
       ...((published?.rules as Partial<RewardConfig["rules"]>) ?? {}),
     },
+    shop: withDefaultItems(published?.shop),
   };
   const events = Object.values(activities);
   const state = {
@@ -163,7 +190,11 @@ export function useRewards() {
         "Online Creator Tier trials are unavailable in the offline edition.",
       );
     const quantity = current.inventory[product.id] ?? 0;
-    if (current.gems < product.price || (quantity && product.kind !== "freeze"))
+    if (
+      product.price <= 0 ||
+      current.gems < product.price ||
+      (quantity && product.kind !== "freeze")
+    )
       throw new Error("This item cannot be purchased.");
     guest.set({
       ...current,

@@ -1,4 +1,6 @@
 import { memo } from "react";
+import { courseBadges } from "../rewards/collection";
+import { CourseBadgeIcon } from "../rewards/visuals";
 import { hasFeature } from "../pro/plans";
 import { useSession } from "../account/session";
 import { InlineText } from "../admin/inline";
@@ -53,6 +55,15 @@ function SearchBox({
     </label>
   );
 }
+/** The course's completion badge, shown in colour once every lesson is done. */
+function PathBadge({ path }: { path: Path }) {
+  const { activities } = useProgress();
+  const paths = useCatalog().data?.paths ?? [path];
+  const badge = courseBadges(paths, (lesson) =>
+    Boolean(activities[activityKey({ lesson, kind: "complete", index: 0 })]),
+  ).find((item) => item.id === path.id);
+  return badge ? <CourseBadgeIcon badge={badge} size={28} /> : null;
+}
 export const PathCard = memo(function PathCard({
   path,
   role = "guest",
@@ -73,7 +84,10 @@ export const PathCard = memo(function PathCard({
       />
       <div className="row path-meta">
         <span className="tag">{path.difficulty}</span>
-        <Badge pro={path.pro} />
+        <span className="bar">
+          <PathBadge path={path} />
+          <Badge pro={path.pro} />
+        </span>
       </div>
       <h3>
         <InlineText
@@ -271,6 +285,7 @@ export function PathDetail({ role }: { role: Role }) {
         ← Tutorials
       </Link>
       <Heading title={path.title} subtitle={path.description}>
+        <PathBadge path={path} />
         <Badge pro={path.pro} />
       </Heading>
       <Card>

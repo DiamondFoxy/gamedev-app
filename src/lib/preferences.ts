@@ -12,6 +12,8 @@ export type Preferences = {
   codeTheme: "dark" | "light";
   frame: string;
   badge: string;
+  profileIcon: string;
+  banner: string;
   sidebar: string[];
   widgets: string[];
   language: string;
@@ -27,6 +29,8 @@ export const defaults: Preferences = {
   codeTheme: "dark",
   frame: "none",
   badge: "",
+  profileIcon: "",
+  banner: "",
   sidebar: [],
   widgets: [],
   language: "en",

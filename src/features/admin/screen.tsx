@@ -1,4 +1,5 @@
 import { appConfig } from "../../app.config";
+import { kindLabels } from "../rewards/collection";
 import { TrainingAdmin } from "./training";
 import { StepEditor } from "./step-editor";
 import { LessonText } from "../../components/lesson-text";
@@ -738,10 +739,13 @@ function RewardsAdmin({ initial }: { initial: ConfigData["rewards"] }) {
           !value.shop.every(
             (i) =>
               i.title &&
-              ["theme", "badge", "frame", "lesson", "freeze", "trial"].includes(
-                i.kind,
-              ) &&
-              integer(i.price, 1, 100000),
+              Object.keys(kindLabels).includes(i.kind) &&
+              integer(i.price, i.earn ? 0 : 1, 100000) &&
+              (!i.earn ||
+                (["level", "streak", "tasks", "courses", "terms"].includes(
+                  i.earn.by,
+                ) &&
+                  integer(i.earn.at, 1, 100000))),
           ) ||
           !value.achievements.every(
             (a) =>

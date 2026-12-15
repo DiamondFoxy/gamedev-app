@@ -26,3 +26,17 @@ it("checks contrast and validates imported colors", () => {
     }),
   ).toThrow();
 });
+
+it("mixes theme slices and finds where each slice came from", async () => {
+  const { mixSlice, sliceSource } = await import("./themes");
+  const [first, second] = presets;
+  const mixed = mixSlice(first.colors, "surfaces", second.colors);
+  expect(mixed.background).toBe(second.colors.background);
+  expect(mixed.cards).toBe(second.colors.cards);
+  expect(mixed.primary).toBe(first.colors.primary);
+  expect(sliceSource(mixed, "surfaces", presets)).toBe(second.id);
+  expect(sliceSource(mixed, "accents", presets)).toBe(first.id);
+  expect(
+    sliceSource({ ...mixed, text: "#123456" }, "text", presets),
+  ).toBeUndefined();
+});

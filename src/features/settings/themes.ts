@@ -127,6 +127,96 @@ export const presets: Theme[] = [
     }),
   },
   {
+    id: "lava-forge",
+    name: "Lava Forge",
+    reward: "lava-forge",
+    colors: palette({
+      primary: "#e17055",
+      secondary: "#5a3a32",
+      accent: "#fdcb6e",
+      background: "#1c1412",
+      sidebar: "#150f0d",
+      cards: "#2a1d19",
+      text: "#fff4ef",
+      muted: "#d9b8ab",
+    }),
+  },
+  {
+    id: "arcade-pink",
+    name: "Arcade Pink",
+    reward: "arcade-pink",
+    colors: palette({
+      primary: "#e84393",
+      secondary: "#4a2a4f",
+      accent: "#00cec9",
+      background: "#1d1424",
+      sidebar: "#160f1c",
+      cards: "#2a1d33",
+      text: "#fff0fa",
+      muted: "#d6b4cf",
+    }),
+  },
+  {
+    id: "deep-space",
+    name: "Deep Space",
+    reward: "deep-space",
+    colors: palette({
+      primary: "#7c83fd",
+      secondary: "#2e3458",
+      accent: "#9ee7ff",
+      background: "#0c0f24",
+      sidebar: "#080a1a",
+      cards: "#151a38",
+      text: "#eef1ff",
+      muted: "#aab2dd",
+    }),
+  },
+  {
+    id: "mint-pixel",
+    name: "Mint Pixel",
+    reward: "mint-pixel",
+    colors: palette({
+      primary: "#00b894",
+      secondary: "#2f5249",
+      accent: "#81ecec",
+      background: "#0f1f1b",
+      sidebar: "#0a1714",
+      cards: "#173029",
+      text: "#ecfff9",
+      muted: "#a9d6c9",
+    }),
+  },
+  {
+    id: "royal-gold",
+    name: "Royal Gold",
+    reward: "royal-gold",
+    colors: palette({
+      primary: "#d4a017",
+      secondary: "#4b3a66",
+      accent: "#f5d76e",
+      background: "#1a1326",
+      sidebar: "#130d1d",
+      cards: "#261c38",
+      text: "#fff8e6",
+      muted: "#d8c9a6",
+    }),
+  },
+  {
+    id: "synthwave",
+    name: "Synthwave",
+    reward: "synthwave",
+    colors: palette({
+      primary: "#ff2a6d",
+      secondary: "#45306b",
+      accent: "#05d9e8",
+      background: "#140f2d",
+      sidebar: "#0e0a22",
+      cards: "#211a45",
+      text: "#fdf0ff",
+      muted: "#c3b3e6",
+    }),
+  },
+  {
     id: "nord",
     name: "Nord",
     colors: palette({
@@ -303,8 +393,40 @@ export function publishedThemes(data?: Record<string, unknown>): Theme[] {
             name: row.name.slice(0, 64),
             colors: row.colors,
             free: row.free === true,
+            ...(typeof row.reward === "string" && row.reward
+              ? { reward: row.reward.slice(0, 64) }
+              : {}),
           },
         ]
       : [];
   });
+}
+/** Theme parts that can be taken from different themes and mixed. */
+export const slices = [
+  ["surfaces", "Surfaces", ["background", "sidebar", "cards"]],
+  ["accents", "Accents", ["primary", "accent", "secondary"]],
+  ["text", "Text", ["text", "muted"]],
+  ["status", "Status colours", ["success", "warning", "error"]],
+] as const satisfies readonly (readonly [string, string, readonly Channel[]])[];
+export type Slice = (typeof slices)[number][0];
+export function mixSlice(
+  colors: Palette,
+  slice: Slice,
+  from: Palette,
+): Palette {
+  const parts = slices.find(([id]) => id === slice)?.[2] ?? [];
+  return {
+    ...colors,
+    ...Object.fromEntries(parts.map((channel) => [channel, from[channel]])),
+  };
+}
+/** Which theme a slice currently matches, if any. */
+export function sliceSource(colors: Palette, slice: Slice, themes: Theme[]) {
+  const parts = slices.find(([id]) => id === slice)?.[2] ?? [];
+  return themes.find((theme) =>
+    parts.every(
+      (channel) =>
+        theme.colors[channel].toLowerCase() === colors[channel].toLowerCase(),
+    ),
+  )?.id;
 }

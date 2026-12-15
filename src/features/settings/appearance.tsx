@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Button, Card, Status } from "../../components/ui";
 import { usePreferences } from "../../lib/preferences";
 import { saveExport, resizePhoto, useContent } from "../admin/local-data";
-import { useRewards } from "../rewards/service";
+import { useInlineEditor } from "../admin/inline";
+import { useOwnedRewards } from "../rewards/earned";
 import {
   appearanceDefaults,
   availableTheme,
@@ -10,7 +11,10 @@ import {
   customTheme,
   failures,
   presets,
+  mixSlice,
   publishedThemes,
+  sliceSource,
+  slices,
   type Palette,
   type Theme,
 } from "./themes";
@@ -25,11 +29,14 @@ const sections = [
 ];
 export function AppearanceControls({
   pro,
+  admin = false,
   defaultTheme,
 }: {
   pro: boolean;
+  admin?: boolean;
   defaultTheme: string;
 }) {
+  const editor = useInlineEditor();
   const { preferences, set } = usePreferences();
   const appearance = { ...appearanceDefaults, ...preferences.appearance };
   const themes = [
@@ -37,7 +44,7 @@ export function AppearanceControls({
     ...publishedThemes(useContent().data?.content.themes),
     ...appearance.custom,
   ];
-  const { state } = useRewards();
+  const { owned } = useOwnedRewards();
   const [draft, setDraft] = useState<Theme>();
   const [message, setMessage] = useState("");
   const [fault, setFault] = useState(false);
@@ -82,12 +89,17 @@ export function AppearanceControls({
       <h2>Appearance</h2>
       <div className="theme-grid">
         {themes.map((theme) => {
-          const allowed = availableTheme(theme, pro, state.inventory);
+          const allowed = availableTheme(theme, pro, owned);
           return (
             <Button
               key={theme.id}
               className="theme-preview"
-              title={allowed ? theme.name : theme.name + " · Creator Tier"}
+              title={
+                allowed
+                  ? theme.name
+                  : theme.name +
+                    (theme.reward ? " · unlock in Rewards" : " · Creator Tier")
+              }
               disabled={!allowed}
               aria-pressed={(appearance.selected || defaultTheme) === theme.id}
               style={{
@@ -107,7 +119,7 @@ export function AppearanceControls({
               </span>
               <span>
                 {theme.name}
-                {allowed ? "" : " · Creator Tier"}
+                {allowed ? "" : theme.reward ? " · Rewards" : " · Creator Tier"}
               </span>
             </Button>
           );
@@ -153,7 +165,10 @@ export function AppearanceControls({
         </label>
       </div>
       <fieldset disabled={!pro} className="stack">
-        <legend>Creator Tier appearance controls</legend>
+        <legend>
+          Creator Tier appearance controls
+          {pro ? "" : " · upgrade to mix themes and pick any colour"}
+        </legend>
         <div className="actions">
           <Button
             onClick={() =>
@@ -165,6 +180,21 @@ export function AppearanceControls({
             }
           >
             Edit custom theme
+          </Button>
+          <Button
+            onClick={() =>
+              setDraft({
+                ...customTheme(
+                  themes.find(
+                    (theme) =>
+                      theme.id === (appearance.selected || defaultTheme),
+                  ) ?? presets[0],
+                ),
+                name: "My mix",
+              })
+            }
+          >
+            Mix themes
           </Button>
           <label className="button">
             Import theme
@@ -243,6 +273,50 @@ export function AppearanceControls({
                 }
               />
             </label>
+            <h3>Mix and match</h3>
+            <p className="small muted">
+              Take each part from any theme, then fine-tune single colours
+              below.
+            </p>
+            <div className="split theme-mixer">
+              {slices.map(([slice, label, parts]) => (
+                <label key={slice} className="field">
+                  {label}
+                  <span className="bar">
+                    <span className="theme-samples" aria-hidden>
+                      {parts.map((part) => (
+                        <i
+                          key={part}
+                          style={{ background: draft.colors[part] }}
+                        />
+                      ))}
+                    </span>
+                    <select
+                      aria-label={label + " from theme"}
+                      value={sliceSource(draft.colors, slice, themes) ?? ""}
+                      onChange={(event) => {
+                        const from = themes.find(
+                          (theme) => theme.id === event.target.value,
+                        );
+                        if (from)
+                          setDraft({
+                            ...draft,
+                            colors: mixSlice(draft.colors, slice, from.colors),
+                          });
+                      }}
+                    >
+                      <option value="">Custom colours</option>
+                      {themes.map((theme) => (
+                        <option key={theme.id} value={theme.id}>
+                          {theme.name}
+                        </option>
+                      ))}
+                    </select>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <h3>Colours</h3>
             <div className="split">
               {channels.map((channel) => (
                 <label key={channel} className="field">
@@ -286,6 +360,37 @@ export function AppearanceControls({
               <Button variant="primary" onClick={saveTheme}>
                 Save custom theme
               </Button>
+              {admin && (
+                <Button
+                  disabled={!editor || !draft.name.trim()}
+                  title={
+                    editor
+                      ? "Adds this theme for every learner"
+                      : "Turn on edit mode to publish themes"
+                  }
+                  onClick={() => {
+                    if (!editor) return;
+                    void editor
+                      .save(
+                        { scope: "themes", item: "themes", field: draft.id },
+                        {
+                          name: draft.name.trim(),
+                          colors: draft.colors,
+                          free: true,
+                        },
+                      )
+                      .then(
+                        () =>
+                          inform(
+                            "Theme added to the draft. Publish your changes to share it with everyone.",
+                          ),
+                        (error) => inform(error.message, true),
+                      );
+                  }}
+                >
+                  Publish for everyone
+                </Button>
+              )}
               <Button onClick={() => setDraft(undefined)}>Cancel</Button>
             </div>
           </div>
