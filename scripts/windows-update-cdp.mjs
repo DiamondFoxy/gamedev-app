@@ -21,7 +21,9 @@ const guest = page.getByRole("button", {
   name: "Continue as guest",
   exact: true,
 });
+await guest.waitFor({ timeout: 20000 }).catch(() => undefined);
 if (await guest.isVisible()) await guest.click();
+await expect(page.locator("dialog[open]")).toHaveCount(0, { timeout: 10000 });
 await page.screenshot({ path: "update-proof/01-before.png" });
 const update = page
   .locator(".titlebar")
