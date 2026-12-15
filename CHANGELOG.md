@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.6
+
+- Fix Install in the Updates panel failing with "The resource id … is invalid" when pressed while a fresh update check was still running. The panel now keeps the current update until a newer one is ready, and keeps it fixed while installing.
+
 ## 0.9.5
 
 - Give every Tutorial task (136), Chapter step (16) and Glossary term (49) the same four sections: ① What to do, ② Where to find it, ③ How to do it and ④ Questions.

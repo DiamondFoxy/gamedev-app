@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import {
@@ -13,6 +13,7 @@ import { appConfig } from "../../app.config";
 import { openExternal, platform } from "../pro/platform";
 import { desktop } from "./window";
 import { useUpdateNotice } from "../rewards/notifications";
+import { updateHandleSlot } from "./update-handle";
 import {
   androidRelease,
   androidReleaseApi,
@@ -39,6 +40,8 @@ export function UpdateBanner({
   compact?: boolean;
 }) {
   const [update, setUpdate] = useState<Update | null>(null);
+  const handles = useRef<ReturnType<typeof updateHandleSlot<Update>>>();
+  handles.current ??= updateHandleSlot<Update>(setUpdate);
   const [message, setMessage] = useState("");
   const [installing, setInstalling] = useState(false);
   const [progress, setProgress] = useState<number>();
@@ -119,19 +122,18 @@ export function UpdateBanner({
   useEffect(() => {
     if (!desktop) return;
     let disposed = false;
-    let available: Update | null = null;
     void (async () => {
       if (!(await invoke<boolean>("updater_configured"))) return;
       const { check } = await import("@tauri-apps/plugin-updater");
-      available = await check({ timeout: 10000 });
-      if (!disposed) setUpdate(available);
-      else await available?.close();
+      const available = await check({ timeout: 10000 });
+      if (disposed) await available?.close();
+      else handles.current?.offer(available);
     })().catch(() => undefined);
     return () => {
       disposed = true;
-      void available?.close();
     };
   }, [checkCycle]);
+  useEffect(() => () => handles.current?.dispose(), []);
   const required = isNewer(minimum);
   const androidUpdate =
     platform === "android"
@@ -165,6 +167,7 @@ export function UpdateBanner({
             setInstalling(true);
             setInstallFailed(false);
             setProgress(undefined);
+            handles.current?.lock();
             let total = 0;
             let received = 0;
             void update
@@ -185,6 +188,7 @@ export function UpdateBanner({
                   void invoke("restart_after_update").catch(() => undefined);
                 },
                 (error) => {
+                  handles.current?.unlock();
                   setMessage(String(error));
                   setInstallFailed(true);
                   setInstalling(false);
