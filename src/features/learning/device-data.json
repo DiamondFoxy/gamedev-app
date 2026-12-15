@@ -771,6 +771,191 @@
           "pro": true
         }
       ]
+    },
+    {
+      "id": "puzzle-game-design",
+      "title": "Puzzle Game Design",
+      "category": "Game Design",
+      "description": "Design puzzles that teach one rule at a time and hint without spoiling.",
+      "pro": false,
+      "position": 19,
+      "difficulty": "Intermediate",
+      "cover": "",
+      "reward": true,
+      "lessons": [
+        {
+          "id": "puzzle-game-design-1",
+          "path_id": "puzzle-game-design",
+          "title": "Teach one rule",
+          "position": 0,
+          "duration": 12,
+          "pro": false
+        },
+        {
+          "id": "puzzle-game-design-2",
+          "path_id": "puzzle-game-design",
+          "title": "Combine two rules",
+          "position": 1,
+          "duration": 15,
+          "pro": false
+        },
+        {
+          "id": "puzzle-game-design-3",
+          "path_id": "puzzle-game-design",
+          "title": "Hint without spoiling",
+          "position": 2,
+          "duration": 18,
+          "pro": false
+        }
+      ]
+    },
+    {
+      "id": "roguelike-dungeons",
+      "title": "Roguelike Dungeons",
+      "category": "Programming",
+      "description": "Generate seeded dungeons, connect every room and keep each run fair.",
+      "pro": false,
+      "position": 20,
+      "difficulty": "Intermediate",
+      "cover": "",
+      "reward": true,
+      "lessons": [
+        {
+          "id": "roguelike-dungeons-1",
+          "path_id": "roguelike-dungeons",
+          "title": "Seeded rooms",
+          "position": 0,
+          "duration": 12,
+          "pro": false
+        },
+        {
+          "id": "roguelike-dungeons-2",
+          "path_id": "roguelike-dungeons",
+          "title": "Connect the rooms",
+          "position": 1,
+          "duration": 15,
+          "pro": false
+        },
+        {
+          "id": "roguelike-dungeons-3",
+          "path_id": "roguelike-dungeons",
+          "title": "Fair runs",
+          "position": 2,
+          "duration": 18,
+          "pro": false
+        }
+      ]
+    },
+    {
+      "id": "boss-battle-design",
+      "title": "Boss Battle Design",
+      "category": "Game Design",
+      "description": "Build a boss with clear warnings, phases and openings to strike back.",
+      "pro": false,
+      "position": 21,
+      "difficulty": "Intermediate",
+      "cover": "",
+      "reward": true,
+      "lessons": [
+        {
+          "id": "boss-battle-design-1",
+          "path_id": "boss-battle-design",
+          "title": "Telegraph attacks",
+          "position": 0,
+          "duration": 12,
+          "pro": false
+        },
+        {
+          "id": "boss-battle-design-2",
+          "path_id": "boss-battle-design",
+          "title": "Phases at thresholds",
+          "position": 1,
+          "duration": 15,
+          "pro": false
+        },
+        {
+          "id": "boss-battle-design-3",
+          "path_id": "boss-battle-design",
+          "title": "Openings to strike",
+          "position": 2,
+          "duration": 18,
+          "pro": false
+        }
+      ]
+    },
+    {
+      "id": "inventory-crafting",
+      "title": "Inventory & Crafting",
+      "category": "Programming",
+      "description": "Store items as data, stack them in slots and craft from recipes.",
+      "pro": false,
+      "position": 22,
+      "difficulty": "Intermediate",
+      "cover": "",
+      "reward": true,
+      "lessons": [
+        {
+          "id": "inventory-crafting-1",
+          "path_id": "inventory-crafting",
+          "title": "Items as data",
+          "position": 0,
+          "duration": 12,
+          "pro": false
+        },
+        {
+          "id": "inventory-crafting-2",
+          "path_id": "inventory-crafting",
+          "title": "Stack items in slots",
+          "position": 1,
+          "duration": 15,
+          "pro": false
+        },
+        {
+          "id": "inventory-crafting-3",
+          "path_id": "inventory-crafting",
+          "title": "Craft from a recipe",
+          "position": 2,
+          "duration": 18,
+          "pro": false
+        }
+      ]
+    },
+    {
+      "id": "tilemaps-world-building",
+      "title": "Tilemaps & World Building",
+      "category": "Art",
+      "description": "Paint levels with tiles, auto-tiling rules and parallax backgrounds.",
+      "pro": false,
+      "position": 23,
+      "difficulty": "Intermediate",
+      "cover": "",
+      "reward": true,
+      "lessons": [
+        {
+          "id": "tilemaps-world-building-1",
+          "path_id": "tilemaps-world-building",
+          "title": "Paint a tilemap",
+          "position": 0,
+          "duration": 12,
+          "pro": false
+        },
+        {
+          "id": "tilemaps-world-building-2",
+          "path_id": "tilemaps-world-building",
+          "title": "Auto-tiling rules",
+          "position": 1,
+          "duration": 15,
+          "pro": false
+        },
+        {
+          "id": "tilemaps-world-building-3",
+          "path_id": "tilemaps-world-building",
+          "title": "Parallax backgrounds",
+          "position": 2,
+          "duration": 18,
+          "pro": false
+        }
+      ]
     }
   ],
   "lessons": [
@@ -3077,6 +3262,516 @@
       ],
       "quiz": {
         "question": "How can you verify your result in “Publish a portfolio”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "puzzle-game-design-1",
+      "path_id": "puzzle-game-design",
+      "title": "Teach one rule",
+      "position": 0,
+      "duration": 12,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Build a room where the only way out uses one new rule.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for teach one rule twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Teach one rule”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "puzzle-game-design-2",
+      "path_id": "puzzle-game-design",
+      "title": "Combine two rules",
+      "position": 1,
+      "duration": 15,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Make a puzzle that needs a switch and a box the player already knows.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for combine two rules twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Combine two rules”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "puzzle-game-design-3",
+      "path_id": "puzzle-game-design",
+      "title": "Hint without spoiling",
+      "position": 2,
+      "duration": 18,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Show a small hint after 30 seconds that points at the key object.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for hint without spoiling twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Hint without spoiling”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "roguelike-dungeons-1",
+      "path_id": "roguelike-dungeons",
+      "title": "Seeded rooms",
+      "position": 0,
+      "duration": 12,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Place six random rooms from a seed and confirm the same seed repeats the layout.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for seeded rooms twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Seeded rooms”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "roguelike-dungeons-2",
+      "path_id": "roguelike-dungeons",
+      "title": "Connect the rooms",
+      "position": 1,
+      "duration": 15,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Join each room to the previous one with an L-shaped corridor.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for connect the rooms twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Connect the rooms”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "roguelike-dungeons-3",
+      "path_id": "roguelike-dungeons",
+      "title": "Fair runs",
+      "position": 2,
+      "duration": 18,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Scale enemies with depth and always place a health pickup before the exit.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for fair runs twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Fair runs”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "boss-battle-design-1",
+      "path_id": "boss-battle-design",
+      "title": "Telegraph attacks",
+      "position": 0,
+      "duration": 12,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Flash and play a sound half a second before each boss attack.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for telegraph attacks twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Telegraph attacks”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "boss-battle-design-2",
+      "path_id": "boss-battle-design",
+      "title": "Phases at thresholds",
+      "position": 1,
+      "duration": 15,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Switch to a faster pattern when the boss drops below half health.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for phases at thresholds twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Phases at thresholds”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "boss-battle-design-3",
+      "path_id": "boss-battle-design",
+      "title": "Openings to strike",
+      "position": 2,
+      "duration": 18,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Stun the boss after its big attack and double damage during the stun.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for openings to strike twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Openings to strike”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "inventory-crafting-1",
+      "path_id": "inventory-crafting",
+      "title": "Items as data",
+      "position": 0,
+      "duration": 12,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Create Wood, Stone and Torch item assets with names, icons and stack sizes.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for items as data twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Items as data”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "inventory-crafting-2",
+      "path_id": "inventory-crafting",
+      "title": "Stack items in slots",
+      "position": 1,
+      "duration": 15,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Fill matching stacks before empty slots in an eight-slot inventory.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for stack items in slots twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Stack items in slots”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "inventory-crafting-3",
+      "path_id": "inventory-crafting",
+      "title": "Craft from a recipe",
+      "position": 2,
+      "duration": 18,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Turn two Wood and one Stone into a Torch only when both are available.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for craft from a recipe twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Craft from a recipe”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "tilemaps-world-building-1",
+      "path_id": "tilemaps-world-building",
+      "title": "Paint a tilemap",
+      "position": 0,
+      "duration": 12,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Paint ground and platforms with a tile palette and add tile collision.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for paint a tilemap twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Paint a tilemap”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "tilemaps-world-building-2",
+      "path_id": "tilemaps-world-building",
+      "title": "Auto-tiling rules",
+      "position": 1,
+      "duration": 15,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Set up rules so edges and corners pick themselves as you paint.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for auto-tiling rules twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Auto-tiling rules”?",
+        "choices": [
+          "Assume the first result is correct",
+          "Compare what happens with an expectation",
+          "Add unrelated features first"
+        ],
+        "answer": 1
+      },
+      "video": ""
+    },
+    {
+      "id": "tilemaps-world-building-3",
+      "path_id": "tilemaps-world-building",
+      "title": "Parallax backgrounds",
+      "position": 2,
+      "duration": 18,
+      "pro": false,
+      "steps": [
+        {
+          "title": "Try it",
+          "text": "Add sky, hills and trees that scroll at different speeds.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        },
+        {
+          "title": "Review your result",
+          "text": "Run the exercise for parallax backgrounds twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
+          "image": "",
+          "code": "",
+          "language": "plaintext"
+        }
+      ],
+      "quiz": {
+        "question": "How can you verify your result in “Parallax backgrounds”?",
         "choices": [
           "Assume the first result is correct",
           "Compare what happens with an expectation",

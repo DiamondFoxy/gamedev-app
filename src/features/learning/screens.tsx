@@ -1,4 +1,6 @@
 import { memo } from "react";
+import { useCourseLock } from "../rewards/earned";
+import { CourseUnlock } from "../rewards/course-unlock";
 import { courseBadges } from "../rewards/collection";
 import { CourseBadgeIcon } from "../rewards/visuals";
 import { hasFeature } from "../pro/plans";
@@ -73,6 +75,7 @@ export const PathCard = memo(function PathCard({
   role?: Role;
   featured?: boolean;
 }) {
+  const gemLocked = useCourseLock()(path);
   const allowed = canRead(role, path.pro);
   return (
     <Card className="lift path-card">
@@ -86,7 +89,11 @@ export const PathCard = memo(function PathCard({
         <span className="tag">{path.difficulty}</span>
         <span className="bar">
           <PathBadge path={path} />
-          <Badge pro={path.pro} />
+          {path.reward ? (
+            <span className="badge pro">Gems</span>
+          ) : (
+            <Badge pro={path.pro} />
+          )}
         </span>
       </div>
       <h3>
@@ -105,10 +112,12 @@ export const PathCard = memo(function PathCard({
         <div className="row path-footer">
           <span className="muted small">{path.lessons.length} lessons</span>
           <Link
-            className={allowed ? "path-open" : "path-lock"}
-            to={allowed ? "/paths/" + path.id : "/pro"}
+            className={allowed && !gemLocked ? "path-open" : "path-lock"}
+            to={allowed || gemLocked ? "/paths/" + path.id : "/pro"}
           >
-            {allowed ? (
+            {gemLocked ? (
+              <Locked>Unlock with gems</Locked>
+            ) : allowed ? (
               <>
                 Open Path <ChevronRight size={14} />
               </>
@@ -118,7 +127,7 @@ export const PathCard = memo(function PathCard({
           </Link>
         </div>
       )}
-      {!featured && allowed && (
+      {!featured && allowed && !gemLocked && (
         <div className="quick-path-actions">
           {path.lessons[0] && (
             <Link to={"/lesson/" + path.lessons[0].id}>Continue</Link>
@@ -227,7 +236,11 @@ export function Paths({ role }: { role: Role }) {
                     <Card key={lesson.id}>
                       <div className="row">
                         <span className="tag">{path.title}</span>
-                        <Badge pro={path.pro || lesson.pro} />
+                        {path.reward ? (
+                          <span className="badge pro">Gems</span>
+                        ) : (
+                          <Badge pro={path.pro || lesson.pro} />
+                        )}
                       </div>
                       <h3 className="lesson-preview-title">
                         {i + 1}. {lesson.title}
@@ -246,14 +259,18 @@ export function Paths({ role }: { role: Role }) {
                         <Link
                           className="path-open"
                           to={
-                            canRead(role, path.pro || lesson.pro)
-                              ? "/lesson/" + lesson.id
-                              : "/pro"
+                            path.reward
+                              ? "/paths/" + path.id
+                              : canRead(role, path.pro || lesson.pro)
+                                ? "/lesson/" + lesson.id
+                                : "/pro"
                           }
                         >
-                          {canRead(role, path.pro || lesson.pro)
-                            ? "Start lesson →"
-                            : "Unlock Creator Tier →"}
+                          {path.reward
+                            ? "Gem course →"
+                            : canRead(role, path.pro || lesson.pro)
+                              ? "Start lesson →"
+                              : "Unlock Creator Tier →"}
                         </Link>
                       </div>
                     </Card>
@@ -272,7 +289,9 @@ export function PathDetail({ role }: { role: Role }) {
   const { id } = useParams();
   const { data, isPending } = useCatalog();
   const { activities } = useProgress();
+  const locked = useCourseLock();
   const path = data?.paths.find((p) => p.id === id);
+  const gemLocked = locked(path);
   if (isPending) return <div className="skeleton" aria-label="Loading path" />;
   if (!path) return <Heading title="Path not found" />;
   const count = path.lessons.filter(
@@ -288,6 +307,7 @@ export function PathDetail({ role }: { role: Role }) {
         <PathBadge path={path} />
         <Badge pro={path.pro} />
       </Heading>
+      {gemLocked && <CourseUnlock path={path} />}
       <Card>
         <div className="row">
           <h2>Lessons</h2>
@@ -316,7 +336,7 @@ export function PathDetail({ role }: { role: Role }) {
           label="Path progress"
         />
         {path.lessons.map((l) => {
-          const allowed = canRead(role, path.pro || l.pro);
+          const allowed = canRead(role, path.pro || l.pro) && !gemLocked;
           return (
             <div className="row list-item" key={l.id}>
               <div>
@@ -329,16 +349,22 @@ export function PathDetail({ role }: { role: Role }) {
                   ] && <Check size={16} />}
                 </span>
               </div>
-              <Link
-                className="button"
-                to={allowed ? "/lesson/" + l.id : "/pro"}
-              >
-                {allowed ? (
-                  "Open lesson"
-                ) : (
-                  <Locked>Learner Plus or Creator Tier</Locked>
-                )}
-              </Link>
+              {gemLocked ? (
+                <span className="button" aria-disabled="true">
+                  <Locked>Gem course</Locked>
+                </span>
+              ) : (
+                <Link
+                  className="button"
+                  to={allowed ? "/lesson/" + l.id : "/pro"}
+                >
+                  {allowed ? (
+                    "Open lesson"
+                  ) : (
+                    <Locked>Learner Plus or Creator Tier</Locked>
+                  )}
+                </Link>
+              )}
             </div>
           );
         })}

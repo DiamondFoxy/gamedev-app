@@ -1356,3 +1356,94 @@ progress::-moz-progress-bar {
   width: 14px;
   height: 14px;
 }
+/* Profile pictures and frames */
+.frame-sample.frame-custom,
+:root[data-frame="custom"] .avatar .slot,
+:root[data-frame="custom"] .profile-avatar {
+  border: var(--frame-width, 3px) var(--frame-style, solid)
+    var(--frame-color, #fdcb6e);
+  box-shadow: var(--frame-glow, none);
+}
+.frame-sample.small {
+  width: 40px;
+  height: 40px;
+}
+.frame-sample.frame-none {
+  border: 2px solid transparent;
+}
+.frame-option {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.frame-option[aria-checked="true"],
+.swatch[aria-checked="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+}
+.swatch.any-color {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(
+    #ff7675,
+    #fdcb6e,
+    #55efc4,
+    #74b9ff,
+    #a29bfe,
+    #ff7675
+  );
+}
+.swatch.any-color input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch.any-color:has(input:disabled) {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.picture-option {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--from), var(--to));
+}
+.picture-reward {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.camera-view {
+  width: min(280px, 100%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  transform: scaleX(-1);
+  background: #000;
+}
+.reward-preview.course {
+  align-content: center;
+  gap: 8px;
+  color: #fff;
+  background: linear-gradient(135deg, #6c5ce7, #00cec9);
+  font-weight: 600;
+}

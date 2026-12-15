@@ -6,27 +6,11 @@ import { PasswordStrength, RecoveryCode } from "./signin";
 import { acceptIdentity, useSession } from "./session";
 import { useRewards } from "../rewards/service";
 import { useOwnedRewards } from "../rewards/earned";
-import { usePreferences } from "../../lib/preferences";
+import { defaults, usePreferences } from "../../lib/preferences";
+import { hasFeature } from "../pro/plans";
+import { CameraCapture, FrameEditor, PictureGallery } from "./avatar-picker";
 import { bannerStyle, CourseBadgeIcon, ProfileIcon } from "../rewards/visuals";
 
-const avatarIcons = [
-  "🎮",
-  "🚀",
-  "🦊",
-  "🐱",
-  "🐸",
-  "🦉",
-  "🐙",
-  "🐝",
-  "🌙",
-  "☀️",
-  "🌈",
-  "⭐",
-  "🍀",
-  "🎲",
-  "🧩",
-  "🎨",
-];
 const avatarSize = 400;
 function avatarCanvas() {
   const canvas = document.createElement("canvas");
@@ -149,7 +133,7 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
   const user = useSession((state) => state.user);
   const { state: rewards, config } = useRewards();
   const { owned, badges } = useOwnedRewards();
-  const { preferences } = usePreferences();
+  const { preferences, set: setPreference } = usePreferences();
   const shopItem = (id: string, kind: string) =>
     owned[id] > 0
       ? config.shop.find((item) => item.id === id && item.kind === kind)
@@ -339,31 +323,36 @@ export function Profile({ embedded = false }: { embedded?: boolean }) {
                   />
                 </label>
               )}
-              <div className="bar" aria-label="Built-in avatars">
-                {avatarIcons.map((icon, index) => (
-                  <Button
-                    key={icon}
-                    aria-label={"Avatar " + (index + 1) + " " + icon}
-                    onClick={() => {
-                      const { canvas, drawing } = avatarCanvas();
-                      drawing.fillStyle = "#2c2650";
-                      drawing.fillRect(0, 0, avatarSize, avatarSize);
-                      drawing.font = "185px Segoe UI Emoji";
-                      drawing.textAlign = "center";
-                      drawing.textBaseline = "middle";
-                      drawing.fillText(
-                        icon,
-                        avatarSize / 2,
-                        avatarSize / 2 + 10,
-                      );
-                      setFile(undefined);
-                      setPhoto(canvas.toDataURL("image/png"));
-                    }}
-                  >
-                    {icon}
-                  </Button>
-                ))}
-              </div>
+              <CameraCapture
+                onPhoto={(picture) => {
+                  setFile(undefined);
+                  setPhoto(picture);
+                }}
+              />
+              <PictureGallery
+                icons={config.shop.filter(
+                  (item) => item.kind === "icon" && owned[item.id] > 0,
+                )}
+                onPick={(picture) => {
+                  setFile(undefined);
+                  setPhoto(picture);
+                }}
+              />
+              <FrameEditor
+                frames={config.shop.filter(
+                  (item) =>
+                    item.kind === "frame" &&
+                    (owned[item.id] > 0 || hasFeature(user.role, "appearance")),
+                )}
+                frame={preferences.frame}
+                custom={{ ...defaults.customFrame, ...preferences.customFrame }}
+                anyColor={hasFeature(user.role, "appearance")}
+                onChange={(frame, customFrame) =>
+                  setPreference(
+                    customFrame ? { frame, customFrame } : { frame },
+                  )
+                }
+              />
               {localAvailable && (
                 <label className="field">
                   Username

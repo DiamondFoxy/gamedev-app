@@ -1,4 +1,5 @@
 import { useRewards } from "./rewards/service";
+import { useCourseLock } from "./rewards/earned";
 import { SignInLink } from "./account/signin";
 import { EditorPhoto } from "./admin/editor-fields";
 import { Link } from "react-router-dom";
@@ -36,9 +37,10 @@ export function HomeScreen({
   const { dismissed, dismiss } = useGuest();
   const { activities, last } = useProgress();
   const { data } = useCatalog();
+  const locked = useCourseLock();
   const available =
     data?.paths.flatMap((p) =>
-      p.lessons.filter((l) => canRead(role, p.pro || l.pro)),
+      locked(p) ? [] : p.lessons.filter((l) => canRead(role, p.pro || l.pro)),
     ) ?? [];
   const completed = available.filter(
     (l) => activities[l.id + ":complete:0"],

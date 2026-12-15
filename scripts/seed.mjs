@@ -10,10 +10,12 @@ const slug = (title) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/-$/, "");
 const paths = read("paths.txt").map((line, position) => {
-  const [title, category, description, exercises] = line.split("|");
+  const [title, category, description, exercises, unlock] = line.split("|");
   const id = slug(title);
   const count = exercises.split(";").length;
-  const pro = count >= 4;
+  // "gems" courses are unlocked only with reward gems, on every plan.
+  const reward = unlock === "gems";
+  const pro = !reward && count >= 4;
   const lessons = exercises.split(";").map((exercise, index) => {
     const [title, text] = exercise.split(":");
     const code =
@@ -65,8 +67,9 @@ const paths = read("paths.txt").map((line, position) => {
     description,
     pro,
     position,
-    difficulty: pro ? "Intermediate" : "Beginner",
+    difficulty: pro || reward ? "Intermediate" : "Beginner",
     cover: "",
+    ...(reward ? { reward: true } : {}),
     lessons,
   };
 });
@@ -143,7 +146,9 @@ writeFileSync(
     "paths",
     paths.map((path) =>
       Object.fromEntries(
-        Object.entries(path).filter(([key]) => key !== "lessons"),
+        Object.entries(path).filter(
+          ([key]) => key !== "lessons" && key !== "reward",
+        ),
       ),
     ),
   ) +

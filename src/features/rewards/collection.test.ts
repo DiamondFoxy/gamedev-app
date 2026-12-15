@@ -71,3 +71,24 @@ it("awards a course badge only when every lesson is finished", () => {
   expect(badges.map((badge) => badge.done)).toEqual([false, true, false]);
   expect(badges[0]).toMatchObject({ finished: 1, total: 2 });
 });
+
+it("sells exactly one gem item per gem course and keeps it locked until bought", async () => {
+  const { courseItemId, courseLocked } = await import("./collection");
+  const catalog = (await import("../learning/device-data.json")).default as {
+    paths: { id: string; reward?: boolean; lessons: unknown[] }[];
+  };
+  const gemCourses = catalog.paths.filter((path) => path.reward);
+  expect(gemCourses.length).toBeGreaterThanOrEqual(5);
+  const courseItems = shop.filter((item) => item.kind === "course");
+  expect(courseItems.map((item) => item.id).sort()).toEqual(
+    gemCourses.map((path) => courseItemId(path.id)).sort(),
+  );
+  for (const item of courseItems) expect(item.price).toBeGreaterThan(0);
+  const path = gemCourses[0];
+  expect(courseLocked(path, {}, "pro")).toBe(true);
+  expect(courseLocked(path, {}, "admin")).toBe(false);
+  expect(courseLocked(path, { [courseItemId(path.id)]: 1 }, "free")).toBe(
+    false,
+  );
+  expect(courseLocked({ id: "unity-2d-starter-path" }, {}, "free")).toBe(false);
+});

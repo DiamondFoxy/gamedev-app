@@ -28,6 +28,7 @@ import { Mistakes } from "./features/knowledge/screen";
 import { PasswordForm, Profile } from "./features/account/profile";
 import { StudioHome } from "./features/studio-home";
 import { defaults } from "./lib/preferences";
+import { customStyle } from "./features/account/avatar-picker";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Maximize, Minus, X } from "lucide-react";
 import { EngineConnect } from "./features/engine/screen";
@@ -356,7 +357,12 @@ function AppShell({
       root.style.setProperty("--card", preferences.surface);
     else root.style.removeProperty("--card");
     root.dataset.frame =
-      paid || owned[preferences.frame] > 0 ? preferences.frame : "none";
+      paid || preferences.frame === "custom" || owned[preferences.frame] > 0
+        ? preferences.frame
+        : "none";
+    const custom = { ...defaults.customFrame, ...preferences.customFrame };
+    for (const [name, value] of Object.entries(customStyle(custom)))
+      root.style.setProperty(name, String(value));
     root.style.setProperty("--scale-factor", String(preferences.scale / 100));
     root.style.fontSize = preferences.scale + "%";
   }, [preferences, paid, rewardsStyle, owned, accent]);

@@ -51,6 +51,46 @@
   ],
   "shop": [
     {
+      "id": "course-puzzle-game-design",
+      "title": "Puzzle Game Design",
+      "kind": "course",
+      "price": 250,
+      "description": "Three lessons on puzzles that teach one rule at a time, combine rules and hint without spoiling.",
+      "image": ""
+    },
+    {
+      "id": "course-roguelike-dungeons",
+      "title": "Roguelike Dungeons",
+      "kind": "course",
+      "price": 320,
+      "description": "Generate seeded dungeons, connect every room and keep each run fair.",
+      "image": ""
+    },
+    {
+      "id": "course-boss-battle-design",
+      "title": "Boss Battle Design",
+      "kind": "course",
+      "price": 300,
+      "description": "Telegraph attacks, add phases and give players openings to strike back.",
+      "image": ""
+    },
+    {
+      "id": "course-inventory-crafting",
+      "title": "Inventory & Crafting",
+      "kind": "course",
+      "price": 280,
+      "description": "Store items as data, stack them in slots and craft from recipes.",
+      "image": ""
+    },
+    {
+      "id": "course-tilemaps-world-building",
+      "title": "Tilemaps & World Building",
+      "kind": "course",
+      "price": 260,
+      "description": "Paint levels with tiles, auto-tiling rules and parallax backgrounds.",
+      "image": ""
+    },
+    {
       "id": "pixel",
       "title": "Pixel Pioneer Badge",
       "kind": "badge",

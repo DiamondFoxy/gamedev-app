@@ -71,6 +71,18 @@ export function ownedItems(
   return owned;
 }
 
+/** The shop item that unlocks a gem-only course. */
+export const courseItemId = (path: string) => "course-" + path;
+/** Gem courses stay locked on every plan until bought; admins can always open them. */
+export function courseLocked(
+  path: { id: string; reward?: boolean } | undefined,
+  owned: Record<string, number>,
+  role: string,
+) {
+  return Boolean(
+    path?.reward && role !== "admin" && !(owned[courseItemId(path.id)] > 0),
+  );
+}
 export type CourseBadge = {
   id: string;
   title: string;
@@ -108,6 +120,7 @@ export function courseBadges(
 }
 
 export const kindLabels = {
+  course: "Gem Course",
   theme: "Theme",
   icon: "Profile Icon",
   frame: "Avatar Frame",
@@ -119,6 +132,7 @@ export const kindLabels = {
   trial: "Creator Tier Trial",
 } as const;
 export const shopSections = [
+  ["course", "Gem courses"],
   ["theme", "Themes"],
   ["icon", "Profile icons"],
   ["frame", "Avatar frames"],

@@ -1,4 +1,6 @@
 import { InlineText, useDraftValue } from "../admin/inline";
+import { CourseUnlock } from "../rewards/course-unlock";
+import { useCourseLock } from "../rewards/earned";
 import { CodeSnippet, TaskPage } from "./task-page";
 import {
   tutorialItemId,
@@ -51,8 +53,9 @@ export function LessonContent({
     p.lessons.some((lesson) => lesson.id === id),
   );
   const summary = path?.lessons.find((lesson) => lesson.id === id);
+  const locked = useCourseLock();
   const allowed = Boolean(
-    path && summary && canRead(role, path.pro || summary.pro),
+    path && summary && canRead(role, path.pro || summary.pro) && !locked(path),
   );
   const lesson = useLesson(allowed ? id : "");
   const { activities, resume, record, position, ready } = useProgress();
@@ -88,6 +91,13 @@ export function LessonContent({
   if (!data || (allowed && lesson.isPending))
     return <div className="skeleton" aria-label="Loading lesson" />;
   if (!path || !summary) return <Heading title="Lesson not found" />;
+  if (locked(path))
+    return (
+      <>
+        <Heading title={summary.title} subtitle={path.title} />
+        <CourseUnlock path={path} />
+      </>
+    );
   if (!allowed)
     return (
       <>

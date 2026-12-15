@@ -1,4 +1,5 @@
 import { SignInLink } from "./account/signin";
+import { useCourseLock } from "./rewards/earned";
 import { planName } from "./pro/plans";
 import { EditorPhoto } from "./admin/editor-fields";
 import { lazy, Suspense, useState, type FormEvent } from "react";
@@ -32,8 +33,11 @@ export function StudioHome({
   const { data, isPending, isError } = useCatalog();
   const { state, quests } = useRewards();
   const paths = data?.paths ?? [];
+  const locked = useCourseLock();
   const accessible = paths.flatMap((path) =>
-    path.lessons.filter((lesson) => canRead(role, path.pro || lesson.pro)),
+    locked(path)
+      ? []
+      : path.lessons.filter((lesson) => canRead(role, path.pro || lesson.pro)),
   );
   const done = (lesson: string) =>
     Boolean(activities[activityKey({ lesson, kind: "complete", index: 0 })]);
@@ -198,7 +202,7 @@ export function StudioHome({
           ) : (
             <div className="grid studio-next">
               {featured.map((path) => {
-                const allowed = canRead(role, path.pro);
+                const allowed = canRead(role, path.pro) && !locked(path);
                 const count = path.lessons.filter((lesson) =>
                   done(lesson.id),
                 ).length;

@@ -30,6 +30,8 @@ export interface Path {
   category: string;
   difficulty: string;
   pro: boolean;
+  /** Unlocked only with reward gems. */
+  reward?: boolean;
   position: number;
   cover: string;
   lessons: LessonSummary[];

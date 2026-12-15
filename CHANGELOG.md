@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add 5 gem courses that unlock only with reward gems, on every plan: Puzzle Game Design, Roguelike Dungeons, Boss Battle Design, Inventory & Crafting, and Tilemaps & World Building. They have 15 lessons and 30 tasks, each with ① What to do, ② Where to find it, ③ How to do it and ④ Questions for our editor, Unity, Unreal and Godot. Unlock them from the course page, the lesson page or Rewards → Gem courses.
+- Add 48 built-in profile pictures in six groups, with 10 backgrounds to choose from. Reward icons you own can also be your picture, and Take photo uses your camera.
+- Choose your profile frame in Edit profile, or build a custom frame with your own colour, style (solid, dashed, dotted, double or glow) and thickness. Creator Tier can pick any colour.
 - Rebuild the Rewards shop into a collection with sections for themes, profile icons, avatar frames, profile banners, Create studio packs, bonus lessons and course badges. Each item shows a preview, and earned items are marked New for a week.
 - Earn rewards by learning, as well as with gems. Items unlock when you reach a level, keep a check-in streak, pass tutorial tasks, learn glossary terms or finish courses, and each card shows your progress toward its goal. Items marked Earn only can't be bought.
 - Add 6 new colour themes (Lava Forge, Arcade Pink, Deep Space, Mint Pixel, Royal Gold and Synthwave), 9 profile icons, 3 avatar frames, 5 profile banners, 3 Create studio packs and 3 bonus lessons.

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import {
   Award,
+  BookOpen,
   Bot,
   Crown,
   Flame,
@@ -94,6 +95,13 @@ export function CourseBadgeIcon({
 
 /** The picture at the top of a Rewards shop card. */
 export function RewardPreview({ item }: { item: ShopItem }) {
+  if (item.kind === "course")
+    return (
+      <div className="reward-preview course">
+        <BookOpen size={40} />
+        <span>3 lessons · 6 tasks</span>
+      </div>
+    );
   if (item.kind === "icon")
     return (
       <div className="reward-preview">

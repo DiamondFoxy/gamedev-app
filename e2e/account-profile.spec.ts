@@ -155,3 +155,29 @@ test("the username and password can be changed", async ({ page }) => {
     password: "Brand-new-pass-456",
   });
 });
+
+test("profile pictures, backgrounds and a custom frame", async ({ page }) => {
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await expect(page.getByRole("button", { name: "Take photo" })).toBeVisible();
+  await page.getByRole("radio", { name: "Ocean background" }).click();
+  await page.getByRole("button", { name: "Picture 🐉" }).click();
+  await page.getByRole("button", { name: "Save profile" }).click();
+  await expect(page.getByText("Profile saved.")).toBeVisible();
+  const [update] = await calls(page, "update");
+  expect(String(update.data.avatar)).toMatch(/^data:image\/png/);
+
+  const frames = page.getByRole("radiogroup", { name: "Profile frame" });
+  await frames.getByRole("radio", { name: "Custom frame" }).click();
+  await page.getByRole("radio", { name: "Frame colour #ff7675" }).click();
+  await page.locator(".frame-editor select").selectOption({ label: "dashed" });
+  await expect(page.locator("html")).toHaveAttribute("data-frame", "custom");
+  const vars = await page.evaluate(() => {
+    const style = document.documentElement.style;
+    return [
+      style.getPropertyValue("--frame-color"),
+      style.getPropertyValue("--frame-style"),
+    ];
+  });
+  expect(vars).toEqual(["#ff7675", "dashed"]);
+  await expect(page.getByLabel("Any frame colour")).toBeDisabled();
+});

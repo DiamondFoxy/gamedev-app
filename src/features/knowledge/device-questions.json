@@ -5848,6 +5848,1296 @@
     "explanation": "A written observation gives you something specific to test when you revise the exercise."
   },
   {
+    "lesson_id": "puzzle-game-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Build a room where the only way out uses one new rule.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Build a room where the only way out uses one new rule.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "puzzle-game-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "puzzle-game-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Teach one rule”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "puzzle-game-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "puzzle-game-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "puzzle-game-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Make a puzzle that needs a switch and a box the player already knows.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Make a puzzle that needs a switch and a box the player already knows.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "puzzle-game-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "puzzle-game-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Combine two rules”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "puzzle-game-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "puzzle-game-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "puzzle-game-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Show a small hint after 30 seconds that points at the key object.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Show a small hint after 30 seconds that points at the key object.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "puzzle-game-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "puzzle-game-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Hint without spoiling”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "puzzle-game-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "puzzle-game-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "puzzle-game-design-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Place six random rooms from a seed and confirm the same seed repeats the layout.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Place six random rooms from a seed and confirm the same seed repeats the layout.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Seeded rooms”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Join each room to the previous one with an L-shaped corridor.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Join each room to the previous one with an L-shaped corridor.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Connect the rooms”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Scale enemies with depth and always place a health pickup before the exit.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Scale enemies with depth and always place a health pickup before the exit.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Fair runs”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "roguelike-dungeons-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "roguelike-dungeons-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "boss-battle-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Flash and play a sound half a second before each boss attack.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Flash and play a sound half a second before each boss attack.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "boss-battle-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "boss-battle-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Telegraph attacks”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "boss-battle-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "boss-battle-design-1",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "boss-battle-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Switch to a faster pattern when the boss drops below half health.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Switch to a faster pattern when the boss drops below half health.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "boss-battle-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "boss-battle-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Phases at thresholds”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "boss-battle-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "boss-battle-design-2",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "boss-battle-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Stun the boss after its big attack and double damage during the stun.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Stun the boss after its big attack and double damage during the stun.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "boss-battle-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "boss-battle-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Openings to strike”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "boss-battle-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "boss-battle-design-3",
+    "lab_id": null,
+    "topic": "Game Design",
+    "id": "boss-battle-design-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "inventory-crafting-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Create Wood, Stone and Torch item assets with names, icons and stack sizes.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Create Wood, Stone and Torch item assets with names, icons and stack sizes.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "inventory-crafting-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "inventory-crafting-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Items as data”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "inventory-crafting-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "inventory-crafting-1",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "inventory-crafting-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Fill matching stacks before empty slots in an eight-slot inventory.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Fill matching stacks before empty slots in an eight-slot inventory.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "inventory-crafting-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "inventory-crafting-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Stack items in slots”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "inventory-crafting-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "inventory-crafting-2",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "inventory-crafting-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Turn two Wood and one Stone into a Torch only when both are available.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Turn two Wood and one Stone into a Torch only when both are available.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "inventory-crafting-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "inventory-crafting-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Craft from a recipe”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "inventory-crafting-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "inventory-crafting-3",
+    "lab_id": null,
+    "topic": "Programming",
+    "id": "inventory-crafting-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-1-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Paint ground and platforms with a tile palette and add tile collision.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Paint ground and platforms with a tile palette and add tile collision.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-1-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-1-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Paint a tilemap”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-1-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-1",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-1-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-2-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Set up rules so edges and corners pick themselves as you paint.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Set up rules so edges and corners pick themselves as you paint.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-2-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-2-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Auto-tiling rules”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-2-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-2",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-2-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-3-s0",
+    "scope": "step",
+    "step_index": 0,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "Which action belongs in this exercise?",
+    "options": [
+      "Add a separate mechanic first",
+      "Add sky, hills and trees that scroll at different speeds.",
+      "Skip setup and test nothing"
+    ],
+    "answer": "Add sky, hills and trees that scroll at different speeds.",
+    "explanation": "The listed action is the goal of this step. Complete it before making an unrelated change."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-3-s1",
+    "scope": "step",
+    "step_index": 1,
+    "position": 0,
+    "question_type": "boolean",
+    "prompt": "Changing one thing at a time makes it easier to tell what changed the result.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "One controlled change gives you a result you can compare with your earlier run."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-3-f0",
+    "scope": "final",
+    "step_index": null,
+    "position": 0,
+    "question_type": "multiple",
+    "prompt": "How can you verify your result in “Parallax backgrounds”?",
+    "options": [
+      "Assume the first result is correct",
+      "Compare what happens with an expectation",
+      "Add unrelated features first"
+    ],
+    "answer": "Compare what happens with an expectation",
+    "explanation": "Comparing the observed result with a specific expectation tests the behavior directly."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-3-f1",
+    "scope": "final",
+    "step_index": null,
+    "position": 1,
+    "question_type": "order",
+    "prompt": "Put the testing steps in the order you would use them.",
+    "options": [
+      "Compare the result with the prediction",
+      "Predict the result",
+      "Run the exercise"
+    ],
+    "answer": [
+      "Predict the result",
+      "Run the exercise",
+      "Compare the result with the prediction"
+    ],
+    "explanation": "Predict first, then run the exercise and compare the result with your prediction."
+  },
+  {
+    "lesson_id": "tilemaps-world-building-3",
+    "lab_id": null,
+    "topic": "Art",
+    "id": "tilemaps-world-building-3-f2",
+    "scope": "final",
+    "step_index": null,
+    "position": 2,
+    "question_type": "boolean",
+    "prompt": "If your result differs from what you expect, record what happened before changing the exercise.",
+    "options": ["True", "False"],
+    "answer": "True",
+    "explanation": "A written observation gives you something specific to test when you revise the exercise."
+  },
+  {
     "id": "lab-unity-1",
     "lesson_id": null,
     "lab_id": "unity-1",

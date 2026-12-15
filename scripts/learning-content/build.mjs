@@ -48,6 +48,14 @@ const missing = (kind, id) => {
   throw new Error(`No ${kind} content written for ${id}`);
 };
 
+// Gem-unlocked reward courses stay out of the older courses' quizzes and the
+// glossary links, so those don't change or point at locked content.
+const rewardLessons = new Set(
+  data.lessons
+    .filter((lesson) => data.paths.find((p) => p.id === lesson.path_id)?.reward)
+    .map((lesson) => lesson.id),
+);
+const isReward = (id) => rewardLessons.has(id.replace(/-s\d+$/, ""));
 // ---------- Tutorials: two tasks per lesson ----------
 const allTutorialSpecs = data.lessons.map((lesson) => ({
   id: lesson.id + "-s1",
@@ -83,7 +91,14 @@ data.lessons.forEach((lesson, index) => {
     ...fill(spec),
     questions: [
       question(spec.q),
-      locationQuestion(spec.id, engineEntries(spec), first, allTutorialSpecs),
+      locationQuestion(
+        spec.id,
+        engineEntries(spec),
+        first,
+        isReward(spec.id)
+          ? allTutorialSpecs
+          : allTutorialSpecs.filter((other) => !isReward(other.id)),
+      ),
       orderQuestion(engineEntries(spec), second),
     ],
     ...(spec.practice
@@ -156,7 +171,10 @@ data.lessons.forEach((lesson, index) => {
   const reviewEngine = rotate(index + 2, review);
   const choiceEngine = rotate(index + 3, review, reviewEngine);
   const otherChecks = allTutorialSpecs
-    .filter((other) => other.id !== spec.id)
+    .filter(
+      (other) =>
+        other.id !== spec.id && (isReward(spec.id) || !isReward(other.id)),
+    )
     .map((other) => other[choiceEngine].check);
   const problem = spec[choiceEngine].mistakes?.[0]?.[0];
   const seeOptions = arrange(
@@ -327,7 +345,10 @@ termSpecs.forEach((spec, index) => {
       .replace(/[^a-z0-9 ]/g, " ");
   const links = output
     .filter(
-      (item) => item.kind !== "glossary" && item.id.endsWith("-s2") === false,
+      (item) =>
+        item.kind !== "glossary" &&
+        item.id.endsWith("-s2") === false &&
+        !isReward(item.id),
     )
     .map((item) => ({ item, text: haystack(item) }))
     .filter(({ text }) =>

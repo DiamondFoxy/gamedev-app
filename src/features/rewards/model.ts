@@ -2,6 +2,7 @@ export type Kind = "step" | "quiz" | "complete";
 export type Period = "daily" | "weekly" | "monthly";
 import type { Earn } from "./collection";
 export type ShopKind =
+  | "course"
   | "theme"
   | "icon"
   | "badge"

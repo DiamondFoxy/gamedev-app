@@ -1,7 +1,7 @@
 import { SignInLink } from "../account/signin";
 import { useAppSettings } from "../account/settings-data";
 import { useDraftValue } from "../admin/inline";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { motion } from "framer-motion";
@@ -28,9 +28,18 @@ import {
 import { useOwnedRewards } from "./earned";
 import { CourseBadgeIcon, RewardPreview } from "./visuals";
 import { appearanceDefaults, presets } from "../settings/themes";
-const equippable = ["theme", "icon", "frame", "banner", "badge", "lesson"];
+const equippable = [
+  "course",
+  "theme",
+  "icon",
+  "frame",
+  "banner",
+  "badge",
+  "lesson",
+];
 export function Rewards() {
   const { hash } = useLocation();
+  const navigate = useNavigate();
   const flags = useAppSettings().data?.app.navigation;
   const navigation = useDraftValue(
     { scope: "app", item: "app", field: "navigation" },
@@ -108,6 +117,8 @@ export function Rewards() {
         theme: "midnight",
         accent: item.id === "retro" ? "#fdcb6e" : "#00cec9",
       });
+    if (item.kind === "course")
+      navigate("/paths/" + item.id.replace(/^course-/, ""));
     if (item.kind === "icon") set({ profileIcon: item.id });
     if (item.kind === "banner") set({ banner: item.id });
     if (item.kind === "frame") set({ frame: item.id });
@@ -326,8 +337,9 @@ export function Rewards() {
                                     ? equip(item)
                                     : action("buy", item.id),
                                 have && canEquip
-                                  ? item.kind === "lesson"
-                                    ? "Bonus lesson opened."
+                                  ? item.kind === "lesson" ||
+                                    item.kind === "course"
+                                    ? "Opened."
                                     : item.title + " equipped."
                                   : "Reward unlocked.",
                               )
@@ -338,7 +350,9 @@ export function Rewards() {
                               : have && canEquip
                                 ? item.kind === "lesson"
                                   ? "Open lesson"
-                                  : "Equip"
+                                  : item.kind === "course"
+                                    ? "Open course"
+                                    : "Equip"
                                 : item.kind === "freeze"
                                   ? "Buy freeze · " + have + " owned"
                                   : isBuyable(item)

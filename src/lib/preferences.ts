@@ -2,6 +2,28 @@ import type { Appearance } from "../features/settings/themes";
 import { deviceStorage, registerProfileStore } from "./device-storage";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+export const frameStyles = [
+  "solid",
+  "dashed",
+  "dotted",
+  "double",
+  "glow",
+] as const;
+export const frameColors = [
+  "#fdcb6e",
+  "#00cec9",
+  "#6c5ce7",
+  "#ff7675",
+  "#55efc4",
+  "#74b9ff",
+  "#fd79a8",
+  "#ffffff",
+] as const;
+export type CustomFrame = {
+  color: string;
+  width: number;
+  style: (typeof frameStyles)[number];
+};
 export type Preferences = {
   appearance?: Appearance;
   theme: "dark" | "light" | "midnight" | "studio";
@@ -14,6 +36,7 @@ export type Preferences = {
   badge: string;
   profileIcon: string;
   banner: string;
+  customFrame: CustomFrame;
   sidebar: string[];
   widgets: string[];
   language: string;
@@ -31,6 +54,7 @@ export const defaults: Preferences = {
   badge: "",
   profileIcon: "",
   banner: "",
+  customFrame: { color: "#fdcb6e", width: 3, style: "solid" },
   sidebar: [],
   widgets: [],
   language: "en",

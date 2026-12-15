@@ -64,3 +64,21 @@ test("only Creator Tier can mix theme parts", async ({ page }) => {
     page.getByRole("button", { name: "Publish for everyone" }),
   ).toHaveCount(0);
 });
+
+test("gem courses stay locked until bought with gems", async ({ page }) => {
+  await page.goto("/#/paths/boss-battle-design");
+  await expect(page.getByRole("heading", { name: "Gem course" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Unlock with 300 Gems" }),
+  ).toBeDisabled();
+  await expect(page.getByRole("link", { name: "Open lesson" })).toHaveCount(0);
+  await page.goto("/#/lesson/boss-battle-design-1");
+  await expect(page.getByRole("heading", { name: "Gem course" })).toBeVisible();
+  await page.goto("/#/rewards");
+  await expect(
+    page.getByRole("heading", { name: "Gem courses", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.locator(".reward-card").filter({ hasText: "Boss Battle Design" }),
+  ).toContainText("300 Gems");
+});

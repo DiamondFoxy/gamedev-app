@@ -7,11 +7,13 @@ import {
 } from "../learning/structured-content";
 import {
   courseBadges,
+  courseLocked,
   newlyEarned,
   ownedItems,
   type Stats,
 } from "./collection";
 import { grantEarned, useRewards } from "./service";
+import { useEntitlementRole } from "../pro/entitlement";
 
 const glossary = new Set(
   learningIndex
@@ -68,4 +70,12 @@ export function useGrantEarned() {
   useEffect(() => {
     if (fresh) grantEarned(fresh.split(","));
   }, [fresh]);
+}
+
+/** Returns whether a gem-only course is still locked for this learner. */
+export function useCourseLock() {
+  const role = useEntitlementRole();
+  const { owned } = useOwnedRewards();
+  return (path?: { id: string; reward?: boolean }) =>
+    courseLocked(path, owned, role);
 }
