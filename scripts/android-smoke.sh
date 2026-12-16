@@ -24,7 +24,14 @@ wait_for() {
 }
 # Opens Chapters from the app menu, then a chapter, and checks the new layout.
 check_chapters() {
-  tap "Continue as guest" || true
+  # A fresh install opens the first-account dialog; on a small screen its
+  # "Continue as guest" link is below the fold, so scroll the dialog first.
+  for _ in 1 2 3 4; do
+    if tap "Continue as guest"; then break; fi
+    adb shell input swipe 160 520 160 160 300
+    sleep 1
+  done
+  sleep 2
   tap "Skip guide" || true
   sleep 1
   tap "Chapters" || { tap "More"; sleep 2; tap "Chapters"; }
