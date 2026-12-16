@@ -84,6 +84,35 @@ jobs:
           cat proof/run.log
           sudo dmesg 2>/dev/null | grep -i -E "apparmor|bwrap|userns" | tail -20 || true
           sudo journalctl -k --no-pager 2>/dev/null | grep -i -E "apparmor=\"DENIED\"" | tail -20 || true
+      - name: Launch from the menu entry on Wayland (Weston, EGL renderer)
+        if: matrix.runner == 'ubuntu-24.04'
+        run: |
+          sudo apt-get install -y -qq weston mesa-utils libegl1 libgl1-mesa-dri
+          mkdir -p proof
+          export XDG_RUNTIME_DIR="$(mktemp -d)"; chmod 700 "$XDG_RUNTIME_DIR"
+          set +e
+          for renderer in gl pixman; do
+            weston --backend=headless --renderer=$renderer --socket=wl-$renderer --width=1440 --height=900 > proof/weston-$renderer.log 2>&1 &
+            wpid=$!
+            sleep 3
+            WAYLAND_DISPLAY=wl-$renderer GDK_BACKEND=wayland dbus-run-session -- bash -c '
+              gtk-launch "$(basename "$entry" .desktop)" &
+              sleep 15
+              if pgrep -f "^$binary" >/dev/null; then echo "running"; else echo "NOT RUNNING"; fi
+              pgrep -af WebKit || echo "no WebKit processes"
+              pkill -f "^$binary"
+            ' > proof/wayland-$renderer.txt 2>&1
+            echo "=== Wayland + $renderer renderer"
+            cat proof/wayland-$renderer.txt
+            kill $wpid
+            sleep 1
+          done
+          echo "=== Direct run to capture program errors (gl)"
+          weston --backend=headless --renderer=gl --socket=wl-direct > /dev/null 2>&1 &
+          sleep 3
+          WAYLAND_DISPLAY=wl-direct GDK_BACKEND=wayland timeout 15 dbus-run-session -- "$binary" > proof/wayland-direct.log 2>&1
+          echo "exit code $?"
+          grep -v -i "portal\|dbus-daemon\|^$\|AT-SPI\|RealtimeKit\|pw.conf\|PipeWire" proof/wayland-direct.log | head -40
       - uses: actions/upload-artifact@v4
         if: always()
         with:
