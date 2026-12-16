@@ -24,6 +24,9 @@ wait_for() {
 }
 # Opens Chapters from the app menu, then a chapter, and checks the new layout.
 check_chapters() {
+  # On any failure keep what the screen showed, for the proof artifact.
+  trap 'adb exec-out screencap -p > proof/chapters-failed.png || true; dump > proof/chapters-failed.xml || true; echo "Chapters check failed at line $LINENO"' ERR
+  set -o errtrace
   # A fresh install opens the first-account dialog; on a small screen its
   # "Continue as guest" link is below the fold, so scroll the dialog first.
   for _ in 1 2 3 4; do
@@ -34,7 +37,7 @@ check_chapters() {
   sleep 2
   tap "Skip guide" || true
   sleep 1
-  tap "Chapters" || { tap "More"; sleep 2; tap "Chapters"; }
+  if ! tap "Chapters"; then echo "Chapters not on screen, opening More"; tap "More"; sleep 2; tap "Chapters"; fi
   wait_for 'Chapter 1'
   wait_for 'Your first 2D game'
   adb exec-out screencap -p > proof/android-chapters.png
