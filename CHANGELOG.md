@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.11
+
+- Show real Unity 6.3 and Unreal Engine 5.9 screenshots in ② Where to find it for every tutorial, chapter section and glossary term, with the panel to look in outlined and labelled on the editor.
+- Use real Unity and Unreal screenshots for glossary term pictures, course covers, tutorial and chapter ① pictures and the chapter covers. Our Visual Editor and Godot tabs keep their editor maps.
+
 ## 0.9.10
 
 - Rebuild Chapters: Chapter 1 (Your first 2D game) and Chapter 2 (Your first 3D game) each have a cover, a summary and a progress bar. Inside a chapter its eight sections are numbered buttons; finished ones are ticked, and the chapter opens at the first unfinished section.
