@@ -1,0 +1,93 @@
+name: Verify Ubuntu Debian package
+
+# Installs a published .deb on stock Ubuntu (AppArmor on, WebKit sandbox on,
+# normal user) and checks that the window opens and the page draws.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release to test, e.g. 0.9.8 (empty = latest)
+        required: false
+  push:
+    paths:
+      - .github/workflows/ubuntu-deb-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download the .deb
+        run: |
+          tag="${{ inputs.version }}"
+          if [ -z "$tag" ]; then
+            tag="$(gh release view -R ${{ github.repository_owner }}/gamesprout-releases --json tagName -q .tagName)"
+          else
+            tag="v${tag#v}"
+          fi
+          echo "Testing $tag"
+          gh release download "$tag" -R ${{ github.repository_owner }}/gamesprout-releases -p '*_amd64.deb' -D deb
+          ls -la deb
+      - name: System facts
+        run: |
+          lsb_release -a || true
+          ldd --version | head -1
+          sysctl kernel.apparmor_restrict_unprivileged_userns || true
+          sysctl kernel.unprivileged_userns_clone || true
+          dpkg-deb -f deb/*.deb
+          dpkg-deb -c deb/*.deb | awk '{print $6}'
+      - name: Install with apt
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ./deb/*.deb 2>&1 | tee install.log
+          sudo apt-get install -y -qq xvfb xauth xdotool imagemagick dbus-x11 desktop-file-utils libgtk-3-bin
+      - name: Inspect the installed program
+        run: |
+          package="$(dpkg-deb -f deb/*.deb Package)"
+          dpkg -L "$package"
+          binary="$(dpkg -L "$package" | grep '^/usr/bin/' | head -1)"
+          echo "binary=$binary" >> "$GITHUB_ENV"
+          entry="$(dpkg -L "$package" | grep '^/usr/share/applications/.*\.desktop$' | head -1)"
+          echo "entry=$entry" >> "$GITHUB_ENV"
+          cat "$entry"
+          desktop-file-validate "$entry" || true
+          echo "--- missing libraries"
+          ldd "$binary" | grep "not found" || echo none
+          echo "--- glibc versions needed"
+          objdump -T "$binary" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -3
+      - name: Launch as a normal user with the WebKit sandbox on
+        run: |
+          mkdir -p proof
+          set +e
+          xvfb-run -a -s "-screen 0 1440x900x24" dbus-run-session -- bash -c '
+            "$binary" > proof/run.log 2>&1 &
+            pid=$!
+            window="$(timeout 30 xdotool search --sync --onlyvisible --name "GameSprout" | head -1)"
+            echo "window=$window"
+            sleep 12
+            import -window root proof/screen.png
+            if kill -0 $pid 2>/dev/null; then echo "still running"; else echo "exited"; fi
+            ps -eo pid,comm,args | grep -i -E "webkit|game-dev" | grep -v grep
+            kill $pid 2>/dev/null
+            # How much of the screen is drawn: a blank or white page has almost no colours.
+            echo "colours=$(convert proof/screen.png -format %k info:)"
+          ' | tee proof/result.txt
+          echo "--- program output"
+          cat proof/run.log
+          sudo dmesg 2>/dev/null | grep -i -E "apparmor|bwrap|userns" | tail -20 || true
+          sudo journalctl -k --no-pager 2>/dev/null | grep -i -E "apparmor=\"DENIED\"" | tail -20 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ubuntu-deb-${{ matrix.runner }}
+          path: |
+            proof/
+            install.log
