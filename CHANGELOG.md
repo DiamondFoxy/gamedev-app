@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.10
+
+- Rebuild Chapters: Chapter 1 (Your first 2D game) and Chapter 2 (Your first 3D game) each have a cover, a summary and a progress bar. Inside a chapter its eight sections are numbered buttons; finished ones are ticked, and the chapter opens at the first unfinished section.
+- Choose the engine for a chapter section (our editor, Unity, Unreal or Godot) from the menu on the left, above ① What to do to ④ Questions. Next goes on to the next section, then the next chapter.
+- Fill every empty picture: covers for all 24 courses and both chapters, a picture for each chapter section, all 49 glossary terms and 9 reward cards. Actor, Blueprint, Collider, Rigidbody, Sprite and Transform show real Unity and Unreal screenshots. Everyone sees them, on every plan.
+
 ## 0.9.9
 
 - Fix GameSprout not opening on Ubuntu 24.04 and other Wayland desktops. WebKit's DMA-BUF renderer is now off by default on Linux; on many AMD, Intel and NVIDIA setups and in virtual machines it left the window blank or stopped the app before it appeared. Set `GAMESPROUT_GPU_RENDERING=1` to keep WebKit's default renderer.
