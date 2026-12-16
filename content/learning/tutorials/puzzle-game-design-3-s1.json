@@ -8,7 +8,7 @@
     "goal": "Show a gentle hint after the player has been stuck for a while, without giving away the answer.",
     "why": "A late, small hint keeps stuck players going while letting fast players solve it alone.",
     "result": "A hint that appears after 30 seconds and points at the important object.",
-    "image": "/learning/art/puzzle-game-design.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -44,20 +44,36 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.Invoke.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.Invoke.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Set Timer by Event",
       "breadcrumb": [["Event Graph", "Right-click", "Set Timer by Event"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

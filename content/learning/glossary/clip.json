@@ -8,7 +8,7 @@
     "goal": "A saved audio recording or segment.",
     "why": "Clips are the sound files you trigger. Organising and choosing clips well shapes how the game sounds.",
     "result": "",
-    "image": "/learning/art/term-clip.svg",
+    "image": "/learning/photo/unity/inspector-audio-clip.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -35,18 +35,34 @@
         ["Inspector", "Audio Source", "Audio Resource"]
       ],
       "panel": "Project and Inspector",
-      "image": "/learning/where/unity-project-and-inspector.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Sound Wave",
       "breadcrumb": [["Content Browser", "Import"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Write a one-page plan with one mechanic, one level and a must/nice list that fits 48 hours.",
     "why": "Most jam games fail by being too big. A tiny scope you finish beats a big one you don't.",
     "result": "A one-page plan with must-haves you can build by Saturday night.",
-    "image": "/learning/art/your-first-game-jam.svg",
+    "image": "/learning/photo/unreal/project-browser.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -36,7 +36,7 @@
       "name": "Template",
       "breadcrumb": [["Unity Hub", "New project", "Universal 2D"]],
       "panel": "Unity Hub",
-      "image": "/learning/where/unity-unity-hub.svg",
+      "image": "/learning/unity/u1-hub.jpg",
       "notes": "",
       "verified": true
     },
@@ -45,9 +45,15 @@
       "name": "Template",
       "breadcrumb": [["Unreal Project Browser", "Games", "Third Person"]],
       "panel": "Project Browser",
-      "image": "/learning/where/unreal-project-browser.svg",
+      "image": "/learning/photo/unreal/project-browser.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "New Project (Project Browser)",
+          "box": [20.94, 11.14, 58.01, 76.01]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "The outline of a shape without its internal details.",
     "why": "Players recognise characters by shape. A strong silhouette stays readable at small sizes.",
     "result": "",
-    "image": "/learning/art/term-silhouette.svg",
+    "image": "/learning/photo/unreal/play-output-log.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,18 +32,34 @@
       "name": "Sprite Renderer Color",
       "breadcrumb": [["Inspector", "Sprite Renderer", "Color"]],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Sprite Color",
       "breadcrumb": [["Details panel", "Sprite Color"]],
       "panel": "Details panel",
-      "image": "/learning/where/unreal-details-panel.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "The part of a display clear of cutouts and system gestures.",
     "why": "Phones have notches and gesture bars. Keeping UI in the safe area keeps it visible and tappable.",
     "result": "",
-    "image": "/learning/art/term-safe-area.svg",
+    "image": "/learning/photo/unity/device-simulator.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,19 +32,31 @@
       "name": "Screen.safeArea",
       "breadcrumb": [["Window", "General", "Device Simulator"]],
       "panel": "Device Simulator",
-      "image": "/learning/where/unity-device-simulator.svg",
+      "image": "/learning/photo/unity/device-simulator.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html",
+      "highlight": [
+        {
+          "label": "Device Simulator",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Safe Zone",
       "breadcrumb": [["Widget Blueprint", "Palette", "Panel", "Safe Zone"]],
       "panel": "Widget Designer",
-      "image": "/learning/where/unreal-widget-designer.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

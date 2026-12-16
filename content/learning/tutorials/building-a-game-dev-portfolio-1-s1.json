@@ -8,7 +8,7 @@
     "goal": "Pick 3 projects that show different skills and are playable.",
     "why": "Reviewers look at a few projects briefly. Three strong, varied pieces beat ten unfinished ones.",
     "result": "A list of 3 projects with the skill each one shows.",
-    "image": "/learning/art/building-a-game-dev-portfolio.svg",
+    "image": "/learning/photo/unity/project-settings-player.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -32,18 +32,30 @@
       "name": "Build",
       "breadcrumb": [["File", "Build Profiles"]],
       "panel": "Build Profiles",
-      "image": "/learning/where/unity-build-profiles.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Package",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "/learning/where/unreal-platforms-menu.svg",
+      "image": "/learning/photo/unreal/platforms-menu.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Platforms menu",
+          "box": [16.25, 1.87, 12.34, 29.45]
+        }
+      ]
     },
     "godot": {
       "available": true,

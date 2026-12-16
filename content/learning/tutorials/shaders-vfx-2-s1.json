@@ -8,7 +8,7 @@
     "goal": "Scroll a texture over time using a Time input in the shader.",
     "why": "Time-driven shaders animate water, lava and energy fields cheaply on the GPU without any script.",
     "result": "A surface whose texture scrolls smoothly and loops.",
-    "image": "/learning/art/shaders-vfx.svg",
+    "image": "/learning/photo/unreal/material-editor.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -42,20 +42,32 @@
         ["Shader Graph", "Right-click", "Create Node", "Tiling And Offset"]
       ],
       "panel": "Shader Graph",
-      "image": "/learning/where/unity-shader-graph.svg",
+      "image": "/learning/photo/unity/shader-graph.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Time-Node.html"
+      "docs": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Time-Node.html",
+      "highlight": [
+        {
+          "label": "Shader Graph",
+          "box": [18.83, 7.76, 57.42, 50.65]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Panner",
       "breadcrumb": [["Material Graph", "Right-click", "Panner"]],
       "panel": "Material Editor",
-      "image": "/learning/where/unreal-material-editor.svg",
+      "image": "/learning/photo/unreal/material-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-material-expressions-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-material-expressions-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Material Editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

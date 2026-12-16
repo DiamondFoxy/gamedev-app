@@ -8,7 +8,7 @@
     "goal": "End the game with a win screen at the target score and a lose screen at 0 health.",
     "why": "A win or lose condition should switch the game to a clear end state.",
     "result": "Clear win and lose screens with a restart button.",
-    "image": "/learning/art/section-2d-8.svg",
+    "image": "/learning/photo/unity/build-profiles.jpg",
     "difficulty": "Boss",
     "minutes": 15,
     "reward": {
@@ -44,19 +44,35 @@
         ]
       ],
       "panel": "Build Profiles and Code editor",
-      "image": "/learning/where/unity-build-profiles-and-code-editor.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager.LoadScene.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager.LoadScene.html",
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Open Level",
       "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

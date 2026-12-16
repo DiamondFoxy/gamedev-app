@@ -8,7 +8,7 @@
     "goal": "A saved collection of objects or nodes.",
     "why": "Scenes organise your game into levels and menus you can load, save and reuse.",
     "result": "",
-    "image": "/learning/art/term-scene.svg",
+    "image": "/learning/photo/unity/main-ground.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -35,18 +35,30 @@
         ["File", "Build Profiles", "Scene List"]
       ],
       "panel": "File menu",
-      "image": "/learning/where/unity-file-menu.svg",
+      "image": "/learning/photo/unity/main-ground.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Menu bar and toolbar",
+          "box": [0.04, 4.45, 99.92, 3.23]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Level",
       "breadcrumb": [["File", "New Level"]],
       "panel": "File menu",
-      "image": "/learning/where/unreal-file-menu.svg",
+      "image": "/learning/photo/unreal/file-menu.jpg",
       "notes": "Unreal calls scenes Levels (Maps).",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "File menu",
+          "box": [2.58, 1.87, 16.72, 50.86]
+        }
+      ]
     },
     "godot": {
       "available": true,

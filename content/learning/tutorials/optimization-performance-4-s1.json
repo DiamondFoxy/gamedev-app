@@ -8,7 +8,7 @@
     "goal": "When performance gets worse, record the before/after numbers and the change that caused it.",
     "why": "Written regressions stop the same slowdown coming back and help others fix it fast.",
     "result": "A short report: scene, before, after, cause and fix.",
-    "image": "/learning/art/optimization-performance.svg",
+    "image": "/learning/photo/unity/profiler.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -32,19 +32,31 @@
       "name": "Profile Analyzer",
       "breadcrumb": [["Window", "Analysis", "Profile Analyzer"]],
       "panel": "Profile Analyzer",
-      "image": "/learning/where/unity-profile-analyzer.svg",
+      "image": "/learning/photo/unity/profile-analyzer.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.performance.profile-analyzer@1.2/manual/index.html"
+      "docs": "https://docs.unity3d.com/Packages/com.unity.performance.profile-analyzer@1.2/manual/index.html",
+      "highlight": [
+        {
+          "label": "Profile Analyzer",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Unreal Insights compare",
       "breadcrumb": [["Tools", "Run Unreal Insights"]],
       "panel": "Unreal Insights",
-      "image": "/learning/where/unreal-unreal-insights.svg",
+      "image": "/learning/photo/unreal/session-frontend.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Session Frontend",
+          "box": [25.39, 22.27, 48.98, 53.88]
+        }
+      ]
     },
     "godot": {
       "available": true,

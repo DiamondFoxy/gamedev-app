@@ -8,7 +8,7 @@
     "goal": "Test your “capture evidence” result and improve one thing.",
     "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
     "result": "A tested capture evidence result, plus one improvement you noted.",
-    "image": "/learning/art/building-a-game-dev-portfolio.svg",
+    "image": "/learning/photo/unity/project-settings-player.jpg",
     "difficulty": "Intermediate",
     "minutes": 6,
     "reward": {
@@ -35,10 +35,24 @@
         ["Window", "General", "Console"]
       ],
       "panel": "Toolbar, Game view and Console",
-      "image": "/learning/where/unity-toolbar-game-view-and-console.svg",
+      "image": "/learning/photo/unity/play-game-console.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html",
+      "highlight": [
+        {
+          "label": "Toolbar",
+          "box": [0.04, 4.45, 99.92, 3.23]
+        },
+        {
+          "label": "Game view",
+          "box": [18.83, 7.76, 57.42, 50.65]
+        },
+        {
+          "label": "Console",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +62,20 @@
         ["Window", "Output Log"]
       ],
       "panel": "Level Editor toolbar and Output Log",
-      "image": "/learning/where/unreal-level-editor-toolbar-and-output-log.svg",
+      "image": "/learning/photo/unreal/play-output-log.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Level Editor toolbar",
+          "box": [0, 5.03, 79.77, 3.59]
+        },
+        {
+          "label": "Output Log",
+          "box": [0.39, 63.22, 98.83, 32.69]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Build a selector that tries Attack, then Chase, then Patrol, and runs the first that can run.",
     "why": "A selector is a priority list. It keeps the most important behaviour on top without tangled if-statements.",
     "result": "An enemy that attacks in range, chases when visible, and patrols otherwise.",
-    "image": "/learning/art/enemy-ai-behavior-trees.svg",
+    "image": "/learning/photo/unreal/behavior-tree.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -40,9 +40,15 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -57,10 +63,16 @@
         ]
       ],
       "panel": "Behavior Tree editor",
-      "image": "/learning/where/unreal-behavior-tree-editor.svg",
+      "image": "/learning/photo/unreal/behavior-tree.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-composites-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-composites-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Behavior Tree editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": false,

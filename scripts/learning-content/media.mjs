@@ -3,6 +3,7 @@
 // `caption` lines are numbered to match them. A step left as null keeps no photo.
 // build.mjs merges this map into the generated items by id.
 import { wherePicture } from "../art/make-where.mjs";
+import { chapterPhotos, wherePhoto } from "./engine-photos.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
 const unreal = (file) => `/learning/unreal/${file}.jpg`;
@@ -233,7 +234,7 @@ for (const course of ["2d", "3d"])
   for (let step = 1; step <= 8; step++) {
     const id = `${course}-${step}`;
     media[id] ??= {};
-    media[id].what ??= `/learning/art/section-${id}.svg`;
+    media[id].what ??= chapterPhotos[id] ?? `/learning/art/section-${id}.svg`;
   }
 
 /** Merges the photos and videos above into a generated item. */
@@ -261,10 +262,17 @@ export function withMedia(item) {
   return item;
 }
 
-/** Every engine tab without a captured photo gets its editor map
- * (scripts/art/make-where.mjs), so ② never shows an empty picture. */
+/** Every engine tab without a step photo gets a real Unity or Unreal
+ * screenshot with the panel highlighted (engine-photos.mjs), or for our editor
+ * and Godot its editor map (scripts/art/make-where.mjs). */
 export function withWhereMaps(item) {
-  for (const [engine, where] of Object.entries(item.where))
-    if (!where.image) where.image = wherePicture(engine, where.panel);
+  for (const [engine, where] of Object.entries(item.where)) {
+    if (where.image) continue;
+    const real = wherePhoto(engine, where.panel);
+    if (real) {
+      where.image = real.image;
+      if (real.highlight.length) where.highlight = real.highlight;
+    } else where.image = wherePicture(engine, where.panel);
+  }
   return item;
 }

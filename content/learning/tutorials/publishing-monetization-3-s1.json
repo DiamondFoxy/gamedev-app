@@ -8,7 +8,7 @@
     "goal": "Choose premium, free with ads, or free with purchases, and set it up for one item.",
     "why": "Pricing shapes design. A premium game sells the whole experience; free games must earn trust before asking for money.",
     "result": "A written pricing choice with reasons and one priced item or store price.",
-    "image": "/learning/art/publishing-monetization.svg",
+    "image": "/learning/photo/unity/build-profiles.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -34,19 +34,31 @@
         ["Window", "Package Manager", "Unity Registry", "In-App Purchasing"]
       ],
       "panel": "Package Manager",
-      "image": "/learning/where/unity-package-manager.svg",
+      "image": "/learning/photo/unity/package-manager.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity.com/ugs/en-us/manual/iap/manual/overview"
+      "docs": "https://docs.unity.com/ugs/en-us/manual/iap/manual/overview",
+      "highlight": [
+        {
+          "label": "Package Manager",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Online Subsystem",
       "breadcrumb": [["Edit", "Plugins", "Online Platform"]],
       "panel": "Plugins window",
-      "image": "/learning/where/unreal-plugins-window.svg",
+      "image": "/learning/photo/unreal/plugins.jpg",
       "notes": "Unreal sells through each platform's online subsystem.",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Plugins",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
     },
     "godot": {
       "available": false,

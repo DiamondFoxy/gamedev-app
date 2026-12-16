@@ -8,7 +8,7 @@
     "goal": "Make a door's open state sync from the server to every player.",
     "why": "Replication sends the authority's state to everyone, so all players see the same world.",
     "result": "A door that opens for every connected player when the server opens it.",
-    "image": "/learning/art/multiplayer-basics.svg",
+    "image": "/learning/photo/unreal/level-crate.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -41,10 +41,16 @@
         ]
       ],
       "panel": "Inspector and Code editor",
-      "image": "/learning/where/unity-inspector-and-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkvariable/"
+      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkvariable/",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -54,10 +60,20 @@
         ["Details panel", "Replication", "RepNotify"]
       ],
       "panel": "My Blueprint and Details",
-      "image": "/learning/where/unreal-my-blueprint-and-details.svg",
+      "image": "/learning/photo/unreal/blueprint-variable.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        },
+        {
+          "label": "Details",
+          "box": [75.08, 8.76, 24.92, 87.07]
+        }
+      ]
     },
     "godot": {
       "available": true,

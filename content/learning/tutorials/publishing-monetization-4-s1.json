@@ -8,7 +8,7 @@
     "goal": "Add a way for players to report bugs and include the game version in each report.",
     "why": "Reports with a version number tell you which build has the bug. Quick replies keep players playing.",
     "result": "An in-game Report a bug button that opens your support page with the version filled in.",
-    "image": "/learning/art/publishing-monetization.svg",
+    "image": "/learning/photo/unity/build-profiles.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -38,10 +38,20 @@
         ["Inspector", "Button", "On Click ()"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application.OpenURL.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application.OpenURL.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -51,9 +61,15 @@
         ["Event Graph", "Right-click", "Launch URL"]
       ],
       "panel": "Widget Blueprint",
-      "image": "/learning/where/unreal-widget-blueprint.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

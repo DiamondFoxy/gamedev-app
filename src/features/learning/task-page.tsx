@@ -594,12 +594,36 @@ export function TaskPage({
               <Breadcrumbs trails={where.breadcrumb} />
               {where.available && where.notes && <p>{where.notes}</p>}
               <figure className="task-shot">
-                <EditorPhoto
-                  target={photo("where/" + engine + "/image")}
-                  name={engine + "_panel"}
-                  size="1000×560"
-                  src={where.image}
-                />
+                <div className="task-shot-frame">
+                  <EditorPhoto
+                    target={photo("where/" + engine + "/image")}
+                    name={engine + "_panel"}
+                    size="1000×560"
+                    src={where.image}
+                    alt={
+                      engineNames[engine] +
+                      " editor with the " +
+                      where.panel +
+                      " highlighted"
+                    }
+                  />
+                  {where.image &&
+                    where.highlight?.map(({ label, box: [x, y, w, h] }) => (
+                      <span
+                        key={label + x + y}
+                        className={"task-shot-box" + (y < 6 ? " is-top" : "")}
+                        style={{
+                          left: x + "%",
+                          top: y + "%",
+                          width: w + "%",
+                          height: h + "%",
+                        }}
+                        aria-hidden
+                      >
+                        <span className="task-shot-label">{label}</span>
+                      </span>
+                    ))}
+                </div>
                 <figcaption>
                   <span className="task-highlight" aria-hidden />
                   Highlighted panel: <strong>{where.panel}</strong>

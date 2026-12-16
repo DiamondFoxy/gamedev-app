@@ -8,7 +8,7 @@
     "goal": "A program that determines rendering output.",
     "why": "Shaders decide how surfaces look, enabling water, glow and stylised effects.",
     "result": "",
-    "image": "/learning/art/term-shader.svg",
+    "image": "/learning/photo/unity/shader-graph.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -41,19 +41,35 @@
         ]
       ],
       "panel": "Project window",
-      "image": "/learning/where/unity-project-window.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Material",
       "breadcrumb": [["Content Browser", "Add", "Material"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "The balance between audio sources.",
     "why": "A good mix lets players hear what matters: footsteps, warnings and music all at the right level.",
     "result": "",
-    "image": "/learning/art/term-mix.svg",
+    "image": "/learning/photo/unity/audio-mixer.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -34,10 +34,16 @@
       "name": "Audio Mixer",
       "breadcrumb": [["Window", "Audio", "Audio Mixer"]],
       "panel": "Audio Mixer",
-      "image": "/learning/where/unity-audio-mixer.svg",
+      "image": "/learning/photo/unity/audio-mixer.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html",
+      "highlight": [
+        {
+          "label": "Audio Mixer",
+          "box": [25.55, 34.2, 74.41, 62.5]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -46,9 +52,15 @@
         ["Content Browser", "Add", "Audio", "Classes", "Sound Class"]
       ],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

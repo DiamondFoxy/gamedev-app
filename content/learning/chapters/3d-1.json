@@ -8,7 +8,7 @@
     "goal": "Place a camera looking at a cube and identify the X, Y and Z axes.",
     "why": "A position in three dimensions has X, Y and Z coordinates. The camera selects a view.",
     "result": "A 3D scene where you can name each axis on screen.",
-    "image": "/learning/art/section-3d-1.svg",
+    "image": "/learning/photo/unreal/play-output-log.jpg",
     "difficulty": "Easy",
     "minutes": 15,
     "reward": {
@@ -35,9 +35,19 @@
         ["Hierarchy", "Main Camera", "Inspector", "Transform"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -51,9 +61,19 @@
         ]
       ],
       "panel": "Place Actors and Details",
-      "image": "/learning/where/unreal-place-actors-and-details.svg",
+      "image": "/learning/photo/unreal/level-place-actors.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Place Actors",
+          "box": [0, 8.91, 18.44, 56.47]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

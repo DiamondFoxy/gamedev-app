@@ -8,7 +8,7 @@
     "goal": "An expression that controls whether code runs.",
     "why": "Conditions decide what happens: whether a door opens, whether you win, whether an enemy chases.",
     "result": "",
-    "image": "/learning/art/term-condition.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -40,19 +40,35 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Branch",
       "breadcrumb": [["Event Graph", "Right-click", "Branch"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

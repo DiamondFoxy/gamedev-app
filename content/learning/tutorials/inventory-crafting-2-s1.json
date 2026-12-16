@@ -8,7 +8,7 @@
     "goal": "Add picked-up items to slots, filling existing stacks before using an empty slot.",
     "why": "Stacking keeps inventories tidy. Filling partial stacks first is what players expect from crafting games.",
     "result": "An inventory of 8 slots that stacks up to each item's limit.",
-    "image": "/learning/art/inventory-crafting.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -43,20 +43,32 @@
         ]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Structure",
       "breadcrumb": [["Content Browser", "Add", "Blueprint", "Structure"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-structs-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-structs-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

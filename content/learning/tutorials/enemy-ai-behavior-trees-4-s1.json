@@ -8,7 +8,7 @@
     "goal": "Give the enemy a sight range and angle, and tune them so sneaking feels fair.",
     "why": "Perception decides when the enemy notices you. Fair, readable values make stealth fun.",
     "result": "An enemy that sees you only inside a cone in front of it.",
-    "image": "/learning/art/enemy-ai-behavior-trees.svg",
+    "image": "/learning/photo/unreal/behavior-tree.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -40,9 +40,15 @@
         ]
       ],
       "panel": "Code editor and Scene view Gizmos",
-      "image": "/learning/where/unity-code-editor-and-scene-view-gizmos.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -52,10 +58,16 @@
         ["Details panel", "AI Perception", "Senses Config", "AI Sight config"]
       ],
       "panel": "AI Controller Components and Details",
-      "image": "/learning/where/unreal-ai-controller-components-and-details.svg",
+      "image": "/learning/photo/unreal/ai-controller.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Components and Details",
+          "box": [0, 8.76, 100, 87.07]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "List the steps a player takes to start a game, then cut one unnecessary step.",
     "why": "Every extra click loses players. Mapping the flow shows what to cut.",
     "result": "A flow from launch to play that is one step shorter.",
-    "image": "/learning/art/ui-ux-for-games.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -35,18 +35,34 @@
       "name": "Scene List",
       "breadcrumb": [["File", "Build Profiles", "Scene List"]],
       "panel": "Build Profiles",
-      "image": "/learning/where/unity-build-profiles.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Open Level",
       "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

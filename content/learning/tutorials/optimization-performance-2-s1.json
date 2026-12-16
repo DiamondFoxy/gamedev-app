@@ -8,7 +8,7 @@
     "goal": "Use the profiler to decide whether the CPU or the GPU is limiting the frame rate.",
     "why": "Optimising the wrong side wastes time. Find the real bottleneck first.",
     "result": "A note saying CPU- or GPU-bound, with the top cost named.",
-    "image": "/learning/art/optimization-performance.svg",
+    "image": "/learning/photo/unity/profiler.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -35,9 +35,15 @@
         ["Profiler", "CPU Usage", "Hierarchy"]
       ],
       "panel": "Profiler window",
-      "image": "/learning/where/unity-profiler-window.svg",
+      "image": "/learning/photo/unity/profiler.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Profiler",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -47,9 +53,19 @@
         ["Viewport", "Console (`)", "ProfileGPU"]
       ],
       "panel": "Console",
-      "image": "/learning/where/unreal-console.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Level viewport",
+          "box": [0, 8.91, 79.77, 56.47]
+        },
+        {
+          "label": "Console (Cmd)",
+          "box": [12.42, 95.98, 19.69, 3.02]
+        }
+      ]
     },
     "godot": {
       "available": true,

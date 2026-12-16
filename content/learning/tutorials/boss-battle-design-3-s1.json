@@ -8,7 +8,7 @@
     "goal": "After each big attack, leave the boss open for 1.5 seconds so the player can deal extra damage.",
     "why": "Openings reward players who learn the pattern. Without them a boss fight is only dodging.",
     "result": "A boss that is stunned after its big attack and takes double damage while stunned.",
-    "image": "/learning/art/boss-battle-design.svg",
+    "image": "/learning/photo/unreal/ai-controller.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -43,20 +43,36 @@
         ]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WaitForSeconds.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WaitForSeconds.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Retriggerable Delay",
       "breadcrumb": [["Event Graph", "Right-click", "Retriggerable Delay"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

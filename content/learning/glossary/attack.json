@@ -8,7 +8,7 @@
     "goal": "The beginning of a sound as it reaches peak level.",
     "why": "A sharp attack makes hits feel punchy; a soft attack makes sounds feel gentle. It shapes how responsive actions feel.",
     "result": "",
-    "image": "/learning/art/term-attack.svg",
+    "image": "/learning/photo/unity/audio-mixer.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -35,9 +35,19 @@
         ["Inspector", "Preview"]
       ],
       "panel": "Project and Inspector",
-      "image": "/learning/where/unity-project-and-inspector.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "Unity has no envelope editor for clips. Closest alternative: edit the attack in an audio editor before importing.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -47,9 +57,15 @@
         ["MetaSound editor", "Right-click", "ADSR Envelope (Audio)"]
       ],
       "panel": "MetaSound editor",
-      "image": "/learning/where/unreal-metasound-editor.svg",
+      "image": "/learning/photo/unreal/metasound.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "MetaSound editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": false,

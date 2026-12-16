@@ -8,7 +8,7 @@
     "goal": "Warn the player half a second before a boss attack with a flash and a sound.",
     "why": "A clear warning, or tell, makes a hard attack fair. Players lose because they missed the tell, not because the game hid it.",
     "result": "A boss that flashes and plays a sound, then attacks 0.5 seconds later.",
-    "image": "/learning/art/boss-battle-design.svg",
+    "image": "/learning/photo/unreal/ai-controller.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -44,20 +44,36 @@
         ["Window", "Animation", "Animator"]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Coroutines.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Coroutines.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Delay",
       "breadcrumb": [["Event Graph", "Right-click", "Delay"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

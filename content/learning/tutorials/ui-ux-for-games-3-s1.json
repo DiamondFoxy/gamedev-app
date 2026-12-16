@@ -8,7 +8,7 @@
     "goal": "Make your menu work with mouse, keyboard and gamepad.",
     "why": "Players switch devices. Menus that only work with a mouse block gamepad and keyboard players.",
     "result": "A menu you can navigate with arrows/D-pad and confirm with Enter/A.",
-    "image": "/learning/art/ui-ux-for-games.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -35,10 +35,20 @@
         ["Inspector", "Button", "Navigation", "Visualize"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-SelectableNavigation.html"
+      "docs": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-SelectableNavigation.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,9 +58,15 @@
         ["Widget Blueprint", "Details panel", "Navigation"]
       ],
       "panel": "Widget Blueprint",
-      "image": "/learning/where/unreal-widget-blueprint.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

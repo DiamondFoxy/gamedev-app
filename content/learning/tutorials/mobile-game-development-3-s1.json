@@ -8,7 +8,7 @@
     "goal": "Connect the profiler to a real phone and find what costs the most each frame.",
     "why": "Phones are much slower than PCs. Profiling on the device shows the real bottleneck.",
     "result": "A screenshot of the device profile and the top cost written down.",
-    "image": "/learning/art/mobile-game-development.svg",
+    "image": "/learning/photo/unity/device-simulator.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -35,10 +35,16 @@
         ["Window", "Analysis", "Profiler"]
       ],
       "panel": "Build Profiles and Profiler",
-      "image": "/learning/where/unity-build-profiles-and-profiler.svg",
+      "image": "/learning/photo/unity/profiler.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/profiler-profiling-applications.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/profiler-profiling-applications.html",
+      "highlight": [
+        {
+          "label": "Profiler",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +54,16 @@
         ["Platforms", "Android", "Package Project"]
       ],
       "panel": "Unreal Insights",
-      "image": "/learning/where/unreal-unreal-insights.svg",
+      "image": "/learning/photo/unreal/session-frontend.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-insights-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Session Frontend",
+          "box": [25.39, 22.27, 48.98, 53.88]
+        }
+      ]
     },
     "godot": {
       "available": true,

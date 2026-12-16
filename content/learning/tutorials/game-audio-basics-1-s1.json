@@ -8,7 +8,7 @@
     "goal": "Record or pick a short jump sound and play it when the player jumps.",
     "why": "Sound confirms actions. A short, clean jump sound makes controls feel responsive.",
     "result": "A jump sound that plays once on every jump.",
-    "image": "/learning/art/game-audio-basics.svg",
+    "image": "/learning/photo/unity/audio-mixer.jpg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -35,10 +35,16 @@
       "name": "Audio Source",
       "breadcrumb": [["Inspector", "Add Component", "Audio Source"]],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource.PlayOneShot.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource.PlayOneShot.html",
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +54,20 @@
         ["Event Graph", "Right-click", "Play Sound 2D"]
       ],
       "panel": "Content Browser and Event Graph",
-      "image": "/learning/where/unreal-content-browser-and-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-in-unreal-engine-5?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/audio-in-unreal-engine-5?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

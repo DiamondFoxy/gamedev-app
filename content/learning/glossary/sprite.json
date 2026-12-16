@@ -40,10 +40,20 @@
         ]
       ],
       "panel": "Project and Inspector",
-      "image": "/learning/where/unity-project-and-inspector.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html",
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -57,10 +67,16 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

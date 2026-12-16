@@ -8,7 +8,7 @@
     "goal": "A line test that finds what its path intersects.",
     "why": "Raycasts find what is in front of you: what the player is aiming at, whether the ground is below, or line of sight.",
     "result": "",
-    "image": "/learning/art/term-raycast.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -42,20 +42,36 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Raycast.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Raycast.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Line Trace By Channel",
       "breadcrumb": [["Event Graph", "Right-click", "Line Trace By Channel"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-with-raycasts-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-with-raycasts-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

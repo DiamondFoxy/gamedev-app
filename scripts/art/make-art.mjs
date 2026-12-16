@@ -3,8 +3,13 @@
 // gradient, a soft glow, a faint grid and one motif drawn in the item's
 // accent colour. No text in the pictures; each card shows its own title.
 // Run: node scripts/art/make-art.mjs  (writes public/learning/art/*.svg)
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import {
+  chapterPhotos,
+  coursePhotos,
+  termPhotos,
+} from "../learning-content/engine-photos.mjs";
 
 const OUT = "public/learning/art";
 const INK = "#0B1300";
@@ -722,6 +727,7 @@ const chapterSections = {
   "3d-8": ["share", C.cyan, C.lime],
 };
 
+rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 let count = 0;
 const write = (name, width, height, [motif, a, b]) => {
@@ -731,13 +737,21 @@ const write = (name, width, height, [motif, a, b]) => {
   );
   count++;
 };
-for (const [id, spec] of Object.entries(covers)) write(id, 600, 340, spec);
+// Courses, terms and sections with a real Unity or Unreal photo
+// (scripts/learning-content/engine-photos.mjs) need no drawing.
+const photographed = new Set([
+  ...Object.keys(coursePhotos),
+  ...Object.keys(chapterPhotos.cover).map((id) => "chapter-" + id),
+]);
+for (const [id, spec] of Object.entries(covers))
+  if (!photographed.has(id)) write(id, 600, 340, spec);
 for (const [id, spec] of Object.entries(terms))
-  write("term-" + id, 640, 360, spec);
+  if (!termPhotos[id]) write("term-" + id, 640, 360, spec);
 for (const [id, spec] of Object.entries(rewards))
   write("reward-" + id, 640, 360, spec);
 for (const [id, spec] of Object.entries(chapterSections))
-  write("section-" + id, 640, 360, spec);
+  if (!chapterPhotos[id] && id !== "2d-4")
+    write("section-" + id, 640, 360, spec);
 console.log(`Wrote ${count} illustrations to ${OUT}`);
 
 export { covers, terms, rewards, chapterSections };

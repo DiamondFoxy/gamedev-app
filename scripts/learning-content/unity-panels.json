@@ -1,0 +1,215 @@
+{
+  "main-player": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "main-ground": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 845, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "inspector-coin-prefab": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "inspector-import": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 845, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "inspector-script": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 845, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "inspector-audio-clip": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 845, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "inspector-sprite-atlas": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "scene-particles": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "build-profiles": {
+    "Build_Profiles": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 845, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "package-manager": {
+    "Package_Manager": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "project-settings-player": {
+    "Project_Settings": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "animation": {
+    "Animation": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "animator": {
+    "Animator": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "audio-mixer": {
+    "Audio_Mixer": [654, 476, 1905, 870],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "test-runner": {
+    "Test_Runner": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 846, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "tile-palette": {
+    "Tile_Palette": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 846, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "shader-graph": {
+    "Checker": [482, 108, 1470, 705],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [484, 108, 1470, 705],
+    "Project": [1, 846, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "recorder": {
+    "Recorder": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [484, 30, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Scene": [482, 108, 1470, 705],
+    "Project": [1, 846, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "probuilder": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [2575, 41, 2384, 1106],
+    "Console": [1, 846, 1954, 475],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "profile-analyzer": {
+    "Profile_Analyzer": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 476],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "play-game-console": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Console": [1, 846, 1954, 475],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "profiler": {
+    "Profiler": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [1, 108, 2558, 1216]
+  },
+  "device-simulator": {
+    "Simulator": [89, 188, 2382, 1104],
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [1, 108, 2558, 1216]
+  },
+  "code-editor": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  },
+  "scene-coin": {
+    "MainToolbarWindow": [1, 62, 2558, 45],
+    "Game": [482, 108, 1470, 705],
+    "Hierarchy": [1, 108, 481, 705],
+    "Project": [1, 846, 1954, 475],
+    "Console": [1, 851, 1954, 480],
+    "Inspector": [1956, 108, 601, 1214]
+  }
+}

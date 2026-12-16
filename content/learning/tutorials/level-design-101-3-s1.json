@@ -8,7 +8,7 @@
     "goal": "Measure the player's jump distance and height and build gaps that fit them.",
     "why": "If gaps don't match the player's abilities, levels feel unfair. Measurements turn guesswork into rules.",
     "result": "A note with max jump distance and height, and a test gap at each size.",
-    "image": "/learning/art/level-design-101.svg",
+    "image": "/learning/photo/unreal/level-place-actors.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -38,9 +38,19 @@
         ["Inspector", "Transform", "Position"]
       ],
       "panel": "Scene view and Inspector",
-      "image": "/learning/where/unity-scene-view-and-inspector.svg",
+      "image": "/learning/photo/unity/main-ground.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Scene view",
+          "box": [18.91, 7.76, 57.42, 50.65]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -50,9 +60,19 @@
         ["Viewport", "Middle-mouse drag"]
       ],
       "panel": "Level viewport",
-      "image": "/learning/where/unreal-level-viewport.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Level viewport",
+          "box": [0, 8.91, 79.77, 56.47]
+        },
+        {
+          "label": "Outliner",
+          "box": [79.88, 8.76, 20.12, 25.14]
+        }
+      ]
     },
     "godot": {
       "available": true,

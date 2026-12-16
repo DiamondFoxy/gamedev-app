@@ -8,7 +8,7 @@
     "goal": "Make an enemy patrol between two points and turn around at each end.",
     "why": "A patrol can reverse direction when it reaches the edge of its area.",
     "result": "An enemy walking back and forth between two markers.",
-    "image": "/learning/art/section-2d-6.svg",
+    "image": "/learning/photo/unreal/ai-controller.jpg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {
@@ -43,9 +43,15 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -55,9 +61,19 @@
         ["Event Graph", "Right-click", "Branch"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

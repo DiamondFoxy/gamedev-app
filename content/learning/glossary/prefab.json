@@ -8,7 +8,7 @@
     "goal": "A reusable Unity object setup saved as an asset.",
     "why": "Prefabs let you make one object (like a coin) and reuse it everywhere; change the prefab and every copy updates.",
     "result": "",
-    "image": "/learning/art/term-prefab.svg",
+    "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,19 +32,35 @@
       "name": "Prefab",
       "breadcrumb": [["Hierarchy", "Drag object", "Project window"]],
       "panel": "Hierarchy and Project",
-      "image": "/learning/where/unity-hierarchy-and-project.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html",
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Blueprint Class",
       "breadcrumb": [["Content Browser", "Add", "Blueprint Class", "Actor"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "Unreal's prefab equivalent is a Blueprint Class.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

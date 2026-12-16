@@ -257,6 +257,8 @@ if (import.meta.url === `file:///${process.argv[1].replace(/\\/g, "/")}`) {
         readFileSync(join("content/learning", folder, file), "utf8"),
       );
       for (const [engine, where] of Object.entries(item.where)) {
+        // Unity and Unreal use real screenshots (engine-photos.mjs).
+        if (engine === "unity" || engine === "unreal") continue;
         const key = slug(engine, where.panel);
         if (seen.has(key)) continue;
         seen.add(key);

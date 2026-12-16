@@ -8,7 +8,7 @@
     "goal": "A cue that tells the player what an action accomplished.",
     "why": "Feedback tells players their action worked. Without it, games feel unresponsive.",
     "result": "",
-    "image": "/learning/art/term-feedback.svg",
+    "image": "/learning/photo/unity/scene-particles.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -38,9 +38,19 @@
         ["Hierarchy", "Right-click", "Effects", "Particle System"]
       ],
       "panel": "Inspector and Hierarchy",
-      "image": "/learning/where/unity-inspector-and-hierarchy.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -50,9 +60,19 @@
         ["Event Graph", "Right-click", "Spawn System at Location"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

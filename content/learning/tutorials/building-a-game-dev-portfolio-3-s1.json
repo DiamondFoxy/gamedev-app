@@ -8,7 +8,7 @@
     "goal": "Write one page per project: goal, your role, one problem you solved and what you'd change.",
     "why": "Case studies show how you think, not just what you made.",
     "result": "A one-page case study for each project.",
-    "image": "/learning/art/building-a-game-dev-portfolio.svg",
+    "image": "/learning/photo/unity/project-settings-player.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -32,18 +32,38 @@
       "name": "Code reference",
       "breadcrumb": [["Project", "Scripts"]],
       "panel": "Project window",
-      "image": "/learning/where/unity-project-window.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Blueprint screenshot",
       "breadcrumb": [["Blueprint editor", "Event Graph"]],
       "panel": "Blueprint editor",
-      "image": "/learning/where/unreal-blueprint-editor.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

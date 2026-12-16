@@ -8,7 +8,7 @@
     "goal": "Reuse bullets with an object pool instead of creating and destroying them.",
     "why": "Creating and destroying objects every frame causes garbage-collection stutters. Pools reuse objects.",
     "result": "Shooting that creates no new objects after warm-up.",
-    "image": "/learning/art/optimization-performance.svg",
+    "image": "/learning/photo/unity/profiler.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -41,10 +41,16 @@
         ["Window", "Analysis", "Profiler", "Memory"]
       ],
       "panel": "Code editor and Profiler",
-      "image": "/learning/where/unity-code-editor-and-profiler.svg",
+      "image": "/learning/photo/unity/profiler.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html",
+      "highlight": [
+        {
+          "label": "Profiler",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -53,9 +59,19 @@
         ["Event Graph", "Right-click", "Set Actor Hidden In Game"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "Unreal has no general Blueprint pool; reuse actors by hiding and disabling them.",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

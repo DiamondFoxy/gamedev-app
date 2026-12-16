@@ -8,7 +8,7 @@
     "goal": "Copying relevant state between network participants.",
     "why": "Replication keeps every player's view of the game in sync.",
     "result": "",
-    "image": "/learning/art/term-replication.svg",
+    "image": "/learning/photo/unreal/level-crate.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,19 +32,35 @@
       "name": "NetworkVariable",
       "breadcrumb": [["Inspector", "Add Component", "NetworkObject"]],
       "panel": "Inspector and Code editor",
-      "image": "/learning/where/unity-inspector-and-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Replicated variable",
       "breadcrumb": [["Details panel", "Replication", "Replicated"]],
       "panel": "Details panel",
-      "image": "/learning/where/unreal-details-panel.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

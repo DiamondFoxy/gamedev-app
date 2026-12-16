@@ -8,7 +8,7 @@
     "goal": "Turn 2 Wood and 1 Stone into a Torch, only when the inventory has enough of both.",
     "why": "Recipes give collected items a purpose. Checking every ingredient first prevents losing items on a failed craft.",
     "result": "A Craft button that makes a Torch and removes exactly 2 Wood and 1 Stone.",
-    "image": "/learning/art/inventory-crafting.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -44,20 +44,36 @@
         ["Project", "Right-click", "Create", "Items", "Recipe"]
       ],
       "panel": "Project window",
-      "image": "/learning/where/unity-project-window.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html",
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Data Table",
       "breadcrumb": [["Content Browser", "Add", "Miscellaneous", "Data Table"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/data-driven-gameplay-elements-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Turn WASD into movement and normalise the direction so diagonals aren't faster.",
     "why": "A controller turns an input vector into movement. Normalize direction so moving diagonally is not faster.",
     "result": "A player that moves at the same speed in every direction.",
-    "image": "/learning/art/section-3d-3.svg",
+    "image": "/learning/photo/unreal/blueprint-crate.jpg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {
@@ -43,19 +43,35 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Vector3-normalized.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Vector3-normalized.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Add Movement Input",
       "breadcrumb": [["Event Graph", "Right-click", "Add Movement Input"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

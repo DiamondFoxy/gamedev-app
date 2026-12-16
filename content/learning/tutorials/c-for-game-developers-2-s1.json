@@ -8,7 +8,7 @@
     "goal": "Use an if statement to end the game at 0 health and a loop to spawn 5 coins.",
     "why": "Conditions make decisions; loops repeat work. Together they run most game rules.",
     "result": "Five coins spawned in a row at start, and a Game Over message when health reaches 0.",
-    "image": "/learning/art/c-for-game-developers.svg",
+    "image": "/learning/photo/unity/code-editor.jpg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -44,10 +44,16 @@
         ["Inspector", "your script"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "/learning/where/unity-code-editor-and-inspector.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements"
+      "docs": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/iteration-statements",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -57,10 +63,20 @@
         ["Event Graph", "Right-click", "For Loop"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

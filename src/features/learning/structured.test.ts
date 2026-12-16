@@ -68,6 +68,24 @@ describe("structured learning content", () => {
     }
   });
 
+  it("shows real Unity and Unreal screenshots with highlights inside the photo", () => {
+    for (const item of items)
+      for (const engine of ["unity", "unreal"] as const) {
+        const where = item.where[engine];
+        expect(where.image, item.id + " " + engine).not.toMatch(
+          /^\/learning\/(where|art)\//,
+        );
+        for (const { label, box } of where.highlight ?? []) {
+          const [x, y, w, h] = box;
+          expect(label, item.id).not.toBe("");
+          expect(x >= 0 && y >= 0 && w > 0 && h > 0, item.id).toBe(true);
+          expect(x + w <= 100.5 && y + h <= 100.5, item.id + " " + label).toBe(
+            true,
+          );
+        }
+      }
+  });
+
   it("gives every item all four sections and every engine tab", () => {
     for (const item of items) {
       expect(itemProblems(item), item.id).toEqual([]);

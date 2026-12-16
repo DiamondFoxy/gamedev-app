@@ -8,7 +8,7 @@
     "goal": "Check text size, colour contrast and subtitles, and fix one issue.",
     "why": "Accessible games reach more players and are easier for everyone to read.",
     "result": "A HUD with readable text and at least 4.5:1 contrast, plus one fix.",
-    "image": "/learning/art/ui-ux-for-games.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -37,9 +37,23 @@
         ["Game view", "Aspect / scale"]
       ],
       "panel": "Inspector and Game view",
-      "image": "/learning/where/unity-inspector-and-game-view.svg",
+      "image": "/learning/photo/unity/play-game-console.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Toolbar",
+          "box": [0.04, 4.45, 99.92, 3.23]
+        },
+        {
+          "label": "Game view",
+          "box": [18.83, 7.76, 57.42, 50.65]
+        },
+        {
+          "label": "Console",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -49,9 +63,15 @@
         ["Widget Blueprint", "Details panel", "Font", "Size"]
       ],
       "panel": "Event Graph and Widget Designer",
-      "image": "/learning/where/unreal-event-graph-and-widget-designer.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

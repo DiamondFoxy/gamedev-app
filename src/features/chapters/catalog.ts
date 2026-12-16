@@ -202,7 +202,7 @@ export const courses = [
     title: "Your first 2D game",
     summary:
       "Make a side-on platformer: draw a player, move and jump, collect coins, dodge enemies and add a win screen.",
-    cover: "/learning/art/chapter-2d.svg",
+    cover: "/learning/photo/unity/play-game-console.jpg",
     topics: twoD,
   },
   {
@@ -210,7 +210,7 @@ export const courses = [
     title: "Your first 3D game",
     summary:
       "Build a small 3D level: set up a camera, move a character, add physics, pickups, an enemy and lighting, then share a build.",
-    cover: "/learning/art/chapter-3d.svg",
+    cover: "/learning/photo/unreal/play-output-log.jpg",
     topics: threeD,
   },
 ];

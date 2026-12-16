@@ -8,7 +8,7 @@
     "goal": "Delay between an action and its observable result.",
     "why": "Latency is the delay players feel. Designing for it keeps online and touch controls responsive.",
     "result": "",
-    "image": "/learning/art/term-latency.svg",
+    "image": "/learning/photo/unreal/session-frontend.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -34,9 +34,15 @@
       "name": "Network Simulator",
       "breadcrumb": [["Inspector", "Add Component", "Network Simulator"]],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -51,10 +57,16 @@
         ]
       ],
       "panel": "Editor Preferences",
-      "image": "/learning/where/unreal-editor-preferences.svg",
+      "image": "/learning/photo/unreal/editor-preferences.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Editor Preferences",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
     },
     "godot": {
       "available": false,

@@ -8,7 +8,7 @@
     "goal": "Make the most important HUD value (health) the largest and highest-contrast item.",
     "why": "Players glance at the HUD mid-action. Hierarchy tells them where to look first.",
     "result": "A HUD where health is read first, score second.",
-    "image": "/learning/art/ui-ux-for-games.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -38,18 +38,34 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Progress Bar",
       "breadcrumb": [["Widget Blueprint", "Palette", "Common", "Progress Bar"]],
       "panel": "Widget Designer",
-      "image": "/learning/where/unreal-widget-designer.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

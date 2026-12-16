@@ -8,7 +8,7 @@
     "goal": "Paint ground, platforms and walls with a tile palette instead of placing single sprites.",
     "why": "Tilemaps are fast to paint, cheap to render and easy to change, which is why most 2D levels use them.",
     "result": "A short level painted with ground and platform tiles that the player can stand on.",
-    "image": "/learning/art/tilemaps-world-building.svg",
+    "image": "/learning/photo/unreal/tile-map-editor.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -35,10 +35,16 @@
         ["Window", "2D", "Tile Palette"]
       ],
       "panel": "Tile Palette window",
-      "image": "/learning/where/unity-tile-palette-window.svg",
+      "image": "/learning/photo/unity/tile-palette.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/work-with-tilemaps/tile-palettes/create-tile-palette.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/tilemaps/work-with-tilemaps/tile-palettes/create-tile-palette.html",
+      "highlight": [
+        {
+          "label": "Tile Palette",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +54,16 @@
         ["Content Browser", "Add", "Paper2D", "Tile Map"]
       ],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "Requires the Paper2D plugin (Edit ▸ Plugins ▸ Paper2D).",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-tile-sets-and-tile-maps-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

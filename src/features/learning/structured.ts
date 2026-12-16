@@ -51,6 +51,8 @@ export interface WhereEntry {
   breadcrumb: string[][];
   panel: string;
   image: string;
+  /** Boxes drawn over a real screenshot: [left, top, width, height] in %. */
+  highlight?: { label: string; box: number[] }[];
   notes: string;
   verified: boolean;
   docs?: string;

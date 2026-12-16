@@ -8,7 +8,7 @@
     "goal": "Add on-screen touch buttons for move and jump with thumb-sized hit areas.",
     "why": "Touch has no keys. Big, well-placed buttons make mobile controls feel good.",
     "result": "Left/right and jump buttons at least 48 dp wide that work on a phone.",
-    "image": "/learning/art/mobile-game-development.svg",
+    "image": "/learning/photo/unity/device-simulator.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -38,10 +38,20 @@
         ["Inspector", "Add Component", "On-Screen Button"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/OnScreen.html"
+      "docs": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/OnScreen.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -57,10 +67,16 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "/learning/where/unreal-project-settings.svg",
+      "image": "/learning/photo/unreal/project-settings.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-touch-interface-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-touch-interface-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Project Settings",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Change the boss's attack pattern when its health falls below 50%.",
     "why": "Phases keep a long fight interesting and show the player they are making progress.",
     "result": "A boss with a Health Bar that switches to a faster pattern at half health.",
-    "image": "/learning/art/boss-battle-design.svg",
+    "image": "/learning/photo/unreal/ai-controller.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -38,20 +38,32 @@
         ["Animator", "Parameters", "+", "Int"]
       ],
       "panel": "Animator window",
-      "image": "/learning/where/unity-animator-window.svg",
+      "image": "/learning/photo/unity/animator.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationParameters.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationParameters.html",
+      "highlight": [
+        {
+          "label": "Animator",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Enumeration",
       "breadcrumb": [["Content Browser", "Add", "Blueprint", "Enumeration"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-enumerations?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-enumerations?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

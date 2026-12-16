@@ -8,7 +8,7 @@
     "goal": "A pose or value that anchors an animation.",
     "why": "Keyframes set the important poses; the engine fills the frames between. Good keys make animation readable.",
     "result": "",
-    "image": "/learning/art/term-keyframe.svg",
+    "image": "/learning/photo/unity/animation.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,19 +32,31 @@
       "name": "Animation window",
       "breadcrumb": [["Window", "Animation", "Animation"]],
       "panel": "Animation window",
-      "image": "/learning/where/unity-animation-window.svg",
+      "image": "/learning/photo/unity/animation.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEditorGuide.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEditorGuide.html",
+      "highlight": [
+        {
+          "label": "Animation",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Sequencer key",
       "breadcrumb": [["Toolbar", "Cinematics", "Add Level Sequence"]],
       "panel": "Sequencer",
-      "image": "/learning/where/unreal-sequencer.svg",
+      "image": "/learning/photo/unreal/sequencer.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Sequencer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

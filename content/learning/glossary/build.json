@@ -8,7 +8,7 @@
     "goal": "An exported version of a game.",
     "why": "A build is what players actually run. Testing builds catches problems the editor hides.",
     "result": "",
-    "image": "/learning/art/term-build.svg",
+    "image": "/learning/photo/unity/build-profiles.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,20 +32,32 @@
       "name": "Build Profiles",
       "breadcrumb": [["File", "Build Profiles"]],
       "panel": "Build Profiles window",
-      "image": "/learning/where/unity-build-profiles-window.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/build-profiles.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/build-profiles.html",
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Package Project",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "/learning/where/unreal-platforms-menu.svg",
+      "image": "/learning/photo/unreal/platforms-menu.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/packaging-your-project?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Platforms menu",
+          "box": [16.25, 1.87, 12.34, 29.45]
+        }
+      ]
     },
     "godot": {
       "available": true,

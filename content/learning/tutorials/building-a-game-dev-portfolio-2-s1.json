@@ -8,7 +8,7 @@
     "goal": "Record a 30–60 s gameplay clip and 3 screenshots for each project.",
     "why": "Many reviewers won't download a build. A short clip proves the game works in seconds.",
     "result": "A clip and three screenshots per project.",
-    "image": "/learning/art/building-a-game-dev-portfolio.svg",
+    "image": "/learning/photo/unity/project-settings-player.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -32,19 +32,35 @@
       "name": "Recorder",
       "breadcrumb": [["Window", "General", "Recorder", "Recorder Window"]],
       "panel": "Recorder window",
-      "image": "/learning/where/unity-recorder-window.svg",
+      "image": "/learning/photo/unity/recorder.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/Packages/com.unity.recorder@5.1/manual/index.html"
+      "docs": "https://docs.unity3d.com/Packages/com.unity.recorder@5.1/manual/index.html",
+      "highlight": [
+        {
+          "label": "Recorder",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "HighResShot",
       "breadcrumb": [["Viewport", "Console (`)", "HighResShot 1"]],
       "panel": "Console",
-      "image": "/learning/where/unreal-console.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Level viewport",
+          "box": [0, 8.91, 79.77, 56.47]
+        },
+        {
+          "label": "Console (Cmd)",
+          "box": [12.42, 95.98, 19.69, 3.02]
+        }
+      ]
     },
     "godot": {
       "available": true,

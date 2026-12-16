@@ -8,7 +8,7 @@
     "goal": "Play your multiplayer game with 150 ms simulated latency and fix one thing that feels wrong.",
     "why": "Your local test has no delay, but real players do. Simulating latency reveals jitter and lag early.",
     "result": "A note of what broke at 150 ms and one fix you tested.",
-    "image": "/learning/art/multiplayer-basics.svg",
+    "image": "/learning/photo/unreal/level-crate.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -35,10 +35,16 @@
         ["Window", "Multiplayer", "Multiplayer Tools"]
       ],
       "panel": "Inspector (Unity Transport)",
-      "image": "/learning/where/unity-inspector-unity-transport.svg",
+      "image": "/learning/photo/unity/package-manager.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/tools/current/tools-network-simulator/"
+      "docs": "https://docs-multiplayer.unity3d.com/tools/current/tools-network-simulator/",
+      "highlight": [
+        {
+          "label": "Package Manager",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -54,10 +60,16 @@
         ]
       ],
       "panel": "Editor Preferences",
-      "image": "/learning/where/unreal-editor-preferences.svg",
+      "image": "/learning/photo/unreal/editor-preferences.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Editor Preferences",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
     },
     "godot": {
       "available": false,

@@ -8,7 +8,7 @@
     "goal": "Make a burst of 30 sparks when a coin is collected.",
     "why": "Particles turn a simple event into a satisfying moment, which makes rewards feel rewarding.",
     "result": "A spark burst that plays once at the coin's position.",
-    "image": "/learning/art/shaders-vfx.svg",
+    "image": "/learning/photo/unreal/material-editor.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -35,10 +35,20 @@
         ["Inspector", "Particle System", "Emission", "Bursts"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysEmissionModule.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysEmissionModule.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +58,16 @@
         ["Event Graph", "Right-click", "Spawn System at Location"]
       ],
       "panel": "Content Browser and Niagara editor",
-      "image": "/learning/where/unreal-content-browser-and-niagara-editor.svg",
+      "image": "/learning/photo/unreal/niagara.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Niagara editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

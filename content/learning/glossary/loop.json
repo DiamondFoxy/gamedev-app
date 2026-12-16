@@ -8,7 +8,7 @@
     "goal": "Instructions that repeat until their condition changes.",
     "why": "Loops repeat work, like spawning 10 enemies or checking every coin, without copying code.",
     "result": "",
-    "image": "/learning/art/term-loop.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -42,18 +42,34 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "For Loop",
       "breadcrumb": [["Event Graph", "Right-click", "For Loop"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

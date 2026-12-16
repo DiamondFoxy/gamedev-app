@@ -8,7 +8,7 @@
     "goal": "A small visual element used in a larger effect.",
     "why": "Particles add sparks, dust and magic that make actions feel alive.",
     "result": "",
-    "image": "/learning/art/term-particle.svg",
+    "image": "/learning/photo/unreal/niagara.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -36,20 +36,36 @@
         ["Hierarchy", "Right-click", "Effects", "Particle System"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Built-inParticleSystem.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Built-inParticleSystem.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Niagara System",
       "breadcrumb": [["Content Browser", "Add", "FX", "Niagara System"]],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-niagara-effects-for-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

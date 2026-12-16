@@ -32,9 +32,19 @@
       "name": "GameObject",
       "breadcrumb": [["Hierarchy", "Right-click", "Create Empty"]],
       "panel": "Hierarchy",
-      "image": "/learning/where/unity-hierarchy.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -44,10 +54,20 @@
         ["Outliner"]
       ],
       "panel": "Place Actors and Outliner",
-      "image": "/learning/where/unreal-place-actors-and-outliner.svg",
+      "image": "/learning/photo/unreal/level-place-actors.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Place Actors",
+          "box": [0, 8.91, 18.44, 56.47]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

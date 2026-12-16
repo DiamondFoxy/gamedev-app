@@ -8,7 +8,7 @@
     "goal": "A selected set of colors.",
     "why": "A small palette makes art consistent and keeps important things readable.",
     "result": "",
-    "image": "/learning/art/term-palette.svg",
+    "image": "/learning/photo/unity/tile-palette.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,9 +32,15 @@
       "name": "Color presets",
       "breadcrumb": [["Inspector", "Color", "Presets"]],
       "panel": "Color picker",
-      "image": "/learning/where/unity-color-picker.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -43,9 +49,15 @@
         ["Content Browser", "Add", "Materials", "Material Parameter Collection"]
       ],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

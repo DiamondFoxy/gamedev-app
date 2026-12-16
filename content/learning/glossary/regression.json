@@ -8,7 +8,7 @@
     "goal": "A problem introduced after a change.",
     "why": "Regressions are bugs that come back. Catching them early stops old problems returning.",
     "result": "",
-    "image": "/learning/art/term-regression.svg",
+    "image": "/learning/photo/unity/test-runner.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,18 +32,30 @@
       "name": "Test Runner",
       "breadcrumb": [["Window", "General", "Test Runner"]],
       "panel": "Test Runner",
-      "image": "/learning/where/unity-test-runner.svg",
+      "image": "/learning/photo/unity/test-runner.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Test Runner",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Automation tests",
       "breadcrumb": [["Tools", "Session Frontend", "Automation"]],
       "panel": "Session Frontend",
-      "image": "/learning/where/unreal-session-frontend.svg",
+      "image": "/learning/photo/unreal/session-frontend.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Session Frontend",
+          "box": [25.39, 22.27, 48.98, 53.88]
+        }
+      ]
     },
     "godot": {
       "available": false,

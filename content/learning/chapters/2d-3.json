@@ -8,7 +8,7 @@
     "goal": "Move the player with speed × elapsed time so it travels the same distance at any frame rate.",
     "why": "Movement adds a distance to position. Multiplying speed by elapsed time makes it consistent across frame rates.",
     "result": "A player that moves the same distance per second at 30 or 144 FPS.",
-    "image": "/learning/art/section-2d-3.svg",
+    "image": "/learning/photo/unity/inspector-script.jpg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {
@@ -41,10 +41,16 @@
         ["Inspector", "your script", "Speed"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "/learning/where/unity-code-editor-and-inspector.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-deltaTime.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-deltaTime.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -54,9 +60,19 @@
         ["Event Graph", "Right-click", "Add Actor World Offset"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

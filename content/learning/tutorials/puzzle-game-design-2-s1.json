@@ -8,7 +8,7 @@
     "goal": "Make a puzzle that needs two rules the player already knows, such as a switch and a box that holds it down.",
     "why": "Combining known rules creates new puzzles without new mechanics. The player feels clever because they already had every piece.",
     "result": "A room where a pushable box must sit on the switch so the door stays open.",
-    "image": "/learning/art/puzzle-game-design.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -44,10 +44,16 @@
         ["Inspector", "Rigidbody 2D", "Body Type"]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnTriggerStay2D.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnTriggerStay2D.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -56,10 +62,20 @@
         ["Event Graph", "Box Collision", "On Component End Overlap"]
       ],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

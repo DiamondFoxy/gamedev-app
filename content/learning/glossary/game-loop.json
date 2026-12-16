@@ -8,7 +8,7 @@
     "goal": "The cycle that reads input, updates state, and draws a frame.",
     "why": "Every frame the game reads input, updates the world and draws it. Knowing this tells you where code belongs.",
     "result": "",
-    "image": "/learning/art/term-game-loop.svg",
+    "image": "/learning/photo/unity/play-game-console.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -40,19 +40,35 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/execution-order.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Event Tick",
       "breadcrumb": [["Event Graph", "Event Tick"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Add a checkpoint that saves the player's position and respawns them there after falling.",
     "why": "Checkpoints reduce frustration. Players retry hard parts instead of replaying the whole level.",
     "result": "A trigger that saves a respawn point, and a kill zone that sends the player back to it.",
-    "image": "/learning/art/unity-3d-third-person-game.svg",
+    "image": "/learning/photo/unreal/play-output-log.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -38,10 +38,20 @@
         ["Inspector", "Box Collider", "Is Trigger"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html",
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -61,9 +71,19 @@
         ]
       ],
       "panel": "Place Actors",
-      "image": "/learning/where/unreal-place-actors.svg",
+      "image": "/learning/photo/unreal/level-place-actors.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Place Actors",
+          "box": [0, 8.91, 18.44, 56.47]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Check on the server that a player's action is allowed before applying it.",
     "why": "Clients can be modified. Server-side checks stop impossible moves like collecting a coin from across the map.",
     "result": "A server check that rejects a pickup when the player is too far away.",
-    "image": "/learning/art/multiplayer-basics.svg",
+    "image": "/learning/photo/unreal/level-crate.jpg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -40,10 +40,16 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/advanced-topics/message-system/rpc/"
+      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/advanced-topics/message-system/rpc/",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -53,10 +59,20 @@
         ["Details panel", "Graph", "Replicates", "Run on Server"]
       ],
       "panel": "Event Graph and Details",
-      "image": "/learning/where/unreal-event-graph-and-details.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/remote-procedure-calls-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

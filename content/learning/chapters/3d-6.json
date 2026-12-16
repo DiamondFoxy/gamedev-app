@@ -8,7 +8,7 @@
     "goal": "Make an enemy follow the player when they come within a detection radius.",
     "why": "An enemy can approach the player by moving toward the difference between their positions.",
     "result": "An enemy that idles, then chases when you get close.",
-    "image": "/learning/art/section-3d-6.svg",
+    "image": "/learning/photo/unreal/behavior-tree.jpg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {
@@ -38,19 +38,35 @@
         ["Inspector", "Add Component", "NavMesh Surface"]
       ],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/nav-CreateNavMeshAgent.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/nav-CreateNavMeshAgent.html",
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "AI MoveTo",
       "breadcrumb": [["Event Graph", "Right-click", "AI MoveTo"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

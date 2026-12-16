@@ -8,7 +8,7 @@
     "goal": "One image holding several smaller textures.",
     "why": "Atlases combine many images into one, so the game draws faster.",
     "result": "",
-    "image": "/learning/art/term-texture-atlas.svg",
+    "image": "/learning/photo/unity/inspector-sprite-atlas.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -34,9 +34,19 @@
         ["Project", "Right-click", "Create", "2D", "Sprite Atlas"]
       ],
       "panel": "Project and Inspector",
-      "image": "/learning/where/unity-project-and-inspector.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -50,9 +60,15 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "/learning/where/unreal-content-browser.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        }
+      ]
     },
     "godot": {
       "available": true,

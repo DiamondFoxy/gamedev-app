@@ -8,7 +8,7 @@
     "goal": "Make the server decide the score so clients can't cheat it.",
     "why": "If every player decides shared values, they disagree or cheat. One authority keeps the game fair.",
     "result": "A score that only the server changes; clients see the server's value.",
-    "image": "/learning/art/multiplayer-basics.svg",
+    "image": "/learning/photo/unreal/level-crate.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -40,20 +40,36 @@
         ["Inspector", "Add Component", "NetworkObject"]
       ],
       "panel": "Package Manager and Inspector",
-      "image": "/learning/where/unity-package-manager-and-inspector.svg",
+      "image": "/learning/photo/unity/package-manager.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkobject/"
+      "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkobject/",
+      "highlight": [
+        {
+          "label": "Package Manager",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Has Authority",
       "breadcrumb": [["Event Graph", "Right-click", "Switch Has Authority"]],
       "panel": "Event Graph",
-      "image": "/learning/where/unreal-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

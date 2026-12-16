@@ -37,10 +37,20 @@
         ["Hierarchy", "Drag object", "Project window"]
       ],
       "panel": "Hierarchy and Project window",
-      "image": "/learning/where/unity-hierarchy-and-project-window.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "In Unity the reusable object is a Prefab. A Cube already has a Box Collider.",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html",
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,

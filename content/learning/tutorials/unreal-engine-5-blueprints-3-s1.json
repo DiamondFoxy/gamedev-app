@@ -8,7 +8,7 @@
     "goal": "Open a door only when the player looks at it and presses the interact key.",
     "why": "Line traces let you interact with what the player is aiming at. The same idea powers doors, buttons, pickups and shooting.",
     "result": "A door that opens when you look at it and press E, and ignores you when you look away.",
-    "image": "/learning/art/unreal-engine-5-blueprints.svg",
+    "image": "/learning/photo/unreal/event-graph.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -43,10 +43,20 @@
         ["Inspector", "Add Component", "your script"]
       ],
       "panel": "Project and Inspector",
-      "image": "/learning/where/unity-project-and-inspector.svg",
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Raycast.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Raycast.html",
+      "highlight": [
+        {
+          "label": "Project window",
+          "box": [0.04, 60.78, 76.33, 34.12]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -56,10 +66,20 @@
         ["Content Browser", "Add", "Blueprints", "Blueprint Interface"]
       ],
       "panel": "Blueprint Event Graph",
-      "image": "/learning/where/unreal-blueprint-event-graph.svg",
+      "image": "/learning/photo/unreal/event-graph.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-single-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-single-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Event Graph",
+          "box": [15.43, 8.76, 59.57, 87.07]
+        },
+        {
+          "label": "My Blueprint",
+          "box": [0, 35.34, 15.31, 38.51]
+        }
+      ]
     },
     "godot": {
       "available": true,

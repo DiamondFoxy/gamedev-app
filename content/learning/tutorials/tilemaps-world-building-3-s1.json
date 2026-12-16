@@ -8,7 +8,7 @@
     "goal": "Add background layers that move slower than the camera, so the world looks deep.",
     "why": "Parallax, far layers moving slower, makes a flat 2D level feel like it has depth.",
     "result": "Three background layers (sky, hills, trees) that scroll at different speeds.",
-    "image": "/learning/art/tilemaps-world-building.svg",
+    "image": "/learning/photo/unreal/tile-map-editor.jpg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -41,20 +41,36 @@
         ["Inspector", "Sprite Renderer", "Sorting Layer"]
       ],
       "panel": "Script",
-      "image": "/learning/where/unity-script.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Transform-position.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Transform-position.html",
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Depth placement",
       "breadcrumb": [["Details panel", "Transform", "Location"]],
       "panel": "Details panel",
-      "image": "/learning/where/unreal-details-panel.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "A session in which players try a game and share feedback.",
     "why": "Playtests show what players actually do, which is often not what you planned.",
     "result": "",
-    "image": "/learning/art/term-playtest.svg",
+    "image": "/learning/photo/unreal/play-output-log.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,18 +32,30 @@
       "name": "Build",
       "breadcrumb": [["File", "Build Profiles"]],
       "panel": "Build Profiles",
-      "image": "/learning/where/unity-build-profiles.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: share a build and observe.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": false,
       "name": "Package",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "/learning/where/unreal-platforms-menu.svg",
+      "image": "/learning/photo/unreal/platforms-menu.jpg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: share a package and observe.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Platforms menu",
+          "box": [16.25, 1.87, 12.34, 29.45]
+        }
+      ]
     },
     "godot": {
       "available": false,

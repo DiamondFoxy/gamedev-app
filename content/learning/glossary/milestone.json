@@ -8,7 +8,7 @@
     "goal": "A scheduled checkpoint with a defined outcome.",
     "why": "Milestones break a project into checkable goals, so you notice early when you're behind.",
     "result": "",
-    "image": "/learning/art/term-milestone.svg",
+    "image": "/learning/photo/unity/project-settings-player.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,9 +32,15 @@
       "name": "Version",
       "breadcrumb": [["Edit", "Project Settings", "Player", "Version"]],
       "panel": "Project Settings",
-      "image": "/learning/where/unity-project-settings.svg",
+      "image": "/learning/photo/unity/project-settings-player.jpg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: version numbers and builds.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Project Settings ▸ Player",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": false,
@@ -49,9 +55,15 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "/learning/where/unreal-project-settings.svg",
+      "image": "/learning/photo/unreal/project-settings.jpg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: project version and packages.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Project Settings",
+          "box": [17.38, 17.24, 64.77, 61.06]
+        }
+      ]
     },
     "godot": {
       "available": false,

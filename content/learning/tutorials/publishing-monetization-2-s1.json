@@ -8,7 +8,7 @@
     "goal": "Make a release checklist with a date, a build version, and test steps.",
     "why": "Releases fail on small things: a wrong version, a missing file. A checklist catches them.",
     "result": "A dated checklist and a versioned build you tested from a clean install.",
-    "image": "/learning/art/publishing-monetization.svg",
+    "image": "/learning/photo/unity/build-profiles.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -35,9 +35,15 @@
         ["File", "Build Profiles"]
       ],
       "panel": "Project Settings and Build Profiles",
-      "image": "/learning/where/unity-project-settings-and-build-profiles.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -47,9 +53,15 @@
         ["Platforms", "Windows", "Package Project"]
       ],
       "panel": "Platforms menu",
-      "image": "/learning/where/unreal-platforms-menu.svg",
+      "image": "/learning/photo/unreal/platforms-menu.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Platforms menu",
+          "box": [16.25, 1.87, 12.34, 29.45]
+        }
+      ]
     },
     "godot": {
       "available": true,

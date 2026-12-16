@@ -8,7 +8,7 @@
     "goal": "A quick model used to test an idea.",
     "why": "Prototypes test an idea quickly before you invest in art and polish.",
     "result": "",
-    "image": "/learning/art/term-prototype.svg",
+    "image": "/learning/photo/unreal/level-place-actors.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,18 +32,34 @@
       "name": "Primitives",
       "breadcrumb": [["Hierarchy", "Right-click", "3D Object", "Cube"]],
       "panel": "Hierarchy",
-      "image": "/learning/where/unity-hierarchy.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: primitives and quick scripts.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": false,
       "name": "Template + shapes",
       "breadcrumb": [["Unreal Project Browser", "Games"]],
       "panel": "Project Browser",
-      "image": "/learning/where/unreal-project-browser.svg",
+      "image": "/learning/photo/unreal/project-browser.jpg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: templates and shapes.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "New Project (Project Browser)",
+          "box": [20.94, 11.14, 58.01, 76.01]
+        }
+      ]
     },
     "godot": {
       "available": false,

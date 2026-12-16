@@ -8,7 +8,7 @@
     "goal": "Make repeated sounds (footsteps, hits) vary slightly so they don't feel robotic.",
     "why": "The same sound played 100 times becomes tiring. Small random changes in pitch or clip keep it natural.",
     "result": "Footsteps or hits that vary in pitch or clip each time.",
-    "image": "/learning/art/game-audio-basics.svg",
+    "image": "/learning/photo/unity/audio-mixer.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -35,10 +35,16 @@
       "name": "AudioSource.pitch",
       "breadcrumb": [["Inspector", "Audio Source", "Pitch"]],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-pitch.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-pitch.html",
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -48,10 +54,16 @@
         ["Sound Cue editor", "Palette", "Random"]
       ],
       "panel": "Sound Cue editor",
-      "image": "/learning/where/unreal-sound-cue-editor.svg",
+      "image": "/learning/photo/unreal/metasound.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "MetaSound editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

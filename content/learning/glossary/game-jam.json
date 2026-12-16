@@ -8,7 +8,7 @@
     "goal": "A time-limited event for making a game.",
     "why": "Jams teach you to scope small and finish. Finished small games build skills faster than unfinished big ones.",
     "result": "",
-    "image": "/learning/art/term-game-jam.svg",
+    "image": "/learning/photo/unreal/project-browser.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,7 +32,7 @@
       "name": "Template project",
       "breadcrumb": [["Unity Hub", "New project", "Universal 2D"]],
       "panel": "Unity Hub",
-      "image": "/learning/where/unity-unity-hub.svg",
+      "image": "/learning/unity/u1-hub.jpg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: start from a template.",
       "verified": true
     },
@@ -41,9 +41,15 @@
       "name": "Template project",
       "breadcrumb": [["Unreal Project Browser", "Games"]],
       "panel": "Project Browser",
-      "image": "/learning/where/unreal-project-browser.svg",
+      "image": "/learning/photo/unreal/project-browser.jpg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: start from a template.",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "New Project (Project Browser)",
+          "box": [20.94, 11.14, 58.01, 76.01]
+        }
+      ]
     },
     "godot": {
       "available": false,

@@ -8,7 +8,7 @@
     "goal": "Keep HUD buttons inside the phone's safe area so notches and rounded corners don't cover them.",
     "why": "Notches and gesture bars hide parts of the screen. Safe-area layouts keep controls reachable on every phone.",
     "result": "A HUD that stays inside the safe area on a notched phone.",
-    "image": "/learning/art/mobile-game-development.svg",
+    "image": "/learning/photo/unity/device-simulator.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -41,20 +41,32 @@
         ]
       ],
       "panel": "Device Simulator and Code editor",
-      "image": "/learning/where/unity-device-simulator-and-code-editor.svg",
+      "image": "/learning/photo/unity/device-simulator.jpg",
       "notes": "",
       "verified": true,
-      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html"
+      "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html",
+      "highlight": [
+        {
+          "label": "Device Simulator",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Safe Zone",
       "breadcrumb": [["Widget Blueprint", "Palette", "Panel", "Safe Zone"]],
       "panel": "Widget Designer Palette",
-      "image": "/learning/where/unreal-widget-designer-palette.svg",
+      "image": "/learning/photo/unreal/widget-designer.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Widget Blueprint Designer",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

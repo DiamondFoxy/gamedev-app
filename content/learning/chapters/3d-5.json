@@ -8,7 +8,7 @@
     "goal": "Make a pickup trigger that counts without blocking the player.",
     "why": "An overlap trigger can record a pickup without blocking the player.",
     "result": "Pickups you walk through that increase a counter.",
-    "image": "/learning/art/section-3d-5.svg",
+    "image": "/learning/photo/unreal/level-place-actors.jpg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {
@@ -35,9 +35,15 @@
       "name": "Is Trigger",
       "breadcrumb": [["Inspector", "Sphere Collider", "Is Trigger"]],
       "panel": "Inspector",
-      "image": "/learning/where/unity-inspector.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -46,9 +52,19 @@
         ["Details panel", "Collision", "Collision Presets", "OverlapAllDynamic"]
       ],
       "panel": "Details panel",
-      "image": "/learning/where/unreal-details-panel.svg",
+      "image": "/learning/photo/unreal/level-crate.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Content Browser",
+          "box": [0, 65.52, 79.77, 30.32]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

@@ -8,7 +8,7 @@
     "goal": "Place a key light near the goal and show a coins counter in the HUD.",
     "why": "Light shapes how objects look. The HUD shows information such as health or collectibles.",
     "result": "A lit goal and a HUD reading Coins: 0/5.",
-    "image": "/learning/art/section-3d-7.svg",
+    "image": "/learning/photo/unreal/widget-designer.jpg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {
@@ -37,9 +37,19 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Hierarchy",
-      "image": "/learning/where/unity-hierarchy.svg",
+      "image": "/learning/photo/unity/main-player.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Hierarchy",
+          "box": [0.04, 7.76, 18.79, 50.65]
+        },
+        {
+          "label": "Inspector",
+          "box": [76.41, 7.76, 23.48, 87.21]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -49,9 +59,19 @@
         ["Content Browser", "Add", "User Interface", "Widget Blueprint"]
       ],
       "panel": "Place Actors and Content Browser",
-      "image": "/learning/where/unreal-place-actors-and-content-browser.svg",
+      "image": "/learning/photo/unreal/level-place-actors.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Place Actors",
+          "box": [0, 8.91, 18.44, 56.47]
+        },
+        {
+          "label": "Details",
+          "box": [79.88, 34.05, 20.12, 61.78]
+        }
+      ]
     },
     "godot": {
       "available": true,

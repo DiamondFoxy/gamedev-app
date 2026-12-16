@@ -8,7 +8,7 @@
     "goal": "Two-dimensional coordinates that locate a point on a texture.",
     "why": "UVs map a texture onto a surface. Understanding them helps you fix stretched textures and write shaders.",
     "result": "",
-    "image": "/learning/art/term-uv-coordinates.svg",
+    "image": "/learning/photo/unreal/material-editor.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
@@ -32,18 +32,30 @@
       "name": "UV node",
       "breadcrumb": [["Shader Graph", "Right-click", "Create Node", "UV"]],
       "panel": "Shader Graph",
-      "image": "/learning/where/unity-shader-graph.svg",
+      "image": "/learning/photo/unity/shader-graph.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Shader Graph",
+          "box": [18.83, 7.76, 57.42, 50.65]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "TexCoord",
       "breadcrumb": [["Material Graph", "Right-click", "TexCoord"]],
       "panel": "Material Editor",
-      "image": "/learning/where/unreal-material-editor.svg",
+      "image": "/learning/photo/unreal/material-editor.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Material Editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": true,

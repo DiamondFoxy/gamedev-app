@@ -8,7 +8,7 @@
     "goal": "Submit your game with a clear page, then write three things that went well and one to change.",
     "why": "Submitting finishes the project. Reflecting turns one jam into skills for the next.",
     "result": "A submitted entry and a short reflection.",
-    "image": "/learning/art/your-first-game-jam.svg",
+    "image": "/learning/photo/unreal/project-browser.jpg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -32,18 +32,30 @@
       "name": "Web build",
       "breadcrumb": [["File", "Build Profiles", "Web", "Build"]],
       "panel": "Build Profiles window",
-      "image": "/learning/where/unity-build-profiles-window.svg",
+      "image": "/learning/photo/unity/build-profiles.jpg",
       "notes": "",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Build Profiles",
+          "box": [3.48, 13.51, 93.05, 79.31]
+        }
+      ]
     },
     "unreal": {
       "available": true,
       "name": "Package Project",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "/learning/where/unreal-platforms-menu.svg",
+      "image": "/learning/photo/unreal/platforms-menu.jpg",
       "notes": "",
-      "verified": true
+      "verified": true,
+      "highlight": [
+        {
+          "label": "Platforms menu",
+          "box": [16.25, 1.87, 12.34, 29.45]
+        }
+      ]
     },
     "godot": {
       "available": true,

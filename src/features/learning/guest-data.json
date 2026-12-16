@@ -8,7 +8,7 @@
       "pro": false,
       "position": 0,
       "difficulty": "Beginner",
-      "cover": "/learning/art/unity-2d-starter-path.svg",
+      "cover": "/learning/photo/unity/play-game-console.jpg",
       "lessons": [
         {
           "id": "unity-2d-starter-path-1",
@@ -44,7 +44,7 @@
       "pro": true,
       "position": 1,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/unreal-engine-5-blueprints.svg",
+      "cover": "/learning/photo/unreal/event-graph.jpg",
       "lessons": [
         {
           "id": "unreal-engine-5-blueprints-1",
@@ -88,7 +88,7 @@
       "pro": false,
       "position": 2,
       "difficulty": "Beginner",
-      "cover": "/learning/art/game-design-basics.svg",
+      "cover": "/learning/photo/unreal/level-place-actors.jpg",
       "lessons": [
         {
           "id": "game-design-basics-1",
@@ -160,7 +160,7 @@
       "pro": true,
       "position": 4,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/2d-game-art-animation.svg",
+      "cover": "/learning/photo/unity/animation.jpg",
       "lessons": [
         {
           "id": "2d-game-art-animation-1",
@@ -204,7 +204,7 @@
       "pro": true,
       "position": 5,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/publishing-monetization.svg",
+      "cover": "/learning/photo/unity/build-profiles.jpg",
       "lessons": [
         {
           "id": "publishing-monetization-1",
@@ -248,7 +248,7 @@
       "pro": false,
       "position": 6,
       "difficulty": "Beginner",
-      "cover": "/learning/art/c-for-game-developers.svg",
+      "cover": "/learning/photo/unity/code-editor.jpg",
       "lessons": [
         {
           "id": "c-for-game-developers-1",
@@ -284,7 +284,7 @@
       "pro": false,
       "position": 7,
       "difficulty": "Beginner",
-      "cover": "/learning/art/intro-to-pixel-art.svg",
+      "cover": "/learning/photo/unity/inspector-import.jpg",
       "lessons": [
         {
           "id": "intro-to-pixel-art-1",
@@ -320,7 +320,7 @@
       "pro": false,
       "position": 8,
       "difficulty": "Beginner",
-      "cover": "/learning/art/game-audio-basics.svg",
+      "cover": "/learning/photo/unity/audio-mixer.jpg",
       "lessons": [
         {
           "id": "game-audio-basics-1",
@@ -356,7 +356,7 @@
       "pro": false,
       "position": 9,
       "difficulty": "Beginner",
-      "cover": "/learning/art/level-design-101.svg",
+      "cover": "/learning/photo/unreal/level-place-actors.jpg",
       "lessons": [
         {
           "id": "level-design-101-1",
@@ -392,7 +392,7 @@
       "pro": false,
       "position": 10,
       "difficulty": "Beginner",
-      "cover": "/learning/art/your-first-game-jam.svg",
+      "cover": "/learning/photo/unreal/project-browser.jpg",
       "lessons": [
         {
           "id": "your-first-game-jam-1",
@@ -428,7 +428,7 @@
       "pro": true,
       "position": 11,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/unity-3d-third-person-game.svg",
+      "cover": "/learning/photo/unreal/play-output-log.jpg",
       "lessons": [
         {
           "id": "unity-3d-third-person-game-1",
@@ -472,7 +472,7 @@
       "pro": true,
       "position": 12,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/shaders-vfx.svg",
+      "cover": "/learning/photo/unreal/material-editor.jpg",
       "lessons": [
         {
           "id": "shaders-vfx-1",
@@ -516,7 +516,7 @@
       "pro": true,
       "position": 13,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/enemy-ai-behavior-trees.svg",
+      "cover": "/learning/photo/unreal/behavior-tree.jpg",
       "lessons": [
         {
           "id": "enemy-ai-behavior-trees-1",
@@ -560,7 +560,7 @@
       "pro": true,
       "position": 14,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/multiplayer-basics.svg",
+      "cover": "/learning/photo/unreal/level-crate.jpg",
       "lessons": [
         {
           "id": "multiplayer-basics-1",
@@ -604,7 +604,7 @@
       "pro": true,
       "position": 15,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/mobile-game-development.svg",
+      "cover": "/learning/photo/unity/device-simulator.jpg",
       "lessons": [
         {
           "id": "mobile-game-development-1",
@@ -648,7 +648,7 @@
       "pro": true,
       "position": 16,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/ui-ux-for-games.svg",
+      "cover": "/learning/photo/unreal/widget-designer.jpg",
       "lessons": [
         {
           "id": "ui-ux-for-games-1",
@@ -692,7 +692,7 @@
       "pro": true,
       "position": 17,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/optimization-performance.svg",
+      "cover": "/learning/photo/unity/profiler.jpg",
       "lessons": [
         {
           "id": "optimization-performance-1",
@@ -736,7 +736,7 @@
       "pro": true,
       "position": 18,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/building-a-game-dev-portfolio.svg",
+      "cover": "/learning/photo/unity/project-settings-player.jpg",
       "lessons": [
         {
           "id": "building-a-game-dev-portfolio-1",
@@ -780,7 +780,7 @@
       "pro": false,
       "position": 19,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/puzzle-game-design.svg",
+      "cover": "/learning/photo/unreal/event-graph.jpg",
       "reward": true,
       "lessons": [
         {
@@ -817,7 +817,7 @@
       "pro": false,
       "position": 20,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/roguelike-dungeons.svg",
+      "cover": "/learning/photo/unity/tile-palette.jpg",
       "reward": true,
       "lessons": [
         {
@@ -854,7 +854,7 @@
       "pro": false,
       "position": 21,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/boss-battle-design.svg",
+      "cover": "/learning/photo/unreal/ai-controller.jpg",
       "reward": true,
       "lessons": [
         {
@@ -891,7 +891,7 @@
       "pro": false,
       "position": 22,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/inventory-crafting.svg",
+      "cover": "/learning/photo/unreal/widget-designer.jpg",
       "reward": true,
       "lessons": [
         {
@@ -928,7 +928,7 @@
       "pro": false,
       "position": 23,
       "difficulty": "Intermediate",
-      "cover": "/learning/art/tilemaps-world-building.svg",
+      "cover": "/learning/photo/unreal/tile-map-editor.jpg",
       "reward": true,
       "lessons": [
         {
@@ -2299,14 +2299,14 @@
       "term": "Attack",
       "definition": "The beginning of a sound as it reaches peak level.",
       "category": "Audio",
-      "image": "/learning/art/term-attack.svg"
+      "image": "/learning/photo/unity/audio-mixer.jpg"
     },
     {
       "id": "authority",
       "term": "Authority",
       "definition": "The participant that decides shared state.",
       "category": "Programming",
-      "image": "/learning/art/term-authority.svg"
+      "image": "/learning/photo/unreal/level-crate.jpg"
     },
     {
       "id": "blueprint",
@@ -2320,21 +2320,21 @@
       "term": "Boolean",
       "definition": "A value that is either true or false.",
       "category": "Programming",
-      "image": "/learning/art/term-boolean.svg"
+      "image": "/learning/photo/unreal/blueprint-variable.jpg"
     },
     {
       "id": "build",
       "term": "Build",
       "definition": "An exported version of a game.",
       "category": "Publishing",
-      "image": "/learning/art/term-build.svg"
+      "image": "/learning/photo/unity/build-profiles.jpg"
     },
     {
       "id": "clip",
       "term": "Clip",
       "definition": "A saved audio recording or segment.",
       "category": "Audio",
-      "image": "/learning/art/term-clip.svg"
+      "image": "/learning/photo/unity/inspector-audio-clip.jpg"
     },
     {
       "id": "collider",
@@ -2348,203 +2348,203 @@
       "term": "Condition",
       "definition": "An expression that controls whether code runs.",
       "category": "Programming",
-      "image": "/learning/art/term-condition.svg"
+      "image": "/learning/photo/unreal/event-graph.jpg"
     },
     {
       "id": "contrast",
       "term": "Contrast",
       "definition": "The difference in brightness or color between details.",
       "category": "Art",
-      "image": "/learning/art/term-contrast.svg"
+      "image": "/learning/photo/unreal/material-editor.jpg"
     },
     {
       "id": "core-loop",
       "term": "Core loop",
       "definition": "A sequence of player actions and outcomes that repeats.",
       "category": "Design",
-      "image": "/learning/art/term-core-loop.svg"
+      "image": "/learning/photo/unreal/play-output-log.jpg"
     },
     {
       "id": "credits",
       "term": "Credits",
       "definition": "A record of contributors and sources.",
       "category": "Publishing",
-      "image": "/learning/art/term-credits.svg"
+      "image": "/learning/photo/unreal/widget-designer.jpg"
     },
     {
       "id": "difficulty-curve",
       "term": "Difficulty curve",
       "definition": "How challenge changes over the course of a game.",
       "category": "Design",
-      "image": "/learning/art/term-difficulty-curve.svg"
+      "image": "/learning/photo/unreal/curve-editor.jpg"
     },
     {
       "id": "ducking",
       "term": "Ducking",
       "definition": "Temporarily lowering one sound when another needs attention.",
       "category": "Audio",
-      "image": "/learning/art/term-ducking.svg"
+      "image": "/learning/photo/unity/audio-mixer.jpg"
     },
     {
       "id": "feedback",
       "term": "Feedback",
       "definition": "A cue that tells the player what an action accomplished.",
       "category": "Design",
-      "image": "/learning/art/term-feedback.svg"
+      "image": "/learning/photo/unity/scene-particles.jpg"
     },
     {
       "id": "frame-time",
       "term": "Frame time",
       "definition": "The elapsed time needed to produce a frame.",
       "category": "Programming",
-      "image": "/learning/art/term-frame-time.svg"
+      "image": "/learning/photo/unity/profiler.jpg"
     },
     {
       "id": "game-jam",
       "term": "Game jam",
       "definition": "A time-limited event for making a game.",
       "category": "Publishing",
-      "image": "/learning/art/term-game-jam.svg"
+      "image": "/learning/photo/unreal/project-browser.jpg"
     },
     {
       "id": "game-loop",
       "term": "Game loop",
       "definition": "The cycle that reads input, updates state, and draws a frame.",
       "category": "Programming",
-      "image": "/learning/art/term-game-loop.svg"
+      "image": "/learning/photo/unity/play-game-console.jpg"
     },
     {
       "id": "graybox",
       "term": "Graybox",
       "definition": "A test level made with temporary geometry.",
       "category": "Design",
-      "image": "/learning/art/term-graybox.svg"
+      "image": "/learning/photo/unreal/level-place-actors.jpg"
     },
     {
       "id": "keyframe",
       "term": "Keyframe",
       "definition": "A pose or value that anchors an animation.",
       "category": "Art",
-      "image": "/learning/art/term-keyframe.svg"
+      "image": "/learning/photo/unity/animation.jpg"
     },
     {
       "id": "landmark",
       "term": "Landmark",
       "definition": "A recognizable point that helps players orient themselves.",
       "category": "Design",
-      "image": "/learning/art/term-landmark.svg"
+      "image": "/learning/photo/unreal/level-crate.jpg"
     },
     {
       "id": "latency",
       "term": "Latency",
       "definition": "Delay between an action and its observable result.",
       "category": "Programming",
-      "image": "/learning/art/term-latency.svg"
+      "image": "/learning/photo/unreal/session-frontend.jpg"
     },
     {
       "id": "loop",
       "term": "Loop",
       "definition": "Instructions that repeat until their condition changes.",
       "category": "Programming",
-      "image": "/learning/art/term-loop.svg"
+      "image": "/learning/photo/unreal/event-graph.jpg"
     },
     {
       "id": "mechanic",
       "term": "Mechanic",
       "definition": "A rule or action that changes game state.",
       "category": "Design",
-      "image": "/learning/art/term-mechanic.svg"
+      "image": "/learning/photo/unity/inspector-script.jpg"
     },
     {
       "id": "method",
       "term": "Method",
       "definition": "A named block of code attached to a type or object.",
       "category": "Programming",
-      "image": "/learning/art/term-method.svg"
+      "image": "/learning/photo/unity/code-editor.jpg"
     },
     {
       "id": "milestone",
       "term": "Milestone",
       "definition": "A scheduled checkpoint with a defined outcome.",
       "category": "Publishing",
-      "image": "/learning/art/term-milestone.svg"
+      "image": "/learning/photo/unity/project-settings-player.jpg"
     },
     {
       "id": "mix",
       "term": "Mix",
       "definition": "The balance between audio sources.",
       "category": "Audio",
-      "image": "/learning/art/term-mix.svg"
+      "image": "/learning/photo/unity/audio-mixer.jpg"
     },
     {
       "id": "node",
       "term": "Node",
       "definition": "A building block in a Godot scene.",
       "category": "Engines",
-      "image": "/learning/art/term-node.svg"
+      "image": "/learning/photo/unreal/event-graph.jpg"
     },
     {
       "id": "object-pool",
       "term": "Object pool",
       "definition": "A collection of reusable instances.",
       "category": "Programming",
-      "image": "/learning/art/term-object-pool.svg"
+      "image": "/learning/photo/unity/scene-coin.jpg"
     },
     {
       "id": "palette",
       "term": "Palette",
       "definition": "A selected set of colors.",
       "category": "Art",
-      "image": "/learning/art/term-palette.svg"
+      "image": "/learning/photo/unity/tile-palette.jpg"
     },
     {
       "id": "particle",
       "term": "Particle",
       "definition": "A small visual element used in a larger effect.",
       "category": "Art",
-      "image": "/learning/art/term-particle.svg"
+      "image": "/learning/photo/unreal/niagara.jpg"
     },
     {
       "id": "playtest",
       "term": "Playtest",
       "definition": "A session in which players try a game and share feedback.",
       "category": "Design",
-      "image": "/learning/art/term-playtest.svg"
+      "image": "/learning/photo/unreal/play-output-log.jpg"
     },
     {
       "id": "prefab",
       "term": "Prefab",
       "definition": "A reusable Unity object setup saved as an asset.",
       "category": "Engines",
-      "image": "/learning/art/term-prefab.svg"
+      "image": "/learning/photo/unity/inspector-coin-prefab.jpg"
     },
     {
       "id": "prototype",
       "term": "Prototype",
       "definition": "A quick model used to test an idea.",
       "category": "Design",
-      "image": "/learning/art/term-prototype.svg"
+      "image": "/learning/photo/unreal/level-place-actors.jpg"
     },
     {
       "id": "raycast",
       "term": "Raycast",
       "definition": "A line test that finds what its path intersects.",
       "category": "Engines",
-      "image": "/learning/art/term-raycast.svg"
+      "image": "/learning/photo/unreal/event-graph.jpg"
     },
     {
       "id": "regression",
       "term": "Regression",
       "definition": "A problem introduced after a change.",
       "category": "Publishing",
-      "image": "/learning/art/term-regression.svg"
+      "image": "/learning/photo/unity/test-runner.jpg"
     },
     {
       "id": "replication",
       "term": "Replication",
       "definition": "Copying relevant state between network participants.",
       "category": "Programming",
-      "image": "/learning/art/term-replication.svg"
+      "image": "/learning/photo/unreal/level-crate.jpg"
     },
     {
       "id": "rigidbody",
@@ -2558,35 +2558,35 @@
       "term": "Safe area",
       "definition": "The part of a display clear of cutouts and system gestures.",
       "category": "Design",
-      "image": "/learning/art/term-safe-area.svg"
+      "image": "/learning/photo/unity/device-simulator.jpg"
     },
     {
       "id": "scene",
       "term": "Scene",
       "definition": "A saved collection of objects or nodes.",
       "category": "Engines",
-      "image": "/learning/art/term-scene.svg"
+      "image": "/learning/photo/unity/main-ground.jpg"
     },
     {
       "id": "shader",
       "term": "Shader",
       "definition": "A program that determines rendering output.",
       "category": "Art",
-      "image": "/learning/art/term-shader.svg"
+      "image": "/learning/photo/unity/shader-graph.jpg"
     },
     {
       "id": "signal",
       "term": "Signal",
       "definition": "A Godot notification emitted when something happens.",
       "category": "Engines",
-      "image": "/learning/art/term-signal.svg"
+      "image": "/learning/photo/unreal/blueprint-variable.jpg"
     },
     {
       "id": "silhouette",
       "term": "Silhouette",
       "definition": "The outline of a shape without its internal details.",
       "category": "Art",
-      "image": "/learning/art/term-silhouette.svg"
+      "image": "/learning/photo/unreal/play-output-log.jpg"
     },
     {
       "id": "sprite",
@@ -2600,7 +2600,7 @@
       "term": "Texture atlas",
       "definition": "One image holding several smaller textures.",
       "category": "Art",
-      "image": "/learning/art/term-texture-atlas.svg"
+      "image": "/learning/photo/unity/inspector-sprite-atlas.jpg"
     },
     {
       "id": "transform",
@@ -2614,21 +2614,21 @@
       "term": "Trigger",
       "definition": "A collider that reports overlaps without physically blocking movement.",
       "category": "Engines",
-      "image": "/learning/art/term-trigger.svg"
+      "image": "/learning/photo/unreal/level-place-actors.jpg"
     },
     {
       "id": "uv-coordinates",
       "term": "UV coordinates",
       "definition": "Two-dimensional coordinates that locate a point on a texture.",
       "category": "Art",
-      "image": "/learning/art/term-uv-coordinates.svg"
+      "image": "/learning/photo/unreal/material-editor.jpg"
     },
     {
       "id": "variable",
       "term": "Variable",
       "definition": "A named value stored by a program.",
       "category": "Programming",
-      "image": "/learning/art/term-variable.svg"
+      "image": "/learning/photo/unreal/blueprint-variable.jpg"
     }
   ]
 }

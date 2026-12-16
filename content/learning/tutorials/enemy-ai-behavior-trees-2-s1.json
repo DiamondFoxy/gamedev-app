@@ -8,7 +8,7 @@
     "goal": "Store the player's last known location so the enemy searches there after losing sight.",
     "why": "A blackboard is the AI's memory. Remembering the last sighting makes enemies feel smart, not psychic.",
     "result": "An enemy that walks to where it last saw you before giving up.",
-    "image": "/learning/art/enemy-ai-behavior-trees.svg",
+    "image": "/learning/photo/unreal/behavior-tree.jpg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -42,9 +42,15 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "/learning/where/unity-code-editor.svg",
+      "image": "/learning/photo/unity/code-editor.jpg",
       "notes": "Unity has no built-in blackboard; a field (or the Behavior package's Blackboard) does the job.",
-      "verified": false
+      "verified": false,
+      "highlight": [
+        {
+          "label": "Code editor",
+          "box": [0, 7.18, 82.42, 71.84]
+        }
+      ]
     },
     "unreal": {
       "available": true,
@@ -54,10 +60,16 @@
         ["Event Graph", "Right-click", "Set Blackboard Value as Vector"]
       ],
       "panel": "Blackboard editor",
-      "image": "/learning/where/unreal-blackboard-editor.svg",
+      "image": "/learning/photo/unreal/blackboard.jpg",
       "notes": "",
       "verified": false,
-      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.4"
+      "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.4",
+      "highlight": [
+        {
+          "label": "Blackboard editor",
+          "box": [0, 2.87, 100, 93.03]
+        }
+      ]
     },
     "godot": {
       "available": false,
