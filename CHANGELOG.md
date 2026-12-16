@@ -4,7 +4,9 @@
 
 - Rebuild Chapters: Chapter 1 (Your first 2D game) and Chapter 2 (Your first 3D game) each have a cover, a summary and a progress bar. Inside a chapter its eight sections are numbered buttons; finished ones are ticked, and the chapter opens at the first unfinished section.
 - Choose the engine for a chapter section (our editor, Unity, Unreal or Godot) from the menu on the left, above ① What to do to ④ Questions. Next goes on to the next section, then the next chapter.
-- Fill every empty picture: covers for all 24 courses and both chapters, a picture for each chapter section, all 49 glossary terms and 9 reward cards. Actor, Blueprint, Collider, Rigidbody, Sprite and Transform show real Unity and Unreal screenshots. Everyone sees them, on every plan.
+- Fill every empty picture: covers for all 24 courses and both chapters, a picture for each chapter section, all 49 glossary terms and 9 reward cards. Actor, Blueprint, Collider, Rigidbody, Sprite and Transform show real Unity and Unreal screenshots.
+- Show a map of the editor's window in ② Where to find it for every tutorial, chapter section and glossary term, in every engine tab, with the panel to look in highlighted and named. Tutorial tasks show their course picture in ① What to do.
+- Every picture shows for everyone: guests, learners, Creator Tier and admins.
 
 ## 0.9.9
 
