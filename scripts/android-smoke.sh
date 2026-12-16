@@ -12,6 +12,10 @@ tap() {
   bounds="$(dump | grep -oE "(text|content-desc)=\"$1\"[^>]*bounds=\"\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]\"" | head -1 | grep -oE '[0-9]+' | tail -4 | tr '\n' ' ')"
   [ -n "$bounds" ] || return 1
   read -r x1 y1 x2 y2 <<<"$bounds"
+  # Android lists elements scrolled out of view too: only tap visible ones.
+  local height
+  height="$(adb shell wm size | grep -oE '[0-9]+$' | tail -1)"
+  if [ $(((y1 + y2) / 2)) -ge "$((height - 8))" ] || [ "$y2" -le 0 ]; then return 1; fi
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 wait_for() {
