@@ -4,6 +4,7 @@
 
 - Show real Unity 6.3 and Unreal Engine 5.9 screenshots in ② Where to find it for every tutorial, chapter section and glossary term, with the panel to look in outlined and labelled on the editor.
 - Use real Unity and Unreal screenshots for glossary term pictures, course covers, tutorial and chapter ① pictures and the chapter covers. Our Visual Editor and Godot tabs keep their editor maps.
+- Fit the chapter cards on the narrowest phones (320 px wide) instead of running past the right edge.
 
 ## 0.9.10
 
