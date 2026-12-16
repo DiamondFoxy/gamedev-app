@@ -39,10 +39,12 @@ export function Slot({
   name,
   size,
   src,
+  alt,
 }: {
   name: string;
   size: string;
   src?: string;
+  alt?: string;
 }) {
   return src ? (
     <img
@@ -53,11 +55,13 @@ export function Slot({
       decoding="async"
       src={src}
       alt={
+        alt ??
         {
           logo: "GameSprout logo",
           hero_banner: "A teal game character on platforms with gold coins",
           user_avatar: "Learner avatar",
-        }[name] ?? name.replaceAll("_", " ")
+        }[name] ??
+        name.replaceAll("_", " ")
       }
     />
   ) : (

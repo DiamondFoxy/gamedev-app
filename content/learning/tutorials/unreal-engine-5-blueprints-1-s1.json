@@ -8,7 +8,7 @@
     "goal": "Create an Actor Blueprint that has a visible mesh and a collision box.",
     "why": "Blueprints are reusable objects. Putting the look (mesh) and the solid shape (collision) in one Blueprint is the pattern for doors, pickups and hazards.",
     "result": "A BP_Crate you can drag into any level; the player can't walk through it.",
-    "image": "",
+    "image": "/learning/unreal/r5-play-blocked.jpg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -50,7 +50,7 @@
         ["Components", "Add", "Box Collision"]
       ],
       "panel": "Content Browser, Components and Details",
-      "image": "",
+      "image": "/learning/unreal/r1c-bp-crate.jpg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-class-assets-in-unreal-engine?application_version=5.4"
@@ -133,23 +133,78 @@
         {
           "action": "Create an Actor Blueprint named BP_Crate.",
           "where": "Content Browser ▸ Add ▸ Blueprint Class ▸ Actor",
-          "image": ""
+          "image": "/learning/unreal/r1-add-blueprint-class.jpg",
+          "caption": [
+            "Click + Add in the Content Browser.",
+            "Choose Blueprint Class."
+          ],
+          "more": [
+            {
+              "image": "/learning/unreal/r1b-pick-actor.jpg",
+              "caption": [
+                "In Pick Parent Class choose Actor: an object you can place in a level. Then type the name BP_Crate."
+              ]
+            }
+          ]
         },
         {
           "action": "Add a Static Mesh component and set Static Mesh to a cube.",
           "where": "Components ▸ Add ▸ Static Mesh",
-          "image": ""
+          "image": "/learning/unreal/r2-add-static-mesh.jpg",
+          "caption": [
+            "Double-click BP_Crate to open it, then click + Add in Components.",
+            "Search and choose Static Mesh."
+          ],
+          "more": [
+            {
+              "image": "/learning/unreal/r2b-pick-cube.jpg",
+              "caption": [
+                "In Details ▸ Static Mesh open the picker, search Cube and pick SM_Cube."
+              ]
+            }
+          ]
         },
         {
           "action": "Add a Box Collision and scale it to match the mesh. Set Collision Presets to BlockAll.",
           "where": "Details panel ▸ Collision ▸ Collision Presets",
-          "image": ""
+          "image": "/learning/unreal/r3-add-box-collision.jpg",
+          "caption": [
+            "+ Add ▸ Box Collision. Set Box Extent to 52 on each axis to wrap the 100 cm cube."
+          ],
+          "more": [
+            {
+              "image": "/learning/unreal/r3b-blockall.jpg",
+              "caption": [
+                "Type Collision in the Details search to find the settings fast.",
+                "Open Collision Presets and choose BlockAll."
+              ]
+            }
+          ]
         },
         {
           "action": "Compile, save and drag BP_Crate into the level. Press Play.",
           "where": "Blueprint toolbar ▸ Compile",
-          "image": "",
-          "see": "The character bumps into the crate."
+          "image": "/learning/unreal/r4-compiled.jpg",
+          "see": "The character bumps into the crate.",
+          "caption": [
+            "Click Compile. A green check means Good to go. Press Ctrl+S to save.",
+            "The orange box lines show the collision wrapping the cube."
+          ],
+          "more": [
+            {
+              "image": "/learning/unreal/r4b-crate-in-level.jpg",
+              "caption": [
+                "Drag BP_Crate from the Content Browser into the level.",
+                "It shows in the Outliner. Scale 2 makes it easy to see."
+              ]
+            },
+            {
+              "image": "/learning/unreal/r5-play-blocked.jpg",
+              "caption": [
+                "Walk into the crate with W. The character stops at its surface."
+              ]
+            }
+          ]
         }
       ],
       "code": {
@@ -162,7 +217,12 @@
           "problem": "Changes don't appear.",
           "fix": "Press Compile and Save in the Blueprint editor."
         }
-      ]
+      ],
+      "video": {
+        "src": "/learning/video/unreal-crate-blocks.mp4",
+        "poster": "/learning/video/unreal-crate-blocks.jpg",
+        "caption": "The Third Person character walks straight at BP_Crate, stops at its Box Collision (BlockAll), then jumps against it. Nothing passes through."
+      }
     },
     "godot": {
       "steps": [

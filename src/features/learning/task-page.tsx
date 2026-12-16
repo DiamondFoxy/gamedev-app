@@ -19,7 +19,7 @@ import hljs from "highlight.js/lib/core";
 import csharp from "highlight.js/lib/languages/csharp";
 import cpp from "highlight.js/lib/languages/cpp";
 import python from "highlight.js/lib/languages/python";
-import { Button, Progress } from "../../components/ui";
+import { Button, Progress, Slot } from "../../components/ui";
 import { EditorPhoto } from "../admin/editor-fields";
 import { useInlineEditor } from "../admin/inline";
 import {
@@ -94,6 +94,25 @@ export function CodeSnippet({ snippet }: { snippet: Snippet }) {
         )}
       </pre>
     </div>
+  );
+}
+
+/** Numbered lines that match the numbered highlights drawn on a step photo. */
+function PhotoCaption({ lines }: { lines?: string[] }) {
+  if (!lines?.length) return null;
+  return (
+    <figcaption>
+      <ol className="task-photo-notes">
+        {lines.map((line, n) => (
+          <li key={n}>
+            <span className="task-photo-badge" aria-hidden>
+              {n + 1}
+            </span>
+            <span>{line}</span>
+          </li>
+        ))}
+      </ol>
+    </figcaption>
   );
 }
 
@@ -623,15 +642,37 @@ export function TaskPage({
                       ))}
                     </ol>
                     {(step.image || editing) && (
-                      <EditorPhoto
-                        target={photo(
-                          "how/" + engine + "/steps/" + index + "/image",
-                        )}
-                        name={"step_" + (index + 1)}
-                        size="1000×560"
-                        src={step.image}
-                      />
+                      <figure className="task-step-photo">
+                        <EditorPhoto
+                          target={photo(
+                            "how/" + engine + "/steps/" + index + "/image",
+                          )}
+                          name={"step_" + (index + 1)}
+                          size="1000×560"
+                          src={step.image}
+                          alt={"Step " + (index + 1) + ": " + step.action}
+                        />
+                        <PhotoCaption lines={step.caption} />
+                      </figure>
                     )}
+                    {step.more?.map((extra, n) => (
+                      <figure className="task-step-photo" key={extra.image}>
+                        <Slot
+                          name={"step_" + (index + 1) + "_" + (n + 2)}
+                          size="1000×560"
+                          src={extra.image}
+                          alt={
+                            "Step " +
+                            (index + 1) +
+                            ", photo " +
+                            (n + 2) +
+                            ": " +
+                            (extra.caption[0] ?? step.action)
+                          }
+                        />
+                        <PhotoCaption lines={extra.caption} />
+                      </figure>
+                    ))}
                     {step.code && <CodeSnippet snippet={step.code} />}
                     {step.see && (
                       <p className="task-see">
@@ -645,6 +686,20 @@ export function TaskPage({
             })}
           </ol>
           {how?.code && <CodeSnippet snippet={how.code} />}
+          {how?.video && (
+            <figure className="task-video">
+              <video
+                controls
+                preload="metadata"
+                playsInline
+                src={how.video.src}
+                poster={how.video.poster}
+              />
+              <figcaption>
+                <strong>Watch the result.</strong> {how.video.caption}
+              </figcaption>
+            </figure>
+          )}
           {how?.check && (
             <p className="task-see">
               <Check size={14} aria-hidden /> <strong>Check it worked:</strong>{" "}

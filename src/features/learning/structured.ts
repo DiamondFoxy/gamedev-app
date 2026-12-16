@@ -55,10 +55,23 @@ export interface WhereEntry {
   verified: boolean;
   docs?: string;
 }
+/** A step photo with numbered highlights; caption line N explains badge N. */
+export interface StepPhoto {
+  image: string;
+  caption: string[];
+}
+export interface StepVideo {
+  src: string;
+  poster?: string;
+  caption: string;
+}
 export interface HowStep {
   action: string;
   where: string;
   image?: string;
+  caption?: string[];
+  /** Further photos for the same step, shown after the main one. */
+  more?: StepPhoto[];
   code?: Snippet;
   /** "✓ You should now see…" after key steps. */
   see?: string;
@@ -70,6 +83,8 @@ export interface Mistake {
 export interface HowEntry {
   steps: HowStep[];
   code?: Snippet;
+  /** A short clip of the finished result, shown after the steps. */
+  video?: StepVideo;
   check: string;
   mistakes: Mistake[];
 }

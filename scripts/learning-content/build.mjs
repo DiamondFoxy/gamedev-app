@@ -19,6 +19,7 @@ import {
 import { tutorials } from "./tutorials.mjs";
 import { chapters } from "./chapters.mjs";
 import { glossary } from "./glossary.mjs";
+import { withMedia } from "./media.mjs";
 import {
   courses,
   chapterRewards,
@@ -399,7 +400,7 @@ for (const item of output) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(
     join(folder, item.id + ".json"),
-    JSON.stringify(item, null, 2) + "\n",
+    JSON.stringify(withMedia(item), null, 2) + "\n",
   );
 }
 writeFileSync(

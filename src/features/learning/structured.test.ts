@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
@@ -27,6 +27,37 @@ describe("structured learning content", () => {
     expect(count("tutorial")).toBe(166);
     expect(count("chapter")).toBe(16);
     expect(count("glossary")).toBeGreaterThanOrEqual(40);
+  });
+
+  it("links step photos and videos to files in public/learning, with captions", () => {
+    const files: string[] = [];
+    for (const item of items) {
+      if (item.what.image) files.push(item.what.image);
+      for (const engine of engineIds) {
+        if (item.where[engine].image) files.push(item.where[engine].image);
+        const how = item.how[engine];
+        for (const step of how.steps) {
+          if (step.image) {
+            files.push(step.image);
+            expect(step.caption?.length, item.id).toBeGreaterThan(0);
+          }
+          for (const extra of step.more ?? []) {
+            files.push(extra.image);
+            expect(extra.caption.length, item.id).toBeGreaterThan(0);
+          }
+        }
+        if (how.video) {
+          files.push(how.video.src);
+          if (how.video.poster) files.push(how.video.poster);
+          expect(how.video.caption, item.id).not.toBe("");
+        }
+      }
+    }
+    expect(files.length).toBeGreaterThan(40);
+    for (const file of new Set(files)) {
+      expect(file).toMatch(/^\/learning\//);
+      expect(existsSync(join("public", file)), file).toBe(true);
+    }
   });
 
   it("gives every item all four sections and every engine tab", () => {

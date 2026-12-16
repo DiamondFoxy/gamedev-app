@@ -627,3 +627,57 @@
 .task-steps .slot {
   max-width: 760px;
 }
+.task-step-photo,
+.task-video {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.task-photo-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  max-width: 760px;
+  font-size: 0.88rem;
+}
+.task-photo-notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+/* Same lime as the numbered badges drawn on the photos. */
+.task-photo-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #b8f15a;
+  color: #0b1300;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.task-video video {
+  width: 100%;
+  max-width: 760px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #000;
+}
+.task-video figcaption {
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 760px;
+}
+/* Show the whole capture: the numbered highlights can sit near any edge. */
+.task-step-photo img.slot,
+.task-shot img.slot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: none;
+}
