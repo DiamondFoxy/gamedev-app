@@ -45,7 +45,11 @@ check_chapters() {
   wait_for 'Chapter 1'
   wait_for 'Your first 2D game'
   adb exec-out screencap -p > proof/android-chapters.png
-  tap "Start chapter.*" || tap "Start chapter"
+  for _ in 1 2 3 4 5; do
+    if tap "Start chapter.*"; then break; fi
+    adb shell input swipe 160 500 160 200 300
+    sleep 1
+  done
   wait_for 'Game idea and loop'
   wait_for 'Unity 6 LTS'
   wait_for 'WHAT TO DO'
