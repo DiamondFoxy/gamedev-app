@@ -8,5 +8,4 @@ Icon={{icon}}
 Terminal=false
 Categories=Education;
 Keywords=game;learn;unity;unreal;godot;tutorial;
-SingleMainWindow=true
 StartupNotify=true
