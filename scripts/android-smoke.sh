@@ -48,12 +48,8 @@ package="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" <<<"$metadata")"
 activity="$(sed -n "s/^launchable-activity: name='\([^']*\)'.*/\1/p" <<<"$metadata")"
 test -n "$package"
 test -n "$activity"
-# The APK must carry the lesson pictures, videos and illustrations.
-assets="$(unzip -l "$apk")"
-for file in learning/art/chapter-2d.svg learning/art/term-variable.svg learning/unity/u5-play.jpg learning/video/unreal-crate-blocks.mp4; do
-  if ! grep -q "$file" <<<"$assets"; then echo "APK is missing $file"; exit 1; fi
-done
-echo "APK carries $(grep -c 'learning/art/' <<<"$assets") illustrations"
+# The web files (pictures included) are compiled into the native library,
+# so they are checked by opening Chapters below, not by listing the APK.
 adb install "$apk"
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
