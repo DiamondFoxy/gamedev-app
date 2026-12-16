@@ -8,7 +8,7 @@
     "goal": "Package the game and check a fresh build starts, reaches the goal and can be shared.",
     "why": "A release build packages the game and assets for another player.",
     "result": "A tested build file and a short sharing checklist.",
-    "image": "",
+    "image": "/learning/art/section-3d-8.svg",
     "difficulty": "Boss",
     "minutes": 15,
     "reward": {

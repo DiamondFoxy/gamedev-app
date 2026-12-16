@@ -8,7 +8,7 @@
     "goal": "A collider that reports overlaps without physically blocking movement.",
     "why": "Triggers detect when something enters an area (coins, checkpoints, doors) without blocking movement.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-trigger.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

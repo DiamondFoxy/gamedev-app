@@ -146,13 +146,19 @@ export function EngineTabs({
   engine,
   item,
   label = "Engine",
+  vertical = false,
 }: {
   engine: EngineId;
   item?: StructuredItem;
   label?: string;
+  vertical?: boolean;
 }) {
   return (
-    <div className="task-engines" role="group" aria-label={label}>
+    <div
+      className={vertical ? "task-engines is-vertical" : "task-engines"}
+      role="group"
+      aria-label={label}
+    >
       {engineIds.map((id) => (
         <button
           type="button"
@@ -334,6 +340,7 @@ export function TaskPage({
   onPass,
   onFail,
   footer,
+  engineMenu = false,
 }: {
   item: StructuredItem;
   heading?: ReactNode;
@@ -344,6 +351,8 @@ export function TaskPage({
   onPass?: (result: PassResult) => string | void;
   onFail?: () => void;
   footer?: ReactNode;
+  /** Choose the engine from the left menu instead of the tabs in ②. */
+  engineMenu?: boolean;
 }) {
   const glossary = item.kind === "glossary";
   const engine = usePreferredEngine();
@@ -434,6 +443,12 @@ export function TaskPage({
   return (
     <div className="task-layout">
       <nav className="task-menu card" aria-label="Task sections">
+        {engineMenu && (
+          <div className="task-engine-menu">
+            <small className="task-engine-menu-title">Engine</small>
+            <EngineTabs engine={engine} item={item} vertical />
+          </div>
+        )}
         <div className="task-menu-progress">
           <small>
             {result.passed
@@ -550,7 +565,14 @@ export function TaskPage({
             <MapPin size={18} aria-hidden />
             WHERE TO FIND IT
           </h2>
-          <EngineTabs engine={engine} item={item} />
+          {engineMenu ? (
+            <p className="muted small">
+              Showing <strong>{engineNames[engine]}</strong>. Change the engine
+              in the menu on the left.
+            </p>
+          ) : (
+            <EngineTabs engine={engine} item={item} />
+          )}
           {where && (
             <div className="stack">
               {!where.available && (

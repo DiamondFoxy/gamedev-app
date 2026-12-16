@@ -8,7 +8,7 @@
     "goal": "An Unreal object that can be placed in a level.",
     "why": "Everything you place in an Unreal level is an Actor, so knowing it helps you find, select and script any object.",
     "result": "",
-    "image": "",
+    "image": "/learning/unreal/r1b-pick-actor.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

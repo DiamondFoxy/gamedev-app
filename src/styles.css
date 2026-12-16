@@ -1447,3 +1447,57 @@ progress::-moz-progress-bar {
   background: linear-gradient(135deg, #6c5ce7, #00cec9);
   font-weight: 600;
 }
+/* Chapters */
+.chapter-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.chapter-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.chapter-card img.slot {
+  max-height: none;
+  aspect-ratio: 600 / 340;
+  height: auto;
+}
+.chapter-card .tag {
+  justify-self: start;
+}
+.chapter-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chapter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chapter-head h1 {
+  margin: 4px 0;
+}
+.chapter-sections .chip {
+  gap: 8px;
+}
+.chapter-sections .chip[aria-current="page"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.chapter-section-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}

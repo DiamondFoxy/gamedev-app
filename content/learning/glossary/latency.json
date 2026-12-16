@@ -8,7 +8,7 @@
     "goal": "Delay between an action and its observable result.",
     "why": "Latency is the delay players feel. Designing for it keeps online and touch controls responsive.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-latency.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

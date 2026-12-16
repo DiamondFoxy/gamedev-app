@@ -8,7 +8,7 @@
     "goal": "A sequence of player actions and outcomes that repeats.",
     "why": "The core loop is what players repeat most. If it's fun, the game works; if not, nothing else saves it.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-core-loop.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

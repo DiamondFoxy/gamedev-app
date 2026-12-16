@@ -681,3 +681,26 @@
   object-fit: contain;
   max-height: none;
 }
+/* Engine picker at the top of the left menu (Chapters). */
+.task-engine-menu {
+  display: grid;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.task-engine-menu-title {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.task-engines.is-vertical {
+  flex-direction: column;
+  overflow: visible;
+}
+.task-engines.is-vertical .task-pill {
+  text-align: left;
+  border-radius: 9px;
+  white-space: normal;
+}

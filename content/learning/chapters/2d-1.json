@@ -8,7 +8,7 @@
     "goal": "Write three player rules and build a loop that reads input, updates and draws every frame.",
     "why": "A game loop reads input, updates the world, then draws the new frame.",
     "result": "A one-line loop and a running project where pressing a key changes what you see.",
-    "image": "",
+    "image": "/learning/art/section-2d-1.svg",
     "difficulty": "Easy",
     "minutes": 15,
     "reward": {

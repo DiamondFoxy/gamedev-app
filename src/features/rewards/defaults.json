@@ -96,7 +96,7 @@
       "kind": "badge",
       "price": 75,
       "description": "A badge for your game development profile.",
-      "image": "",
+      "image": "/learning/art/reward-badge-pixel.svg",
       "content": ""
     },
     {
@@ -105,7 +105,7 @@
       "kind": "theme",
       "price": 120,
       "description": "A crisp cyan accent on a midnight background.",
-      "image": "",
+      "image": "/learning/art/reward-theme-neon.svg",
       "content": ""
     },
     {
@@ -114,7 +114,7 @@
       "kind": "theme",
       "price": 140,
       "description": "An amber accent for your studio.",
-      "image": "",
+      "image": "/learning/art/reward-theme-retro.svg",
       "content": ""
     },
     {
@@ -141,7 +141,7 @@
       "kind": "lesson",
       "price": 200,
       "description": "Add impact to a jump with feedback you can tune.",
-      "image": "",
+      "image": "/learning/art/reward-lesson-juice.svg",
       "content": "Record a jump without effects. Add a brief landing sound, a dust burst, and a slight squash. Change one parameter at a time and compare the feel with your original recording."
     },
     {
@@ -150,7 +150,7 @@
       "kind": "freeze",
       "price": 55,
       "description": "Automatically covers one missed check-in day.",
-      "image": "",
+      "image": "/learning/art/reward-freeze.svg",
       "content": ""
     },
     {
@@ -523,7 +523,7 @@
       "kind": "lesson",
       "price": 0,
       "description": "A short lesson on cameras that follow the player smoothly.",
-      "image": "",
+      "image": "/learning/art/reward-lesson-camera.svg",
       "earn": {
         "by": "tasks",
         "at": 15
@@ -536,7 +536,7 @@
       "kind": "lesson",
       "price": 180,
       "description": "Make hits, pickups and jumps feel alive with particles.",
-      "image": "",
+      "image": "/learning/art/reward-lesson-particles.svg",
       "content": "Particles are many tiny short-lived sprites. For a pickup burst, spawn 12 particles at the coin, give each a random direction and speed, and shrink and fade them over half a second. Use the coin's colour so the burst matches. For a landing puff, spawn 6 grey particles at the player's feet that move sideways and fade fast. Keep bursts short: under one second. Too many particles hide the game and slow it down."
     },
     {
@@ -545,7 +545,7 @@
       "kind": "lesson",
       "price": 0,
       "description": "Keep a player's progress between sessions.",
-      "image": "",
+      "image": "/learning/art/reward-lesson-save.svg",
       "earn": {
         "by": "courses",
         "at": 1
@@ -558,7 +558,7 @@
       "kind": "trial",
       "price": 300,
       "description": "Unlock Creator Tier for three days, once every 90 days.",
-      "image": "",
+      "image": "/learning/art/reward-trial.svg",
       "content": ""
     }
   ],

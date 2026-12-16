@@ -16,8 +16,8 @@ const settings = ["Display", "Appearance", "General", "Account", "About"].map(
 );
 const menus: Record<string, Destination[]> = {
   "/chapters": [
-    { label: "Your first 2D game", to: "/chapters/2d/1" },
-    { label: "Your first 3D game", to: "/chapters/3d/1" },
+    { label: "Chapter 1 · Your first 2D game", to: "/chapters/2d" },
+    { label: "Chapter 2 · Your first 3D game", to: "/chapters/3d" },
   ],
   "/code-lab": [
     { label: "Unity", to: "/code-lab?track=unity" },

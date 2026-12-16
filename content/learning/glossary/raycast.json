@@ -8,7 +8,7 @@
     "goal": "A line test that finds what its path intersects.",
     "why": "Raycasts find what is in front of you: what the player is aiming at, whether the ground is below, or line of sight.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-raycast.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

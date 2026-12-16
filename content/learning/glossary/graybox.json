@@ -8,7 +8,7 @@
     "goal": "A test level made with temporary geometry.",
     "why": "Grayboxing tests layout cheaply before art. Fix the level's flow while changes are fast.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-graybox.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "The elapsed time needed to produce a frame.",
     "why": "Frame time shows how long each frame takes. 16.6 ms or less means 60 FPS.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-frame-time.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "A program that determines rendering output.",
     "why": "Shaders decide how surfaces look, enabling water, glow and stylised effects.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-shader.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

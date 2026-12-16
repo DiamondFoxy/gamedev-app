@@ -8,7 +8,7 @@
     "goal": "A two-dimensional image used in a game.",
     "why": "Sprites are the pictures players see. Movement and collision stay separate, so you can swap art freely.",
     "result": "",
-    "image": "",
+    "image": "/learning/unity/u2b-ground.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

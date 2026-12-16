@@ -8,7 +8,7 @@
     "goal": "An expression that controls whether code runs.",
     "why": "Conditions decide what happens: whether a door opens, whether you win, whether an enemy chases.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-condition.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "Copying relevant state between network participants.",
     "why": "Replication keeps every player's view of the game in sync.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-replication.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

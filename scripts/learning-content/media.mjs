@@ -226,6 +226,15 @@ export const media = {
   },
 };
 
+// Every chapter section gets an illustration for ① What to do, unless it
+// already has a captured photo above (scripts/art/make-art.mjs draws them).
+for (const course of ["2d", "3d"])
+  for (let step = 1; step <= 8; step++) {
+    const id = `${course}-${step}`;
+    media[id] ??= {};
+    media[id].what ??= `/learning/art/section-${id}.svg`;
+  }
+
 /** Merges the photos and videos above into a generated item. */
 export function withMedia(item) {
   const entry = media[item.id];

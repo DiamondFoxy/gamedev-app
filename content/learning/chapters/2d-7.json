@@ -8,7 +8,7 @@
     "goal": "Play a sound when a coin is collected and show the score on screen.",
     "why": "Feedback helps players connect an action to its result.",
     "result": "A pickup sound and an on-screen score that updates.",
-    "image": "",
+    "image": "/learning/art/section-2d-7.svg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {

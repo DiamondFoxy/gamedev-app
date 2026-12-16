@@ -8,7 +8,7 @@
     "goal": "Make an enemy follow the player when they come within a detection radius.",
     "why": "An enemy can approach the player by moving toward the difference between their positions.",
     "result": "An enemy that idles, then chases when you get close.",
-    "image": "",
+    "image": "/learning/art/section-3d-6.svg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {

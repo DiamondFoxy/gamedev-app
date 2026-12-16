@@ -197,6 +197,20 @@ const threeD: Topic[] = [
   ],
 ];
 export const courses = [
-  { id: "2d", title: "Your first 2D game", topics: twoD },
-  { id: "3d", title: "Your first 3D game", topics: threeD },
+  {
+    id: "2d",
+    title: "Your first 2D game",
+    summary:
+      "Make a side-on platformer: draw a player, move and jump, collect coins, dodge enemies and add a win screen.",
+    cover: "/learning/art/chapter-2d.svg",
+    topics: twoD,
+  },
+  {
+    id: "3d",
+    title: "Your first 3D game",
+    summary:
+      "Build a small 3D level: set up a camera, move a character, add physics, pickups, an enemy and lighting, then share a build.",
+    cover: "/learning/art/chapter-3d.svg",
+    topics: threeD,
+  },
 ];

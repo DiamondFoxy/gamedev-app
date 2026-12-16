@@ -8,7 +8,7 @@
     "goal": "The participant that decides shared state.",
     "why": "Knowing who has authority stops players disagreeing about the score or position, and blocks cheating.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-authority.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

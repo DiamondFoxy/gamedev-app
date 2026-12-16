@@ -8,7 +8,7 @@
     "goal": "A pose or value that anchors an animation.",
     "why": "Keyframes set the important poses; the engine fills the frames between. Good keys make animation readable.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-keyframe.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

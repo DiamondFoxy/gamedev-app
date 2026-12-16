@@ -8,7 +8,7 @@
     "goal": "Position, rotation, and scale of an object.",
     "why": "Every object has a position, rotation and scale. Changing the transform is how things move.",
     "result": "",
-    "image": "",
+    "image": "/learning/unity/u4-add-rigidbody.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

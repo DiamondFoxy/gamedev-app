@@ -26,7 +26,7 @@ test("the Collisions chapter unlocks its questions and awards a two-of-three pas
     .check();
   await page.getByRole("button", { name: "Check answers" }).click();
   await expect(page.getByText(/[23] of 3 correct/)).toBeVisible();
-  await expect(page.getByText(/Chapter complete!/)).toBeVisible();
+  await expect(page.getByText(/Section complete!/)).toBeVisible();
   await expect(page.getByText(/First-try bonus applied/)).toBeVisible();
 });
 

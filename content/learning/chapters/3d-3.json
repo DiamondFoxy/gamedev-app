@@ -8,7 +8,7 @@
     "goal": "Turn WASD into movement and normalise the direction so diagonals aren't faster.",
     "why": "A controller turns an input vector into movement. Normalize direction so moving diagonally is not faster.",
     "result": "A player that moves at the same speed in every direction.",
-    "image": "",
+    "image": "/learning/art/section-3d-3.svg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {

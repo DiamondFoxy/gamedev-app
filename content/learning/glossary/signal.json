@@ -8,7 +8,7 @@
     "goal": "A Godot notification emitted when something happens.",
     "why": "Signals let one node tell others something happened without them being tightly linked.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-signal.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "Drop an object with and without a floor collider and compare the results.",
     "why": "Gravity changes downward velocity. A collider can stop an object at a floor.",
     "result": "One object that lands on the floor, one that falls forever.",
-    "image": "",
+    "image": "/learning/art/section-3d-4.svg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {

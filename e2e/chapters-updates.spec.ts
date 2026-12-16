@@ -10,9 +10,25 @@ test("chapter rewards are shown once and completion loads after refresh", async 
   await expect(
     page.getByRole("heading", { name: "Your first 3D game" }),
   ).toBeVisible();
+  await expect(page.getByText("Chapter 1", { exact: true })).toBeVisible();
+  await expect(page.getByText("Chapter 2", { exact: true })).toBeVisible();
   await page
-    .getByRole("link", { name: "Game idea and loop", exact: true })
+    .getByRole("link", { name: /Start chapter/ })
+    .first()
     .click();
+  const sections = page.getByRole("navigation", { name: "Sections" });
+  await expect(sections.getByRole("link")).toHaveCount(8);
+  await expect(
+    sections.getByRole("link", { name: /Game idea and loop/ }),
+  ).toHaveAttribute("aria-current", "page");
+  // The engine is chosen in the menu on the left of the section.
+  const engines = page
+    .locator(".task-engine-menu")
+    .getByRole("group", { name: "Engine" });
+  await engines.getByRole("button", { name: /Unity 6 LTS/ }).click();
+  await expect(
+    engines.getByRole("button", { name: /Unity 6 LTS/ }),
+  ).toHaveAttribute("aria-pressed", "true");
   const info = page.locator(".task-info");
   await expect(info.getByText("Easy", { exact: true })).toBeVisible();
   await expect(info.getByText("+20 XP · +10 gems")).toBeVisible();
@@ -25,7 +41,7 @@ test("chapter rewards are shown once and completion loads after refresh", async 
   await page.getByLabel("Inspector ▸ Add Component ▸ your script").check();
   await page.getByRole("button", { name: "Check answers" }).click();
   await expect(
-    page.getByText(/Chapter complete! \+30 XP · \+15 gems/),
+    page.getByText(/Section complete! \+30 XP · \+15 gems/),
   ).toBeVisible();
   await page.reload();
   await expect(page.getByText("Complete ✓")).toBeVisible();

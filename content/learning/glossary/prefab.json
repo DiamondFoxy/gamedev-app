@@ -8,7 +8,7 @@
     "goal": "A reusable Unity object setup saved as an asset.",
     "why": "Prefabs let you make one object (like a coin) and reuse it everywhere; change the prefab and every copy updates.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-prefab.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

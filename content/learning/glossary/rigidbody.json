@@ -8,7 +8,7 @@
     "goal": "An object whose movement is simulated by the physics engine.",
     "why": "Rigidbodies let physics move objects realistically: falling, bouncing and being pushed.",
     "result": "",
-    "image": "",
+    "image": "/learning/unity/u4b-rigidbody-added.jpg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

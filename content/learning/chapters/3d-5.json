@@ -8,7 +8,7 @@
     "goal": "Make a pickup trigger that counts without blocking the player.",
     "why": "An overlap trigger can record a pickup without blocking the player.",
     "result": "Pickups you walk through that increase a counter.",
-    "image": "",
+    "image": "/learning/art/section-3d-5.svg",
     "difficulty": "Medium",
     "minutes": 15,
     "reward": {

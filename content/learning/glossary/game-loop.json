@@ -8,7 +8,7 @@
     "goal": "The cycle that reads input, updates state, and draws a frame.",
     "why": "Every frame the game reads input, updates the world and draws it. Knowing this tells you where code belongs.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-game-loop.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

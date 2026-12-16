@@ -8,7 +8,7 @@
     "goal": "An exported version of a game.",
     "why": "A build is what players actually run. Testing builds catches problems the editor hides.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-build.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

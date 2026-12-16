@@ -8,7 +8,7 @@
     "goal": "Place a key light near the goal and show a coins counter in the HUD.",
     "why": "Light shapes how objects look. The HUD shows information such as health or collectibles.",
     "result": "A lit goal and a HUD reading Coins: 0/5.",
-    "image": "",
+    "image": "/learning/art/section-3d-7.svg",
     "difficulty": "Hard",
     "minutes": 15,
     "reward": {

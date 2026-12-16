@@ -8,7 +8,7 @@
     "goal": "A cue that tells the player what an action accomplished.",
     "why": "Feedback tells players their action worked. Without it, games feel unresponsive.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-feedback.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "A value that is either true or false.",
     "why": "Booleans answer yes/no questions like isGrounded or hasKey, which drive most game decisions.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-boolean.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

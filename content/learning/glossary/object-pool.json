@@ -8,7 +8,7 @@
     "goal": "A collection of reusable instances.",
     "why": "Pools reuse objects like bullets, avoiding stutters from creating and destroying them all the time.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-object-pool.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

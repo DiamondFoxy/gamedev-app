@@ -8,7 +8,7 @@
     "goal": "A problem introduced after a change.",
     "why": "Regressions are bugs that come back. Catching them early stops old problems returning.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-regression.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

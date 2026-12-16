@@ -8,7 +8,7 @@
     "goal": "Instructions that repeat until their condition changes.",
     "why": "Loops repeat work, like spawning 10 enemies or checking every coin, without copying code.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-loop.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

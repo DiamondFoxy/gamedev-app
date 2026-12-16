@@ -8,7 +8,7 @@
     "goal": "End the game with a win screen at the target score and a lose screen at 0 health.",
     "why": "A win or lose condition should switch the game to a clear end state.",
     "result": "Clear win and lose screens with a restart button.",
-    "image": "",
+    "image": "/learning/art/section-2d-8.svg",
     "difficulty": "Boss",
     "minutes": 15,
     "reward": {

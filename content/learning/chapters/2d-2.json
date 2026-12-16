@@ -8,7 +8,7 @@
     "goal": "Draw a ground tile and place a player sprite above it at chosen coordinates.",
     "why": "A sprite is a visible image. Coordinates place it on the screen.",
     "result": "A ground and a player sprite in place, visible in the running game.",
-    "image": "",
+    "image": "/learning/art/section-2d-2.svg",
     "difficulty": "Easy",
     "minutes": 15,
     "reward": {

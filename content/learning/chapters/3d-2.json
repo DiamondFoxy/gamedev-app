@@ -8,7 +8,7 @@
     "goal": "Give the floor and a pickup different shapes and materials.",
     "why": "Meshes describe shape. Materials describe how a surface looks.",
     "result": "A blue floor and a gold pickup, each with its own material.",
-    "image": "",
+    "image": "/learning/art/section-3d-2.svg",
     "difficulty": "Easy",
     "minutes": 15,
     "reward": {

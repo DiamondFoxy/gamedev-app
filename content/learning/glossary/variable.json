@@ -8,7 +8,7 @@
     "goal": "A named value stored by a program.",
     "why": "Variables store the game's state: health, score and speed. Change them and the game changes.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-variable.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

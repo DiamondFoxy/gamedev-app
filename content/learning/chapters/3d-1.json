@@ -8,7 +8,7 @@
     "goal": "Place a camera looking at a cube and identify the X, Y and Z axes.",
     "why": "A position in three dimensions has X, Y and Z coordinates. The camera selects a view.",
     "result": "A 3D scene where you can name each axis on screen.",
-    "image": "",
+    "image": "/learning/art/section-3d-1.svg",
     "difficulty": "Easy",
     "minutes": 15,
     "reward": {

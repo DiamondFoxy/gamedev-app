@@ -8,7 +8,7 @@
     "goal": "A named block of code attached to a type or object.",
     "why": "Methods name a job so you can reuse and test it, keeping code readable.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-method.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

@@ -8,7 +8,7 @@
     "goal": "A building block in a Godot scene.",
     "why": "Godot builds everything from nodes. Choosing the right node type gives you the behaviour you need for free.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-node.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {

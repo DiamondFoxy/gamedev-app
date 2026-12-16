@@ -8,7 +8,7 @@
     "goal": "The part of a display clear of cutouts and system gestures.",
     "why": "Phones have notches and gesture bars. Keeping UI in the safe area keeps it visible and tappable.",
     "result": "",
-    "image": "",
+    "image": "/learning/art/term-safe-area.svg",
     "difficulty": "Beginner",
     "minutes": 3,
     "reward": {
