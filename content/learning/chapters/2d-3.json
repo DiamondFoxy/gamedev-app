@@ -23,7 +23,7 @@
       "name": "Move node",
       "breadcrumb": [["Create", "Your project", "Node", "Move", "Add node"]],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ["Inspector", "your script", "Speed"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Time-deltaTime.html"
@@ -54,7 +54,7 @@
         ["Event Graph", "Right-click", "Add Actor World Offset"]
       ],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -63,7 +63,7 @@
       "name": "delta",
       "breadcrumb": [["Script editor"], ["Inspector", "Script", "New Script"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/idle_and_physics_processing.html"

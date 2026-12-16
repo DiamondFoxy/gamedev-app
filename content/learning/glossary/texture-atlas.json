@@ -23,7 +23,7 @@
       "name": "Assets",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "Our editor packs assets automatically. Closest alternative: keep sprites few and consistent.",
       "verified": true
     },
@@ -34,7 +34,7 @@
         ["Project", "Right-click", "Create", "2D", "Sprite Atlas"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": false
     },
@@ -50,7 +50,7 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false
     },
@@ -59,7 +59,7 @@
       "name": "AtlasTexture",
       "breadcrumb": [["Inspector", "Texture", "New AtlasTexture"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_atlastexture.html"

@@ -8,7 +8,7 @@
     "goal": "Connect a Button's pressed signal so pressing it changes a Label.",
     "why": "Signals let nodes tell each other something happened without tight coupling. Buttons, timers and areas all use them.",
     "result": "A button that updates a label every time you press it.",
-    "image": "",
+    "image": "/learning/art/godot-4-fundamentals.svg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list and graph",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Button", "On Click ()", "+"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-Button.html"
@@ -51,7 +51,7 @@
         ["Details panel", "Events", "On Clicked"]
       ],
       "panel": "Widget Designer and Graph",
-      "image": "",
+      "image": "/learning/where/unreal-widget-designer-and-graph.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-ui-designer-quick-start-guide-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
         ["Node dock", "Signals", "pressed", "Connect"]
       ],
       "panel": "Scene dock and Node dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/signals.html"

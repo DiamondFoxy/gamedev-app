@@ -8,7 +8,7 @@
     "goal": "Add on-screen touch buttons for move and jump with thumb-sized hit areas.",
     "why": "Touch has no keys. Big, well-placed buttons make mobile controls feel good.",
     "result": "Left/right and jump buttons at least 48 dp wide that work on a phone.",
-    "image": "",
+    "image": "/learning/art/mobile-game-development.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "On Click", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "On-Screen Button"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/OnScreen.html"
@@ -57,7 +57,7 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/unreal-project-settings.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-touch-interface-in-unreal-engine?application_version=5.4"
@@ -76,7 +76,7 @@
         ]
       ],
       "panel": "Scene dock and Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-project-settings.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_touchscreenbutton.html"

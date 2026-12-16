@@ -8,7 +8,7 @@
     "goal": "Change the boss's attack pattern when its health falls below 50%.",
     "why": "Phases keep a long fight interesting and show the player they are making progress.",
     "result": "A boss with a Health Bar that switches to a faster pattern at half health.",
-    "image": "",
+    "image": "/learning/art/boss-battle-design.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Compare", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Animator", "Parameters", "+", "Int"]
       ],
       "panel": "Animator window",
-      "image": "",
+      "image": "/learning/where/unity-animator-window.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationParameters.html"
@@ -48,7 +48,7 @@
       "name": "Enumeration",
       "breadcrumb": [["Content Browser", "Add", "Blueprint", "Enumeration"]],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-enumerations?application_version=5.4"
@@ -58,7 +58,7 @@
       "name": "enum and match",
       "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_basics.html#match"

@@ -8,7 +8,7 @@
     "goal": "Make a shader that colours a surface with its UV coordinates (red = U, green = V).",
     "why": "UVs tell a shader where it is on a surface. Seeing them as colour makes every later texture trick easier.",
     "result": "A quad that fades from black to red left-to-right and to green bottom-to-top.",
-    "image": "",
+    "image": "/learning/art/shaders-vfx.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "shaders",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no shaders. Closest alternative: change sprite colours with Assets to see how colour changes a surface.",
       "verified": true
     },
@@ -42,7 +42,7 @@
         ["Shader Graph", "Right-click", "Create Node", "UV"]
       ],
       "panel": "Project window and Shader Graph",
-      "image": "",
+      "image": "/learning/where/unity-project-window-and-shader-graph.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/UV-Node.html"
@@ -55,7 +55,7 @@
         ["Material Graph", "Right-click", "TexCoord"]
       ],
       "panel": "Material Editor",
-      "image": "",
+      "image": "/learning/where/unreal-material-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/coordinates-material-expressions-in-unreal-engine?application_version=5.4"
@@ -68,7 +68,7 @@
         ["Inspector", "Shader", "New Shader"]
       ],
       "panel": "Inspector and Shader editor",
-      "image": "",
+      "image": "/learning/where/godot-inspector-and-shader-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/shaders/your_first_shader/your_first_2d_shader.html"

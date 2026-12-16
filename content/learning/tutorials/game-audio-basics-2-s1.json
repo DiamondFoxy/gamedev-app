@@ -8,7 +8,7 @@
     "goal": "Put music and sound effects on separate buses and set their volumes so effects are always heard.",
     "why": "Separate buses let you balance music against effects and give players volume sliders.",
     "result": "Music and SFX on separate groups, with SFX clearly audible over music.",
-    "image": "",
+    "image": "/learning/art/game-audio-basics.svg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/visual-inspector.svg",
       "notes": "Our editor has no mixer buses. Closest alternative: lower each Play Sound node's value so effects stay audible.",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Window", "Audio", "Audio Mixer"]
       ],
       "panel": "Audio Mixer window",
-      "image": "",
+      "image": "/learning/where/unity-audio-mixer-window.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html"
@@ -50,7 +50,7 @@
         ["Content Browser", "Add", "Audio", "Mix", "Sound Class Mix"]
       ],
       "panel": "Content Browser and Details",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-details.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-classes-in-unreal-engine?application_version=5.4"
@@ -63,7 +63,7 @@
         ["Inspector", "Bus"]
       ],
       "panel": "Audio bus panel",
-      "image": "",
+      "image": "/learning/where/godot-audio-bus-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/audio/audio_buses.html"

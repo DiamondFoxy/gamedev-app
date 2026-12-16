@@ -8,7 +8,7 @@
     "goal": "Measure how much your effects cost and set a particle limit that keeps 60 FPS.",
     "why": "Effects are easy to overdo. A budget keeps the game smooth on the weakest device you support.",
     "result": "A written limit (e.g. max 300 particles on screen) and a test that proves it holds 60 FPS.",
-    "image": "",
+    "image": "/learning/art/shaders-vfx.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "profiler",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no profiler. Closest alternative: keep spawned objects few and remove them with Destroy.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Game view", "Stats"]
       ],
       "panel": "Profiler window and Game view Stats",
-      "image": "",
+      "image": "/learning/where/unity-profiler-window-and-game-view-stats.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Profiler.html"
@@ -48,7 +48,7 @@
         ["Viewport", "Console (`)", "stat unit"]
       ],
       "panel": "Console and viewport",
-      "image": "",
+      "image": "/learning/where/unreal-console-and-viewport.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
         ["Bottom panel", "Debugger", "Visual Profiler"]
       ],
       "panel": "Debugger panel",
-      "image": "",
+      "image": "/learning/where/godot-debugger-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/debug/the_profiler.html"

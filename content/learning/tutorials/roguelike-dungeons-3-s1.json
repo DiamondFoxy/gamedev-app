@@ -8,7 +8,7 @@
     "goal": "Scale enemy count with depth and always place a health pickup before the exit.",
     "why": "Randomness feels unfair when a run is impossible. Rules on top of the random rolls keep every run beatable.",
     "result": "Deeper floors have more enemies, and each floor has at least one health pickup.",
-    "image": "",
+    "image": "/learning/art/roguelike-dungeons.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Get Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AnimationCurve.html"
@@ -54,7 +54,7 @@
       "name": "Curve Float",
       "breadcrumb": [["Content Browser", "Add", "Miscellaneous", "Curve"]],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/curve-assets-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "Curve",
       "breadcrumb": [["Inspector", "Enemies By Depth", "New Curve"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_curve.html"

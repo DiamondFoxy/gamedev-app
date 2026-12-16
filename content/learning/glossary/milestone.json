@@ -23,7 +23,7 @@
       "name": "Project list",
       "breadcrumb": [["Create", "Projects"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "Our editor has no planner. Closest alternative: notes plus an export at each milestone.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Version",
       "breadcrumb": [["Edit", "Project Settings", "Player", "Version"]],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/unity-project-settings.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: version numbers and builds.",
       "verified": true
     },
@@ -49,7 +49,7 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/unreal-project-settings.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: project version and packages.",
       "verified": true
     },
@@ -60,7 +60,7 @@
         ["Project", "Project Settings", "Application", "Config", "Version"]
       ],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-project-settings.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: version setting and exports.",
       "verified": true
     }

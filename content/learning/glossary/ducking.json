@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/visual-inspector.svg",
       "notes": "Our editor has no automatic ducking. Closest alternative: lower background sound values.",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Audio Mixer", "Music group", "Add Effect", "Duck Volume"]
       ],
       "panel": "Audio Mixer",
-      "image": "",
+      "image": "/learning/where/unity-audio-mixer.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AudioMixer.html"
@@ -49,7 +49,7 @@
         ["Content Browser", "Add", "Audio", "Mix", "Sound Class Mix"]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false
     },
@@ -60,7 +60,7 @@
         ["Bottom panel", "Audio", "Music bus", "Add Effect", "Compressor"]
       ],
       "panel": "Audio bus panel",
-      "image": "",
+      "image": "/learning/where/godot-audio-bus-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_audioeffectcompressor.html"

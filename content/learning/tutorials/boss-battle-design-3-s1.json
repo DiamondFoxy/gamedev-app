@@ -8,7 +8,7 @@
     "goal": "After each big attack, leave the boss open for 1.5 seconds so the player can deal extra damage.",
     "why": "Openings reward players who learn the pattern. Without them a boss fight is only dodging.",
     "result": "A boss that is stunned after its big attack and takes double damage while stunned.",
-    "image": "",
+    "image": "/learning/art/boss-battle-design.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Timer", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/WaitForSeconds.html"
@@ -53,7 +53,7 @@
       "name": "Retriggerable Delay",
       "breadcrumb": [["Event Graph", "Right-click", "Retriggerable Delay"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
@@ -63,7 +63,7 @@
       "name": "create_timer",
       "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_scenetree.html#class-scenetree-method-create-timer"

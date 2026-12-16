@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "On Collision", "Add node"]
       ],
       "panel": "Create and Node list",
-      "image": "",
+      "image": "/learning/where/visual-create-and-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
       "name": "Is Trigger",
       "breadcrumb": [["Inspector", "Sphere Collider", "Is Trigger"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -46,7 +46,7 @@
         ["Details panel", "Collision", "Collision Presets", "OverlapAllDynamic"]
       ],
       "panel": "Details panel",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -58,7 +58,7 @@
         ["Node dock", "Signals", "body_entered"]
       ],
       "panel": "Scene dock and Node dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
       "notes": "",
       "verified": true
     }

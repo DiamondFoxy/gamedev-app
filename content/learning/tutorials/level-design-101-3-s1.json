@@ -8,7 +8,7 @@
     "goal": "Measure the player's jump distance and height and build gaps that fit them.",
     "why": "If gaps don't match the player's abilities, levels feel unfair. Measurements turn guesswork into rules.",
     "result": "A note with max jump distance and height, and a test gap at each size.",
-    "image": "",
+    "image": "/learning/art/level-design-101.svg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Inspector", "Jump height"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/visual-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Transform", "Position"]
       ],
       "panel": "Scene view and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-scene-view-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
         ["Viewport", "Middle-mouse drag"]
       ],
       "panel": "Level viewport",
-      "image": "",
+      "image": "/learning/where/unreal-level-viewport.svg",
       "notes": "",
       "verified": false
     },
@@ -59,7 +59,7 @@
       "name": "Ruler",
       "breadcrumb": [["2D viewport", "Toolbar", "Ruler Mode (R)"]],
       "panel": "2D viewport",
-      "image": "",
+      "image": "/learning/where/godot-2d-viewport.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/editor/inspector_dock.html"

@@ -8,7 +8,7 @@
     "goal": "Make the player move left and right with the keyboard using a physics body.",
     "why": "Moving through the physics body keeps collisions working. Reading input every frame and applying it in the physics step gives smooth, fair movement.",
     "result": "A player that walks left and right with A/D or the arrow keys and still falls with gravity.",
-    "image": "",
+    "image": "/learning/art/unity-2d-starter-path.svg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Move", "Add node"]
       ],
       "panel": "Node list, Inspector and graph",
-      "image": "",
+      "image": "/learning/where/visual-node-list-inspector-and-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ]
       ],
       "panel": "Inspector and Project window",
-      "image": "",
+      "image": "/learning/where/unity-inspector-and-project-window.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody2D-linearVelocity.html"
@@ -57,7 +57,7 @@
         ["Details panel", "Character Movement"]
       ],
       "panel": "Content Browser, Components and Details",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-components-and-details.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-character-movement?application_version=5.4"
@@ -70,7 +70,7 @@
         ["Inspector", "Script", "New Script"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody2d.html"

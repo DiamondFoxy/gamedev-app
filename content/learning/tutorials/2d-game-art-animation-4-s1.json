@@ -8,7 +8,7 @@
     "goal": "Play your animation in the real game and fix one timing or scale problem.",
     "why": "Art that looks good in an art tool can feel wrong in motion. Reviewing it in the game shows its real speed, size and lighting.",
     "result": "An animation that plays at the right speed and size in the game, with one fix noted.",
-    "image": "",
+    "image": "/learning/art/2d-game-art-animation.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Play",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar and scene preview",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar-and-scene-preview.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Animation window", "Samples"]
       ],
       "panel": "Animator and Animation windows",
-      "image": "",
+      "image": "/learning/where/unity-animator-and-animation-windows.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimatorControllers.html"
@@ -48,7 +48,7 @@
         ["Details panel", "Frames Per Second"]
       ],
       "panel": "Flipbook editor Details",
-      "image": "",
+      "image": "/learning/where/unreal-flipbook-editor-details.svg",
       "notes": "",
       "verified": false
     },
@@ -57,7 +57,7 @@
       "name": "SpriteFrames speed",
       "breadcrumb": [["Bottom panel", "SpriteFrames", "Speed (FPS)"]],
       "panel": "SpriteFrames panel",
-      "image": "",
+      "image": "/learning/where/godot-spriteframes-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/2d/2d_sprite_animation.html"

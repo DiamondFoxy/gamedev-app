@@ -8,7 +8,7 @@
     "goal": "Check text size, colour contrast and subtitles, and fix one issue.",
     "why": "Accessible games reach more players and are easier for everyone to read.",
     "result": "A HUD with readable text and at least 4.5:1 contrast, plus one fix.",
-    "image": "",
+    "image": "/learning/art/ui-ux-for-games.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list and Settings",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-settings.svg",
       "notes": "Settings ▸ Appearance in this app also has text size and a dyslexia-friendly font to compare.",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Game view", "Aspect / scale"]
       ],
       "panel": "Inspector and Game view",
-      "image": "",
+      "image": "/learning/where/unity-inspector-and-game-view.svg",
       "notes": "",
       "verified": true
     },
@@ -49,7 +49,7 @@
         ["Widget Blueprint", "Details panel", "Font", "Size"]
       ],
       "panel": "Event Graph and Widget Designer",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph-and-widget-designer.svg",
       "notes": "",
       "verified": false
     },
@@ -61,7 +61,7 @@
         ["Project", "Project Settings", "GUI", "Theme", "Custom"]
       ],
       "panel": "Inspector and Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-inspector-and-project-settings.svg",
       "notes": "",
       "verified": true
     }

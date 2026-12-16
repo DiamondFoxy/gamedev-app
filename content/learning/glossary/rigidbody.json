@@ -23,7 +23,7 @@
       "name": "Gravity node",
       "breadcrumb": [["Create", "Your project", "Node", "Gravity", "Add node"]],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our Gravity + Collider nodes act like a simple rigidbody.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Rigidbody 2D",
       "breadcrumb": [["Inspector", "Add Component", "Rigidbody 2D"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/2d-physics/rigidbody/introduction-to-rigidbody-2d.html"
@@ -42,7 +42,7 @@
       "name": "Simulate Physics",
       "breadcrumb": [["Details panel", "Physics", "Simulate Physics"]],
       "panel": "Details panel",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
       "name": "RigidBody2D",
       "breadcrumb": [["Scene dock", "+", "RigidBody2D"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_rigidbody2d.html"

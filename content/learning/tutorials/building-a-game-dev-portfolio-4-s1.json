@@ -8,7 +8,7 @@
     "goal": "Publish a portfolio page with your 3 projects, clips, case studies and contact link.",
     "why": "A single link is easy to share in applications and on social media.",
     "result": "A live portfolio URL that loads fast and works on a phone.",
-    "image": "",
+    "image": "/learning/art/building-a-game-dev-portfolio.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Export to Web",
       "breadcrumb": [["Create", "Your project", "Export to Web"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Web build",
       "breadcrumb": [["File", "Build Profiles", "Web", "Build"]],
       "panel": "Build Profiles",
-      "image": "",
+      "image": "/learning/where/unity-build-profiles.svg",
       "notes": "",
       "verified": false
     },
@@ -41,7 +41,7 @@
       "name": "Video + download",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "",
+      "image": "/learning/where/unreal-platforms-menu.svg",
       "notes": "Unreal 5 has no web export; share videos and downloadable builds.",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Web export",
       "breadcrumb": [["Project", "Export…", "Web"]],
       "panel": "Export dialog",
-      "image": "",
+      "image": "/learning/where/godot-export-dialog.svg",
       "notes": "",
       "verified": true
     }

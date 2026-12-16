@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Collider", "Add node"]
       ],
       "panel": "Create toolbar, Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
         ["Components", "Add", "Box Collision"]
       ],
       "panel": "Content Browser, Components and Details",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-components-and-details.svg",
       "notes": "Unreal has no built-in 2D template in 5.4. Use a side view with cubes, or Paper2D for sprites.",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4"
@@ -64,7 +64,7 @@
         ["Scene dock", "+", "CollisionShape2D"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/physics/physics_introduction.html"

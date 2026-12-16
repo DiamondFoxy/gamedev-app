@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Every X Seconds", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -42,7 +42,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
       "name": "For Loop",
       "breadcrumb": [["Event Graph", "Right-click", "For Loop"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -60,7 +60,7 @@
       "name": "for",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true
     }

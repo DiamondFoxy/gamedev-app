@@ -8,7 +8,7 @@
     "goal": "Make repeated sounds (footsteps, hits) vary slightly so they don't feel robotic.",
     "why": "The same sound played 100 times becomes tiring. Small random changes in pitch or clip keep it natural.",
     "result": "Footsteps or hits that vary in pitch or clip each time.",
-    "image": "",
+    "image": "/learning/art/game-audio-basics.svg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
       "name": "AudioSource.pitch",
       "breadcrumb": [["Inspector", "Audio Source", "Pitch"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/AudioSource-pitch.html"
@@ -48,7 +48,7 @@
         ["Sound Cue editor", "Palette", "Random"]
       ],
       "panel": "Sound Cue editor",
-      "image": "",
+      "image": "/learning/where/unreal-sound-cue-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/sound-cue-reference-for-unreal-engine?application_version=5.4"
@@ -58,7 +58,7 @@
       "name": "AudioStreamRandomizer",
       "breadcrumb": [["Inspector", "Stream", "New AudioStreamRandomizer"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_audiostreamrandomizer.html"

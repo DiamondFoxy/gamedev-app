@@ -8,7 +8,7 @@
     "goal": "Pick a palette of 8–16 colours and recolour your sprite with it.",
     "why": "A small palette makes all your art look like it belongs together and keeps characters readable.",
     "result": "A palette image and a sprite using only those colours.",
-    "image": "",
+    "image": "/learning/art/intro-to-pixel-art.svg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Assets panel",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Camera", "Environment", "Background"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": false
     },
@@ -52,7 +52,7 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false
     },
@@ -70,7 +70,7 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-project-settings.svg",
       "notes": "",
       "verified": true
     }

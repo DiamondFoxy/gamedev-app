@@ -8,7 +8,7 @@
     "goal": "Make a door's open state sync from the server to every player.",
     "why": "Replication sends the authority's state to everyone, so all players see the same world.",
     "result": "A door that opens for every connected player when the server opens it.",
-    "image": "",
+    "image": "/learning/art/multiplayer-basics.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "network replication",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no network replication. Closest alternative: plan which values every player must see the same.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ]
       ],
       "panel": "Inspector and Code editor",
-      "image": "",
+      "image": "/learning/where/unity-inspector-and-code-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkvariable/"
@@ -54,7 +54,7 @@
         ["Details panel", "Replication", "RepNotify"]
       ],
       "panel": "My Blueprint and Details",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint-and-details.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/replicate-actor-properties-in-unreal-engine?application_version=5.4"
@@ -67,7 +67,7 @@
         ["Bottom panel", "Replication"]
       ],
       "panel": "Scene dock and Replication panel",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-replication-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_multiplayersynchronizer.html"

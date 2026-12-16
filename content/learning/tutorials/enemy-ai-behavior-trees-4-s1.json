@@ -8,7 +8,7 @@
     "goal": "Give the enemy a sight range and angle, and tune them so sneaking feels fair.",
     "why": "Perception decides when the enemy notices you. Fair, readable values make stealth fun.",
     "result": "An enemy that sees you only inside a cone in front of it.",
-    "image": "",
+    "image": "/learning/art/enemy-ai-behavior-trees.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "perception",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no perception. Closest alternative: use On Collision with a larger collider as a simple detection zone.",
       "verified": true
     },
@@ -40,7 +40,7 @@
         ]
       ],
       "panel": "Code editor and Scene view Gizmos",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-scene-view-gizmos.svg",
       "notes": "",
       "verified": true
     },
@@ -52,7 +52,7 @@
         ["Details panel", "AI Perception", "Senses Config", "AI Sight config"]
       ],
       "panel": "AI Controller Components and Details",
-      "image": "",
+      "image": "/learning/where/unreal-ai-controller-components-and-details.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/ai-perception-in-unreal-engine?application_version=5.4"
@@ -62,7 +62,7 @@
       "name": "RayCast3D + angle",
       "breadcrumb": [["Scene dock", "+", "RayCast3D"]],
       "panel": "Scene dock and Script editor",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-script-editor.svg",
       "notes": "",
       "verified": true
     }

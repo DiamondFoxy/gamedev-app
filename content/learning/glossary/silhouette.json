@@ -23,7 +23,7 @@
       "name": "Dark sprite",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Sprite Renderer Color",
       "breadcrumb": [["Inspector", "Sprite Renderer", "Color"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Sprite Color",
       "breadcrumb": [["Details panel", "Sprite Color"]],
       "panel": "Details panel",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel.svg",
       "notes": "",
       "verified": false
     },
@@ -50,7 +50,7 @@
       "name": "Modulate",
       "breadcrumb": [["Inspector", "CanvasItem", "Visibility", "Modulate"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true
     }

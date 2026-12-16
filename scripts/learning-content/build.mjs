@@ -19,7 +19,7 @@ import {
 import { tutorials } from "./tutorials.mjs";
 import { chapters } from "./chapters.mjs";
 import { glossary } from "./glossary.mjs";
-import { withMedia } from "./media.mjs";
+import { withMedia, withWhereMaps } from "./media.mjs";
 import {
   courses,
   chapterRewards,
@@ -83,7 +83,7 @@ data.lessons.forEach((lesson, index) => {
       goal: spec.goal,
       why: spec.why,
       result: spec.result,
-      image: "",
+      image: path ? `/learning/art/${path.id}.svg` : "",
       difficulty: path?.difficulty ?? "Beginner",
       minutes: Math.max(5, Math.round(lesson.duration * 0.6)),
       reward: { xp: 15, gems: 2 },
@@ -196,7 +196,7 @@ data.lessons.forEach((lesson, index) => {
       goal: `Test your “${spec.task.toLowerCase()}” result and improve one thing.`,
       why: "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
       result: `A tested ${spec.task.toLowerCase()} result, plus one improvement you noted.`,
-      image: "",
+      image: path ? `/learning/art/${path.id}.svg` : "",
       difficulty: path?.difficulty ?? "Beginner",
       minutes: Math.max(5, Math.round(lesson.duration * 0.4)),
       reward: { xp: 15, gems: 2 },
@@ -400,7 +400,7 @@ for (const item of output) {
   mkdirSync(folder, { recursive: true });
   writeFileSync(
     join(folder, item.id + ".json"),
-    JSON.stringify(withMedia(item), null, 2) + "\n",
+    JSON.stringify(withWhereMaps(withMedia(item)), null, 2) + "\n",
   );
 }
 writeFileSync(

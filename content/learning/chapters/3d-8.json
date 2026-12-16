@@ -23,7 +23,7 @@
       "name": "Export to Web",
       "breadcrumb": [["Create", "Your project", "Export to Web"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Build Profiles",
       "breadcrumb": [["File", "Build Profiles"]],
       "panel": "Build Profiles",
-      "image": "",
+      "image": "/learning/where/unity-build-profiles.svg",
       "notes": "",
       "verified": false
     },
@@ -41,7 +41,7 @@
       "name": "Package Project",
       "breadcrumb": [["Platforms", "Windows", "Package Project"]],
       "panel": "Platforms menu",
-      "image": "",
+      "image": "/learning/where/unreal-platforms-menu.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Export",
       "breadcrumb": [["Project", "Export…"]],
       "panel": "Export dialog",
-      "image": "",
+      "image": "/learning/where/godot-export-dialog.svg",
       "notes": "",
       "verified": true
     }

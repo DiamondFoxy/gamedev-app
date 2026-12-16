@@ -8,7 +8,7 @@
     "goal": "Make a puzzle that needs two rules the player already knows, such as a switch and a box that holds it down.",
     "why": "Combining known rules creates new puzzles without new mechanics. The player feels clever because they already had every piece.",
     "result": "A room where a pushable box must sit on the switch so the door stays open.",
-    "image": "",
+    "image": "/learning/art/puzzle-game-design.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Inspector", "Rigidbody 2D", "Body Type"]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnTriggerStay2D.html"
@@ -56,7 +56,7 @@
         ["Event Graph", "Box Collision", "On Component End Overlap"]
       ],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4"
@@ -69,7 +69,7 @@
         ["Scene dock", "Right-click node", "Attach Script"]
       ],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_rigidbody2d.html"

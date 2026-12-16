@@ -23,7 +23,7 @@
       "name": "Scenes",
       "breadcrumb": [["Create", "Your project", "Add scene"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["File", "Build Profiles", "Scene List"]
       ],
       "panel": "File menu",
-      "image": "",
+      "image": "/learning/where/unity-file-menu.svg",
       "notes": "",
       "verified": false
     },
@@ -44,7 +44,7 @@
       "name": "Level",
       "breadcrumb": [["File", "New Level"]],
       "panel": "File menu",
-      "image": "",
+      "image": "/learning/where/unreal-file-menu.svg",
       "notes": "Unreal calls scenes Levels (Maps).",
       "verified": true
     },
@@ -53,7 +53,7 @@
       "name": "Scene (.tscn)",
       "breadcrumb": [["Scene", "New Scene"]],
       "panel": "Scene menu",
-      "image": "",
+      "image": "/learning/where/godot-scene-menu.svg",
       "notes": "",
       "verified": true
     }

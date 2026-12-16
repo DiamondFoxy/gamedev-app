@@ -8,7 +8,7 @@
     "goal": "Make the most important HUD value (health) the largest and highest-contrast item.",
     "why": "Players glance at the HUD mid-action. Hierarchy tells them where to look first.",
     "result": "A HUD where health is read first, score second.",
-    "image": "",
+    "image": "/learning/art/ui-ux-for-games.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Score Label", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -47,7 +47,7 @@
       "name": "Progress Bar",
       "breadcrumb": [["Widget Blueprint", "Palette", "Common", "Progress Bar"]],
       "panel": "Widget Designer",
-      "image": "",
+      "image": "/learning/where/unreal-widget-designer.svg",
       "notes": "",
       "verified": true
     },
@@ -59,7 +59,7 @@
         ["Scene dock", "+", "Label"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true
     }

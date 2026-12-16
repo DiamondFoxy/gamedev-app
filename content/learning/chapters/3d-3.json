@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Move", "Add node"]
       ],
       "panel": "Create and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-create-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Vector3-normalized.html"
@@ -53,7 +53,7 @@
       "name": "Add Movement Input",
       "breadcrumb": [["Event Graph", "Right-click", "Add Movement Input"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -62,7 +62,7 @@
       "name": "Input.get_vector",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_input.html#class-input-method-get-vector"

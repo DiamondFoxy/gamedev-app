@@ -8,7 +8,7 @@
     "goal": "Add a way for players to report bugs and include the game version in each report.",
     "why": "Reports with a version number tell you which build has the bug. Quick replies keep players playing.",
     "result": "An in-game Report a bug button that opens your support page with the version filled in.",
-    "image": "",
+    "image": "/learning/art/publishing-monetization.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Button", "On Click ()"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application.OpenURL.html"
@@ -51,7 +51,7 @@
         ["Event Graph", "Right-click", "Launch URL"]
       ],
       "panel": "Widget Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-widget-blueprint.svg",
       "notes": "",
       "verified": false
     },
@@ -63,7 +63,7 @@
         ["Node dock", "Signals", "pressed"]
       ],
       "panel": "Scene dock and Node dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_os.html"

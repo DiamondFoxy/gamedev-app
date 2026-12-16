@@ -8,7 +8,7 @@
     "goal": "Make the server decide the score so clients can't cheat it.",
     "why": "If every player decides shared values, they disagree or cheat. One authority keeps the game fair.",
     "result": "A score that only the server changes; clients see the server's value.",
-    "image": "",
+    "image": "/learning/art/multiplayer-basics.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "multiplayer",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no multiplayer. Closest alternative: write down which values a server would own (score, health) and which a player may control (input).",
       "verified": true
     },
@@ -40,7 +40,7 @@
         ["Inspector", "Add Component", "NetworkObject"]
       ],
       "panel": "Package Manager and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-package-manager-and-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs-multiplayer.unity3d.com/netcode/current/basics/networkobject/"
@@ -50,7 +50,7 @@
       "name": "Has Authority",
       "breadcrumb": [["Event Graph", "Right-click", "Switch Has Authority"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine?application_version=5.4"
@@ -60,7 +60,7 @@
       "name": "Multiplayer authority",
       "breadcrumb": [["Script editor"], ["Debug", "Customize Run Instances…"]],
       "panel": "Script editor and Debug menu",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-debug-menu.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/networking/high_level_multiplayer.html"

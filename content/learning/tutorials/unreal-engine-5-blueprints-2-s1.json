@@ -8,7 +8,7 @@
     "goal": "Move a third-person character with Enhanced Input and Add Movement Input.",
     "why": "Enhanced Input separates keys from actions, so players can rebind controls and you can support gamepads without new logic.",
     "result": "A character that walks forward, back, left and right relative to the camera.",
-    "image": "",
+    "image": "/learning/art/unreal-engine-5-blueprints.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Move", "Add node"]
       ],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "Player Input"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/Actions.html"
@@ -51,7 +51,7 @@
         ["Content Browser", "Add", "Input", "Input Mapping Context"]
       ],
       "panel": "Content Browser and Blueprint Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-blueprint-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/enhanced-input-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
         ["Scene dock", "+", "CharacterBody3D"]
       ],
       "panel": "Project Settings and Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-project-settings-and-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/inputs/input_examples.html"

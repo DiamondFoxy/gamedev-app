@@ -8,7 +8,7 @@
     "goal": "Build a Player scene from nodes: a body, a sprite and a collision shape.",
     "why": "Everything in Godot is a tree of nodes. Knowing which node does what lets you build any object.",
     "result": "A saved player.tscn with CharacterBody2D ▸ Sprite2D + CollisionShape2D.",
-    "image": "",
+    "image": "/learning/art/godot-4-fundamentals.svg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Collider", "Add node"]
       ],
       "panel": "Create graph",
-      "image": "",
+      "image": "/learning/where/visual-create-graph.svg",
       "notes": "Our editor builds objects from blocks instead of a node tree.",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "Sprite Renderer"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "Unity uses GameObjects with components instead of a node tree.",
       "verified": true
     },
@@ -50,7 +50,7 @@
         ["Components", "Add"]
       ],
       "panel": "Blueprint Components panel",
-      "image": "",
+      "image": "/learning/where/unreal-blueprint-components-panel.svg",
       "notes": "Unreal Actors hold a tree of components.",
       "verified": false
     },
@@ -62,7 +62,7 @@
         ["Scene dock", "+", "Sprite2D"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/nodes_and_scenes.html"

@@ -23,7 +23,7 @@
       "name": "Project object",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "Our editor has no Actor class. Closest alternative: assets placed in the scene.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "GameObject",
       "breadcrumb": [["Hierarchy", "Right-click", "Create Empty"]],
       "panel": "Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Outliner"]
       ],
       "panel": "Place Actors and Outliner",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors-and-outliner.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/actors-in-unreal-engine?application_version=5.4"
@@ -54,7 +54,7 @@
       "name": "Node",
       "breadcrumb": [["Scene dock", "+"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true
     }

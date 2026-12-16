@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Move", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -55,7 +55,7 @@
         ["Event Graph", "Right-click", "Branch"]
       ],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -64,7 +64,7 @@
       "name": "Patrol script",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true
     }

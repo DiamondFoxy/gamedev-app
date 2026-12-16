@@ -8,7 +8,7 @@
     "goal": "When performance gets worse, record the before/after numbers and the change that caused it.",
     "why": "Written regressions stop the same slowdown coming back and help others fix it fast.",
     "result": "A short report: scene, before, after, cause and fix.",
-    "image": "",
+    "image": "/learning/art/optimization-performance.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Project history",
       "breadcrumb": [["Create", "Your project", "Undo"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Profile Analyzer",
       "breadcrumb": [["Window", "Analysis", "Profile Analyzer"]],
       "panel": "Profile Analyzer",
-      "image": "",
+      "image": "/learning/where/unity-profile-analyzer.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.performance.profile-analyzer@1.2/manual/index.html"
@@ -42,7 +42,7 @@
       "name": "Unreal Insights compare",
       "breadcrumb": [["Tools", "Run Unreal Insights"]],
       "panel": "Unreal Insights",
-      "image": "",
+      "image": "/learning/where/unreal-unreal-insights.svg",
       "notes": "",
       "verified": false
     },
@@ -54,7 +54,7 @@
         ["Bottom panel", "Debugger", "Monitors"]
       ],
       "panel": "Debugger panel",
-      "image": "",
+      "image": "/learning/where/godot-debugger-panel.svg",
       "notes": "",
       "verified": true
     }

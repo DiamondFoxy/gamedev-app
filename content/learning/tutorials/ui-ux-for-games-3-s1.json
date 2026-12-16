@@ -8,7 +8,7 @@
     "goal": "Make your menu work with mouse, keyboard and gamepad.",
     "why": "Players switch devices. Menus that only work with a mouse block gamepad and keyboard players.",
     "result": "A menu you can navigate with arrows/D-pad and confirm with Enter/A.",
-    "image": "",
+    "image": "/learning/art/ui-ux-for-games.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "gamepad navigation",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no gamepad navigation. Closest alternative: make sure every Button can also be triggered by a key.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Button", "Navigation", "Visualize"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/script-SelectableNavigation.html"
@@ -48,7 +48,7 @@
         ["Widget Blueprint", "Details panel", "Navigation"]
       ],
       "panel": "Widget Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-widget-blueprint.svg",
       "notes": "",
       "verified": false
     },
@@ -57,7 +57,7 @@
       "name": "grab_focus",
       "breadcrumb": [["Inspector", "Control", "Focus", "Neighbor"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/ui/gui_navigation.html"

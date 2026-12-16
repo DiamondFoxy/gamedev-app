@@ -23,7 +23,7 @@
       "name": "Play",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no frame-time display. Closest alternative: watch for stutters and reduce objects.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Profiler",
       "breadcrumb": [["Window", "Analysis", "Profiler"]],
       "panel": "Profiler",
-      "image": "",
+      "image": "/learning/where/unity-profiler.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Profiler.html"
@@ -42,7 +42,7 @@
       "name": "stat unit",
       "breadcrumb": [["Viewport", "Console (`)", "stat unit"]],
       "panel": "Console",
-      "image": "",
+      "image": "/learning/where/unreal-console.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/stat-commands-in-unreal-engine?application_version=5.4"
@@ -52,7 +52,7 @@
       "name": "Monitors",
       "breadcrumb": [["Bottom panel", "Debugger", "Monitors"]],
       "panel": "Debugger panel",
-      "image": "",
+      "image": "/learning/where/godot-debugger-panel.svg",
       "notes": "",
       "verified": true
     }

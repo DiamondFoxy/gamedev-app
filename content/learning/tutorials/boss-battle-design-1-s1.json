@@ -8,7 +8,7 @@
     "goal": "Warn the player half a second before a boss attack with a flash and a sound.",
     "why": "A clear warning, or tell, makes a hard attack fair. Players lose because they missed the tell, not because the game hid it.",
     "result": "A boss that flashes and plays a sound, then attacks 0.5 seconds later.",
-    "image": "",
+    "image": "/learning/art/boss-battle-design.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Window", "Animation", "Animator"]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Coroutines.html"
@@ -54,7 +54,7 @@
       "name": "Delay",
       "breadcrumb": [["Event Graph", "Right-click", "Delay"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/flow-control-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "AnimationPlayer",
       "breadcrumb": [["Scene dock", "+", "AnimationPlayer"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_animationplayer.html"

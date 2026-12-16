@@ -23,7 +23,7 @@
       "name": "3D",
       "breadcrumb": [["Create", "Platformer"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "Our editor is 2D (X and Y). Closest alternative: plan depth (Z) on paper while using X and Y in the Platformer.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Hierarchy", "Main Camera", "Inspector", "Transform"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
         ]
       ],
       "panel": "Place Actors and Details",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors-and-details.svg",
       "notes": "",
       "verified": false
     },
@@ -63,7 +63,7 @@
         ["Scene dock", "+", "MeshInstance3D"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true
     }

@@ -8,7 +8,7 @@
     "goal": "Open a door only when the player looks at it and presses the interact key.",
     "why": "Line traces let you interact with what the player is aiming at. The same idea powers doors, buttons, pickups and shooting.",
     "result": "A door that opens when you look at it and press E, and ignores you when you look away.",
-    "image": "",
+    "image": "/learning/art/unreal-engine-5-blueprints.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "On Collision", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor has no ray traces. Closest alternative: use On Collision to react when the player touches the door.",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ["Inspector", "Add Component", "your script"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Physics.Raycast.html"
@@ -56,7 +56,7 @@
         ["Content Browser", "Add", "Blueprints", "Blueprint Interface"]
       ],
       "panel": "Blueprint Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-blueprint-event-graph.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-a-single-line-trace-raycast-by-channel-in-unreal-engine?application_version=5.4"
@@ -69,7 +69,7 @@
         ["Inspector", "Target Position"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_raycast3d.html"

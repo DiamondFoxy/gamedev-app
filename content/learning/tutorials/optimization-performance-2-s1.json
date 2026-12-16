@@ -8,7 +8,7 @@
     "goal": "Use the profiler to decide whether the CPU or the GPU is limiting the frame rate.",
     "why": "Optimising the wrong side wastes time. Find the real bottleneck first.",
     "result": "A note saying CPU- or GPU-bound, with the top cost named.",
-    "image": "",
+    "image": "/learning/art/optimization-performance.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "profiler",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no profiler. Closest alternative: remove half the objects and see if the game runs smoother.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Profiler", "CPU Usage", "Hierarchy"]
       ],
       "panel": "Profiler window",
-      "image": "",
+      "image": "/learning/where/unity-profiler-window.svg",
       "notes": "",
       "verified": true
     },
@@ -47,7 +47,7 @@
         ["Viewport", "Console (`)", "ProfileGPU"]
       ],
       "panel": "Console",
-      "image": "",
+      "image": "/learning/where/unreal-console.svg",
       "notes": "",
       "verified": false
     },
@@ -56,7 +56,7 @@
       "name": "Visual Profiler",
       "breadcrumb": [["Bottom panel", "Debugger", "Visual Profiler"]],
       "panel": "Debugger panel",
-      "image": "",
+      "image": "/learning/where/godot-debugger-panel.svg",
       "notes": "",
       "verified": true
     }

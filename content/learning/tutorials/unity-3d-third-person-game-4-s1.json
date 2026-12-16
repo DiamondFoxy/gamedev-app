@@ -8,7 +8,7 @@
     "goal": "Add a checkpoint that saves the player's position and respawns them there after falling.",
     "why": "Checkpoints reduce frustration. Players retry hard parts instead of replaying the whole level.",
     "result": "A trigger that saves a respawn point, and a kill zone that sends the player back to it.",
-    "image": "",
+    "image": "/learning/art/unity-3d-third-person-game.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Change Scene", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor has no saved respawn point. Closest alternative: use On Collision → Change Scene to restart a shorter scene.",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Box Collider", "Is Trigger"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider.OnTriggerEnter.html"
@@ -61,7 +61,7 @@
         ]
       ],
       "panel": "Place Actors",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors.svg",
       "notes": "",
       "verified": false
     },
@@ -73,7 +73,7 @@
         ["Node dock", "Signals", "body_entered"]
       ],
       "panel": "Scene dock and Node dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-node-dock.svg",
       "notes": "",
       "verified": true
     }

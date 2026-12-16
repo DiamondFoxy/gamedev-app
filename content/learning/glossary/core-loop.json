@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Add Score", "Add node"]
       ],
       "panel": "Create and Node list",
-      "image": "",
+      "image": "/learning/where/visual-create-and-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Hierarchy", "Right-click", "2D Object", "Sprites", "Square"]
       ],
       "panel": "Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: prototype the loop with plain shapes and scripts.",
       "verified": true
     },
@@ -48,7 +48,7 @@
         ["Quickly Add to the Project", "Place Actors", "Shapes", "Cube"]
       ],
       "panel": "Place Actors",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: prototype with template characters and cubes.",
       "verified": true
     },
@@ -57,7 +57,7 @@
       "name": "Gray-box loop",
       "breadcrumb": [["Scene dock", "+", "ColorRect"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: prototype with plain nodes.",
       "verified": true
     }

@@ -23,7 +23,7 @@
       "name": "Compare node",
       "breadcrumb": [["Create", "Your project", "Node", "Compare", "Add node"]],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ["Inspector", "your script", "checkbox"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -53,7 +53,7 @@
         ["Details panel", "Variable Type", "Boolean"]
       ],
       "panel": "My Blueprint and Details",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint-and-details.svg",
       "notes": "",
       "verified": true
     },
@@ -62,7 +62,7 @@
       "name": "bool",
       "breadcrumb": [["Script editor"], ["Inspector", "Script Variables"]],
       "panel": "Script editor and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-inspector.svg",
       "notes": "",
       "verified": true
     }

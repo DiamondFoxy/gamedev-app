@@ -23,7 +23,7 @@
       "name": "Assets panel",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel and scene preview",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel-and-scene-preview.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Transform", "Position"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/renderer/sprite-renderer-reference.html"
@@ -53,7 +53,7 @@
         ["Details panel", "Transform", "Location"]
       ],
       "panel": "Content Browser and Details",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-details.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4"
@@ -66,7 +66,7 @@
         ["Inspector", "Node2D", "Transform", "Position"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_sprite2d.html"

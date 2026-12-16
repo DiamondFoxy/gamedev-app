@@ -23,7 +23,7 @@
       "name": "Sound",
       "breadcrumb": [["Create", "Your project", "Assets", "Sound category"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Preview"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "Unity has no envelope editor for clips. Closest alternative: edit the attack in an audio editor before importing.",
       "verified": true
     },
@@ -47,7 +47,7 @@
         ["MetaSound editor", "Right-click", "ADSR Envelope (Audio)"]
       ],
       "panel": "MetaSound editor",
-      "image": "",
+      "image": "/learning/where/unreal-metasound-editor.svg",
       "notes": "",
       "verified": false
     },
@@ -56,7 +56,7 @@
       "name": "AudioStream",
       "breadcrumb": [["FileSystem", "Select audio"], ["Import dock"]],
       "panel": "FileSystem and Import dock",
-      "image": "",
+      "image": "/learning/where/godot-filesystem-and-import-dock.svg",
       "notes": "Godot has no envelope editor. Closest alternative: shape the attack in an audio editor before importing.",
       "verified": true
     }

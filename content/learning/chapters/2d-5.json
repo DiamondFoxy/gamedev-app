@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Add Score", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ]
       ],
       "panel": "Inspector and Code editor",
-      "image": "",
+      "image": "/learning/where/unity-inspector-and-code-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnTriggerEnter2D.html"
@@ -54,7 +54,7 @@
       "name": "On Component Begin Overlap",
       "breadcrumb": [["Details panel", "Events", "On Component Begin Overlap"]],
       "panel": "Details panel and Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel-and-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -63,7 +63,7 @@
       "name": "body_entered",
       "breadcrumb": [["Node dock", "Signals", "body_entered"]],
       "panel": "Node dock",
-      "image": "",
+      "image": "/learning/where/godot-node-dock.svg",
       "notes": "",
       "verified": true
     }

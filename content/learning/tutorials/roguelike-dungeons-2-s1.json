@@ -8,7 +8,7 @@
     "goal": "Join every room to the next with an L-shaped corridor so the whole dungeon can be walked.",
     "why": "Random rooms are useless if some can't be reached. Connecting each room to the previous one guarantees a path.",
     "result": "A dungeon where you can walk from the first room to the last.",
-    "image": "",
+    "image": "/learning/art/roguelike-dungeons.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Tile asset",
       "breadcrumb": [["Create", "Your project", "Assets", "Tile"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ]
       ],
       "panel": "Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Tilemaps.Tilemap.SetTile.html"
@@ -51,7 +51,7 @@
       "name": "Instanced Static Mesh",
       "breadcrumb": [["Components", "Add", "Instanced Static Mesh"]],
       "panel": "Components panel",
-      "image": "",
+      "image": "/learning/where/unreal-components-panel.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/instanced-static-mesh-component-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
       "name": "TileMapLayer",
       "breadcrumb": [["Scene dock", "+", "TileMapLayer"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_tilemaplayer.html"

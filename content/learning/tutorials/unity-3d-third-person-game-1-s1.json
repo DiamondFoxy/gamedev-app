@@ -8,7 +8,7 @@
     "goal": "Make a 3D capsule walk with WASD using a CharacterController.",
     "why": "A CharacterController handles slopes and steps without physics surprises, which makes movement predictable.",
     "result": "A capsule that walks around a 3D floor and can't walk through walls.",
-    "image": "",
+    "image": "/learning/art/unity-3d-third-person-game.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Top-down collector",
       "breadcrumb": [["Create", "Top-down collector"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "Our editor is 2D only. Closest alternative: the Top-down collector template moves in four directions.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Add Component", "Character Controller"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-CharacterController.html"
@@ -48,7 +48,7 @@
         ["Components", "Character Movement"]
       ],
       "panel": "Project Browser and Components",
-      "image": "",
+      "image": "/learning/where/unreal-project-browser-and-components.svg",
       "notes": "",
       "verified": true
     },
@@ -60,7 +60,7 @@
         ["Inspector", "Script", "New Script", "Template: Basic Movement"]
       ],
       "panel": "Scene dock and Attach Script dialog",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-attach-script-dialog.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody3d.html"

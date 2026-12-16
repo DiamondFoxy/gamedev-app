@@ -23,7 +23,7 @@
       "name": "Animation",
       "breadcrumb": [["Create", "Your project", "Inspector"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/visual-inspector.svg",
       "notes": "Our editor has no timeline. Closest alternative: plan keys on paper.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Animation window",
       "breadcrumb": [["Window", "Animation", "Animation"]],
       "panel": "Animation window",
-      "image": "",
+      "image": "/learning/where/unity-animation-window.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEditorGuide.html"
@@ -42,7 +42,7 @@
       "name": "Sequencer key",
       "breadcrumb": [["Toolbar", "Cinematics", "Add Level Sequence"]],
       "panel": "Sequencer",
-      "image": "",
+      "image": "/learning/where/unreal-sequencer.svg",
       "notes": "",
       "verified": false
     },
@@ -54,7 +54,7 @@
         ["Inspector", "key icon"]
       ],
       "panel": "Animation panel and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-animation-panel-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/animation/introduction.html"

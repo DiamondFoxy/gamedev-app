@@ -60,6 +60,14 @@ describe("structured learning content", () => {
     }
   });
 
+  it("fills the ① and ② picture of every item and engine", () => {
+    for (const item of items) {
+      expect(item.what.image, item.id + " what").not.toBe("");
+      for (const engine of engineIds)
+        expect(item.where[engine].image, item.id + " " + engine).not.toBe("");
+    }
+  });
+
   it("gives every item all four sections and every engine tab", () => {
     for (const item of items) {
       expect(itemProblems(item), item.id).toEqual([]);

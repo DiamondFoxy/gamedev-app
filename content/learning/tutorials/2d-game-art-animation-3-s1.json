@@ -8,7 +8,7 @@
     "goal": "Combine many small sprites into one sprite atlas so the game draws them efficiently.",
     "why": "One atlas means fewer texture switches and draw calls, which keeps the frame rate steady on weaker devices.",
     "result": "One atlas holding your character and item sprites, used in the game.",
-    "image": "",
+    "image": "/learning/art/2d-game-art-animation.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Assets panel",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "Our editor packs its own assets automatically. Closest alternative: keep sprites the same size and style so they pack well when exported.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Objects for Packing", "+"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/sprite/atlas/atlas-landing.html"
@@ -52,7 +52,7 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4"
@@ -65,7 +65,7 @@
         ["Bottom panel", "SpriteFrames"]
       ],
       "panel": "Inspector and SpriteFrames panel",
-      "image": "",
+      "image": "/learning/where/godot-inspector-and-spriteframes-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_atlastexture.html"

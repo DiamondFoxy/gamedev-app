@@ -23,7 +23,7 @@
       "name": "Assets",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "Our editor has no 3D materials. Closest alternative: choose differently coloured tiles and items in Assets.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Base Map"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/Materials.html"
@@ -48,7 +48,7 @@
         ["Details panel", "Materials", "Element 0"]
       ],
       "panel": "Content Browser and Details",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-details.svg",
       "notes": "",
       "verified": true
     },
@@ -59,7 +59,7 @@
         ["Inspector", "Surface Material Override", "New StandardMaterial3D"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/3d/standard_material_3d.html"

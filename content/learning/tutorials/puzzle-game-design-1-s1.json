@@ -8,7 +8,7 @@
     "goal": "Build a single room where the only way out uses one new rule, such as a switch that opens a door.",
     "why": "Players learn best when a room asks one question. If the exit needs only the new rule, the player discovers it by doing, not by reading.",
     "result": "A small room with one switch and one door that opens only when the switch is used.",
-    "image": "",
+    "image": "/learning/art/puzzle-game-design.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Collider2D-isTrigger.html"
@@ -57,7 +57,7 @@
         ["Components", "Add", "Box Collision"]
       ],
       "panel": "Components panel",
-      "image": "",
+      "image": "/learning/where/unreal-components-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-in-unreal-engine---overview?application_version=5.4"
@@ -70,7 +70,7 @@
         ["Scene dock", "Right-click node", "Attach Script"]
       ],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_area2d.html"

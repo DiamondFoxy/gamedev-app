@@ -8,7 +8,7 @@
     "goal": "Store the player's last known location so the enemy searches there after losing sight.",
     "why": "A blackboard is the AI's memory. Remembering the last sighting makes enemies feel smart, not psychic.",
     "result": "An enemy that walks to where it last saw you before giving up.",
-    "image": "",
+    "image": "/learning/art/enemy-ai-behavior-trees.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -42,7 +42,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "Unity has no built-in blackboard; a field (or the Behavior package's Blackboard) does the job.",
       "verified": false
     },
@@ -54,7 +54,7 @@
         ["Event Graph", "Right-click", "Set Blackboard Value as Vector"]
       ],
       "panel": "Blackboard editor",
-      "image": "",
+      "image": "/learning/where/unreal-blackboard-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---user-guide?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "Variable as memory",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no built-in blackboard. Closest alternative: a variable in the enemy script or a shared Dictionary.",
       "verified": true
     }

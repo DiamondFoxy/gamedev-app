@@ -23,7 +23,7 @@
       "name": "Move node",
       "breadcrumb": [["Create", "Your project", "Node", "Move", "Add node"]],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Transform",
       "breadcrumb": [["Inspector", "Transform"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Transform",
       "breadcrumb": [["Details panel", "Transform"]],
       "panel": "Details panel",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Transform",
       "breadcrumb": [["Inspector", "Node2D", "Transform"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true
     }

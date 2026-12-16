@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor has no custom methods. Closest alternative: group and name nodes clearly.",
       "verified": true
     },
@@ -42,7 +42,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
       "name": "Function",
       "breadcrumb": [["My Blueprint", "Functions", "+"]],
       "panel": "My Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-functions-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
       "name": "func",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true
     }

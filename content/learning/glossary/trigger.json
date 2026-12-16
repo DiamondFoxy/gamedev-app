@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "On Collision", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -34,7 +34,7 @@
       "name": "Is Trigger",
       "breadcrumb": [["Inspector", "Box Collider 2D", "Is Trigger"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -45,7 +45,7 @@
         ["Quickly Add to the Project", "Place Actors", "Volumes", "Trigger Box"]
       ],
       "panel": "Place Actors",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors.svg",
       "notes": "",
       "verified": true
     },
@@ -54,7 +54,7 @@
       "name": "Area2D",
       "breadcrumb": [["Scene dock", "+", "Area2D"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_area2d.html"

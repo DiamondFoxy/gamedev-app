@@ -23,7 +23,7 @@
       "name": "Template",
       "breadcrumb": [["Create", "Platformer"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Primitives",
       "breadcrumb": [["Hierarchy", "Right-click", "3D Object", "Cube"]],
       "panel": "Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: primitives and quick scripts.",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Template + shapes",
       "breadcrumb": [["Unreal Project Browser", "Games"]],
       "panel": "Project Browser",
-      "image": "",
+      "image": "/learning/where/unreal-project-browser.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: templates and shapes.",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Plain nodes",
       "breadcrumb": [["Scene dock", "+"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: plain nodes and quick scripts.",
       "verified": true
     }

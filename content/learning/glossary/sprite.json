@@ -23,7 +23,7 @@
       "name": "Generate placeholder sprite",
       "breadcrumb": [["Create", "Platformer", "Generate placeholder sprite"]],
       "panel": "Project editor",
-      "image": "",
+      "image": "/learning/where/visual-project-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -40,7 +40,7 @@
         ]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html"
@@ -57,7 +57,7 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4"
@@ -67,7 +67,7 @@
       "name": "Sprite2D",
       "breadcrumb": [["Scene dock", "+", "Sprite2D"]],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_sprite2d.html"

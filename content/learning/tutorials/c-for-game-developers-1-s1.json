@@ -8,7 +8,7 @@
     "goal": "Store the player's health in a variable and lower it when they take damage.",
     "why": "Variables are the game's memory. Health, score and ammo are all variables that change while you play.",
     "result": "A health value you can see in the Inspector that drops by 10 each time you press H.",
-    "image": "",
+    "image": "/learning/art/c-for-game-developers.svg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Get Variable", "Add node"]
       ],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Inspector", "your script", "Health"]
       ],
       "panel": "Project window and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-window-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/variables-in-scripts.html"
@@ -57,7 +57,7 @@
         ["Details panel", "Variable Type", "Integer"]
       ],
       "panel": "My Blueprint and Details",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint-and-details.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.4"
@@ -70,7 +70,7 @@
         ["Inspector", "Script Variables"]
       ],
       "panel": "Script editor and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_exports.html"

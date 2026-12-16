@@ -23,7 +23,7 @@
       "name": "Asset colours",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Color presets",
       "breadcrumb": [["Inspector", "Color", "Presets"]],
       "panel": "Color picker",
-      "image": "",
+      "image": "/learning/where/unity-color-picker.svg",
       "notes": "",
       "verified": false
     },
@@ -43,7 +43,7 @@
         ["Content Browser", "Add", "Materials", "Material Parameter Collection"]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false
     },
@@ -52,7 +52,7 @@
       "name": "Swatches",
       "breadcrumb": [["Inspector", "Color", "Swatches"]],
       "panel": "Color picker",
-      "image": "",
+      "image": "/learning/where/godot-color-picker.svg",
       "notes": "",
       "verified": true
     }

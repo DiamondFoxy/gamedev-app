@@ -8,7 +8,7 @@
     "goal": "Make a burst of 30 sparks when a coin is collected.",
     "why": "Particles turn a simple event into a satisfying moment, which makes rewards feel rewarding.",
     "result": "A spark burst that plays once at the coin's position.",
-    "image": "",
+    "image": "/learning/art/shaders-vfx.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "particle system",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no particle system. Closest alternative: pair Play Sound and Show Text to celebrate a pickup.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Particle System", "Emission", "Bursts"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/PartSysEmissionModule.html"
@@ -48,7 +48,7 @@
         ["Event Graph", "Right-click", "Spawn System at Location"]
       ],
       "panel": "Content Browser and Niagara editor",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-niagara-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-visual-effects-in-niagara-for-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
         ["Inspector", "Process Material", "New ParticleProcessMaterial"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/2d/particle_systems_2d.html"

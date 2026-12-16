@@ -8,7 +8,7 @@
     "goal": "Build a selector that tries Attack, then Chase, then Patrol, and runs the first that can run.",
     "why": "A selector is a priority list. It keeps the most important behaviour on top without tangled if-statements.",
     "result": "An enemy that attacks in range, chases when visible, and patrols otherwise.",
-    "image": "",
+    "image": "/learning/art/enemy-ai-behavior-trees.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "If node",
       "breadcrumb": [["Create", "Your project", "Node", "If", "Add node"]],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -40,7 +40,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -57,7 +57,7 @@
         ]
       ],
       "panel": "Behavior Tree editor",
-      "image": "",
+      "image": "/learning/where/unreal-behavior-tree-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-node-reference-composites-in-unreal-engine?application_version=5.4"
@@ -67,7 +67,7 @@
       "name": "Priority checks",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no built-in behaviour tree. Closest alternative: priority if/elif checks, or a behaviour tree add-on from the AssetLib.",
       "verified": true
     }

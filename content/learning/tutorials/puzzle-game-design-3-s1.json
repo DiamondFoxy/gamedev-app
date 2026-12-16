@@ -8,7 +8,7 @@
     "goal": "Show a gentle hint after the player has been stuck for a while, without giving away the answer.",
     "why": "A late, small hint keeps stuck players going while letting fast players solve it alone.",
     "result": "A hint that appears after 30 seconds and points at the important object.",
-    "image": "",
+    "image": "/learning/art/puzzle-game-design.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.Invoke.html"
@@ -54,7 +54,7 @@
       "name": "Set Timer by Event",
       "breadcrumb": [["Event Graph", "Right-click", "Set Timer by Event"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/gameplay-timers-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "Timer",
       "breadcrumb": [["Scene dock", "+", "Timer"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_timer.html"

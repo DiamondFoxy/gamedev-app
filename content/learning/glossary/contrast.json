@@ -23,7 +23,7 @@
       "name": "Asset colours",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Hierarchy", "Main Camera", "Inspector", "Background"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -51,7 +51,7 @@
         ]
       ],
       "panel": "Place Actors and Details",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors-and-details.svg",
       "notes": "",
       "verified": false
     },
@@ -63,7 +63,7 @@
         ["Inspector", "Environment", "Adjustments", "Contrast"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true
     }

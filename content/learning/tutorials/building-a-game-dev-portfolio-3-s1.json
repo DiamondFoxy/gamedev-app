@@ -8,7 +8,7 @@
     "goal": "Write one page per project: goal, your role, one problem you solved and what you'd change.",
     "why": "Case studies show how you think, not just what you made.",
     "result": "A one-page case study for each project.",
-    "image": "",
+    "image": "/learning/art/building-a-game-dev-portfolio.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Project notes",
       "breadcrumb": [["Create", "Your project", "Inspector", "Project name"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/visual-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Code reference",
       "breadcrumb": [["Project", "Scripts"]],
       "panel": "Project window",
-      "image": "",
+      "image": "/learning/where/unity-project-window.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Blueprint screenshot",
       "breadcrumb": [["Blueprint editor", "Event Graph"]],
       "panel": "Blueprint editor",
-      "image": "",
+      "image": "/learning/where/unreal-blueprint-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Script reference",
       "breadcrumb": [["FileSystem dock", "Scripts"]],
       "panel": "FileSystem dock",
-      "image": "",
+      "image": "/learning/where/godot-filesystem-dock.svg",
       "notes": "",
       "verified": true
     }

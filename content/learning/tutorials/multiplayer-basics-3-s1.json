@@ -8,7 +8,7 @@
     "goal": "Play your multiplayer game with 150 ms simulated latency and fix one thing that feels wrong.",
     "why": "Your local test has no delay, but real players do. Simulating latency reveals jitter and lag early.",
     "result": "A note of what broke at 150 ms and one fix you tested.",
-    "image": "",
+    "image": "/learning/art/multiplayer-basics.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "network simulation",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no network simulation. Closest alternative: note how a 150 ms delay would affect each action in your game.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Window", "Multiplayer", "Multiplayer Tools"]
       ],
       "panel": "Inspector (Unity Transport)",
-      "image": "",
+      "image": "/learning/where/unity-inspector-unity-transport.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs-multiplayer.unity3d.com/tools/current/tools-network-simulator/"
@@ -54,7 +54,7 @@
         ]
       ],
       "panel": "Editor Preferences",
-      "image": "",
+      "image": "/learning/where/unreal-editor-preferences.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "Latency test",
       "breadcrumb": [["Debug", "Customize Run Instances…"]],
       "panel": "Debug menu",
-      "image": "",
+      "image": "/learning/where/godot-debug-menu.svg",
       "notes": "Godot has no built-in latency simulator. Closest alternative: an OS-level tool (e.g. clumsy on Windows) or a timer that delays applying received state.",
       "verified": true
     }

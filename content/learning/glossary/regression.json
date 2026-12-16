@@ -23,7 +23,7 @@
       "name": "Undo",
       "breadcrumb": [["Create", "Your project", "Undo"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Test Runner",
       "breadcrumb": [["Window", "General", "Test Runner"]],
       "panel": "Test Runner",
-      "image": "",
+      "image": "/learning/where/unity-test-runner.svg",
       "notes": "",
       "verified": false
     },
@@ -41,7 +41,7 @@
       "name": "Automation tests",
       "breadcrumb": [["Tools", "Session Frontend", "Automation"]],
       "panel": "Session Frontend",
-      "image": "",
+      "image": "/learning/where/unreal-session-frontend.svg",
       "notes": "",
       "verified": false
     },
@@ -50,7 +50,7 @@
       "name": "assert / test add-on",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no built-in test runner. Closest alternative: asserts or a test add-on like GUT.",
       "verified": true
     }

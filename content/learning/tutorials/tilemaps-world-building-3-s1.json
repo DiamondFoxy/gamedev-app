@@ -8,7 +8,7 @@
     "goal": "Add background layers that move slower than the camera, so the world looks deep.",
     "why": "Parallax, far layers moving slower, makes a flat 2D level feel like it has depth.",
     "result": "Three background layers (sky, hills, trees) that scroll at different speeds.",
-    "image": "",
+    "image": "/learning/art/tilemaps-world-building.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Background",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "Our editor has no parallax layers. Closest alternative: use Settings ▸ Appearance ▸ Background ▸ gradient for a sky colour behind the level.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ["Inspector", "Sprite Renderer", "Sorting Layer"]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Transform-position.html"
@@ -51,7 +51,7 @@
       "name": "Depth placement",
       "breadcrumb": [["Details panel", "Transform", "Location"]],
       "panel": "Details panel",
-      "image": "",
+      "image": "/learning/where/unreal-details-panel.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/cameras-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
       "name": "Parallax2D",
       "breadcrumb": [["Scene dock", "+", "Parallax2D"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_parallax2d.html"

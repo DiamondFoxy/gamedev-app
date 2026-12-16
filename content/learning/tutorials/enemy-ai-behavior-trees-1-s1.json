@@ -8,7 +8,7 @@
     "goal": "Give an enemy three states (Patrol, Chase, Return) and switch between them.",
     "why": "States make behaviour readable for players and easy to debug for you.",
     "result": "An enemy that patrols, chases when it sees you, and returns when it loses you.",
-    "image": "",
+    "image": "/learning/art/enemy-ai-behavior-trees.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ["Inspector", "Add Component", "Nav Mesh Agent"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/nav-AgentPatrol.html"
@@ -57,7 +57,7 @@
         ["Content Browser", "Add", "Artificial Intelligence", "Blackboard"]
       ],
       "panel": "Content Browser and Behavior Tree editor",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-behavior-tree-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine---quick-start-guide?application_version=5.4"
@@ -70,7 +70,7 @@
         ["Scene dock", "+", "NavigationRegion3D"]
       ],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "Godot has no built-in behaviour tree editor; a match-based state machine is the usual approach.",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/navigation/navigation_introduction_3d.html"

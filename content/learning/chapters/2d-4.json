@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Collider", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -60,7 +60,7 @@
         ["Inspector", "Shape", "New RectangleShape2D"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_collisionshape2d.html"

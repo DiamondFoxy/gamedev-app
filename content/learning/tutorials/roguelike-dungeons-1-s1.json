@@ -8,7 +8,7 @@
     "goal": "Place random rooms on a grid using a seed, so the same seed always builds the same dungeon.",
     "why": "Seeds make random levels repeatable. You can share a good seed, and reproduce a bug a player found.",
     "result": "A dungeon of 6 random rooms that is identical every time you use the same seed.",
-    "image": "",
+    "image": "/learning/art/roguelike-dungeons.svg",
     "difficulty": "Intermediate",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Spawn", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor's Random has no seed, so runs differ. In the engines below, the seed makes them repeat.",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ]
       ],
       "panel": "Script",
-      "image": "",
+      "image": "/learning/where/unity-script.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Random.InitState.html"
@@ -53,7 +53,7 @@
       "name": "Random Stream",
       "breadcrumb": [["My Blueprint", "Variables", "+", "Random Stream"]],
       "panel": "My Blueprint panel",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/random-streams-in-unreal-engine?application_version=5.4"
@@ -63,7 +63,7 @@
       "name": "RandomNumberGenerator",
       "breadcrumb": [["Scene dock", "Right-click node", "Attach Script"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_randomnumbergenerator.html"

@@ -8,7 +8,7 @@
     "goal": "Record a 30–60 s gameplay clip and 3 screenshots for each project.",
     "why": "Many reviewers won't download a build. A short clip proves the game works in seconds.",
     "result": "A clip and three screenshots per project.",
-    "image": "",
+    "image": "/learning/art/building-a-game-dev-portfolio.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Play",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Recorder",
       "breadcrumb": [["Window", "General", "Recorder", "Recorder Window"]],
       "panel": "Recorder window",
-      "image": "",
+      "image": "/learning/where/unity-recorder-window.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.recorder@5.1/manual/index.html"
@@ -42,7 +42,7 @@
       "name": "HighResShot",
       "breadcrumb": [["Viewport", "Console (`)", "HighResShot 1"]],
       "panel": "Console",
-      "image": "",
+      "image": "/learning/where/unreal-console.svg",
       "notes": "",
       "verified": true
     },
@@ -54,7 +54,7 @@
         ["Project", "Project Settings", "Editor", "Movie Writer"]
       ],
       "panel": "Run bar and Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-run-bar-and-project-settings.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/animation/creating_movies.html"

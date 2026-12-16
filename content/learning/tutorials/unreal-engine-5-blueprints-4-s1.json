@@ -8,7 +8,7 @@
     "goal": "Pause the game on an overlap event and see which actor caused it.",
     "why": "Breakpoints show you what really happens instead of guessing. You can see each value at the exact moment the event fires.",
     "result": "You can name the actor that triggered the overlap and fix a wrong trigger.",
-    "image": "",
+    "image": "/learning/art/unreal-engine-5-blueprints.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "Our editor has no breakpoints. Closest alternative: connect a Show Text node to the event to see when it fires.",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Code editor", "Attach to Unity"]
       ],
       "panel": "Your code editor (Visual Studio or Rider) and Console",
-      "image": "",
+      "image": "/learning/where/unity-your-code-editor-visual-studio-or-rider-and-console.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/managed-code-debugging.html"
@@ -50,7 +50,7 @@
         ["Tools", "Debug", "Blueprint Debugger"]
       ],
       "panel": "Blueprint Event Graph and Blueprint Debugger",
-      "image": "",
+      "image": "/learning/where/unreal-blueprint-event-graph-and-blueprint-debugger.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-debugging-in-unreal-engine?application_version=5.4"
@@ -63,7 +63,7 @@
         ["Bottom panel", "Debugger", "Stack Variables"]
       ],
       "panel": "Script editor and Debugger panel",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-debugger-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/debug/overview_of_debugging_tools.html"

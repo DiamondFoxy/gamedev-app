@@ -8,7 +8,7 @@
     "goal": "Reuse bullets with an object pool instead of creating and destroying them.",
     "why": "Creating and destroying objects every frame causes garbage-collection stutters. Pools reuse objects.",
     "result": "Shooting that creates no new objects after warm-up.",
-    "image": "",
+    "image": "/learning/art/optimization-performance.svg",
     "difficulty": "Intermediate",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "object pooling",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no object pooling. Closest alternative: limit Spawn with a Timer so few objects exist at once.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ["Window", "Analysis", "Profiler", "Memory"]
       ],
       "panel": "Code editor and Profiler",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-profiler.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html"
@@ -53,7 +53,7 @@
         ["Event Graph", "Right-click", "Set Actor Hidden In Game"]
       ],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "Unreal has no general Blueprint pool; reuse actors by hiding and disabling them.",
       "verified": false
     },
@@ -62,7 +62,7 @@
       "name": "Reusing nodes",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot uses reference counting for most objects, but reusing nodes still avoids instantiate costs.",
       "verified": true
     }

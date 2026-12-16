@@ -23,7 +23,7 @@
       "name": "Tiles",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "ProBuilder",
       "breadcrumb": [["Tools", "ProBuilder", "ProBuilder Window"]],
       "panel": "ProBuilder window",
-      "image": "",
+      "image": "/learning/where/unity-probuilder-window.svg",
       "notes": "",
       "verified": false
     },
@@ -44,7 +44,7 @@
         ["Quickly Add to the Project", "Place Actors", "Shapes"]
       ],
       "panel": "Modes toolbar",
-      "image": "",
+      "image": "/learning/where/unreal-modes-toolbar.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.4"
@@ -54,7 +54,7 @@
       "name": "CSG nodes",
       "breadcrumb": [["Scene dock", "+", "CSGBox3D"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/3d/csg_tools.html"

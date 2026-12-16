@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Set Variable", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ["Inspector", "your script"]
       ],
       "panel": "Code editor and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-code-editor-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -52,7 +52,7 @@
       "name": "Variable",
       "breadcrumb": [["My Blueprint", "Variables", "+"]],
       "panel": "My Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-variables-in-unreal-engine?application_version=5.4"
@@ -62,7 +62,7 @@
       "name": "var",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true
     }

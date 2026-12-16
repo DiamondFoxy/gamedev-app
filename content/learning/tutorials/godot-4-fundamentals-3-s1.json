@@ -8,7 +8,7 @@
     "goal": "Make the player jump when you press Space, and run with the arrow keys.",
     "why": "Run and jump are the base of every platformer. move_and_slide handles slopes and floors for you.",
     "result": "A player that runs, jumps only when on the floor and lands smoothly.",
-    "image": "",
+    "image": "/learning/art/godot-4-fundamentals.svg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Jump", "Add node"]
       ],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "your Jump script"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Rigidbody2D.AddForce.html"
@@ -51,7 +51,7 @@
         ["Event Graph", "Right-click", "Jump"]
       ],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-character-movement?application_version=5.4"
@@ -64,7 +64,7 @@
         ["Project", "Project Settings", "Input Map"]
       ],
       "panel": "Script editor and Input Map",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-input-map.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_characterbody2d.html"

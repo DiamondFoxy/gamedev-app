@@ -8,7 +8,7 @@
     "goal": "Test your “validate a match” result and improve one thing.",
     "why": "Testing straight after you build something shows whether it works the way you planned. Changing one value per run tells you exactly which change made it better.",
     "result": "A tested validate a match result, plus one improvement you noted.",
-    "image": "",
+    "image": "/learning/art/multiplayer-basics.svg",
     "difficulty": "Intermediate",
     "minutes": 8,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Play",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our Visual Editor has no direct equivalent for this task. Our editor has no server. Closest alternative: use Compare and If to check a value before acting.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Window", "General", "Console"]
       ],
       "panel": "Toolbar, Game view and Console",
-      "image": "",
+      "image": "/learning/where/unity-toolbar-game-view-and-console.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/GameView.html"
@@ -48,7 +48,7 @@
         ["Window", "Output Log"]
       ],
       "panel": "Level Editor toolbar and Output Log",
-      "image": "",
+      "image": "/learning/where/unreal-level-editor-toolbar-and-output-log.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/playing-and-simulating-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
         ["Bottom panel", "Output"]
       ],
       "panel": "Run bar and Output panel",
-      "image": "",
+      "image": "/learning/where/godot-run-bar-and-output-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/scripting_first_script.html"

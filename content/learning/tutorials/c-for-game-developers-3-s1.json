@@ -8,7 +8,7 @@
     "goal": "Move damage into a method that returns the new health, and test it with a quick check.",
     "why": "Methods give one name to one job. Small methods are easy to test and reuse.",
     "result": "A Damage method with a test that proves health never goes below 0.",
-    "image": "",
+    "image": "/learning/art/c-for-game-developers.svg",
     "difficulty": "Beginner",
     "minutes": 11,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Compare node",
       "breadcrumb": [["Create", "Your project", "Node", "Compare", "Add node"]],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor has no custom methods or tests. Closest alternative: use Compare to check a value and Show Text to display the result.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ]
       ],
       "panel": "Test Runner window",
-      "image": "",
+      "image": "/learning/where/unity-test-runner-window.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.test-framework@1.4/manual/index.html"
@@ -54,7 +54,7 @@
         ["Event Graph", "Right-click", "Print String"]
       ],
       "panel": "My Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/blueprint-functions-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
       "name": "func",
       "breadcrumb": [["Script editor"], ["Bottom panel", "Output"]],
       "panel": "Script editor and Output",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-output.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/scripting/gdscript/gdscript_basics.html#functions"

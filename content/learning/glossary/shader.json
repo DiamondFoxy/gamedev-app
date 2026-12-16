@@ -23,7 +23,7 @@
       "name": "Colours",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "Our editor has no shaders. Closest alternative: recoloured assets.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ]
       ],
       "panel": "Project window",
-      "image": "",
+      "image": "/learning/where/unity-project-window.svg",
       "notes": "",
       "verified": false
     },
@@ -50,7 +50,7 @@
       "name": "Material",
       "breadcrumb": [["Content Browser", "Add", "Material"]],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-materials?application_version=5.4"
@@ -60,7 +60,7 @@
       "name": "ShaderMaterial",
       "breadcrumb": [["Inspector", "Material", "New ShaderMaterial"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/shaders/introduction_to_shaders.html"

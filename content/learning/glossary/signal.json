@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "On Collision", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our event nodes work like signals.",
       "verified": true
     },
@@ -34,7 +34,7 @@
       "name": "UnityEvent / C# event",
       "breadcrumb": [["Inspector", "Button", "On Click ()"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -43,7 +43,7 @@
       "name": "Event Dispatcher",
       "breadcrumb": [["My Blueprint", "Event Dispatchers", "+"]],
       "panel": "My Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/event-dispatchers-in-unreal-engine?application_version=5.4"
@@ -53,7 +53,7 @@
       "name": "Signal",
       "breadcrumb": [["Node dock", "Signals"]],
       "panel": "Node dock",
-      "image": "",
+      "image": "/learning/where/godot-node-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/getting_started/step_by_step/signals.html"

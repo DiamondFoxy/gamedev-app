@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "On Key Pressed", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor is offline; there is no network latency. Closest alternative: avoid timers between input and response.",
       "verified": true
     },
@@ -34,7 +34,7 @@
       "name": "Network Simulator",
       "breadcrumb": [["Inspector", "Add Component", "Network Simulator"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": false
     },
@@ -51,7 +51,7 @@
         ]
       ],
       "panel": "Editor Preferences",
-      "image": "",
+      "image": "/learning/where/unreal-editor-preferences.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-network-emulation-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
       "name": "Ping measurement",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no built-in latency simulator. Closest alternative: measure ping with RPCs and use an OS tool to add delay.",
       "verified": true
     }

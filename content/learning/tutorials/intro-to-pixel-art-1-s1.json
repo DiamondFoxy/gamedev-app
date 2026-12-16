@@ -8,7 +8,7 @@
     "goal": "Import a pixel-art character so it stays sharp (no blur) in the game.",
     "why": "Engines smooth images by default, which blurs pixel art. Point filtering keeps every pixel crisp.",
     "result": "A sharp pixel-art sprite at the correct size in your scene.",
-    "image": "",
+    "image": "/learning/art/intro-to-pixel-art.svg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Assets panel",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Inspector", "Filter Mode", "Point (no filter)"]
       ],
       "panel": "Inspector (import settings)",
-      "image": "",
+      "image": "/learning/where/unity-inspector-import-settings.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html"
@@ -52,7 +52,7 @@
         ]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-sprites-in-unreal-engine?application_version=5.4"
@@ -70,7 +70,7 @@
         ]
       ],
       "panel": "Project Settings",
-      "image": "",
+      "image": "/learning/where/godot-project-settings.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_projectsettings.html#class-projectsettings-property-rendering-textures-canvas-textures-default-texture-filter"

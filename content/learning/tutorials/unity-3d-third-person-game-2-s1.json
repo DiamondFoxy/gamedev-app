@@ -8,7 +8,7 @@
     "goal": "Make the camera orbit the player with the mouse and follow it smoothly.",
     "why": "A good third-person camera shows where you are going and never fights the player.",
     "result": "A camera that circles the player with the mouse and follows behind.",
-    "image": "",
+    "image": "/learning/art/unity-3d-third-person-game.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Camera",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Scene preview",
-      "image": "",
+      "image": "/learning/where/visual-scene-preview.svg",
       "notes": "Our editor's camera is fixed. Closest alternative: design the level to fit the fixed view.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["GameObject", "Cinemachine", "Targeted Cameras", "FreeLook Camera"]
       ],
       "panel": "Package Manager and GameObject menu",
-      "image": "",
+      "image": "/learning/where/unity-package-manager-and-gameobject-menu.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.cinemachine@3.1/manual/CinemachineOrbitalFollow.html"
@@ -48,7 +48,7 @@
         ["Details panel", "Use Pawn Control Rotation"]
       ],
       "panel": "Components and Details",
-      "image": "",
+      "image": "/learning/where/unreal-components-and-details.svg",
       "notes": "",
       "verified": true,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/using-spring-arm-components-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
         ["Scene dock", "SpringArm3D", "+", "Camera3D"]
       ],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_springarm3d.html"

@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Destroy", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "Our editor has no pooling. Closest alternative: limit spawns and destroy unused objects.",
       "verified": true
     },
@@ -43,7 +43,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Pool.ObjectPool_1.html"
@@ -53,7 +53,7 @@
       "name": "Actor array",
       "breadcrumb": [["Event Graph", "Right-click", "Spawn Actor from Class"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "Unreal has no general Blueprint pool. Closest alternative: an array of hidden, reusable actors.",
       "verified": true
     },
@@ -62,7 +62,7 @@
       "name": "Node array",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no built-in pool. Closest alternative: an array of reusable nodes.",
       "verified": true
     }

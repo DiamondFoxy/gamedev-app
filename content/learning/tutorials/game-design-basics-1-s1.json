@@ -8,7 +8,7 @@
     "goal": "Write a verb, a goal and a reward for a 20-second game, then build it as a tiny prototype.",
     "why": "The core loop is what the player does again and again. If it is fun in 20 seconds, the rest of the game has something solid to grow from.",
     "result": "A one-line loop (e.g. “jump → reach coin → score”) and a playable 20-second prototype.",
-    "image": "",
+    "image": "/learning/art/game-design-basics.svg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Add Score", "Add node"]
       ],
       "panel": "Create and Node list",
-      "image": "",
+      "image": "/learning/where/visual-create-and-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -37,7 +37,7 @@
         ["Hierarchy", "Right-click", "2D Object", "Sprites", "Square"]
       ],
       "panel": "Hierarchy and Scene view",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-scene-view.svg",
       "notes": "",
       "verified": true
     },
@@ -48,7 +48,7 @@
         ["Quickly Add to the Project", "Place Actors", "Shapes", "Cube"]
       ],
       "panel": "Level viewport and Place Actors",
-      "image": "",
+      "image": "/learning/where/unreal-level-viewport-and-place-actors.svg",
       "notes": "",
       "verified": false
     },
@@ -57,7 +57,7 @@
       "name": "Gray-box prototype",
       "breadcrumb": [["Scene dock", "+", "ColorRect"]],
       "panel": "Scene dock and 2D viewport",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-2d-viewport.svg",
       "notes": "",
       "verified": true
     }

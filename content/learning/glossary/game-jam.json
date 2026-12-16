@@ -23,7 +23,7 @@
       "name": "Template",
       "breadcrumb": [["Create", "Platformer"]],
       "panel": "Create",
-      "image": "",
+      "image": "/learning/where/visual-create.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Template project",
       "breadcrumb": [["Unity Hub", "New project", "Universal 2D"]],
       "panel": "Unity Hub",
-      "image": "",
+      "image": "/learning/where/unity-unity-hub.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: start from a template.",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Template project",
       "breadcrumb": [["Unreal Project Browser", "Games"]],
       "panel": "Project Browser",
-      "image": "",
+      "image": "/learning/where/unreal-project-browser.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: start from a template.",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "New project",
       "breadcrumb": [["Project Manager", "Create"]],
       "panel": "Project Manager",
-      "image": "",
+      "image": "/learning/where/godot-project-manager.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: start a small new project.",
       "verified": true
     }

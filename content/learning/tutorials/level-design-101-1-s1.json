@@ -8,7 +8,7 @@
     "goal": "Build a playable route from plain shapes before adding any art.",
     "why": "Grayboxing tests layout and timing cheaply. Moving a gray block takes seconds; moving finished art takes hours.",
     "result": "A start, a goal and a route between them made of plain blocks that you can play.",
-    "image": "",
+    "image": "/learning/art/level-design-101.svg",
     "difficulty": "Beginner",
     "minutes": 7,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Assets"]
       ],
       "panel": "Assets and scene preview",
-      "image": "",
+      "image": "/learning/where/visual-assets-and-scene-preview.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Tools", "ProBuilder", "ProBuilder Window"]
       ],
       "panel": "Hierarchy and Scene view",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-scene-view.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/Packages/com.unity.probuilder@6.0/manual/index.html"
@@ -51,7 +51,7 @@
         ["Modes", "Modeling"]
       ],
       "panel": "Place Actors and viewport",
-      "image": "",
+      "image": "/learning/where/unreal-place-actors-and-viewport.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/modeling-mode-in-unreal-engine?application_version=5.4"
@@ -64,7 +64,7 @@
         ["Inspector", "Use Collision"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/3d/csg_tools.html"

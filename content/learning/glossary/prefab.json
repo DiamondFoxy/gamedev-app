@@ -23,7 +23,7 @@
       "name": "Duplicate asset",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "Our editor has no prefabs. Closest alternative: reuse the same asset; its nodes apply to every copy.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Prefab",
       "breadcrumb": [["Hierarchy", "Drag object", "Project window"]],
       "panel": "Hierarchy and Project",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-project.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html"
@@ -42,7 +42,7 @@
       "name": "Blueprint Class",
       "breadcrumb": [["Content Browser", "Add", "Blueprint Class", "Actor"]],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "Unreal's prefab equivalent is a Blueprint Class.",
       "verified": true
     },
@@ -51,7 +51,7 @@
       "name": "Scene (.tscn)",
       "breadcrumb": [["Scene dock", "Right-click", "Save Branch as Scene"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "Godot's prefab equivalent is a saved scene.",
       "verified": true
     }

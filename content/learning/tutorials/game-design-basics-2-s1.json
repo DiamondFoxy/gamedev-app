@@ -8,7 +8,7 @@
     "goal": "Change one rule in your prototype and check that players notice the change through feedback.",
     "why": "Rules only matter if players can see their effect. Feedback (sound, text, motion) connects an action to its result.",
     "result": "A prototype with one changed rule and visible feedback when it applies.",
-    "image": "",
+    "image": "/learning/art/game-design-basics.svg",
     "difficulty": "Beginner",
     "minutes": 9,
     "reward": {
@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Node list and Inspector",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]
       ],
       "panel": "Inspector and Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-inspector-and-hierarchy.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/class-AudioSource.html"
@@ -51,7 +51,7 @@
         ["Content Browser", "Add", "User Interface", "Widget Blueprint"]
       ],
       "panel": "Event Graph and Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph-and-content-browser.svg",
       "notes": "",
       "verified": true
     },
@@ -63,7 +63,7 @@
         ["Scene dock", "+", "Label"]
       ],
       "panel": "Scene dock and Inspector",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock-and-inspector.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_audiostreamplayer.html"

@@ -23,7 +23,7 @@
       "name": "Action node",
       "breadcrumb": [["Create", "Your project", "Node", "Jump", "Add node"]],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ["Inspector", "Add Component"]
       ],
       "panel": "Project and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-project-and-inspector.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: one script per mechanic.",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "Blueprint function",
       "breadcrumb": [["My Blueprint", "Functions", "+"]],
       "panel": "My Blueprint",
-      "image": "",
+      "image": "/learning/where/unreal-my-blueprint.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: one function or component per mechanic.",
       "verified": true
     },
@@ -59,7 +59,7 @@
       "name": "Script function",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: one function or node per mechanic.",
       "verified": true
     }

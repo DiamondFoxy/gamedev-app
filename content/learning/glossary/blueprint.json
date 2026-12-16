@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "On Start", "Add node"]
       ],
       "panel": "Node list and graph",
-      "image": "",
+      "image": "/learning/where/visual-node-list-and-graph.svg",
       "notes": "Our node graph is the closest equivalent to Blueprints.",
       "verified": true
     },
@@ -36,7 +36,7 @@
         ["Project", "Right-click", "Create", "Visual Scripting", "Script Graph"]
       ],
       "panel": "Project window",
-      "image": "",
+      "image": "/learning/where/unity-project-window.svg",
       "notes": "",
       "verified": false
     },
@@ -55,7 +55,7 @@
       "name": "VisualShader / scripts",
       "breadcrumb": [["Inspector", "Script", "New Script"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/godot-inspector.svg",
       "notes": "Godot 4 has no general visual scripting. Closest alternative: GDScript (VisualShader exists only for shaders).",
       "verified": true
     }

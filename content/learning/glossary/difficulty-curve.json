@@ -23,7 +23,7 @@
       "name": "Scenes",
       "breadcrumb": [["Create", "Your project", "Scenes"]],
       "panel": "Scenes",
-      "image": "",
+      "image": "/learning/where/visual-scenes.svg",
       "notes": "",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Tuning values",
       "breadcrumb": [["Inspector", "your script", "fields"]],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: expose tuning values or use a ScriptableObject per level.",
       "verified": true
     },
@@ -41,7 +41,7 @@
       "name": "Data Table",
       "breadcrumb": [["Content Browser", "Add", "Miscellaneous", "Data Table"]],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "",
       "verified": false
     },
@@ -50,7 +50,7 @@
       "name": "Resource per level",
       "breadcrumb": [["FileSystem", "Right-click", "New Resource"]],
       "panel": "FileSystem",
-      "image": "",
+      "image": "/learning/where/godot-filesystem.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: a custom Resource per level.",
       "verified": true
     }

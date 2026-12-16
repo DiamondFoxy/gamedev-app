@@ -8,7 +8,7 @@
     "goal": "Keep HUD buttons inside the phone's safe area so notches and rounded corners don't cover them.",
     "why": "Notches and gesture bars hide parts of the screen. Safe-area layouts keep controls reachable on every phone.",
     "result": "A HUD that stays inside the safe area on a notched phone.",
-    "image": "",
+    "image": "/learning/art/mobile-game-development.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "safe-area setting",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no safe-area setting. Closest alternative: keep buttons away from screen edges and test in the phone layout.",
       "verified": true
     },
@@ -41,7 +41,7 @@
         ]
       ],
       "panel": "Device Simulator and Code editor",
-      "image": "",
+      "image": "/learning/where/unity-device-simulator-and-code-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html"
@@ -51,7 +51,7 @@
       "name": "Safe Zone",
       "breadcrumb": [["Widget Blueprint", "Palette", "Panel", "Safe Zone"]],
       "panel": "Widget Designer Palette",
-      "image": "",
+      "image": "/learning/where/unreal-widget-designer-palette.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/umg-safe-zones-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
       "name": "get_display_safe_area",
       "breadcrumb": [["Script editor"], ["Scene dock", "+", "MarginContainer"]],
       "panel": "Script editor and Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-script-editor-and-scene-dock.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area"

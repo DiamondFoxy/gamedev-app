@@ -23,7 +23,7 @@
       "name": "Sprite",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets",
-      "image": "",
+      "image": "/learning/where/visual-assets.svg",
       "notes": "Our editor has no UV editing. Closest alternative: observe how sprites map their image.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "UV node",
       "breadcrumb": [["Shader Graph", "Right-click", "Create Node", "UV"]],
       "panel": "Shader Graph",
-      "image": "",
+      "image": "/learning/where/unity-shader-graph.svg",
       "notes": "",
       "verified": false
     },
@@ -41,7 +41,7 @@
       "name": "TexCoord",
       "breadcrumb": [["Material Graph", "Right-click", "TexCoord"]],
       "panel": "Material Editor",
-      "image": "",
+      "image": "/learning/where/unreal-material-editor.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
       "name": "UV",
       "breadcrumb": [["Shader editor"]],
       "panel": "Shader editor",
-      "image": "",
+      "image": "/learning/where/godot-shader-editor.svg",
       "notes": "",
       "verified": true
     }

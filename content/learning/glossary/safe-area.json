@@ -23,7 +23,7 @@
       "name": "Edge spacing",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Scene preview",
-      "image": "",
+      "image": "/learning/where/visual-scene-preview.svg",
       "notes": "Our editor has no safe-area setting. Closest alternative: leave margins at the edges.",
       "verified": true
     },
@@ -32,7 +32,7 @@
       "name": "Screen.safeArea",
       "breadcrumb": [["Window", "General", "Device Simulator"]],
       "panel": "Device Simulator",
-      "image": "",
+      "image": "/learning/where/unity-device-simulator.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Screen-safeArea.html"
@@ -42,7 +42,7 @@
       "name": "Safe Zone",
       "breadcrumb": [["Widget Blueprint", "Palette", "Panel", "Safe Zone"]],
       "panel": "Widget Designer",
-      "image": "",
+      "image": "/learning/where/unreal-widget-designer.svg",
       "notes": "",
       "verified": false
     },
@@ -51,7 +51,7 @@
       "name": "get_display_safe_area",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_displayserver.html"

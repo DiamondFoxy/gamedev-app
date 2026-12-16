@@ -25,7 +25,7 @@
         ["Create", "Your project", "Node", "Show Text", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -34,7 +34,7 @@
       "name": "Credits scene",
       "breadcrumb": [["Hierarchy", "Right-click", "UI", "Text - TextMeshPro"]],
       "panel": "Hierarchy",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy.svg",
       "notes": "Unity has no dedicated tool for this design idea. Closest alternative: a scene with UI text.",
       "verified": true
     },
@@ -45,7 +45,7 @@
         ["Content Browser", "Add", "User Interface", "Widget Blueprint"]
       ],
       "panel": "Content Browser",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser.svg",
       "notes": "Unreal has no dedicated tool for this design idea. Closest alternative: a Widget Blueprint.",
       "verified": true
     },
@@ -54,7 +54,7 @@
       "name": "Credits scene",
       "breadcrumb": [["Scene dock", "+", "RichTextLabel"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "Godot has no dedicated tool for this design idea. Closest alternative: a scene with a RichTextLabel.",
       "verified": true
     }

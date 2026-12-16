@@ -8,7 +8,7 @@
     "goal": "Pause the game and save when the app goes to the background.",
     "why": "Phones interrupt apps with calls and app switches. Pausing and saving prevents lost progress.",
     "result": "A game that pauses and saves on background, and resumes paused.",
-    "image": "",
+    "image": "/learning/art/mobile-game-development.svg",
     "difficulty": "Intermediate",
     "minutes": 13,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "lifecycle events",
       "breadcrumb": [["Create", "Your project", "Play"]],
       "panel": "Create toolbar",
-      "image": "",
+      "image": "/learning/where/visual-create-toolbar.svg",
       "notes": "Our editor has no lifecycle events. Closest alternative: keep levels short so an interruption loses little progress.",
       "verified": true
     },
@@ -40,7 +40,7 @@
         ]
       ],
       "panel": "Code editor",
-      "image": "",
+      "image": "/learning/where/unity-code-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnApplicationPause.html"
@@ -53,7 +53,7 @@
         ["Details panel", "Events", "Application Will Deactivate"]
       ],
       "panel": "Components and Details",
-      "image": "",
+      "image": "/learning/where/unreal-components-and-details.svg",
       "notes": "",
       "verified": false
     },
@@ -62,7 +62,7 @@
       "name": "NOTIFICATION_APPLICATION_PAUSED",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/classes/class_mainloop.html"

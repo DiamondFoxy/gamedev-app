@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Compare", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -44,7 +44,7 @@
         ]
       ],
       "panel": "Build Profiles and Code editor",
-      "image": "",
+      "image": "/learning/where/unity-build-profiles-and-code-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SceneManagement.SceneManager.LoadScene.html"
@@ -54,7 +54,7 @@
       "name": "Open Level",
       "breadcrumb": [["Event Graph", "Right-click", "Open Level (by Name)"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -63,7 +63,7 @@
       "name": "change_scene_to_file",
       "breadcrumb": [["Script editor"]],
       "panel": "Script editor",
-      "image": "",
+      "image": "/learning/where/godot-script-editor.svg",
       "notes": "",
       "verified": true
     }

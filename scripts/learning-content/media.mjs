@@ -2,6 +2,7 @@
 // Files live in public/learning/. Each photo has numbered lime highlights;
 // `caption` lines are numbered to match them. A step left as null keeps no photo.
 // build.mjs merges this map into the generated items by id.
+import { wherePicture } from "../art/make-where.mjs";
 
 const unity = (file) => `/learning/unity/${file}.jpg`;
 const unreal = (file) => `/learning/unreal/${file}.jpg`;
@@ -257,5 +258,13 @@ export function withMedia(item) {
     });
     if (video) target.video = video;
   }
+  return item;
+}
+
+/** Every engine tab without a captured photo gets its editor map
+ * (scripts/art/make-where.mjs), so ② never shows an empty picture. */
+export function withWhereMaps(item) {
+  for (const [engine, where] of Object.entries(item.where))
+    if (!where.image) where.image = wherePicture(engine, where.panel);
   return item;
 }

@@ -8,7 +8,7 @@
     "goal": "Plan the key poses of a jump (anticipation, take-off, peak, landing) and set them as keyframes.",
     "why": "Keyframes are the poses that tell the story. Getting them right first makes the in-betweens easy.",
     "result": "A four-key jump animation that plays in the engine.",
-    "image": "",
+    "image": "/learning/art/2d-game-art-animation.svg",
     "difficulty": "Intermediate",
     "minutes": 9,
     "reward": {
@@ -23,7 +23,7 @@
       "name": "Animation",
       "breadcrumb": [["Create", "Your project", "Assets"]],
       "panel": "Assets panel",
-      "image": "",
+      "image": "/learning/where/visual-assets-panel.svg",
       "notes": "Our editor has no keyframe timeline. Closest alternative: draw the four key poses on paper and test the timing by changing Jump height.",
       "verified": true
     },
@@ -35,7 +35,7 @@
         ["Animation window", "Create"]
       ],
       "panel": "Animation window",
-      "image": "",
+      "image": "/learning/where/unity-animation-window.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/AnimationEditorGuide.html"
@@ -48,7 +48,7 @@
         ["Flipbook editor", "Keyframes"]
       ],
       "panel": "Flipbook editor",
-      "image": "",
+      "image": "/learning/where/unreal-flipbook-editor.svg",
       "notes": "",
       "verified": false,
       "docs": "https://dev.epicgames.com/documentation/en-us/unreal-engine/paper-2d-flipbooks-in-unreal-engine?application_version=5.4"
@@ -61,7 +61,7 @@
         ["Bottom panel", "Animation", "New"]
       ],
       "panel": "Animation panel",
-      "image": "",
+      "image": "/learning/where/godot-animation-panel.svg",
       "notes": "",
       "verified": true,
       "docs": "https://docs.godotengine.org/en/4.3/tutorials/animation/introduction.html"

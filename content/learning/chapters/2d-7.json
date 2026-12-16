@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "Play Sound", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "Audio Source"]
       ],
       "panel": "Hierarchy and Inspector",
-      "image": "",
+      "image": "/learning/where/unity-hierarchy-and-inspector.svg",
       "notes": "",
       "verified": true
     },
@@ -50,7 +50,7 @@
         ["Event Graph", "Right-click", "Play Sound 2D"]
       ],
       "panel": "Content Browser and Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-content-browser-and-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -62,7 +62,7 @@
         ["Scene dock", "+", "Label"]
       ],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true
     }

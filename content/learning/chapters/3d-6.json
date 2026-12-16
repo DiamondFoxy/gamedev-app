@@ -26,7 +26,7 @@
         ["Create", "Your project", "Node", "If", "Add node"]
       ],
       "panel": "Node list",
-      "image": "",
+      "image": "/learning/where/visual-node-list.svg",
       "notes": "",
       "verified": true
     },
@@ -38,7 +38,7 @@
         ["Inspector", "Add Component", "NavMesh Surface"]
       ],
       "panel": "Inspector",
-      "image": "",
+      "image": "/learning/where/unity-inspector.svg",
       "notes": "",
       "verified": false,
       "docs": "https://docs.unity3d.com/6000.0/Documentation/Manual/nav-CreateNavMeshAgent.html"
@@ -48,7 +48,7 @@
       "name": "AI MoveTo",
       "breadcrumb": [["Event Graph", "Right-click", "AI MoveTo"]],
       "panel": "Event Graph",
-      "image": "",
+      "image": "/learning/where/unreal-event-graph.svg",
       "notes": "",
       "verified": true
     },
@@ -57,7 +57,7 @@
       "name": "NavigationAgent3D",
       "breadcrumb": [["Scene dock", "+", "NavigationAgent3D"]],
       "panel": "Scene dock",
-      "image": "",
+      "image": "/learning/where/godot-scene-dock.svg",
       "notes": "",
       "verified": true
     }
