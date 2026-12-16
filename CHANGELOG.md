@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.9
+
+- Fix GameSprout not opening on Ubuntu 24.04 and other Wayland desktops. WebKit's DMA-BUF renderer is now off by default on Linux; on many AMD, Intel and NVIDIA setups and in virtual machines it left the window blank or stopped the app before it appeared. Set `GAMESPROUT_GPU_RENDERING=1` to keep WebKit's default renderer.
+- Opening GameSprout again from the app menu now brings back a window that is already open, even when it is minimized, instead of doing nothing.
+- On Linux, GameSprout writes start-up messages to `~/.local/share/com.gamedev.learning/startup.log`, so a start that fails can be diagnosed.
+- Show GameSprout once in the Ubuntu app grid, under Education, and find it by searching for game, Unity, Unreal or Godot.
+- Add step-by-step photos captured in Unity 6.3 LTS and Unreal Engine 5.9 to the first Unity 2D tutorial, the first Unreal Blueprints tutorial, Chapter 4 (Collisions) and the Collider and Blueprint glossary terms. Each photo has numbered highlights with matching notes, and a short video shows the finished result.
+
 ## 0.9.8
 
 - Rename Game Dev Learning to GameSprout: the window, installers, Start menu, help, and the Unity, Unreal and Godot plugin menus. Your progress, accounts and plugins carry over. On Windows the update keeps your install folder and renames its shortcuts. On Debian the new `game-sprout` package replaces `game-dev-learning`.

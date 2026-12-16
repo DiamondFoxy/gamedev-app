@@ -1,4 +1,6 @@
 mod device_state;
+#[cfg(any(target_os = "linux", test))]
+pub mod linux_startup;
 #[cfg(desktop)]
 mod engines;
 mod local_accounts;
@@ -39,9 +41,15 @@ pub fn run() {
     let app = app.plugin(tauri_plugin_single_instance::init(
         |handle, _arguments, _working_directory| {
             use tauri::Manager;
+            // A second launch (app menu, dock) brings the running window back,
+            // even when it is minimized or hidden, instead of doing nothing.
             if let Some(window) = handle.get_webview_window("main") {
+                let _ = window.unminimize();
+                let _ = window.show();
                 let _ = window.set_focus();
             }
+            #[cfg(target_os = "linux")]
+            linux_startup::log("another launch raised the open window");
         },
     ));
     let app = app
@@ -109,5 +117,10 @@ pub fn run() {
             update_download::download_verified_release
         ]);
 
+    #[cfg(target_os = "linux")]
+    let app = app.setup(|_| {
+        linux_startup::log("window created");
+        Ok(())
+    });
     app.run(context).expect("failed to start application");
 }

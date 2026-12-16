@@ -8,6 +8,9 @@ on:
       version:
         description: Release to test, e.g. 0.9.8 (empty = latest)
         required: false
+      run_id:
+        description: Test the unpublished .deb built by this release run instead
+        required: false
   push:
     paths:
       - .github/workflows/ubuntu-deb-smoke.yml
@@ -27,6 +30,13 @@ jobs:
     steps:
       - name: Download the .deb
         run: |
+          if [ -n "${{ inputs.run_id }}" ]; then
+            gh run download "${{ inputs.run_id }}" -R ${{ github.repository }} -n game-dev-learning-linux-amd64 -D artifact
+            mkdir -p deb
+            find artifact -name '*_amd64.deb' -exec cp {} deb/ \;
+            ls -la deb
+            exit 0
+          fi
           tag="${{ inputs.version }}"
           if [ -z "$tag" ]; then
             tag="$(gh release view -R ${{ github.repository_owner }}/gamesprout-releases --json tagName -q .tagName)"
@@ -84,6 +94,8 @@ jobs:
           cat proof/run.log
           sudo dmesg 2>/dev/null | grep -i -E "apparmor|bwrap|userns" | tail -20 || true
           sudo journalctl -k --no-pager 2>/dev/null | grep -i -E "apparmor=\"DENIED\"" | tail -20 || true
+          echo "--- startup.log"
+          cat "$HOME/.local/share/com.gamedev.learning/startup.log" 2>/dev/null || echo "(no startup.log: release before 0.9.9)"
       - name: Launch from the menu entry on Wayland (Weston, EGL renderer)
         if: matrix.runner == 'ubuntu-24.04'
         run: |
@@ -113,6 +125,8 @@ jobs:
           WAYLAND_DISPLAY=wl-direct GDK_BACKEND=wayland timeout 15 dbus-run-session -- "$binary" > proof/wayland-direct.log 2>&1
           echo "exit code $?"
           grep -v -i "portal\|dbus-daemon\|^$\|AT-SPI\|RealtimeKit\|pw.conf\|PipeWire" proof/wayland-direct.log | head -40
+          echo "--- startup.log"
+          cat "$HOME/.local/share/com.gamedev.learning/startup.log" 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
