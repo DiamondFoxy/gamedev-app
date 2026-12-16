@@ -121,17 +121,43 @@
         {
           "action": "Import a PNG.",
           "where": "Project ▸ Import New Asset",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Set Texture Type to Sprite (2D and UI).",
           "where": "Inspector ▸ Texture Type",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Drag it into the Scene.",
           "where": "Scene view",
-          "image": ""
+          "image": "/learning/photo/unity/main-ground.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Scene view",
+              "box": [18.91, 7.76, 57.42, 50.65]
+            }
+          ]
         }
       ],
       "code": {
@@ -151,17 +177,43 @@
         {
           "action": "Import a PNG.",
           "where": "Content Browser ▸ Import",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Create a sprite.",
           "where": "Right-click texture ▸ Sprite Actions ▸ Create Sprite",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Drag it into the level.",
           "where": "Viewport",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "The sprite is visible.",

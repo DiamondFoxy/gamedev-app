@@ -113,22 +113,46 @@
         {
           "action": "Install Multiplayer Tools.",
           "where": "Window ▸ Package Manager ▸ Multiplayer Tools",
-          "image": ""
+          "image": "/learning/photo/unity/package-manager.jpg",
+          "highlight": [
+            {
+              "label": "Package Manager",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Add a Network Simulator and choose a preset with ~150 ms.",
           "where": "Inspector ▸ Add Component ▸ Network Simulator",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play as Host + Client.",
           "where": "NetworkManager ▸ Start Host",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Note what feels laggy and fix one thing.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "The game stays playable at 150 ms.",
@@ -144,17 +168,43 @@
         {
           "action": "Enable Network Emulation and choose the Average profile.",
           "where": "Edit ▸ Editor Preferences ▸ Level Editor ▸ Play ▸ Multiplayer Options",
-          "image": ""
+          "image": "/learning/photo/unreal/editor-preferences.jpg",
+          "highlight": [
+            {
+              "label": "Editor Preferences",
+              "box": [17.38, 17.24, 64.77, 61.06]
+            }
+          ]
         },
         {
           "action": "Play as Client with 2 players.",
           "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Client",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Fix one laggy thing.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "The game remains playable with emulated latency.",

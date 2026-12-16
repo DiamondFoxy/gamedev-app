@@ -114,26 +114,50 @@
         {
           "action": "Install Netcode for GameObjects.",
           "where": "Window ▸ Package Manager ▸ Unity Registry ▸ Netcode for GameObjects",
-          "image": ""
+          "image": "/learning/photo/unity/package-manager.jpg",
+          "highlight": [
+            {
+              "label": "Package Manager",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Add a NetworkManager and NetworkObject.",
           "where": "Inspector ▸ Add Component ▸ NetworkObject",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Only change score on the server.",
           "where": "Code editor",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "public class Score : NetworkBehaviour\n{\n    public NetworkVariable<int> value = new();\n    public void Add(int amount)\n    {\n        if (!IsServer) return; // server is the authority\n        value.Value += amount;\n    }\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Start Host and a Client to test.",
           "where": "NetworkManager ▸ Start Host",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Clients see the server's score and can't change it locally.",
@@ -149,21 +173,51 @@
         {
           "action": "Before changing score, add Switch Has Authority.",
           "where": "Event Graph ▸ Right-click ▸ Switch Has Authority",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Change score only on Authority.",
           "where": "Event Graph",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": {
             "lang": "blueprint",
             "text": "On Coin Collected → Switch Has Authority\n  Authority → Set Score (Score + 1)\n  Remote → (do nothing)"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play as Listen Server with 2 players.",
           "where": "Play ▸ ⋮ ▸ Net Mode ▸ Play As Listen Server",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "Only the server changes the score.",

@@ -110,23 +110,51 @@
         {
           "action": "Select the idle frames and drag them into the Scene.",
           "where": "Project ▸ Select frames ▸ Drag into Scene",
-          "image": "",
-          "see": "Unity asks to save a new animation clip."
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "see": "Unity asks to save a new animation clip.",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Save it as Idle.anim.",
           "where": "Save dialog",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Set the sample rate to 6.",
           "where": "Window ▸ Animation ▸ Animation ▸ Samples",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The idle loops smoothly.",
@@ -142,22 +170,50 @@
         {
           "action": "Create sprites for each frame.",
           "where": "Sprite Actions ▸ Extract Sprites",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Create a Flipbook.",
           "where": "Content Browser ▸ Right-click sprites ▸ Create Flipbook",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Set Frames Per Second to 6.",
           "where": "Flipbook editor ▸ Details ▸ Frames Per Second",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Place it and Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The flipbook loops.",

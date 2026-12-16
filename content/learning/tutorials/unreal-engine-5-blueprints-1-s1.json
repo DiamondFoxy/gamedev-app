@@ -111,23 +111,55 @@
         {
           "action": "Create a Cube named Crate.",
           "where": "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Check the Box Collider in the Inspector.",
           "where": "Inspector ▸ Box Collider",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Drag Crate into the Project window to make a prefab.",
           "where": "Hierarchy ▸ drag ▸ Project window",
-          "image": "",
-          "see": "Crate.prefab appears in Assets."
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "see": "Crate.prefab appears in Assets.",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Press Play and walk into the crate.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The crate prefab blocks the player.",

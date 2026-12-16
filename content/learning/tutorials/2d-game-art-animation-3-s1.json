@@ -119,23 +119,51 @@
         {
           "action": "Create a Sprite Atlas.",
           "where": "Project ▸ Right-click ▸ Create ▸ 2D ▸ Sprite Atlas",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Add your sprite folder to Objects for Packing.",
           "where": "Inspector ▸ Objects for Packing ▸ +",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Click Pack Preview.",
           "where": "Inspector ▸ Pack Preview",
-          "image": "",
-          "see": "All sprites appear on one texture."
+          "image": "/learning/photo/unity/main-player.jpg",
+          "see": "All sprites appear on one texture.",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Press Play.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The atlas preview shows all sprites on one texture.",
@@ -151,17 +179,39 @@
         {
           "action": "Put all frames on one sprite-sheet texture.",
           "where": "Your art tool",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Import it and extract sprites.",
           "where": "Content Browser ▸ Right-click texture ▸ Sprite Actions ▸ Extract Sprites",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Use the extracted sprites in a Flipbook.",
           "where": "Content Browser ▸ Create Flipbook",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "Many sprites come from one texture.",

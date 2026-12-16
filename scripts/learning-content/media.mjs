@@ -274,5 +274,16 @@ export function withWhereMaps(item) {
       if (real.highlight.length) where.highlight = real.highlight;
     } else where.image = wherePicture(engine, where.panel);
   }
+  // ③ steps: each Unity and Unreal step shows the real editor with the
+  // panel from its location ("Inspector ▸ Add Component") outlined.
+  for (const engine of ["unity", "unreal"]) {
+    for (const step of item.how[engine]?.steps ?? []) {
+      if (step.image) continue;
+      const real = wherePhoto(engine, step.where);
+      if (!real) continue;
+      step.image = real.image;
+      if (real.highlight.length) step.highlight = real.highlight;
+    }
+  }
   return item;
 }

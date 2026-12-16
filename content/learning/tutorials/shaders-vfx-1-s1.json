@@ -118,23 +118,55 @@
         {
           "action": "Create an Unlit Shader Graph.",
           "where": "Project ▸ Right-click ▸ Create ▸ Shader Graph ▸ URP ▸ Unlit Shader Graph",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Add a UV node and connect it to Base Color.",
           "where": "Shader Graph ▸ Right-click ▸ Create Node ▸ UV",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Save, make a material from it and put it on a Quad.",
           "where": "Project ▸ Right-click shader ▸ Create ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Look at the Scene view.",
           "where": "Scene view",
-          "image": "",
-          "see": "Black, red, green and yellow corners."
+          "image": "/learning/photo/unity/main-ground.jpg",
+          "see": "Black, red, green and yellow corners.",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Scene view",
+              "box": [18.91, 7.76, 57.42, 50.65]
+            }
+          ]
         }
       ],
       "check": "The quad shows a red-green gradient.",
@@ -150,17 +182,35 @@
         {
           "action": "Create a Material.",
           "where": "Content Browser ▸ Add ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Add TexCoord and connect it to Base Color.",
           "where": "Material Graph ▸ Right-click ▸ TexCoord",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Apply and save; put it on a plane.",
           "where": "Material Editor toolbar ▸ Apply",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "code": {

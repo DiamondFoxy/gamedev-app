@@ -116,17 +116,43 @@
         {
           "action": "Open a script.",
           "where": "Project ▸ double-click script",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Call Physics.Raycast.",
           "where": "Code editor",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Draw it with Debug.DrawRay.",
           "where": "Scene view",
-          "image": ""
+          "image": "/learning/photo/unity/main-ground.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Scene view",
+              "box": [18.91, 7.76, 57.42, 50.65]
+            }
+          ]
         }
       ],
       "code": {
@@ -146,17 +172,47 @@
         {
           "action": "Add Line Trace By Channel.",
           "where": "Event Graph ▸ Right-click ▸ Line Trace By Channel",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Set Start and End.",
           "where": "Event Graph",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Break Hit Result.",
           "where": "Event Graph ▸ Break Hit Result",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         }
       ],
       "check": "You get the hit actor.",

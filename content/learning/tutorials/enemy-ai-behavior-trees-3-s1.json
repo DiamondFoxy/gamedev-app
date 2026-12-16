@@ -116,21 +116,39 @@
         {
           "action": "Order checks by priority.",
           "where": "Code editor",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "void Tick()\n{\n    if (InAttackRange()) Attack();\n    else if (CanSee(player)) Chase();\n    else Patrol();\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Call Tick in Update.",
           "where": "Code editor",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "Attack wins over chase, chase over patrol.",
@@ -146,22 +164,46 @@
         {
           "action": "Add a Selector under Root.",
           "where": "Behavior Tree editor ▸ Root ▸ Selector",
-          "image": ""
+          "image": "/learning/photo/unreal/behavior-tree.jpg",
+          "highlight": [
+            {
+              "label": "Behavior Tree editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Add Attack, Chase, Patrol children left to right.",
           "where": "Behavior Tree editor",
-          "image": ""
+          "image": "/learning/photo/unreal/behavior-tree.jpg",
+          "highlight": [
+            {
+              "label": "Behavior Tree editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Add Blackboard decorators to Attack and Chase.",
           "where": "Right-click node ▸ Add Decorator ▸ Blackboard",
-          "image": ""
+          "image": "/learning/photo/unreal/blackboard.jpg",
+          "highlight": [
+            {
+              "label": "Blackboard editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play and watch the tree highlight.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The left-most valid branch runs.",

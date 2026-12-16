@@ -744,3 +744,11 @@
   transform: none;
   border-radius: 0 0 6px 0;
 }
+/* The lesson step's own picture (a real engine screenshot). */
+img.lesson-step-photo {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}

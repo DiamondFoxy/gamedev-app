@@ -93,17 +93,29 @@
         {
           "action": "Start from a template.",
           "where": "Unity Hub ▸ New project",
-          "image": ""
+          "image": "/learning/unity/u1-hub.jpg"
         },
         {
           "action": "Build the core mechanic.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         },
         {
           "action": "Build for Web.",
           "where": "File ▸ Build Profiles ▸ Web",
-          "image": ""
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         }
       ],
       "check": "Submitted build.",
@@ -119,17 +131,35 @@
         {
           "action": "Start from a template.",
           "where": "Unreal Project Browser ▸ Games",
-          "image": ""
+          "image": "/learning/photo/unreal/project-browser.jpg",
+          "highlight": [
+            {
+              "label": "New Project (Project Browser)",
+              "box": [20.94, 11.14, 58.01, 76.01]
+            }
+          ]
         },
         {
           "action": "Build the core mechanic.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Package.",
           "where": "Platforms ▸ Windows ▸ Package Project",
-          "image": ""
+          "image": "/learning/photo/unreal/platforms-menu.jpg",
+          "highlight": [
+            {
+              "label": "Platforms menu",
+              "box": [16.25, 1.87, 12.34, 29.45]
+            }
+          ]
         }
       ],
       "check": "Submitted build.",

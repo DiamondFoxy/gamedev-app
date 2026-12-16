@@ -108,17 +108,35 @@
         {
           "action": "Set the Version (e.g. 1.0.0).",
           "where": "Edit ▸ Project Settings ▸ Player ▸ Version",
-          "image": ""
+          "image": "/learning/photo/unity/project-settings-player.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings ▸ Player",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Build the release.",
           "where": "File ▸ Build Profiles ▸ Build",
-          "image": ""
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Install it on a clean machine and test.",
           "where": "Your checklist",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "code": {
@@ -138,17 +156,35 @@
         {
           "action": "Set Project Version.",
           "where": "Edit ▸ Project Settings ▸ Project ▸ Description ▸ Project Version",
-          "image": ""
+          "image": "/learning/photo/unreal/project-settings.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings",
+              "box": [17.38, 17.24, 64.77, 61.06]
+            }
+          ]
         },
         {
           "action": "Choose Shipping configuration.",
           "where": "Platforms ▸ Windows ▸ Shipping",
-          "image": ""
+          "image": "/learning/photo/unreal/platforms-menu.jpg",
+          "highlight": [
+            {
+              "label": "Platforms menu",
+              "box": [16.25, 1.87, 12.34, 29.45]
+            }
+          ]
         },
         {
           "action": "Package and test on a clean machine.",
           "where": "Platforms ▸ Windows ▸ Package Project",
-          "image": ""
+          "image": "/learning/photo/unreal/platforms-menu.jpg",
+          "highlight": [
+            {
+              "label": "Platforms menu",
+              "box": [16.25, 1.87, 12.34, 29.45]
+            }
+          ]
         }
       ],
       "check": "A Shipping build with the right version runs.",

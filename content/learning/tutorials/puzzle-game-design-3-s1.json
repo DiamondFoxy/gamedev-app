@@ -123,21 +123,47 @@
         {
           "action": "Add a hidden TextMeshPro label for the hint.",
           "where": "Hierarchy ▸ Right-click ▸ UI ▸ Text - TextMeshPro",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Call Invoke(\"ShowHint\", 30) in Start, and CancelInvoke when solved.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
           "code": {
             "lang": "csharp",
             "text": "void Start() => Invoke(nameof(ShowHint), 30f);\nvoid ShowHint() => hint.gameObject.SetActive(true);\npublic void Solved() => CancelInvoke(nameof(ShowHint));"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play and wait.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The hint label appears after 30 seconds unless you solved the room first.",
@@ -153,22 +179,54 @@
         {
           "action": "Create a Widget Blueprint with a hint Text and add it to the viewport hidden.",
           "where": "Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "On Begin Play, call Set Timer by Event with Time 30 and make the hint visible in its event.",
           "where": "Event Graph ▸ Right-click ▸ Set Timer by Event",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "When the door opens, call Clear and Invalidate Timer by Handle.",
           "where": "Event Graph",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play and wait.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The hint shows after 30 seconds unless the puzzle was solved.",

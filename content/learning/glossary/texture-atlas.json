@@ -113,17 +113,39 @@
         {
           "action": "Create a Sprite Atlas.",
           "where": "Project ▸ Right-click ▸ Create ▸ 2D ▸ Sprite Atlas",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Add sprites to Objects for Packing.",
           "where": "Inspector ▸ Objects for Packing",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Click Pack Preview.",
           "where": "Inspector ▸ Pack Preview",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Sprites pack into one texture.",
@@ -139,17 +161,39 @@
         {
           "action": "Import one sheet.",
           "where": "Content Browser ▸ Import",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Extract Sprites.",
           "where": "Right-click ▸ Sprite Actions ▸ Extract Sprites",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Use them.",
           "where": "Flipbook",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "Sprites come from one texture.",

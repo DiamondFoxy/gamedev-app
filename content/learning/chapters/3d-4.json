@@ -116,17 +116,35 @@
         {
           "action": "Add a Rigidbody to a Sphere above the floor.",
           "where": "Inspector ▸ Add Component ▸ Rigidbody",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play with the floor's Box Collider on.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         },
         {
           "action": "Disable the floor collider and play again.",
           "where": "Inspector ▸ Box Collider ▸ checkbox",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "It lands with the collider and falls through without.",
@@ -142,17 +160,43 @@
         {
           "action": "Place a Sphere; tick Simulate Physics.",
           "where": "Details panel ▸ Physics ▸ Simulate Physics",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Play with the floor set to BlockAll.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Set the floor to NoCollision and compare.",
           "where": "Details panel ▸ Collision ▸ Collision Presets",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         }
       ],
       "check": "Lands with collision; falls without.",

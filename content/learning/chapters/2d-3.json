@@ -117,21 +117,43 @@
         {
           "action": "Create a Mover script.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Multiply speed by Time.deltaTime.",
           "where": "Code editor",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "[SerializeField] float speed = 3f;\nvoid Update()\n{\n    float x = (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0);\n    transform.position += new Vector3(x * speed * Time.deltaTime, 0, 0);\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play and hold D for one second.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The player moves about 3 units per second.",
@@ -147,21 +169,47 @@
         {
           "action": "From Event Tick, multiply Speed × Delta Seconds.",
           "where": "Event Graph ▸ Event Tick",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Feed it into Add Actor World Offset.",
           "where": "Event Graph ▸ Right-click ▸ Add Actor World Offset",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": {
             "lang": "blueprint",
             "text": "Event Tick (Delta Seconds) → Add Actor World Offset (X = Speed × Delta Seconds)"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Speed is the same with t.MaxFPS 30 and 120.",

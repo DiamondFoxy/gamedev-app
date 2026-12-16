@@ -115,26 +115,54 @@
         {
           "action": "Add three background sprites on a Background sorting layer.",
           "where": "Inspector ▸ Sprite Renderer ▸ Sorting Layer",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Write a Parallax script that follows the camera by a factor.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
           "code": {
             "lang": "csharp",
             "text": "public float factor = 0.5f; Vector3 start; Transform cam;\nvoid Start() { cam = Camera.main.transform; start = transform.position; }\nvoid LateUpdate() { transform.position = start + new Vector3(cam.position.x * factor, 0, 0); }"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Set factors 0.9 (sky), 0.6 (hills), 0.3 (trees).",
           "where": "Inspector ▸ Parallax ▸ Factor",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play and run sideways.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "Far layers move slower than near ones.",
@@ -150,17 +178,43 @@
         {
           "action": "Place background sprites further from the camera on the depth axis.",
           "where": "Details panel ▸ Transform ▸ Location",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Use a Perspective camera on the side-scroller so far layers move slower.",
           "where": "Details panel ▸ Camera Settings ▸ Projection Mode",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Play and run sideways.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Distant layers scroll slower than the play area.",

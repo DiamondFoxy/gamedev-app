@@ -117,21 +117,43 @@
         {
           "action": "Add a Report a bug button.",
           "where": "Hierarchy ▸ Right-click ▸ UI ▸ Button - TextMeshPro",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Open your support page with the version.",
           "where": "Inspector ▸ Button ▸ On Click ()",
-          "image": "",
+          "image": "/learning/photo/unity/main-player.jpg",
           "code": {
             "lang": "csharp",
             "text": "public void Report() =>\n    Application.OpenURL(\"https://example.com/support?version=\" + Application.version);"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play and click it.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The browser opens with the version in the address.",
@@ -147,21 +169,43 @@
         {
           "action": "Add a Report a bug button to a widget.",
           "where": "Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "On Clicked, call Launch URL.",
           "where": "Event Graph ▸ Right-click ▸ Launch URL",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": {
             "lang": "blueprint",
             "text": "On Clicked → Launch URL (\"https://example.com/support?version=\" + Project Version)"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play and click.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The support page opens.",

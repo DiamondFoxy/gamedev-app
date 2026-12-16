@@ -117,22 +117,46 @@
         {
           "action": "Create an Audio Mixer.",
           "where": "Project ▸ Right-click ▸ Create ▸ Audio ▸ Audio Mixer",
-          "image": ""
+          "image": "/learning/photo/unity/audio-mixer.jpg",
+          "highlight": [
+            {
+              "label": "Audio Mixer",
+              "box": [25.55, 34.2, 74.41, 62.5]
+            }
+          ]
         },
         {
           "action": "Add Music and SFX groups.",
           "where": "Window ▸ Audio ▸ Audio Mixer ▸ Groups ▸ +",
-          "image": ""
+          "image": "/learning/photo/unity/audio-mixer.jpg",
+          "highlight": [
+            {
+              "label": "Audio Mixer",
+              "box": [25.55, 34.2, 74.41, 62.5]
+            }
+          ]
         },
         {
           "action": "Set each Audio Source's Output to its group.",
           "where": "Inspector ▸ Audio Source ▸ Output",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play and lower Music by about −6 dB.",
           "where": "Audio Mixer ▸ Music fader",
-          "image": ""
+          "image": "/learning/photo/unity/audio-mixer.jpg",
+          "highlight": [
+            {
+              "label": "Audio Mixer",
+              "box": [25.55, 34.2, 74.41, 62.5]
+            }
+          ]
         }
       ],
       "check": "Effects stay clear over music.",
@@ -148,22 +172,54 @@
         {
           "action": "Create SC_Music and SC_SFX sound classes.",
           "where": "Content Browser ▸ Add ▸ Audio ▸ Classes ▸ Sound Class",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Assign the class on each sound asset.",
           "where": "Details panel ▸ Sound ▸ Class",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Lower SC_Music Volume.",
           "where": "Details panel ▸ Properties ▸ Volume",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "SFX are clear over music.",

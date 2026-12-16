@@ -31,6 +31,7 @@ import { saveOffline } from "../pro/offline";
 import { useCatalog, useLesson } from "./catalog";
 import { activityKey, useProgress } from "./progress";
 import { canRead, type Role, type Term } from "./model";
+import { fallbackToWeb, localPicture } from "../../lib/picture";
 
 export function LessonContent({
   id,
@@ -270,6 +271,16 @@ export function LessonContent({
                   field: "steps/" + step + "/text",
                 }}
               />
+              {current.image && (
+                <img
+                  className="slot image lesson-step-photo"
+                  src={localPicture(current.image)}
+                  onError={fallbackToWeb(current.image)}
+                  alt={"Step " + (step + 1) + ": " + current.title}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               {current.code && (
                 <CodeSnippet
                   snippet={{

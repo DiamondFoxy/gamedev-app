@@ -111,17 +111,39 @@
         {
           "action": "Set the EventSystem's First Selected to the Play button.",
           "where": "Hierarchy ▸ EventSystem ▸ Inspector ▸ First Selected",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Check Navigation with Visualize.",
           "where": "Inspector ▸ Button ▸ Navigation ▸ Visualize",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play and navigate with arrows and a gamepad.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "Arrows and D-pad move focus; Enter/A presses.",
@@ -137,17 +159,39 @@
         {
           "action": "On Construct, focus the Play button.",
           "where": "Event Graph ▸ Right-click ▸ Set User Focus",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Check Navigation rules on buttons.",
           "where": "Widget Blueprint ▸ Details panel ▸ Navigation",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play with keyboard and gamepad.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Focus moves with D-pad.",

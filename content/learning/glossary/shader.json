@@ -114,17 +114,39 @@
         {
           "action": "Create a Shader Graph.",
           "where": "Project ▸ Right-click ▸ Create ▸ Shader Graph",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Edit nodes and Save Asset.",
           "where": "Shader Graph",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Make a material from it.",
           "where": "Project ▸ Right-click ▸ Create ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "The material uses your shader.",
@@ -140,17 +162,35 @@
         {
           "action": "Create a Material.",
           "where": "Content Browser ▸ Add ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Edit the graph.",
           "where": "Material Editor",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Apply and assign.",
           "where": "Details panel ▸ Materials",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "The surface changes.",

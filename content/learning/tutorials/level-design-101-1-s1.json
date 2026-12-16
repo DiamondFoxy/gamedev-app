@@ -122,22 +122,58 @@
         {
           "action": "Place cubes for floor, walls and steps.",
           "where": "Hierarchy ▸ Right-click ▸ 3D Object ▸ Cube",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Snap them with grid snapping (hold Ctrl while moving).",
           "where": "Scene view",
-          "image": ""
+          "image": "/learning/photo/unity/main-ground.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Scene view",
+              "box": [18.91, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Mark start and goal.",
           "where": "Hierarchy ▸ Create Empty",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play the route.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The route is playable start to finish.",
@@ -153,22 +189,54 @@
         {
           "action": "Place cubes for the route.",
           "where": "Quickly Add to the Project ▸ Place Actors ▸ Shapes ▸ Cube",
-          "image": ""
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
+          "highlight": [
+            {
+              "label": "Place Actors",
+              "box": [0, 8.91, 18.44, 56.47]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Use grid snapping in the viewport toolbar.",
           "where": "Viewport toolbar ▸ grid snap",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Add a Player Start at the beginning.",
           "where": "Place Actors ▸ Basic ▸ Player Start",
-          "image": ""
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
+          "highlight": [
+            {
+              "label": "Place Actors",
+              "box": [0, 8.91, 18.44, 56.47]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The route is playable.",

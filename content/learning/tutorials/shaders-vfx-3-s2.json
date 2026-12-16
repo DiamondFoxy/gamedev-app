@@ -139,29 +139,67 @@
         {
           "action": "Write one sentence about what you expect to see: A short spark burst plays when you collect a coin.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Start a test run with Toolbar ▸ Play.",
           "where": "Toolbar ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         },
         {
           "action": "Repeat the action from the previous task and watch the result.",
           "where": "Toolbar, Game view and Console",
-          "image": "",
-          "see": "A short spark burst plays when you collect a coin."
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "A short spark burst plays when you collect a coin.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            },
+            {
+              "label": "Game view",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            },
+            {
+              "label": "Console",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            }
+          ]
         },
         {
           "action": "Stop the run and change one value you set in the previous task, in Code editor.",
           "where": "Code editor",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Run it again and write down what changed. Keep the version that plays better.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "A short spark burst plays when you collect a coin.",
@@ -181,29 +219,71 @@
         {
           "action": "Write one sentence about what you expect to see: Sparks burst at the coin.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Start a test run with Level Editor toolbar ▸ Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Repeat the action from the previous task and watch the result.",
           "where": "Level Editor toolbar and Output Log",
-          "image": "",
-          "see": "Sparks burst at the coin."
+          "image": "/learning/photo/unreal/play-output-log.jpg",
+          "see": "Sparks burst at the coin.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            },
+            {
+              "label": "Output Log",
+              "box": [0.39, 63.22, 98.83, 32.69]
+            }
+          ]
         },
         {
           "action": "Stop the run and change one value you set in the previous task, in Event Graph ▸ Right-click ▸ Spawn System at Location.",
           "where": "Event Graph ▸ Right-click ▸ Spawn System at Location",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Run it again and write down what changed. Keep the version that plays better.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Sparks burst at the coin.",

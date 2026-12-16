@@ -8,6 +8,7 @@ import { useInlineEditor } from "../admin/inline";
 import { guideKey } from "../help/first-guide";
 import contentIndex from "../../../content/learning/index.json";
 import {
+  applyOverride,
   engineIds,
   type EngineId,
   type ItemKind,
@@ -57,43 +58,7 @@ export function itemRoute(id: string) {
   return "/lesson/" + lesson + "?step=" + step;
 }
 
-function setPath(
-  target: Record<string, unknown>,
-  path: string[],
-  value: unknown,
-) {
-  let node: Record<string, unknown> = target;
-  for (const part of path.slice(0, -1)) {
-    const next = node[part];
-    node[part] =
-      next && typeof next === "object"
-        ? Array.isArray(next)
-          ? [...next]
-          : { ...(next as object) }
-        : {};
-    node = node[part] as Record<string, unknown>;
-  }
-  node[path[path.length - 1]] = value;
-}
-/**
- * Applies an override from Admin → Content or the public content feed.
- * `item` replaces the whole item; any other key is a path such as
- * "where/unity/image" written by a photo slot.
- */
-export function applyOverride(
-  base: StructuredItem,
-  override: Record<string, unknown> | undefined,
-): StructuredItem {
-  if (!override) return base;
-  const replaced = override.item as StructuredItem | undefined;
-  const result = structuredClone(
-    replaced && replaced.id === base.id ? replaced : base,
-  ) as unknown as Record<string, unknown>;
-  for (const [key, value] of Object.entries(override))
-    if (key !== "item" && value !== undefined)
-      setPath(result, key.split("/"), value);
-  return result as unknown as StructuredItem;
-}
+export { applyOverride, keepPictures } from "./structured";
 
 export function useLearningOverride(id: string) {
   const content = useContent().data?.content;

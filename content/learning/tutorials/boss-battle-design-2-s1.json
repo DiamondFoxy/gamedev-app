@@ -113,26 +113,50 @@
         {
           "action": "Open the boss's Animator Controller.",
           "where": "Window ▸ Animation ▸ Animator",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Add an Int parameter Phase and a transition to the Phase 2 state when Phase equals 2.",
           "where": "Animator ▸ Parameters ▸ + ▸ Int",
-          "image": ""
+          "image": "/learning/photo/unity/animator.jpg",
+          "highlight": [
+            {
+              "label": "Animator",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "In TakeDamage, set Phase to 2 when health drops below half.",
           "where": "Script",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "if (phase == 1 && health < maxHealth / 2) { phase = 2; animator.SetInteger(\"Phase\", 2); }"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play and damage the boss.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The boss switches to its phase 2 animation and pattern at half health.",
@@ -148,22 +172,54 @@
         {
           "action": "Create an E_BossPhase enumeration with Phase1 and Phase2.",
           "where": "Content Browser ▸ Add ▸ Blueprint ▸ Enumeration",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "In BP_Boss, add a Phase variable and switch on it before each attack.",
           "where": "Event Graph ▸ Switch on E_BossPhase",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "After damage, set Phase to Phase2 when Health is below half.",
           "where": "Event Graph ▸ Event AnyDamage",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play and damage the boss.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The boss uses its phase 2 attacks once below half health.",

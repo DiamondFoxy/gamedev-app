@@ -108,22 +108,46 @@
         {
           "action": "Set Company Name, Product Name and Version.",
           "where": "Edit ▸ Project Settings ▸ Player",
-          "image": ""
+          "image": "/learning/photo/unity/project-settings-player.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings ▸ Player",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Set the Default Icon.",
           "where": "Edit ▸ Project Settings ▸ Player ▸ Icon",
-          "image": ""
+          "image": "/learning/photo/unity/project-settings-player.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings ▸ Player",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Capture gameplay screenshots in the Game view.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         },
         {
           "action": "Write the hook and description.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "code": {
@@ -143,22 +167,50 @@
         {
           "action": "Fill in Project Name, Company and Version.",
           "where": "Edit ▸ Project Settings ▸ Project ▸ Description",
-          "image": ""
+          "image": "/learning/photo/unreal/project-settings.jpg",
+          "highlight": [
+            {
+              "label": "Project Settings",
+              "box": [17.38, 17.24, 64.77, 61.06]
+            }
+          ]
         },
         {
           "action": "Set the game icon.",
           "where": "Edit ▸ Project Settings ▸ Platforms ▸ Windows ▸ Game Icon",
-          "image": ""
+          "image": "/learning/photo/unreal/platforms-menu.jpg",
+          "highlight": [
+            {
+              "label": "Platforms menu",
+              "box": [16.25, 1.87, 12.34, 29.45]
+            }
+          ]
         },
         {
           "action": "Take screenshots during Play (console: HighResShot 1).",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Write the hook and description.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "Project info and screenshots are ready.",

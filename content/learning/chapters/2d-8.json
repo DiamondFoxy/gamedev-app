@@ -116,21 +116,39 @@
         {
           "action": "Create Win and Lose scenes and add them to the Scene List.",
           "where": "File ▸ Build Profiles ▸ Scene List",
-          "image": ""
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Load them on the condition.",
           "where": "Code editor",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "if (score >= target) SceneManager.LoadScene(\"Win\");\nelse if (health <= 0) SceneManager.LoadScene(\"Lose\");"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The right end screen appears.",
@@ -146,17 +164,43 @@
         {
           "action": "Create Win and Lose levels.",
           "where": "File ▸ New Level",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Branch on the condition and Open Level.",
           "where": "Event Graph ▸ Right-click ▸ Open Level (by Name)",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The end level opens.",

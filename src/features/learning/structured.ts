@@ -74,6 +74,8 @@ export interface HowStep {
   caption?: string[];
   /** Further photos for the same step, shown after the main one. */
   more?: StepPhoto[];
+  /** Panels outlined over a real engine screenshot (see WhereEntry). */
+  highlight?: { label: string; box: number[] }[];
   code?: Snippet;
   /** "✓ You should now see…" after key steps. */
   see?: string;
@@ -204,4 +206,82 @@ export function shuffled<T>(values: T[], seed: string): T[] {
   )
     result.push(result.shift() as T);
   return result;
+}
+
+function setPath(
+  target: Record<string, unknown>,
+  path: string[],
+  value: unknown,
+) {
+  let node: Record<string, unknown> = target;
+  for (const part of path.slice(0, -1)) {
+    const next = node[part];
+    node[part] =
+      next && typeof next === "object"
+        ? Array.isArray(next)
+          ? [...next]
+          : { ...(next as object) }
+        : {};
+    node = node[part] as Record<string, unknown>;
+  }
+  node[path[path.length - 1]] = value;
+}
+/**
+ * Applies an override from Admin → Content or the public content feed.
+ * `item` replaces the whole item; any other key is a path such as
+ * "where/unity/image" written by a photo slot.
+ */
+export function applyOverride(
+  base: StructuredItem,
+  override: Record<string, unknown> | undefined,
+): StructuredItem {
+  if (!override) return base;
+  const replaced = override.item as StructuredItem | undefined;
+  const result = structuredClone(
+    replaced && replaced.id === base.id ? keepPictures(replaced, base) : base,
+  ) as unknown as Record<string, unknown>;
+  for (const [key, value] of Object.entries(override))
+    if (
+      key !== "item" &&
+      value !== undefined &&
+      !(value === "" && /\/(image|video)$/.test(key))
+    )
+      setPath(result, key.split("/"), value);
+  return result as unknown as StructuredItem;
+}
+
+/**
+ * A replacement item (from the public content feed or an older admin edit)
+ * keeps the built-in pictures wherever it has none of its own, so an empty
+ * picture field never hides a photo the app ships with.
+ */
+export function keepPictures(
+  replaced: StructuredItem,
+  base: StructuredItem,
+): StructuredItem {
+  const item = structuredClone(replaced);
+  if (!item.what?.image && base.what?.image)
+    item.what = { ...item.what, image: base.what.image };
+  for (const engine of engineIds) {
+    const where = item.where?.[engine];
+    const builtIn = base.where?.[engine];
+    if (where && builtIn && !where.image && builtIn.image) {
+      where.image = builtIn.image;
+      if (builtIn.highlight) where.highlight = builtIn.highlight;
+    }
+    const how = item.how?.[engine];
+    const baseHow = base.how?.[engine];
+    if (!how || !baseHow) continue;
+    if (!how.video && baseHow.video) how.video = baseHow.video;
+    how.steps?.forEach((step, index) => {
+      const original = baseHow.steps?.[index];
+      if (!step.image && original?.image && original.where === step.where) {
+        step.image = original.image;
+        if (original.caption) step.caption = original.caption;
+        if (original.more) step.more = original.more;
+        if (original.highlight) step.highlight = original.highlight;
+      }
+    });
+  }
+  return item;
 }

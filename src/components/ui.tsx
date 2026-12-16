@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Image, Lock } from "lucide-react";
 import { cva } from "class-variance-authority";
 import { twMerge } from "tailwind-merge";
+import { fallbackToWeb, localPicture } from "../lib/picture";
 const button = cva("button", {
   variants: {
     variant: { primary: "primary", secondary: "secondary", quiet: "quiet" },
@@ -53,7 +54,8 @@ export function Slot({
         ["hero_banner", "logo", "user_avatar"].includes(name) ? "eager" : "lazy"
       }
       decoding="async"
-      src={src}
+      src={localPicture(src)}
+      onError={fallbackToWeb(src)}
       alt={
         alt ??
         {

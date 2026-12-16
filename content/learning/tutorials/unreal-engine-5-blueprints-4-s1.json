@@ -117,26 +117,54 @@
         {
           "action": "Open the script with OnTriggerEnter2D.",
           "where": "Project ▸ double-click the script",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Set a breakpoint on the first line inside OnTriggerEnter2D.",
           "where": "Code editor ▸ click left of the line number",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Attach the debugger and press Play.",
           "where": "Code editor ▸ Attach to Unity",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "When it pauses, hover other.name to read who entered.",
           "where": "Code editor ▸ Locals / Watch",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "void OnTriggerEnter2D(Collider2D other)\n{\n    Debug.Log($\"Entered by {other.name}\"); // breakpoint here\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         }
       ],
       "check": "The game pauses and you can read other.name.",
@@ -152,27 +180,59 @@
         {
           "action": "Open the Blueprint that has Event ActorBeginOverlap.",
           "where": "Content Browser ▸ double-click the Blueprint",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Right-click the event node and choose Toggle Breakpoint.",
           "where": "Event Graph ▸ Right-click node ▸ Toggle Breakpoint (F9)",
-          "image": "",
-          "see": "A red dot appears on the node."
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "see": "A red dot appears on the node.",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Press Play and trigger the overlap.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Hover the Other Actor pin to read its value.",
           "where": "Event Graph ▸ Other Actor pin",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": {
             "lang": "blueprint",
             "text": "Event ActorBeginOverlap (Other Actor) → Print String (Get Display Name (Other Actor))"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         }
       ],
       "check": "Execution pauses on the node and Other Actor shows the actor's name.",

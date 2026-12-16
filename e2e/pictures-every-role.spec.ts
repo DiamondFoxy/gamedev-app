@@ -69,14 +69,9 @@ async function expectAllPictures(page: Page, where: string, minimum: number) {
     const pictures = [
       ...document.querySelectorAll<HTMLImageElement>("main img"),
     ];
+    // decode() settles once the picture has loaded or failed, with no race.
     await Promise.all(
-      pictures.map((image) =>
-        image.complete
-          ? null
-          : new Promise((done) => {
-              image.onload = image.onerror = done;
-            }),
-      ),
+      pictures.map((image) => image.decode().catch(() => undefined)),
     );
     window.scrollTo(0, 0);
     return {

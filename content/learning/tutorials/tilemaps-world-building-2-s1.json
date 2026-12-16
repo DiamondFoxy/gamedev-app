@@ -110,22 +110,50 @@
         {
           "action": "Install 2D Tilemap Extras if it's missing.",
           "where": "Window ▸ Package Manager ▸ 2D Tilemap Extras",
-          "image": ""
+          "image": "/learning/photo/unity/package-manager.jpg",
+          "highlight": [
+            {
+              "label": "Package Manager",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Create a Rule Tile.",
           "where": "Project ▸ Right-click ▸ Create ▸ 2D ▸ Tiles ▸ Rule Tile",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Add rules: for each edge and corner sprite, mark which neighbours must be ground.",
           "where": "Inspector ▸ Tiling Rules ▸ +",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Drag the Rule Tile into your palette and paint.",
           "where": "Window ▸ 2D ▸ Tile Palette",
-          "image": ""
+          "image": "/learning/photo/unity/tile-palette.jpg",
+          "highlight": [
+            {
+              "label": "Tile Palette",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         }
       ],
       "check": "Edges and corners appear by themselves as you paint.",
@@ -141,17 +169,35 @@
         {
           "action": "Open the Tile Map.",
           "where": "Content Browser ▸ Tile Map",
-          "image": ""
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
+          "highlight": [
+            {
+              "label": "Tile Map editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Paint the inside first, then pick edge and corner tiles by hand.",
           "where": "Tile Map editor ▸ Paint",
-          "image": ""
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
+          "highlight": [
+            {
+              "label": "Tile Map editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Edges and corners read clearly.",

@@ -105,17 +105,35 @@
         {
           "action": "Create an Audio Mixer.",
           "where": "Project ▸ Create ▸ Audio ▸ Audio Mixer",
-          "image": ""
+          "image": "/learning/photo/unity/audio-mixer.jpg",
+          "highlight": [
+            {
+              "label": "Audio Mixer",
+              "box": [25.55, 34.2, 74.41, 62.5]
+            }
+          ]
         },
         {
           "action": "Add groups.",
           "where": "Audio Mixer ▸ Groups ▸ +",
-          "image": ""
+          "image": "/learning/photo/unity/audio-mixer.jpg",
+          "highlight": [
+            {
+              "label": "Audio Mixer",
+              "box": [25.55, 34.2, 74.41, 62.5]
+            }
+          ]
         },
         {
           "action": "Route sources and set faders.",
           "where": "Inspector ▸ Audio Source ▸ Output",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Groups balance correctly.",
@@ -131,17 +149,43 @@
         {
           "action": "Create Sound Classes.",
           "where": "Content Browser ▸ Add ▸ Audio ▸ Classes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Assign classes to sounds.",
           "where": "Details panel ▸ Class",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "Set class volumes.",
           "where": "Details panel ▸ Volume",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         }
       ],
       "check": "Classes balance.",

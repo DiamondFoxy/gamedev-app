@@ -103,17 +103,35 @@
         {
           "action": "Save a profile before and after the change.",
           "where": "Window ▸ Analysis ▸ Profiler ▸ Save",
-          "image": ""
+          "image": "/learning/photo/unity/profiler.jpg",
+          "highlight": [
+            {
+              "label": "Profiler",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Compare them in Profile Analyzer.",
           "where": "Window ▸ Analysis ▸ Profile Analyzer ▸ Compare",
-          "image": ""
+          "image": "/learning/photo/unity/profile-analyzer.jpg",
+          "highlight": [
+            {
+              "label": "Profile Analyzer",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Write the report.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "The report names the change and the cost.",
@@ -129,17 +147,39 @@
         {
           "action": "Capture a trace before and after.",
           "where": "Tools ▸ Run Unreal Insights",
-          "image": ""
+          "image": "/learning/photo/unreal/session-frontend.jpg",
+          "highlight": [
+            {
+              "label": "Session Frontend",
+              "box": [25.39, 22.27, 48.98, 53.88]
+            }
+          ]
         },
         {
           "action": "Compare frame times.",
           "where": "Unreal Insights ▸ Timing Insights",
-          "image": ""
+          "image": "/learning/photo/unreal/session-frontend.jpg",
+          "highlight": [
+            {
+              "label": "Session Frontend",
+              "box": [25.39, 22.27, 48.98, 53.88]
+            }
+          ]
         },
         {
           "action": "Write the report.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "The report has before/after numbers.",

@@ -22,6 +22,7 @@ import python from "highlight.js/lib/languages/python";
 import { Button, Progress, Slot } from "../../components/ui";
 import { EditorPhoto } from "../admin/editor-fields";
 import { useInlineEditor } from "../admin/inline";
+import { fallbackToWeb, localPicture } from "../../lib/picture";
 import {
   engineIds,
   engineNames,
@@ -94,6 +95,29 @@ export function CodeSnippet({ snippet }: { snippet: Snippet }) {
         )}
       </pre>
     </div>
+  );
+}
+
+/** Lime outlines and labels drawn over a real engine screenshot. */
+function Highlights({ boxes }: { boxes?: { label: string; box: number[] }[] }) {
+  return (
+    <>
+      {boxes?.map(({ label, box: [x, y, w, h] }) => (
+        <span
+          key={label + x + y}
+          className={"task-shot-box" + (y < 6 ? " is-top" : "")}
+          style={{
+            left: x + "%",
+            top: y + "%",
+            width: w + "%",
+            height: h + "%",
+          }}
+          aria-hidden
+        >
+          <span className="task-shot-label">{label}</span>
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -607,22 +631,7 @@ export function TaskPage({
                       " highlighted"
                     }
                   />
-                  {where.image &&
-                    where.highlight?.map(({ label, box: [x, y, w, h] }) => (
-                      <span
-                        key={label + x + y}
-                        className={"task-shot-box" + (y < 6 ? " is-top" : "")}
-                        style={{
-                          left: x + "%",
-                          top: y + "%",
-                          width: w + "%",
-                          height: h + "%",
-                        }}
-                        aria-hidden
-                      >
-                        <span className="task-shot-label">{label}</span>
-                      </span>
-                    ))}
+                  {where.image && <Highlights boxes={where.highlight} />}
                 </div>
                 <figcaption>
                   <span className="task-highlight" aria-hidden />
@@ -689,15 +698,18 @@ export function TaskPage({
                     </ol>
                     {(step.image || editing) && (
                       <figure className="task-step-photo">
-                        <EditorPhoto
-                          target={photo(
-                            "how/" + engine + "/steps/" + index + "/image",
-                          )}
-                          name={"step_" + (index + 1)}
-                          size="1000×560"
-                          src={step.image}
-                          alt={"Step " + (index + 1) + ": " + step.action}
-                        />
+                        <div className="task-shot-frame">
+                          <EditorPhoto
+                            target={photo(
+                              "how/" + engine + "/steps/" + index + "/image",
+                            )}
+                            name={"step_" + (index + 1)}
+                            size="1000×560"
+                            src={step.image}
+                            alt={"Step " + (index + 1) + ": " + step.action}
+                          />
+                          {step.image && <Highlights boxes={step.highlight} />}
+                        </div>
                         <PhotoCaption lines={step.caption} />
                       </figure>
                     )}
@@ -738,8 +750,9 @@ export function TaskPage({
                 controls
                 preload="metadata"
                 playsInline
-                src={how.video.src}
-                poster={how.video.poster}
+                src={localPicture(how.video.src)}
+                poster={localPicture(how.video.poster)}
+                onError={fallbackToWeb(how.video.src)}
               />
               <figcaption>
                 <strong>Watch the result.</strong> {how.video.caption}

@@ -111,21 +111,39 @@
         {
           "action": "Add a SafeArea script to the HUD panel.",
           "where": "Code editor",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "[RequireComponent(typeof(RectTransform))]\npublic class SafeArea : MonoBehaviour\n{\n    void Start()\n    {\n        var r = Screen.safeArea;\n        var rt = (RectTransform)transform;\n        rt.anchorMin = new Vector2(r.xMin / Screen.width, r.yMin / Screen.height);\n        rt.anchorMax = new Vector2(r.xMax / Screen.width, r.yMax / Screen.height);\n    }\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Open the Device Simulator and pick a notched phone.",
           "where": "Window ▸ General ▸ Device Simulator",
-          "image": ""
+          "image": "/learning/photo/unity/device-simulator.jpg",
+          "highlight": [
+            {
+              "label": "Device Simulator",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Play and check the HUD.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "No HUD element sits under the notch.",
@@ -141,17 +159,39 @@
         {
           "action": "Wrap the HUD in a Safe Zone widget.",
           "where": "Widget Blueprint ▸ Palette ▸ Panel ▸ Safe Zone",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Preview with a device profile.",
           "where": "Widget Designer ▸ Screen Size dropdown",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play in Mobile Preview.",
           "where": "Play ▸ ⋮ ▸ Mobile Preview ES3.1",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "The HUD stays inside the safe area.",

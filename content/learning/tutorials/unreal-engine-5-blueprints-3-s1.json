@@ -127,21 +127,39 @@
         {
           "action": "Give the door a Box Collider and a Door script with an Open() method.",
           "where": "Inspector ▸ Add Component ▸ Box Collider",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Add an Interact script to the camera.",
           "where": "Inspector ▸ Add Component ▸ Interact",
-          "image": "",
+          "image": "/learning/photo/unity/main-player.jpg",
           "code": {
             "lang": "csharp",
             "text": "using UnityEngine;\nusing UnityEngine.InputSystem;\n\npublic class Interact : MonoBehaviour\n{\n    void Update()\n    {\n        if (!Keyboard.current.eKey.wasPressedThisFrame) return;\n        if (Physics.Raycast(transform.position, transform.forward, out var hit, 3f)\n            && hit.collider.TryGetComponent(out Door door))\n            door.Open();\n    }\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Press Play, look at the door and press E.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The door opens only when you look at it within 3 m.",
@@ -157,26 +175,58 @@
         {
           "action": "Create BPI_Interact with a function Interact.",
           "where": "Content Browser ▸ Add ▸ Blueprints ▸ Blueprint Interface",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "In BP_Door, add the interface (Class Settings ▸ Interfaces) and implement Interact to rotate the door.",
           "where": "Class Settings ▸ Details ▸ Interfaces ▸ Add",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         },
         {
           "action": "In BP_Player, on IA_Interact, trace from the camera.",
           "where": "Event Graph ▸ Right-click ▸ Line Trace By Channel",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": {
             "lang": "blueprint",
             "text": "IA_Interact (Started)\n  → Line Trace By Channel (Start = Camera World Location,\n                          End = Start + Camera Forward × 300)\n  → Break Hit Result → Hit Actor\n  → Does Implement Interface (BPI_Interact) → Branch\n  → Interact (Message)"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Press Play and look at the door.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Looking at the door and pressing E opens it; looking away does nothing.",

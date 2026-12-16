@@ -107,17 +107,39 @@
         {
           "action": "Create a Credits scene.",
           "where": "File ▸ New Scene",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Add a TextMeshPro text with the credits.",
           "where": "Hierarchy ▸ Right-click ▸ UI ▸ Text - TextMeshPro",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Link it from the menu.",
           "where": "Code editor",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         }
       ],
       "code": {
@@ -137,17 +159,35 @@
         {
           "action": "Create a Credits widget.",
           "where": "Content Browser ▸ Add ▸ User Interface ▸ Widget Blueprint",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Add a Scroll Box with Text.",
           "where": "Widget Designer ▸ Palette",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Open it from the menu.",
           "where": "Event Graph ▸ Create Widget",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "Credits show.",

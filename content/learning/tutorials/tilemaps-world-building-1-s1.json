@@ -111,22 +111,46 @@
         {
           "action": "Add a Rectangular Tilemap.",
           "where": "GameObject ▸ 2D Object ▸ Tilemap ▸ Rectangular",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Open the Tile Palette and create a new palette, then drag your sliced tile sprites into it.",
           "where": "Window ▸ 2D ▸ Tile Palette",
-          "image": ""
+          "image": "/learning/photo/unity/tile-palette.jpg",
+          "highlight": [
+            {
+              "label": "Tile Palette",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Paint ground and platforms with the Brush tool.",
           "where": "Tile Palette ▸ Paint with active brush (B)",
-          "image": ""
+          "image": "/learning/photo/unity/tile-palette.jpg",
+          "highlight": [
+            {
+              "label": "Tile Palette",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Add Tilemap Collider 2D to the Tilemap, then Play.",
           "where": "Inspector ▸ Add Component ▸ Tilemap Collider 2D",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "You can run and jump on the painted tiles.",
@@ -142,22 +166,46 @@
         {
           "action": "Create a Tile Set from your tile texture.",
           "where": "Content Browser ▸ Right-click texture ▸ Sprite Actions ▸ Create Tile Set",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Create a Tile Map and pick the Tile Set.",
           "where": "Content Browser ▸ Add ▸ Paper2D ▸ Tile Map",
-          "image": ""
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
+          "highlight": [
+            {
+              "label": "Tile Map editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Paint ground and platforms, then drag the Tile Map into the level.",
           "where": "Tile Map editor ▸ Paint",
-          "image": ""
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
+          "highlight": [
+            {
+              "label": "Tile Map editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The character stands on the painted tiles.",

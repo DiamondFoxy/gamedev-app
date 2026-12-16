@@ -139,29 +139,67 @@
         {
           "action": "Write one sentence about what you expect to see: The report names the change and the cost.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Start a test run with Toolbar ▸ Play.",
           "where": "Toolbar ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         },
         {
           "action": "Repeat the action from the previous task and watch the result.",
           "where": "Toolbar, Game view and Console",
-          "image": "",
-          "see": "The report names the change and the cost."
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "see": "The report names the change and the cost.",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            },
+            {
+              "label": "Game view",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            },
+            {
+              "label": "Console",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            }
+          ]
         },
         {
           "action": "Stop the run and change one value you set in the previous task, in Window ▸ Analysis ▸ Profile Analyzer ▸ Compare.",
           "where": "Window ▸ Analysis ▸ Profile Analyzer ▸ Compare",
-          "image": ""
+          "image": "/learning/photo/unity/profile-analyzer.jpg",
+          "highlight": [
+            {
+              "label": "Profile Analyzer",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Run it again and write down what changed. Keep the version that plays better.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The report names the change and the cost.",
@@ -181,29 +219,67 @@
         {
           "action": "Write one sentence about what you expect to see: The report has before/after numbers.",
           "where": "Your notes",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Start a test run with Level Editor toolbar ▸ Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": "",
-          "see": "The game runs and responds to input."
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "see": "The game runs and responds to input.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Repeat the action from the previous task and watch the result.",
           "where": "Level Editor toolbar and Output Log",
-          "image": "",
-          "see": "The report has before/after numbers."
+          "image": "/learning/photo/unreal/play-output-log.jpg",
+          "see": "The report has before/after numbers.",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            },
+            {
+              "label": "Output Log",
+              "box": [0.39, 63.22, 98.83, 32.69]
+            }
+          ]
         },
         {
           "action": "Stop the run and change one value you set in the previous task, in Unreal Insights ▸ Timing Insights.",
           "where": "Unreal Insights ▸ Timing Insights",
-          "image": ""
+          "image": "/learning/photo/unreal/session-frontend.jpg",
+          "highlight": [
+            {
+              "label": "Session Frontend",
+              "box": [25.39, 22.27, 48.98, 53.88]
+            }
+          ]
         },
         {
           "action": "Run it again and write down what changed. Keep the version that plays better.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "The report has before/after numbers.",

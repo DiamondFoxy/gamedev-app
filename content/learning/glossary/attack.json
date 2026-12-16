@@ -109,17 +109,39 @@
         {
           "action": "Select a WAV in the Project.",
           "where": "Project ▸ Select audio file",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Play the preview at the bottom of the Inspector.",
           "where": "Inspector ▸ Preview",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Trim the start in an audio editor if the attack is too soft.",
           "where": "Your audio editor",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "code": {
@@ -139,17 +161,35 @@
         {
           "action": "Create a MetaSound Source.",
           "where": "Content Browser ▸ Add ▸ Audio ▸ MetaSound Source",
-          "image": ""
+          "image": "/learning/photo/unreal/metasound.jpg",
+          "highlight": [
+            {
+              "label": "MetaSound editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Add an ADSR Envelope node.",
           "where": "MetaSound editor ▸ Right-click ▸ ADSR Envelope (Audio)",
-          "image": ""
+          "image": "/learning/photo/unreal/metasound.jpg",
+          "highlight": [
+            {
+              "label": "MetaSound editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Set Attack Time.",
           "where": "MetaSound editor ▸ ADSR ▸ Attack Time",
-          "image": ""
+          "image": "/learning/photo/unreal/metasound.jpg",
+          "highlight": [
+            {
+              "label": "MetaSound editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "code": {

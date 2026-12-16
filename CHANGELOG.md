@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.12
+
+- Fix pictures missing from course covers, glossary terms and lessons. An older online content update had empty picture fields that hid the app's own pictures; empty fields are now ignored, and the online content (version 9) carries every picture.
+- Show a real Unity or Unreal screenshot in every Unity and Unreal step of ③ How to do it, with the panel from the step's location outlined, and a real screenshot at the top of each lesson step.
+- Use the app's own copy of a picture when the online content points at one it already has, so pictures show offline too.
+
 ## 0.9.11
 
 - Show real Unity 6.3 and Unreal Engine 5.9 screenshots in ② Where to find it for every tutorial, chapter section and glossary term, with the panel to look in outlined and labelled on the editor.

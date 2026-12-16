@@ -111,22 +111,46 @@
         {
           "action": "Select the player and open the Animation window.",
           "where": "Window ▸ Animation ▸ Animation",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Click Create and save Jump.anim.",
           "where": "Animation window ▸ Create",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Press Record, then set a sprite or transform at 0, 0.1, 0.3 and 0.5 s.",
           "where": "Animation window ▸ Record",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Press Play in the Animation window.",
           "where": "Animation window ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         }
       ],
       "check": "The four poses play in order.",
@@ -142,17 +166,35 @@
         {
           "action": "Select the four pose sprites and create a Flipbook.",
           "where": "Content Browser ▸ Right-click sprites ▸ Create Flipbook",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Set Frames Run per keyframe for timing.",
           "where": "Flipbook editor ▸ Details ▸ Keyframes",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Preview in the Flipbook editor.",
           "where": "Flipbook editor ▸ Viewport",
-          "image": ""
+          "image": "/learning/photo/unreal/flipbook-editor.jpg",
+          "highlight": [
+            {
+              "label": "Flipbook editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "The jump plays with clear key poses.",

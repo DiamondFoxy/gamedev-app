@@ -970,14 +970,14 @@
         {
           "title": "Try it",
           "text": "Create a 2D scene. Add a Sprite for the player, create a ground object, and give it a Collider.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for setting up your first 2d scene twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1004,14 +1004,14 @@
         {
           "title": "Try it",
           "text": "Read the horizontal axis in Update, then set the Rigidbody2D horizontal velocity in FixedUpdate while preserving its vertical velocity.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for player movement & physics twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1038,14 +1038,14 @@
         {
           "title": "Try it",
           "text": "Make a coin Prefab with a trigger Collider, then update the score once when the player overlaps it.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for collectible coins & prefabs twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1072,14 +1072,14 @@
         {
           "title": "Try it",
           "text": "Write a verb, a goal, and a reward for a 20-second paper Prototype.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for core loops twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1106,14 +1106,14 @@
         {
           "title": "Try it",
           "text": "Change one rule and ask a partner to narrate the feedback they notice.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for rules and feedback twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1140,14 +1140,14 @@
         {
           "title": "Try it",
           "text": "Record where three testers hesitate and revise the first unclear rule.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for playtest a prototype twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1276,14 +1276,14 @@
         {
           "title": "Try it",
           "text": "Use an int for score and a Boolean for whether the round ended.",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": "int score = 0;\nbool roundEnded = false;\nscore += 10;",
           "language": "csharp"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for variables and state twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1310,14 +1310,14 @@
         {
           "title": "Try it",
           "text": "Use a loop to inspect three inventory slots without repeating code.",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for conditions and loops twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1344,14 +1344,14 @@
         {
           "title": "Try it",
           "text": "Extract AddScore and test zero, positive, and negative input.",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for methods and testing twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1378,14 +1378,14 @@
         {
           "title": "Try it",
           "text": "Draw a 16 by 16 character using one color and check it at native size.",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-import.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for silhouette first twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1412,14 +1412,14 @@
         {
           "title": "Try it",
           "text": "Pick one hue and three values, then compare the outline on light and dark backgrounds.",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-import.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for choose a palette twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1446,14 +1446,14 @@
         {
           "title": "Try it",
           "text": "Draw two frames, offset the torso by one pixel, and preview the loop.",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-import.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for animate an idle twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1480,14 +1480,14 @@
         {
           "title": "Try it",
           "text": "Record three versions of one footstep and trim silence before the attack.",
-          "image": "",
+          "image": "/learning/photo/unity/audio-mixer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for record a sound twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1514,14 +1514,14 @@
         {
           "title": "Try it",
           "text": "Lower music while dialogue plays and check intelligibility on small speakers.",
-          "image": "",
+          "image": "/learning/photo/unity/audio-mixer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for balance the mix twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1548,14 +1548,14 @@
         {
           "title": "Try it",
           "text": "Randomly select between similar clips and avoid playing the same one twice in a row.",
-          "image": "",
+          "image": "/learning/photo/unity/audio-mixer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for add variation twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1582,14 +1582,14 @@
         {
           "title": "Try it",
           "text": "Use rectangles to build a start, a challenge, and an exit.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for graybox a route twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1616,14 +1616,14 @@
         {
           "title": "Try it",
           "text": "Place one high-contrast landmark where the path splits.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for guide player attention twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1650,14 +1650,14 @@
         {
           "title": "Try it",
           "text": "Time three runs and use the longest pause to choose one area to revise.",
-          "image": "",
+          "image": "/learning/photo/unreal/level-place-actors.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for measure traversal twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1684,14 +1684,14 @@
         {
           "title": "Try it",
           "text": "Choose one mechanic and list three features you can cut.",
-          "image": "",
+          "image": "/learning/photo/unreal/project-browser.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for scope a weekend game twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1718,14 +1718,14 @@
         {
           "title": "Try it",
           "text": "Export a build early and ask a teammate to run it from a fresh folder.",
-          "image": "",
+          "image": "/learning/photo/unreal/project-browser.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for make a playable build twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1752,14 +1752,14 @@
         {
           "title": "Try it",
           "text": "Write controls and credits, then note one lesson for the next jam.",
-          "image": "",
+          "image": "/learning/photo/unreal/project-browser.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for submit and reflect twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1786,14 +1786,14 @@
         {
           "title": "Try it",
           "text": "Build a room where the only way out uses one new rule.",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for teach one rule twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1820,14 +1820,14 @@
         {
           "title": "Try it",
           "text": "Make a puzzle that needs a switch and a box the player already knows.",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for combine two rules twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1854,14 +1854,14 @@
         {
           "title": "Try it",
           "text": "Show a small hint after 30 seconds that points at the key object.",
-          "image": "",
+          "image": "/learning/photo/unreal/event-graph.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for hint without spoiling twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1888,14 +1888,14 @@
         {
           "title": "Try it",
           "text": "Place six random rooms from a seed and confirm the same seed repeats the layout.",
-          "image": "",
+          "image": "/learning/photo/unity/tile-palette.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for seeded rooms twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1922,14 +1922,14 @@
         {
           "title": "Try it",
           "text": "Join each room to the previous one with an L-shaped corridor.",
-          "image": "",
+          "image": "/learning/photo/unity/tile-palette.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for connect the rooms twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1956,14 +1956,14 @@
         {
           "title": "Try it",
           "text": "Scale enemies with depth and always place a health pickup before the exit.",
-          "image": "",
+          "image": "/learning/photo/unity/tile-palette.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for fair runs twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -1990,14 +1990,14 @@
         {
           "title": "Try it",
           "text": "Flash and play a sound half a second before each boss attack.",
-          "image": "",
+          "image": "/learning/photo/unreal/ai-controller.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for telegraph attacks twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2024,14 +2024,14 @@
         {
           "title": "Try it",
           "text": "Switch to a faster pattern when the boss drops below half health.",
-          "image": "",
+          "image": "/learning/photo/unreal/ai-controller.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for phases at thresholds twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2058,14 +2058,14 @@
         {
           "title": "Try it",
           "text": "Stun the boss after its big attack and double damage during the stun.",
-          "image": "",
+          "image": "/learning/photo/unreal/ai-controller.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for openings to strike twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2092,14 +2092,14 @@
         {
           "title": "Try it",
           "text": "Create Wood, Stone and Torch item assets with names, icons and stack sizes.",
-          "image": "",
+          "image": "/learning/photo/unreal/widget-designer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for items as data twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2126,14 +2126,14 @@
         {
           "title": "Try it",
           "text": "Fill matching stacks before empty slots in an eight-slot inventory.",
-          "image": "",
+          "image": "/learning/photo/unreal/widget-designer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for stack items in slots twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2160,14 +2160,14 @@
         {
           "title": "Try it",
           "text": "Turn two Wood and one Stone into a Torch only when both are available.",
-          "image": "",
+          "image": "/learning/photo/unreal/widget-designer.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for craft from a recipe twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2194,14 +2194,14 @@
         {
           "title": "Try it",
           "text": "Paint ground and platforms with a tile palette and add tile collision.",
-          "image": "",
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for paint a tilemap twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2228,14 +2228,14 @@
         {
           "title": "Try it",
           "text": "Set up rules so edges and corners pick themselves as you paint.",
-          "image": "",
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for auto-tiling rules twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }
@@ -2262,14 +2262,14 @@
         {
           "title": "Try it",
           "text": "Add sky, hills and trees that scroll at different speeds.",
-          "image": "",
+          "image": "/learning/photo/unreal/tile-map-editor.jpg",
           "code": "",
           "language": "plaintext"
         },
         {
           "title": "Review your result",
           "text": "Run the exercise for parallax backgrounds twice. Record what you expect, compare it with what happens, and change one thing based on your observations.",
-          "image": "",
+          "image": "/learning/photo/unity/play-game-console.jpg",
           "code": "",
           "language": "plaintext"
         }

@@ -104,17 +104,39 @@
         {
           "action": "Select a GameObject.",
           "where": "Hierarchy",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Click Add Component.",
           "where": "Inspector ▸ Add Component",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Search for a component.",
           "where": "Add Component ▸ search",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "The component appears.",
@@ -130,17 +152,43 @@
         {
           "action": "Open an Actor Blueprint.",
           "where": "Content Browser",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Click Add in Components.",
           "where": "Components ▸ Add",
-          "image": ""
+          "image": "/learning/photo/unreal/blueprint-variable.jpg",
+          "highlight": [
+            {
+              "label": "Components",
+              "box": [0, 8.76, 15.31, 26.72]
+            },
+            {
+              "label": "Details",
+              "box": [75.08, 8.76, 24.92, 87.07]
+            }
+          ]
         },
         {
           "action": "Pick a component.",
           "where": "Components ▸ search",
-          "image": ""
+          "image": "/learning/photo/unreal/blueprint-variable.jpg",
+          "highlight": [
+            {
+              "label": "Components",
+              "box": [0, 8.76, 15.31, 26.72]
+            },
+            {
+              "label": "Details",
+              "box": [75.08, 8.76, 24.92, 87.07]
+            }
+          ]
         }
       ],
       "check": "The component appears in the tree.",

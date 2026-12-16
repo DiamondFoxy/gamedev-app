@@ -123,26 +123,58 @@
         {
           "action": "Create a Recipe ScriptableObject with ingredients and a result.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Make a Torch recipe: 2 Wood + 1 Stone.",
           "where": "Project ▸ Right-click ▸ Create ▸ Items ▸ Recipe",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "In Craft, check Count for each ingredient, then Remove and Add.",
           "where": "Script",
-          "image": "",
+          "image": "/learning/photo/unity/code-editor.jpg",
           "code": {
             "lang": "csharp",
             "text": "public bool Craft(Recipe r) {\n  foreach (var i in r.ingredients) if (Count(i.item) < i.amount) return false;\n  foreach (var i in r.ingredients) Remove(i.item, i.amount);\n  Add(r.result, 1); return true;\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play and press Craft.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "A Torch appears and exactly 2 Wood and 1 Stone are removed.",
@@ -158,22 +190,54 @@
         {
           "action": "Create an S_Recipe structure and a Data Table of recipes.",
           "where": "Content Browser ▸ Add ▸ Miscellaneous ▸ Data Table",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Add a Torch row: 2 Wood, 1 Stone.",
           "where": "Data Table editor ▸ Add",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "In a Craft function, Get Data Table Row, check every ingredient count, then remove and add.",
           "where": "My Blueprint ▸ Functions ▸ +",
-          "image": ""
+          "image": "/learning/photo/unreal/blueprint-variable.jpg",
+          "highlight": [
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            },
+            {
+              "label": "Details",
+              "box": [75.08, 8.76, 24.92, 87.07]
+            }
+          ]
         },
         {
           "action": "Play and craft.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Crafting succeeds only with enough ingredients.",

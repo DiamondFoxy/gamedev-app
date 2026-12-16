@@ -112,17 +112,35 @@
         {
           "action": "Add Time, Multiply and Tiling And Offset nodes.",
           "where": "Shader Graph ▸ Right-click ▸ Create Node",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Feed Time × speed into Offset; feed the result into Sample Texture 2D UV.",
           "where": "Shader Graph",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         },
         {
           "action": "Connect to Base Color, save and view.",
           "where": "Shader Graph ▸ Save Asset",
-          "image": ""
+          "image": "/learning/photo/unity/shader-graph.jpg",
+          "highlight": [
+            {
+              "label": "Shader Graph",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            }
+          ]
         }
       ],
       "code": {
@@ -142,17 +160,35 @@
         {
           "action": "Add a Panner and set Speed X to 0.1.",
           "where": "Material Graph ▸ Right-click ▸ Panner",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Connect Panner to the Texture Sample UVs.",
           "where": "Material Graph",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Apply and view.",
           "where": "Material Editor toolbar ▸ Apply",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "code": {

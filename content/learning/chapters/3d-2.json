@@ -117,17 +117,43 @@
         {
           "action": "Create two materials.",
           "where": "Project ▸ Right-click ▸ Create ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Set Base Map colour to blue and gold.",
           "where": "Inspector ▸ Base Map",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Drag each onto its object.",
           "where": "Scene view",
-          "image": ""
+          "image": "/learning/photo/unity/main-ground.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Scene view",
+              "box": [18.91, 7.76, 57.42, 50.65]
+            }
+          ]
         }
       ],
       "check": "Floor is blue; pickup is gold.",
@@ -143,17 +169,35 @@
         {
           "action": "Create two materials with a Constant3Vector → Base Color.",
           "where": "Content Browser ▸ Add ▸ Material",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Assign them.",
           "where": "Details panel ▸ Materials ▸ Element 0",
-          "image": ""
+          "image": "/learning/photo/unreal/material-editor.jpg",
+          "highlight": [
+            {
+              "label": "Material Editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Play.",
           "where": "Level Editor toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Different colours.",

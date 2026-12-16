@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  applyOverride,
   engineIds,
   itemProblems,
   passed,
@@ -39,7 +40,12 @@ describe("structured learning content", () => {
         for (const step of how.steps) {
           if (step.image) {
             files.push(step.image);
-            expect(step.caption?.length, item.id).toBeGreaterThan(0);
+            // Every step photo is explained: numbered notes or outlined panels.
+            expect(
+              (step.caption?.length ?? 0) + (step.highlight?.length ?? 0) > 0 ||
+                /\/learning\/(unity|unreal)\//.test(step.image),
+              item.id,
+            ).toBe(true);
           }
           for (const extra of step.more ?? []) {
             files.push(extra.image);
@@ -84,6 +90,21 @@ describe("structured learning content", () => {
           );
         }
       }
+  });
+
+  it("keeps built-in pictures when an older feed sends empty ones", () => {
+    const base = items.find((item) => item.id === "2d-4")!;
+    const feed = structuredClone(base);
+    feed.what.image = "";
+    feed.where.unity.image = "";
+    delete feed.where.unity.highlight;
+    for (const step of feed.how.unreal.steps) step.image = "";
+    const shown = applyOverride(base, { item: feed, "what/image": "" });
+    expect(shown.what.image).toBe(base.what.image);
+    expect(shown.where.unity.image).toBe(base.where.unity.image);
+    expect(shown.how.unreal.steps.map((step) => step.image)).toEqual(
+      base.how.unreal.steps.map((step) => step.image),
+    );
   });
 
   it("gives every item all four sections and every engine tab", () => {

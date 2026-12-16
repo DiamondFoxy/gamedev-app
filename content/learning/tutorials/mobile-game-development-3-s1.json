@@ -111,22 +111,46 @@
         {
           "action": "Tick Development Build and Autoconnect Profiler.",
           "where": "File ▸ Build Profiles ▸ Android",
-          "image": ""
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Build And Run to the phone.",
           "where": "File ▸ Build Profiles ▸ Build And Run",
-          "image": ""
+          "image": "/learning/photo/unity/build-profiles.jpg",
+          "highlight": [
+            {
+              "label": "Build Profiles",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Pick the device in the Profiler's target list.",
           "where": "Window ▸ Analysis ▸ Profiler ▸ target dropdown",
-          "image": ""
+          "image": "/learning/photo/unity/profiler.jpg",
+          "highlight": [
+            {
+              "label": "Profiler",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Record and find the most expensive marker.",
           "where": "Profiler ▸ CPU Usage ▸ Hierarchy",
-          "image": ""
+          "image": "/learning/photo/unity/profiler.jpg",
+          "highlight": [
+            {
+              "label": "Profiler",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         }
       ],
       "check": "You can name the top cost on the device.",
@@ -142,17 +166,35 @@
         {
           "action": "Package a Development build for Android.",
           "where": "Platforms ▸ Android ▸ Package Project",
-          "image": ""
+          "image": "/learning/photo/unreal/platforms-menu.jpg",
+          "highlight": [
+            {
+              "label": "Platforms menu",
+              "box": [16.25, 1.87, 12.34, 29.45]
+            }
+          ]
         },
         {
           "action": "Run with -trace=cpu,gpu,frame and connect Insights.",
           "where": "Tools ▸ Run Unreal Insights",
-          "image": ""
+          "image": "/learning/photo/unreal/session-frontend.jpg",
+          "highlight": [
+            {
+              "label": "Session Frontend",
+              "box": [25.39, 22.27, 48.98, 53.88]
+            }
+          ]
         },
         {
           "action": "Find the longest timer in a slow frame.",
           "where": "Unreal Insights ▸ Timing Insights",
-          "image": ""
+          "image": "/learning/photo/unreal/session-frontend.jpg",
+          "highlight": [
+            {
+              "label": "Session Frontend",
+              "box": [25.39, 22.27, 48.98, 53.88]
+            }
+          ]
         }
       ],
       "check": "You know the top cost on the device.",

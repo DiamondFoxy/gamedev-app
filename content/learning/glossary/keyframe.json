@@ -104,17 +104,35 @@
         {
           "action": "Open the Animation window.",
           "where": "Window ▸ Animation ▸ Animation",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Press Record.",
           "where": "Animation window ▸ Record",
-          "image": ""
+          "image": "/learning/photo/unity/animation.jpg",
+          "highlight": [
+            {
+              "label": "Animation",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Change a value at a time to add a key.",
           "where": "Inspector",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Keys appear on the timeline.",
@@ -130,17 +148,35 @@
         {
           "action": "Add a Level Sequence.",
           "where": "Toolbar ▸ Cinematics ▸ Add Level Sequence",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Add an actor track.",
           "where": "Sequencer ▸ + Track",
-          "image": ""
+          "image": "/learning/photo/unreal/sequencer.jpg",
+          "highlight": [
+            {
+              "label": "Sequencer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Press Enter to key a value.",
           "where": "Sequencer",
-          "image": ""
+          "image": "/learning/photo/unreal/sequencer.jpg",
+          "highlight": [
+            {
+              "label": "Sequencer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "Keys appear on the track.",

@@ -101,17 +101,35 @@
         {
           "action": "Open the Device Simulator.",
           "where": "Window ▸ General ▸ Device Simulator",
-          "image": ""
+          "image": "/learning/photo/unity/device-simulator.jpg",
+          "highlight": [
+            {
+              "label": "Device Simulator",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Pick a notched phone.",
           "where": "Device Simulator ▸ device list",
-          "image": ""
+          "image": "/learning/photo/unity/device-simulator.jpg",
+          "highlight": [
+            {
+              "label": "Device Simulator",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Anchor UI to Screen.safeArea.",
           "where": "Code editor",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         }
       ],
       "code": {
@@ -131,17 +149,39 @@
         {
           "action": "Add a Safe Zone.",
           "where": "Widget Blueprint ▸ Palette ▸ Panel ▸ Safe Zone",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Put the HUD inside it.",
           "where": "Hierarchy",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         },
         {
           "action": "Preview a device.",
           "where": "Widget Designer ▸ Screen Size",
-          "image": ""
+          "image": "/learning/photo/unreal/widget-designer.jpg",
+          "highlight": [
+            {
+              "label": "Widget Blueprint Designer",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "HUD stays inside.",

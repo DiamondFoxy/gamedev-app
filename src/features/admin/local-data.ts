@@ -48,6 +48,16 @@ export function useContent(publishedOnly = false) {
       }
     : result;
 }
+/** Empty picture fields in a patch (an older feed or edit) must not hide a
+ * built-in picture, so they are dropped before merging. */
+const pictureKeys = new Set(["cover", "image", "video", "thumbnail"]);
+function withoutBlankPictures(patch: object) {
+  return Object.fromEntries(
+    Object.entries(patch).filter(
+      ([key, value]) => !(pictureKeys.has(key) && value === ""),
+    ),
+  );
+}
 export function mergeRows<T extends { id: string }>(
   rows: T[],
   patches?: Record<string, unknown>,
@@ -57,7 +67,12 @@ export function mergeRows<T extends { id: string }>(
   for (const [id, patch] of Object.entries(overrides)) {
     if (!patch || typeof patch !== "object") continue;
     if ((patch as { _remove?: boolean })._remove) result.delete(id);
-    else result.set(id, { ...result.get(id), ...patch, id } as T);
+    else
+      result.set(id, {
+        ...result.get(id),
+        ...withoutBlankPictures(patch),
+        id,
+      } as T);
   }
   return [...result.values()];
 }

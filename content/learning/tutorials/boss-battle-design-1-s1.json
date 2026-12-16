@@ -123,21 +123,43 @@
         {
           "action": "Create a Boss script with an attack coroutine.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
           "code": {
             "lang": "csharp",
             "text": "IEnumerator Attack() {\n  sprite.color = Color.red; warnSound.Play();\n  yield return new WaitForSeconds(0.5f);\n  sprite.color = Color.white; Instantiate(shockwave, transform.position, Quaternion.identity);\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Start it every 3 seconds with StartCoroutine.",
           "where": "Script",
-          "image": ""
+          "image": "/learning/photo/unity/code-editor.jpg",
+          "highlight": [
+            {
+              "label": "Code editor",
+              "box": [0, 7.18, 82.42, 71.84]
+            }
+          ]
         },
         {
           "action": "Play and watch for the red flash.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "check": "The boss flashes red and plays a sound 0.5 s before each attack.",
@@ -153,22 +175,58 @@
         {
           "action": "In BP_Boss, make an Attack custom event.",
           "where": "Event Graph ▸ Right-click ▸ Add Custom Event",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Spawn a warning Niagara effect and Play Sound at Location.",
           "where": "Event Graph",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Add Delay 0.5, then spawn the attack.",
           "where": "Event Graph ▸ Right-click ▸ Delay",
-          "image": ""
+          "image": "/learning/photo/unreal/event-graph.jpg",
+          "highlight": [
+            {
+              "label": "Event Graph",
+              "box": [15.43, 8.76, 59.57, 87.07]
+            },
+            {
+              "label": "My Blueprint",
+              "box": [0, 35.34, 15.31, 38.51]
+            }
+          ]
         },
         {
           "action": "Play and watch the warning.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         }
       ],
       "check": "Every attack is preceded by a visible and audible tell.",

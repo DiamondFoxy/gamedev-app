@@ -120,21 +120,47 @@
         {
           "action": "Create an Item script that extends ScriptableObject.",
           "where": "Project ▸ Right-click ▸ Create ▸ Scripting ▸ MonoBehaviour Script",
-          "image": "",
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
           "code": {
             "lang": "csharp",
             "text": "[CreateAssetMenu(menuName = \"Items/Item\")]\npublic class Item : ScriptableObject {\n  public string displayName;\n  public Sprite icon;\n  public int maxStack = 20;\n}"
-          }
+          },
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Create Wood, Stone and Torch assets from the new menu.",
           "where": "Project ▸ Right-click ▸ Create ▸ Items ▸ Item",
-          "image": ""
+          "image": "/learning/photo/unity/inspector-coin-prefab.jpg",
+          "highlight": [
+            {
+              "label": "Project window",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Fill in each name, icon and max stack.",
           "where": "Inspector",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Three Item assets show their values in the Inspector.",
@@ -150,17 +176,39 @@
         {
           "action": "Create a PDA_Item Blueprint from Primary Data Asset with Name, Icon and MaxStack variables.",
           "where": "Content Browser ▸ Add ▸ Blueprint Class ▸ Primary Data Asset",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Create Data Assets for Wood, Stone and Torch using PDA_Item.",
           "where": "Content Browser ▸ Add ▸ Miscellaneous ▸ Data Asset",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            }
+          ]
         },
         {
           "action": "Fill in each asset's values.",
           "where": "Details panel",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Content Browser",
+              "box": [0, 65.52, 79.77, 30.32]
+            },
+            {
+              "label": "Details",
+              "box": [79.88, 34.05, 20.12, 61.78]
+            }
+          ]
         }
       ],
       "check": "Three item Data Assets hold names, icons and stack sizes.",

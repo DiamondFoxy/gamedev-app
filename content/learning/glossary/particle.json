@@ -110,17 +110,39 @@
         {
           "action": "Create a Particle System.",
           "where": "Hierarchy ▸ Right-click ▸ Effects ▸ Particle System",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Hierarchy",
+              "box": [0.04, 7.76, 18.79, 50.65]
+            },
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Adjust Emission and Shape.",
           "where": "Inspector ▸ Particle System",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         },
         {
           "action": "Press Play.",
           "where": "Toolbar ▸ Play",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            }
+          ]
         }
       ],
       "code": {
@@ -140,17 +162,39 @@
         {
           "action": "Create a Niagara System.",
           "where": "Content Browser ▸ Add ▸ FX ▸ Niagara System",
-          "image": ""
+          "image": "/learning/photo/unreal/niagara.jpg",
+          "highlight": [
+            {
+              "label": "Niagara editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Pick a template emitter.",
           "where": "Niagara wizard",
-          "image": ""
+          "image": "/learning/photo/unreal/niagara.jpg",
+          "highlight": [
+            {
+              "label": "Niagara editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Drag it into the level.",
           "where": "Viewport",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level viewport",
+              "box": [0, 8.91, 79.77, 56.47]
+            },
+            {
+              "label": "Outliner",
+              "box": [79.88, 8.76, 20.12, 25.14]
+            }
+          ]
         }
       ],
       "check": "Particles play.",

@@ -1,8 +1,35 @@
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  writeFile,
+} from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 
 const output = resolve(process.argv[2] ?? "github-content-export");
+// Pictures and videos the app ships with are also published next to the
+// feed, and the feed points at those web copies, so apps that don't have a
+// file yet (an older version) still show it. Newer apps use their own copy
+// first (src/lib/picture.ts).
+export const RAW =
+  "https://raw.githubusercontent.com/DiamondFoxy/gamedev-content/main/";
+const media = new Set();
+const pictureUrl =
+  /^\/learning\/(?:photo|unity|unreal|art|where|video)\/[\w./-]+$/;
+function hosted(value) {
+  if (typeof value === "string" && pictureUrl.test(value)) {
+    media.add(value);
+    return RAW + "public" + value;
+  }
+  if (Array.isArray(value)) return value.map(hosted);
+  if (value && typeof value === "object")
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, hosted(v)]),
+    );
+  return value;
+}
 const source = async (path) => JSON.parse(await readFile(path, "utf8"));
 const { paths, lessons, glossary } = await source(
   "src/features/learning/device-data.json",
@@ -42,13 +69,26 @@ files.set(learning + "/index.json", await source(join(learning, "index.json")));
 const hashes = {};
 for (const [path, value] of files) {
   const file = join(output, path);
-  const bytes = JSON.stringify(value, null, 2) + "\n";
+  const bytes = JSON.stringify(hosted(value), null, 2) + "\n";
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, bytes);
   hashes[path] = createHash("sha256").update(bytes).digest("hex");
 }
 await writeFile(
   join(output, "content/manifest.json"),
-  JSON.stringify({ version: 8, sha256: hashes }, null, 2) + "\n",
+  JSON.stringify({ version: 9, sha256: hashes }, null, 2) + "\n",
 );
-console.log("Exported " + files.size + " public content files to " + output);
+// Copy every picture and video the feed points at.
+for (const url of media) {
+  const target = join(output, "public", url);
+  await mkdir(dirname(target), { recursive: true });
+  await copyFile(join("public", url), target);
+}
+console.log(
+  "Exported " +
+    files.size +
+    " public content files and " +
+    media.size +
+    " pictures and videos to " +
+    output,
+);

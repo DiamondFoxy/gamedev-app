@@ -115,22 +115,54 @@
         {
           "action": "Open the Profiler and press Play.",
           "where": "Window ▸ Analysis ▸ Profiler",
-          "image": ""
+          "image": "/learning/photo/unity/profiler.jpg",
+          "highlight": [
+            {
+              "label": "Profiler",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Trigger many effects at once.",
           "where": "Game view",
-          "image": ""
+          "image": "/learning/photo/unity/play-game-console.jpg",
+          "highlight": [
+            {
+              "label": "Toolbar",
+              "box": [0.04, 4.45, 99.92, 3.23]
+            },
+            {
+              "label": "Game view",
+              "box": [18.83, 7.76, 57.42, 50.65]
+            },
+            {
+              "label": "Console",
+              "box": [0.04, 60.78, 76.33, 34.12]
+            }
+          ]
         },
         {
           "action": "Check the CPU and Rendering frame time.",
           "where": "Profiler ▸ CPU Usage / Rendering",
-          "image": ""
+          "image": "/learning/photo/unity/profiler.jpg",
+          "highlight": [
+            {
+              "label": "Profiler",
+              "box": [3.48, 13.51, 93.05, 79.31]
+            }
+          ]
         },
         {
           "action": "Lower Max Particles until frame time stays under 16.6 ms.",
           "where": "Inspector ▸ Particle System ▸ Max Particles",
-          "image": ""
+          "image": "/learning/photo/unity/main-player.jpg",
+          "highlight": [
+            {
+              "label": "Inspector",
+              "box": [76.41, 7.76, 23.48, 87.21]
+            }
+          ]
         }
       ],
       "check": "Frame time stays under 16.6 ms with effects playing.",
@@ -146,17 +178,35 @@
         {
           "action": "Play and open the console.",
           "where": "Level Editor toolbar ▸ Play ▸ ` key",
-          "image": ""
+          "image": "/learning/photo/unreal/level-crate.jpg",
+          "highlight": [
+            {
+              "label": "Level Editor toolbar",
+              "box": [0, 5.03, 79.77, 3.59]
+            }
+          ]
         },
         {
           "action": "Run stat unit and stat Niagara.",
           "where": "Console ▸ stat Niagara",
-          "image": ""
+          "image": "/learning/photo/unreal/niagara.jpg",
+          "highlight": [
+            {
+              "label": "Niagara editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         },
         {
           "action": "Trigger many effects; lower spawn counts until frame time is under 16.6 ms.",
           "where": "Niagara editor ▸ Spawn",
-          "image": ""
+          "image": "/learning/photo/unreal/niagara.jpg",
+          "highlight": [
+            {
+              "label": "Niagara editor",
+              "box": [0, 2.87, 100, 93.03]
+            }
+          ]
         }
       ],
       "check": "Frame time stays under 16.6 ms.",
