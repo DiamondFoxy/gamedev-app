@@ -15,9 +15,10 @@ tap() {
   # Android lists elements scrolled out of view too: only tap visible ones.
   local height
   height="$(adb shell wm size | grep -oE '[0-9]+$' | tail -1)"
-  # The bottom navigation bar covers the last ~90 px of the page.
-  local floor=$((height - 90))
-  if [ "$1" = "More" ] || [ "$1" = "Chapters" ]; then floor=$((height - 2)); fi
+  # On a page, the bottom navigation bar covers the last ~90 px, so page
+  # buttons there are hidden; dialogs and the bar itself are not affected.
+  local floor=$((height - 8))
+  case "$1" in "Start chapter"*) floor=$((height - 90)) ;; esac
   if [ $(((y1 + y2) / 2)) -ge "$floor" ] || [ "$y2" -le 0 ]; then return 1; fi
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
